@@ -83,6 +83,18 @@ export const sessions = pgTable(
   (t) => [index("sessions_user_idx").on(t.userId)],
 );
 
+/** Parolele greșite, pe adresă IP (pentru blocarea de 24 de ore). E-mailul e ținut doar ca amprentă; rândurile se șterg după 2 zile. */
+export const loginFails = pgTable(
+  "login_fails",
+  {
+    id: serial("id").primaryKey(),
+    ip: varchar("ip", { length: 64 }).notNull(),
+    emailHash: char("email_hash", { length: 64 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("login_fails_ip_idx").on(t.ip, t.id), index("login_fails_created_idx").on(t.createdAt)],
+).enableRLS();
+
 /** Oferte de marfă: cineva are marfă și caută camion. */
 export const loads = pgTable(
   "loads",

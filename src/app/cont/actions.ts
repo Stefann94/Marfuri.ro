@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { companies, users } from "@/db/schema";
 import { cleanCui, lookupAnaf, validCui, type AnafCompany } from "@/lib/anaf";
 import { createSession, destroySession, hashPassword, safeNext, verifyPassword } from "@/lib/auth";
+import { attemptOk, banMessage, bannedUntil, beginAttempt, clientIp, triesLeft } from "@/lib/login-guard";
 import { slugify } from "@/lib/text";
 
 export type FormState = { error?: string; values?: Record<string, string> };
@@ -20,8 +21,20 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
   const next = safeNext(fd.get("next"));
   const values = { email };
   if (!email || !password) return { error: "Scrie adresa de e-mail și parola.", values };
+  // 5 parole greșite de pe aceeași adresă IP opresc intrarea 24 de ore
+  const ip = await clientIp();
+  const banned = await bannedUntil(ip);
+  if (banned) return { error: banMessage(banned), values };
+  const attempt = await beginAttempt(ip, email);
+  if (attempt.banned) return { error: banMessage(attempt.banned), values };
+
   const [u] = await db.select({ id: users.id, hash: users.passwordHash }).from(users).where(eq(users.email, email)).limit(1);
-  if (!u || !(await verifyPassword(password, u.hash))) return { error: "E-mailul sau parola nu sunt corecte.", values };
+  if (!u || !(await verifyPassword(password, u.hash))) {
+    const left = await triesLeft(ip, attempt.id);
+    if (left === 0) return { error: banMessage((await bannedUntil(ip)) ?? new Date(Date.now() + 86_400_000)), values };
+    return { error: `E-mailul sau parola nu sunt corecte. ${left === 1 ? "Mai ai o singură încercare." : `Mai ai ${left} încercări.`}`, values };
+  }
+  await attemptOk(ip, email);
   await createSession(u.id);
   redirect(next);
 }
