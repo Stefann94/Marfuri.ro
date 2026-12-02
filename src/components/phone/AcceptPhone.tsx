@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { acceptLoad, acceptTruck, type AcceptState } from "@/lib/cereri-actions";
+import { AccountButtons } from "./AccountButtons";
 import { Sheet } from "./Sheet";
 import { TIc } from "./ui";
 
@@ -101,19 +102,13 @@ export function AcceptPhone({
         </button>
       </div>
       <Sheet open={open} title={label} onClose={() => setOpen(false)}>
+        {guest || state.login ? (
+          <>
+            <p className="mb-4">Ai nevoie de un cont de firmă. Îl faci într-un minut, gratuit.</p>
+            <AccountButtons next={load ? `/marfa/${id}` : `/camioane/${id}`} />
+          </>
+        ) : (
         <form action={action}>
-          {guest && (
-            <>
-              <label className="t-f">
-                Numele tău
-                <input className="t-in" name="contact_nume" required placeholder="ex. Ion Popescu" autoComplete="name" />
-              </label>
-              <label className="t-f">
-                Telefonul tău
-                <input className="t-in" name="contact_tel" type="tel" inputMode="tel" required placeholder="07XX XXX XXX" autoComplete="tel" />
-              </label>
-            </>
-          )}
           {load ? (
             <label className="t-f">
               Ce camion ai
@@ -161,6 +156,7 @@ export function AcceptPhone({
           )}
           <Confirm />
         </form>
+        )}
       </Sheet>
     </>
   );

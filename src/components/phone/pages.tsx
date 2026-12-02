@@ -7,6 +7,7 @@ import { featuredCities, listCountries } from "@/lib/places";
 import type { Filters } from "@/lib/queries";
 import { getRef } from "@/lib/ref";
 import { formData } from "@/components/cereri/pages";
+import { AccountButtons } from "./AccountButtons";
 import { AcceptPhone } from "./AcceptPhone";
 import { FilterPhone } from "./FilterPhone";
 import { Wizard } from "./Wizard";
@@ -143,9 +144,33 @@ export async function TruckPhone({ t, company, isActive }: { t: TruckRow; compan
   );
 }
 
-/** Formularul de publicare, pas cu pas. */
+/** Pe telefon, cine nu are cont vede doar cele două butoane. */
+function NeedAccountPhone({ next, title }: { next: string; title: string }) {
+  return (
+    <div className="t-tel" data-fara-subsol>
+      <div className="t-sub">
+        <Link href="/">
+          <TIc n="back" size={28} w={2.5} />
+          Înapoi
+        </Link>
+        <span>Cont</span>
+      </div>
+      <div className="t-pg">
+        <h1 className="t-h1">{title}</h1>
+        <p className="t-lead">Ai nevoie de un cont de firmă. Îl faci într-un minut, gratuit.</p>
+        <div className="t-box">
+          <AccountButtons next={next} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Formularul de publicare, pas cu pas (doar cu cont). */
 export async function PublishPhone({ kind }: { kind: "camion" | "marfa" }) {
-  const [ref, user, data, cities] = await Promise.all([getRef(), getCurrentUser(), formData(), featuredCities()]);
+  const user = await getCurrentUser();
+  if (!user) return <NeedAccountPhone next={kind === "camion" ? "/cauta-marfa" : "/cauta-camion"} title={kind === "camion" ? "Ca să anunți camionul" : "Ca să publici marfa"} />;
+  const [ref, data, cities] = await Promise.all([getRef(), formData(), featuredCities()]);
   return (
     <Wizard
       kind={kind}
@@ -154,7 +179,7 @@ export async function PublishPhone({ kind }: { kind: "camion" | "marfa" }) {
       countries={data.countries}
       quick={cities.filter((c) => c.country === "RO").slice(0, 4).map((c) => ({ name: c.name, country: c.country }))}
       popular={ref.popular.filter((c) => c !== "RO").slice(0, 3)}
-      who={{ name: user?.name ?? "", phone: user?.phone ?? "" }}
+      who={{ name: user.name, phone: user.phone }}
     />
   );
 }

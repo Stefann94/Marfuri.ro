@@ -23,6 +23,7 @@ export function PlaceField({
   allowWhole = !required,
   compact = false,
   bare = false,
+  onPlace,
 }: {
   label: string;
   cityName: string;
@@ -38,6 +39,8 @@ export function PlaceField({
   compact?: boolean;
   /** fără eticheta de deasupra (o pune pagina) */
   bare?: boolean;
+  /** anunță părintele ce s-a ales (pentru butonul de schimb din filtre) */
+  onPlace?: (p: Place) => void;
 }) {
   const id = useId();
   const [place, setPlace] = useState<Place>(defaultPlace ?? { text: "" });
@@ -80,6 +83,7 @@ export function PlaceField({
 
   const pick = (p: Place) => {
     setPlace(p);
+    onPlace?.(p);
     setOpen(false);
     btn.current?.focus();
   };

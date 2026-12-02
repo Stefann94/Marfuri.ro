@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { PageHead } from "@/components/cereri/ui";
-import { CereriShell, formData } from "@/components/cereri/pages";
+import { CereriShell, NeedAccountCard, formData } from "@/components/cereri/pages";
 import { PublishPhone } from "@/components/phone/pages";
 import { PublishTruckForm } from "@/components/cereri/PublishForms";
 
@@ -23,10 +23,11 @@ export default async function CautaMarfaPage() {
         title="Caută marfă pentru camionul tău"
         sub="Spui unde e camionul și când e liber. Firmele cu marfă te văd la „Am marfă de transportat” și te pot accepta; tu primești datele lor și detaliile mărfii."
       />
-      <PublishTruckForm
-        who={user ? { company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone } : { company: "Vizitator (fără cont)", verified: false, name: "", phone: "" }}
-        {...(await formData())}
-      />
+      {user ? (
+        <PublishTruckForm who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }} {...(await formData())} />
+      ) : (
+        <NeedAccountCard next="/cauta-marfa" what="anunți camionul liber" />
+      )}
     </CereriShell>
     </div>
     </>

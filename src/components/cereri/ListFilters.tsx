@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getRef } from "@/lib/ref";
 import type { CountryItem } from "@/lib/places";
-import { PlaceField } from "./PlaceField";
+import { todayISO } from "@/lib/format";
+import { DateField } from "./DateField";
+import { PlacePair } from "./PlacePair";
 import { startPlace } from "@/lib/start-place";
 import { Field, Ico, ICONS, Skew, btnCls, inputBox, inputCls } from "./ui";
 
@@ -26,13 +28,8 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
       </label>
     <form action={action} className="hidden flex-col gap-3.5 rounded-2xl border border-[#E4E0DE] bg-white p-[18px] peer-checked:flex peer-checked:rounded-t-none peer-checked:border-t-0 lg:flex">
       <h2 className="hidden font-logo text-base font-normal tracking-normal lg:block">Filtrează</h2>
-      <PlaceField label="De unde" cityName="oras_din" countryName="din" countries={countries} defaultPlace={startPlace(p.from, p.fromCity, countries)} placeholder="Oriunde" />
-      <PlaceField label="Până unde" cityName="oras_spre" countryName="spre" countries={countries} defaultPlace={startPlace(p.to, p.toCity, countries)} placeholder="Oriunde" />
-      <Field label="De la data" htmlFor="flt-data">
-        <div className={inputBox}>
-          <input id="flt-data" name="data" type="date" defaultValue={p.date ?? ""} className={inputCls} />
-        </div>
-      </Field>
+      <PlacePair countries={countries} from={startPlace(p.from, p.fromCity, countries)} to={startPlace(p.to, p.toCity, countries)} />
+      <DateField label="De la data" name="data" today={todayISO()} defaultValue={p.date} />
       <Field label={weightLabel} htmlFor="flt-tone">
         <div className={inputBox}>
           <Ico d={ICONS.weight} size={18} className="text-[#6B717A]" />
