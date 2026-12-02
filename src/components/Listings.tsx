@@ -3,6 +3,7 @@ import type { LoadListItem, TruckListItem } from "@/lib/queries";
 import { fmtDate, fmtNum, fmtPrice } from "@/lib/format";
 import { getRef } from "@/lib/ref";
 import { ArrowRight } from "./icons";
+import { TLoadCard, TTruckCard } from "./phone/ui";
 import { EmptyState, Place, VerifiedBadge } from "./ui";
 
 const loadGrid = "md:grid md:grid-cols-[5.5rem_minmax(0,1fr)_8.5rem_7.5rem_6.5rem] md:items-center md:gap-4";
@@ -19,10 +20,17 @@ function Route({ a, b }: { a: React.ReactNode; b: React.ReactNode }) {
 }
 
 export async function LoadList({ items, empty }: { items: LoadListItem[]; empty?: React.ReactNode }) {
-  const { vehicleShort } = await getRef();
+  const ref = await getRef();
+  const { vehicleShort } = ref;
   if (items.length === 0) return <EmptyState title="Nicio ofertă de marfă activă aici">{empty}</EmptyState>;
   return (
-    <div className="card overflow-hidden">
+    <>
+    <div className="t-tel">
+      {items.map((l) => (
+        <TLoadCard key={l.id} l={l} n={ref} />
+      ))}
+    </div>
+    <div className="t-pc card overflow-hidden">
       <div className={`hidden border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${loadGrid}`}>
         <span>Încărcare</span>
         <span>Rută</span>
@@ -59,14 +67,22 @@ export async function LoadList({ items, empty }: { items: LoadListItem[]; empty?
         ))}
       </ul>
     </div>
+    </>
   );
 }
 
 export async function TruckList({ items, empty }: { items: TruckListItem[]; empty?: React.ReactNode }) {
-  const { vehicleShort } = await getRef();
+  const ref = await getRef();
+  const { vehicleShort } = ref;
   if (items.length === 0) return <EmptyState title="Niciun camion liber aici">{empty}</EmptyState>;
   return (
-    <div className="card overflow-hidden">
+    <>
+    <div className="t-tel">
+      {items.map((t) => (
+        <TTruckCard key={t.id} t={t} n={ref} verified={t.companyVerified} />
+      ))}
+    </div>
+    <div className="t-pc card overflow-hidden">
       <div className={`hidden border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${truckGrid}`}>
         <span>Disponibil</span>
         <span>Liber în → direcția</span>
@@ -102,5 +118,6 @@ export async function TruckList({ items, empty }: { items: TruckListItem[]; empt
         ))}
       </ul>
     </div>
+    </>
   );
 }

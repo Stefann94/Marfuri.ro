@@ -9,6 +9,7 @@ import { fmtDate, fmtInt, fmtNum } from "@/lib/format";
 import { MetaItem, PageHead, ReqCard, RouteLine, Skew, ago, btnCls, isFresh } from "@/components/cereri/ui";
 import { AcceptTruck } from "@/components/cereri/client";
 import { CereriShell } from "@/components/cereri/pages";
+import { ListPhone } from "@/components/phone/pages";
 import { ListFilters } from "@/components/cereri/ListFilters";
 import { Pagination } from "@/components/ui";
 
@@ -44,6 +45,9 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
   };
 
   return (
+    <>
+    <ListPhone kind="camion" items={items} action="/am-marfa" f={f} total={total} pages={pages} href={qs} myCompany={user?.company.id} newId={newId} />
+    <div className="t-pc">
     <CereriShell>
       <PageHead
         crumb="Am marfă de transportat"
@@ -131,5 +135,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
         </div>
       </div>
     </CereriShell>
+    </div>
+    </>
   );
 }

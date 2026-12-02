@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLoad, searchLoads } from "@/lib/queries";
 import { fmtDate, fmtNum, fmtPrice } from "@/lib/format";
 import { LoadList } from "@/components/Listings";
+import { LoadPhone } from "@/components/phone/pages";
 import { CompanyCard, RouteHero, Specs } from "@/components/Detail";
 import { Breadcrumbs } from "@/components/ui";
 import { getRef } from "@/lib/ref";
@@ -39,6 +40,9 @@ export default async function LoadDetailPage({ params }: Props) {
   const route = routePath(l.fromCountry, l.toCountry);
 
   return (
+    <>
+    <LoadPhone l={l} company={company} isActive={isActive} />
+    <div className="t-pc">
     <div className="container-page pt-8">
       <Breadcrumbs
         items={[
@@ -102,5 +106,7 @@ export default async function LoadDetailPage({ params }: Props) {
         <LoadList items={similar} />
       </section>
     </div>
+    </div>
+    </>
   );
 }

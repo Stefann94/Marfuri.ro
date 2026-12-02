@@ -4,7 +4,8 @@ import Image from "next/image";
 import {
   ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Plus, RouteIcon, Shield, Star, Truck, Users,
 } from "@/components/icons";
-import { Dropdown, MobileTabBar, NavLink, navTrack, skewBg } from "./NavClient";
+import { Dropdown, NavLink, navTrack, skewBg } from "./NavClient";
+import { PhoneHeader, PhoneTabs } from "@/components/phone/PhoneNav";
 import { LiveTicker } from "./LiveTicker";
 
 export type NavNotification = { id: string; title: string; text: string; href: string; when: string; unread: boolean; kind: "load" | "offer" | "doc" | "rating" };
@@ -313,24 +314,14 @@ function NavSep() {
 /** Bara principală a site-ului (alb, roșu & grafit), cu TIR-ul Mărfuri.ro ca logo. */
 export function SiteHeader({ user, sticky = true }: { user: NavUser | null; sticky?: boolean }) {
   const unreadNotif = user?.notifications.filter((n) => n.unread).length ?? 0;
-  const accountLinks = user
-    ? [
-        { href: "/cont", label: "Panoul meu", group: "Activitatea mea" as const },
-        { href: "/cont/anunturi", label: "Anunțurile mele", group: "Activitatea mea" as const },
-        { href: "/cont/mesaje", label: "Mesaje", badge: user.unreadMessages, group: "Activitatea mea" as const },
-        { href: "/cont/firma", label: "Firma mea și flota", group: "Activitatea mea" as const },
-        { href: "/cont/alerte", label: "Alerte", group: "Activitatea mea" as const },
-        { href: "/firme", label: "Firme verificate", group: "Explorează" as const },
-        { href: "/instrumente", label: "Instrumente", group: "Explorează" as const },
-        { href: "/preturi", label: "Prețuri", group: "Explorează" as const },
-        { href: "/cont/setari", label: "Setări și ajutor", group: "Explorează" as const },
-      ]
-    : [];
 
   return (
     <>
-      <LiveTicker />
-      <header className={`${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90`}>
+      <div className="t-pc">
+        <LiveTicker />
+      </div>
+      {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} />}
+      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90`}>
         {/* Dungile de sus: oglinda celor de jos (grafit la margine, apoi roșu) */}
         <div aria-hidden className="h-0.5 bg-graphite" />
         <div aria-hidden className="h-1 bg-brand-600" />
@@ -421,7 +412,7 @@ export function SiteHeader({ user, sticky = true }: { user: NavUser | null; stic
           <Link href="/preturi" className="rounded-lg px-3 py-2 whitespace-nowrap text-graphite hover:bg-slate-100">Prețuri</Link>
         </nav>
       </header>
-      {sticky && <MobileTabBar loggedIn={!!user} initials={user?.initials} unread={user?.unreadMessages} accountLinks={accountLinks} />}
+      {sticky && <PhoneTabs loggedIn={!!user} unread={user?.unreadMessages ?? 0} />}
     </>
   );
 }

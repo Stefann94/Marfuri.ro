@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { PageHead } from "@/components/cereri/ui";
 import { CereriShell, formData } from "@/components/cereri/pages";
+import { PublishPhone } from "@/components/phone/pages";
 import { PublishLoadForm } from "@/components/cereri/PublishForms";
 
 export const metadata: Metadata = {
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
 export default async function CautaCamionPage() {
   const user = await getCurrentUser();
   return (
+    <>
+    <PublishPhone kind="marfa" />
+    <div className="t-pc">
     <CereriShell>
       <PageHead
         crumb="Caută camion"
@@ -24,5 +28,7 @@ export default async function CautaCamionPage() {
         {...(await formData())}
       />
     </CereriShell>
+    </div>
+    </>
   );
 }

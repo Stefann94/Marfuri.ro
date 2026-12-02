@@ -1,9 +1,23 @@
-import Image from "next/image";
+import { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Box, Plus, Truck } from "@/components/icons";
 import camionImg from "../../../public/brand/hero-camion.webp";
 import marfaImg from "../../../public/brand/hero-marfa.webp";
 import s from "./HeroAlege.module.css";
+
+const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+/** Poza se descarcă doar pe PC și tabletă; telefonul are hero-ul lui (HomePhone). */
+function Photo({ src }: { src: StaticImageData }) {
+  const { props } = getImageProps({ src, alt: "", sizes: "125vw", quality: 75 });
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={props.srcSet} sizes={props.sizes} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={EMPTY} alt="" width={props.width} height={props.height} decoding="async" fetchPriority="high" className={s.photo} />
+    </picture>
+  );
+}
 
 const HALVES = [
   {
@@ -40,7 +54,7 @@ export function HeroAlege() {
       <h1 id="hero-titlu" className="sr-only">Găsește marfă pentru camionul tău sau camion pentru marfa ta</h1>
       {HALVES.map(({ cls, img, title, sub, see, publish }) => (
         <div key={title} className={`${s.half} ${cls}`}>
-          <Image src={img} alt="" priority placeholder="blur" sizes="(min-width: 1024px) 110vw, 150vw" className={s.photo} />
+          <Photo src={img} />
           <div aria-hidden className={s.shade} />
           <div className={s.in}>
             <h2 className={s.title}>{title}</h2>

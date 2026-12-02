@@ -118,6 +118,7 @@ export async function publishLoad(_: PublishState, fd: FormData): Promise<Publis
     .returning({ id: loads.id });
   revalidatePath("/am-camion-liber");
   revalidatePath("/cont");
+  if (fd.get("telefon")) redirect(`/publicat?tip=marfa&id=${row.id}`);
   redirect(`/am-camion-liber?nou=${row.id}#c${row.id}`);
 }
 
@@ -179,6 +180,7 @@ export async function publishTruck(_: PublishState, fd: FormData): Promise<Publi
     .returning({ id: trucks.id });
   revalidatePath("/am-marfa");
   revalidatePath("/cont");
+  if (fd.get("telefon")) redirect(`/publicat?tip=camion&id=${row.id}`);
   redirect(`/am-marfa?nou=${row.id}#c${row.id}`);
 }
 

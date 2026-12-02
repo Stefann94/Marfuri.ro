@@ -7,7 +7,28 @@ export async function SiteFooter() {
   const { countries, popular, countryName, routePath } = await getRef();
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-24 bg-gradient-to-b from-[#363B43] to-[#1B1E23] text-white">
+    <footer className="bg-gradient-to-b from-[#363B43] to-[#1B1E23] text-white mt-10 md:mt-24">
+      <div className="t-foot t-tel">
+        <Link href="/am-camion-liber">Caută marfă</Link>
+        <Link href="/am-marfa">Caută camion</Link>
+        <Link href="/firme">Firme verificate</Link>
+        <Link href="/ghiduri">Ghiduri</Link>
+        <Link href="/transport-marfa">Toate rutele</Link>
+        <details>
+          <summary>Rute din România</summary>
+          {popular.slice(0, 6).map((c) => (
+            <Link key={c} href={routePath("RO", c)}>{countryName(c)}</Link>
+          ))}
+        </details>
+        <details>
+          <summary>Rute spre România</summary>
+          {popular.slice(0, 6).map((c) => (
+            <Link key={c} href={routePath(c, "RO")}>{countryName(c)}</Link>
+          ))}
+        </details>
+        <p>© {year} {SITE.name}</p>
+      </div>
+      <div className="t-pc">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label={`${SITE.name}, pagina principală`} className="inline-block">
@@ -42,6 +63,7 @@ export async function SiteFooter() {
           <p>© {year} {SITE.name}. Toate drepturile rezervate.</p>
           <p>Acoperim {countries.length} de țări din Europa.</p>
         </div>
+      </div>
       </div>
     </footer>
   );

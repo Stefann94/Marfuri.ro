@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTruck, searchLoads, searchTrucks } from "@/lib/queries";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { LoadList, TruckList } from "@/components/Listings";
+import { TruckPhone } from "@/components/phone/pages";
 import { CompanyCard, RouteHero, Specs } from "@/components/Detail";
 import { Breadcrumbs } from "@/components/ui";
 import { getRef } from "@/lib/ref";
@@ -41,6 +42,9 @@ export default async function TruckDetailPage({ params }: Props) {
   const dest = t.toCity ?? (t.toCountry ? countryName(t.toCountry) : "orice destinație");
 
   return (
+    <>
+    <TruckPhone t={t} company={company} isActive={isActive} />
+    <div className="t-pc">
     <div className="container-page pt-8">
       <Breadcrumbs
         items={[
@@ -97,5 +101,7 @@ export default async function TruckDetailPage({ params }: Props) {
         <TruckList items={otherTrucks.items.filter((x) => x.id !== t.id).slice(0, 5)} />
       </section>
     </div>
+    </div>
+    </>
   );
 }

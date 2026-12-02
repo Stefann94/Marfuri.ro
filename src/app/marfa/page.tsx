@@ -6,6 +6,7 @@ import { getRef } from "@/lib/ref";
 import { fmtInt } from "@/lib/format";
 import { SearchForm } from "@/components/SearchForm";
 import { listCountries } from "@/lib/places";
+import { ListPhone } from "@/components/phone/pages";
 import { LoadList } from "@/components/Listings";
 import { Breadcrumbs, Pagination } from "@/components/ui";
 
@@ -32,6 +33,9 @@ export default async function LoadsPage({ searchParams }: Props) {
   const desc = describeFilters(f, ref);
 
   return (
+    <>
+    <ListPhone kind="marfa" items={items} action="/marfa" f={f} total={total} pages={totalPages} href={(p) => `/marfa${filtersToQuery(f, p)}`} />
+    <div className="t-pc">
     <div className="container-page pt-8">
       <Breadcrumbs items={[{ name: "Marfă de transportat", href: "/marfa" }]} />
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
@@ -57,5 +61,7 @@ export default async function LoadsPage({ searchParams }: Props) {
       </div>
       <Pagination page={f.page} totalPages={totalPages} href={(p) => `/marfa${filtersToQuery(f, p)}`} />
     </div>
+    </div>
+    </>
   );
 }

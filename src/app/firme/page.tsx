@@ -8,6 +8,7 @@ import { fmtInt } from "@/lib/format";
 import { startPlace } from "@/lib/start-place";
 import { Building, Truck } from "@/components/icons";
 import { CereriShell } from "@/components/cereri/pages";
+import { FirmsPhone } from "@/components/phone/pages";
 import { PlaceField } from "@/components/cereri/PlaceField";
 import { CC, Check, Field, Ico, ICONS, PageHead, Skew, VerifiedPill, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
 import { Pagination } from "@/components/ui";
@@ -57,6 +58,9 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
   };
 
   return (
+    <>
+    <FirmsPhone q={f.q} items={items} total={total} page={f.page} pages={pages} href={qs} />
+    <div className="t-pc">
     <CereriShell>
       <PageHead
         crumb="Firme verificate"
@@ -95,6 +99,8 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
         </div>
       </div>
     </CereriShell>
+    </div>
+    </>
   );
 }
 

@@ -5,6 +5,7 @@ import { getFaqs, getRef } from "@/lib/ref";
 import { fmtInt } from "@/lib/format";
 import { searchLoads, searchTrucks, topRoutes } from "@/lib/queries";
 import { HeroAlege } from "@/components/home/HeroAlege";
+import { HomePhone } from "@/components/phone/HomePhone";
 import { LoadList, TruckList } from "@/components/Listings";
 import { FaqList, JsonLd } from "@/components/ui";
 import { ArrowRight, Bell, Bolt, Box, Shield, Truck } from "@/components/icons";
@@ -48,6 +49,9 @@ export default async function HomePage() {
         }}
       />
 
+      <HomePhone routes={routes} faq={faq} />
+
+      <div className="t-pc">
       {/* HERO: Am camion / Am marfă */}
       <HeroAlege />
 
@@ -160,6 +164,7 @@ export default async function HomePage() {
         </div>
         <FaqList items={faq} />
       </section>
+      </div>
     </>
   );
 }

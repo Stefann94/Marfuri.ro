@@ -53,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="ro" className={`${inter.variable} ${russo.variable} ${jakarta.variable}`}>
       {/* pe telefon lăsăm loc pentru bara de jos */}
-      <body className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
+      <body className="flex min-h-dvh flex-col pb-[calc(74px+env(safe-area-inset-bottom))] md:pb-0">
         <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">
           Sari la conținut
         </a>
