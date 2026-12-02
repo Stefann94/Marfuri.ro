@@ -3,9 +3,8 @@ import { connection } from "next/server";
 import { SITE, absUrl } from "@/lib/site";
 import { getFaqs, getRef } from "@/lib/ref";
 import { fmtInt } from "@/lib/format";
-import { routeSupply, searchLoads, searchTrucks, siteStats, topRoutes } from "@/lib/queries";
-import { listCountries } from "@/lib/places";
-import { HeroPrimEcran } from "@/components/home/HeroPrimEcran";
+import { searchLoads, searchTrucks, topRoutes } from "@/lib/queries";
+import { HeroAlege } from "@/components/home/HeroAlege";
 import { LoadList, TruckList } from "@/components/Listings";
 import { FaqList, JsonLd } from "@/components/ui";
 import { ArrowRight, Bell, Bolt, Box, Shield, Truck } from "@/components/icons";
@@ -17,15 +16,12 @@ export const metadata = {
 
 export default async function HomePage() {
   await connection(); // conținut proaspăt la fiecare cerere; agregatele sunt în cache
-  const [ref, faq, stats, latestLoads, latestTrucks, routes, countries, supply] = await Promise.all([
+  const [ref, faq, latestLoads, latestTrucks, routes] = await Promise.all([
     getRef(),
     getFaqs("home"),
-    siteStats(),
     searchLoads({}, 8),
     searchTrucks({}, 6),
     topRoutes(12),
-    listCountries(),
-    routeSupply(15),
   ]);
 
   return (
@@ -52,8 +48,8 @@ export default async function HomePage() {
         }}
       />
 
-      {/* HERO: primul ecran (varianta 1) */}
-      <HeroPrimEcran stats={stats} countries={countries} routes={supply} vehicles={ref.vehicles} weights={ref.weights} />
+      {/* HERO: Am camion / Am marfă */}
+      <HeroAlege />
 
       {/* ULTIMELE OFERTE */}
       <section className="container-page mt-16 grid gap-12 lg:grid-cols-[1.35fr_1fr]">
