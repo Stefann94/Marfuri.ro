@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { navItem, navItemIdle, navItemOn } from "./styles";
+import { Sageata } from "@/components/Sageata";
 
 
 export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
@@ -68,7 +69,7 @@ export function Dropdown({
       const p = pop.current?.getBoundingClientRect();
       if (!box || !header || !b || !p) return;
       const arrow = Math.min(Math.max(b.left + b.width / 2 - p.left, 22), p.width - 22);
-      setPlace({ top: header.bottom - box.top + 12, arrow });
+      setPlace({ top: header.bottom - box.top + 18, arrow });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -122,8 +123,8 @@ export function Dropdown({
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}
         >
-          {/* săgeata spre butonul care a deschis meniul, în culoarea antetului */}
-          <span aria-hidden className="absolute -top-[7px] z-10 size-[15px] -translate-x-1/2 rotate-45 rounded-[3px] bg-[#363B43]" style={{ left: place?.arrow ?? 24 }} />
+          {/* săgeata spre butonul care a deschis meniul: roșie cu margine albă, ca să se vadă și peste poze */}
+          <Sageata width={36} className="-top-[17px] -translate-x-1/2" left={place?.arrow ?? 24} />
           {/* varianta A: antet grafit cu linie roșie (ca ferestrele din căutarea hero), conținut alb */}
           <div
             className="relative overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white shadow-[0_28px_56px_-18px_rgb(0_0_0/0.55),0_4px_14px_rgb(20_22_26/0.18)]"

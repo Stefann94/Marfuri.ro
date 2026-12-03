@@ -214,12 +214,12 @@ function AccountMenu({ user }: { user: NavUser }) {
     <Dropdown
       align="right"
       label="Contul meu"
-      buttonClass="ml-1 flex items-center gap-1 rounded-full p-1 pr-2 text-graphite hover:bg-slate-100"
-      openClass="bg-slate-100"
+      buttonClass="ml-1.5 flex items-center gap-1 rounded-full border-2 border-[#8A8F97] p-[3px] pr-3 text-graphite transition-colors hover:border-brand-600 hover:bg-[#FFF8F7]"
+      openClass="border-brand-600 bg-[#FFF8F7]"
       trigger={<><span className="flex size-[38px] items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[190px] truncate text-[16px] font-bold text-ink xl:max-wide:max-w-[110px] wide:max-w-[160px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
       title="Contul meu"
       meta={user.company}
-      width={330}
+      width={540}
       panelClass="p-2"
     >
       <div className="mb-1.5 flex items-center gap-3 border-b border-line px-3 pt-2 pb-3.5">
@@ -236,23 +236,25 @@ function AccountMenu({ user }: { user: NavUser }) {
           )}
         </span>
       </div>
-      {ACCOUNT.map((a, i) => (
-        <Link
-          key={a.href}
-          href={a.href}
-          className={`flex items-center gap-3 rounded-[9px] px-3 py-[9px] text-[15px] font-semibold text-ink hover:bg-[#F7F4F3] ${i === 0 ? "bg-[#F7F4F3]" : ""}`}
-        >
-          <a.icon width={19} height={19} className={i === 0 ? "text-brand-600" : "text-muted"} />
-          {a.label}
-        </Link>
-      ))}
-      <div className="mx-1 my-1.5 h-px bg-line" />
-      <form action="/cont/iesire" method="post">
-        <button type="submit" className="flex w-full cursor-pointer items-center gap-3 rounded-[9px] px-3 py-[9px] text-[15px] font-semibold text-brand-700 hover:bg-[#FFF8F7]">
-          <LogOut width={19} height={19} />
-          Ieși din cont
-        </button>
-      </form>
+      <div className="grid grid-cols-2 gap-x-1 gap-y-0.5">
+        {ACCOUNT.map((a, i) => (
+          <Link
+            key={a.href}
+            href={a.href}
+            className={`flex min-h-[46px] items-center gap-3 rounded-[9px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#F7F4F3] ${i === 0 ? "bg-[#F7F4F3]" : ""}`}
+          >
+            <a.icon width={20} height={20} className={`shrink-0 ${i === 0 ? "text-brand-600" : "text-muted"}`} />
+            {a.label}
+          </Link>
+        ))}
+        {/* al zecelea, în colțul din dreapta jos */}
+        <form action="/cont/iesire" method="post" className="flex">
+          <button type="submit" className="flex min-h-[46px] w-full cursor-pointer items-center gap-3 rounded-[9px] px-3 py-2 text-[15.5px] font-semibold text-brand-700 hover:bg-[#FFF8F7]">
+            <LogOut width={20} height={20} className="shrink-0" />
+            Ieși din cont
+          </button>
+        </form>
+      </div>
     </Dropdown>
   );
 }

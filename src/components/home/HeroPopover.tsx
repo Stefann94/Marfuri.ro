@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Sageata } from "@/components/Sageata";
 
 type Pos = { left: number; top: number; width: number; arrowX: number; above: boolean; maxH: number };
 
@@ -104,12 +105,8 @@ export function HeroPopover({
       className="fixed z-30"
       style={pos ? { left: pos.left, top: pos.top, width: pos.width } : { left: 0, top: 0, width, visibility: "hidden" }}
     >
-      {/* săgeata spre câmp: grafit sus (din antet), albă jos când fereastra stă deasupra câmpului */}
-      <span
-        aria-hidden
-        className={`absolute size-[18px] rotate-45 rounded-[3px] ${pos?.above ? "-bottom-[8px] border-r border-b border-[#D2CBC9] bg-white" : "-top-[8px] bg-[#363B43]"}`}
-        style={{ left: (pos?.arrowX ?? 40) - 9 }}
-      />
+      {/* săgeata roșie spre câmp */}
+      <Sageata width={26} down={pos?.above} className={pos?.above ? "-bottom-[12px]" : "-top-[12px]"} left={(pos?.arrowX ?? 40) - 13} />
       <div
         className="relative flex flex-col overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white shadow-[0_28px_56px_-18px_rgb(0_0_0/0.55),0_4px_14px_rgb(20_22_26/0.18)]"
         style={{ maxHeight: pos?.maxH }}

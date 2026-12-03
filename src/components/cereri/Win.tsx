@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Field, Ico, ICONS } from "./ui";
+import { Sageata } from "@/components/Sageata";
 
 /* Fereastra comună a site-ului (varianta „Antet grafit”): antet grafit cu linie roșie, ca meniurile din bara de sus. */
 
@@ -204,12 +205,8 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
           className={`absolute z-20 w-full animate-[dd-drop_.16s_ease-out] sm:w-[max(100%,var(--w))] ${place.right ? "right-0" : "left-0"} ${place.up ? "bottom-full mb-2.5" : "top-full mt-2.5"}`}
           style={{ "--w": `${width}px`, marginTop: place.shift ? 10 - place.shift : undefined } as React.CSSProperties}
         >
-          {/* săgeata spre câmp: grafit sus (din antet), albă jos */}
-          <span
-            aria-hidden
-            hidden={place.shift > 0}
-            className={`absolute size-3.5 rotate-45 rounded-[2px] ${place.right ? "right-6" : "left-6"} ${place.up ? "-bottom-[7px] border-r border-b border-[#D2CBC9] bg-white" : "-top-[6px] bg-[#363B43]"}`}
-          />
+          {/* săgeata roșie spre câmp; lipsește când fereastra acoperă câmpul */}
+          {place.shift === 0 && <Sageata width={24} down={place.up} className={`${place.right ? "right-5" : "left-5"} ${place.up ? "-bottom-[11px]" : "-top-[11px]"}`} />}
           <div className="relative overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white shadow-[0_22px_44px_-16px_rgb(0_0_0/0.4),0_4px_12px_rgb(20_22_26/0.12)]">
             <WinHead title={label} onClose={close} />
             {children}

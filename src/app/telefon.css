@@ -284,7 +284,6 @@
   width: calc(100% - 28px);
   margin: 0 14px;
   overflow: hidden;
-  border-radius: 18px;
   background: var(--color-graphite);
   color: #fff;
   text-align: left;
