@@ -132,6 +132,10 @@
 .trucks img {
   object-position: 63% 0;
 }
+/* șoferul e spre dreapta pozei */
+.driver img {
+  object-position: 82% 0;
+}
 .trust {
   min-height: 300px;
 }

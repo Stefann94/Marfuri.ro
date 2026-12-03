@@ -83,7 +83,7 @@ export async function Sectiuni() {
       <ol className={s.steps}>
         {STEPS.map(({ photo, title, text }, i) => (
           <li key={title} className={s.pic}>
-            <Photo src={photo} sizes="(max-width: 767px) 160px, 580px" />
+            <Photo src={photo} sizes="(max-width: 767px) 160px, 580px" className={photo === soferImg ? s.driver : ""} />
             <i aria-hidden>{i + 1}</i>
             <div className={s.stepText}>
               <h3>{title}</h3>
