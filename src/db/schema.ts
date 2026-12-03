@@ -95,6 +95,39 @@ export const loginFails = pgTable(
   (t) => [index("login_fails_ip_idx").on(t.ip, t.id), index("login_fails_created_idx").on(t.createdAt)],
 ).enableRLS();
 
+/** Zona unui cont: orașul și ce vrea să vadă pe prima pagină. */
+export const userZones = pgTable("user_zones", {
+  userId: integer("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  country: char("country", { length: 2 }).notNull(),
+  city: varchar("city", { length: 120 }).notNull(),
+  lat: real("lat").notNull(),
+  lng: real("lng").notNull(),
+  /** cât de departe caută (km pe șosea); null = toată țara */
+  radiusKm: integer("radius_km"),
+  /** marfa | camioane | ambele */
+  want: varchar("want", { length: 10 }).notNull().default("marfa"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
+
+/** Rutele pe care un cont le face des (dus-întors). Orașul lipsă = toată țara. */
+export const userRoutes = pgTable(
+  "user_routes",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    fromCountry: char("from_country", { length: 2 }).notNull(),
+    fromCity: varchar("from_city", { length: 120 }),
+    fromLat: real("from_lat"),
+    fromLng: real("from_lng"),
+    toCountry: char("to_country", { length: 2 }).notNull(),
+    toCity: varchar("to_city", { length: 120 }),
+    toLat: real("to_lat"),
+    toLng: real("to_lng"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("user_routes_user_idx").on(t.userId)],
+).enableRLS();
+
 /** Oferte de marfă: cineva are marfă și caută camion. */
 export const loads = pgTable(
   "loads",

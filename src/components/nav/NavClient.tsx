@@ -7,7 +7,6 @@ import { createPortal } from "react-dom";
 import { navItem, navItemIdle, navItemOn } from "./styles";
 import { Sageata } from "@/components/Sageata";
 
-
 export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
   const path = usePathname();
   const active = path === href || path.startsWith(`${href}/`);
@@ -127,7 +126,7 @@ export function Dropdown({
           <Sageata width={36} className="-top-[17px] -translate-x-1/2" left={place?.arrow ?? 24} />
           {/* varianta A: antet grafit cu linie roșie (ca ferestrele din căutarea hero), conținut alb */}
           <div
-            className="relative overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white shadow-[0_28px_56px_-18px_rgb(0_0_0/0.55),0_4px_14px_rgb(20_22_26/0.18)]"
+            className="relative overflow-hidden border border-[#D2CBC9] bg-white shadow-[0_28px_56px_-18px_rgb(0_0_0/0.55),0_4px_14px_rgb(20_22_26/0.18)]"
             style={{ width }}
           >
             <div className="flex h-[42px] items-center justify-between gap-3 border-b-[3px] border-brand-600 bg-gradient-to-b from-[#363B43] to-[#1B1E23] px-4 text-white">

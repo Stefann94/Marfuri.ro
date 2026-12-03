@@ -35,7 +35,7 @@ export async function SiteFooter() {
             <Logo onDark className="h-[38px] w-auto" />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#C9CDD2]">
-            {SITE.tagline} pentru România și Europa. Transportatori și expeditori verificați, care se găsesc rapid unii pe alții.
+            {SITE.tagline}: oferte de marfă și camioane libere în România și Europa.
           </p>
         </div>
         <FooterCol title="Platformă">

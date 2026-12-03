@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: space-between;
   height: 66px;
-  padding-left: 12px;
+  padding-left: 16px;
   overflow: hidden;
   background: #fff;
   border-bottom: 1px solid #e3dfdd;
@@ -281,8 +281,8 @@
 .t-choice {
   position: relative;
   display: block;
-  width: calc(100% - 28px);
-  margin: 0 14px;
+  width: calc(100% - 32px);
+  margin: 0 16px;
   overflow: hidden;
   background: var(--color-graphite);
   color: #fff;

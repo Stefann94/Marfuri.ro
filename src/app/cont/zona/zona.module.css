@@ -1,0 +1,189 @@
+/* „Zona și rutele mele”. Întâi telefonul, apoi PC-ul. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 2px 56px;
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.page h2,
+.page h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+.page h2 {
+  color: inherit;
+  font: 400 24px/1.2 var(--font-logo);
+}
+.page h3 {
+  margin-top: 20px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+}
+.form {
+  min-width: 0;
+}
+.part {
+  scroll-margin-top: 112px;
+}
+.part + .part,
+form + .part {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #d6d0cd;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.row > div {
+  width: auto;
+}
+
+/* alegerile */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.choices label {
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  opacity: 0;
+}
+.choices span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 6px 20px;
+  border: 2px solid #cfc9c6;
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.choices svg {
+  display: none;
+  flex-shrink: 0;
+}
+.choices span:hover {
+  border-color: #23272e;
+}
+.choices input:checked + span {
+  border-color: var(--color-brand-600);
+  box-shadow: inset 0 0 0 1px var(--color-brand-600);
+  color: #b8190f;
+}
+.choices input:checked + span svg {
+  display: block;
+}
+.choices input:focus-visible + span {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 3px;
+}
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  margin-top: 6px;
+}
+.save button {
+  flex: 1 1 100%;
+}
+.save span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #157f3b;
+  font-weight: 800;
+}
+
+/* rutele */
+.route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+  min-height: 72px;
+  padding: 10px 0;
+  border-bottom: 1px solid #d6d0cd;
+  color: #3a404a;
+}
+.route > span:first-child {
+  flex: 1 1 260px;
+  color: var(--color-ink);
+}
+.route button {
+  min-height: 48px;
+  color: #b8190f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ce găsim acum */
+.side {
+  padding: 24px 18px;
+  background: linear-gradient(#363b43, #1b1e23);
+  color: #fff;
+}
+.side p {
+  margin-top: 14px;
+  color: #d6dadf;
+}
+.side b {
+  display: block;
+  color: #fff;
+  font: 400 30px/1.2 var(--font-logo);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding: 44px 0 72px;
+  }
+  .side {
+    align-self: start;
+    padding: 28px;
+  }
+  .choices label {
+    flex: none;
+  }
+  .save button {
+    flex: none;
+  }
+  .save span {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 1100px) {
+  .page {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 48px;
+  }
+  .row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .row > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

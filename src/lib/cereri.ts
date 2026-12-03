@@ -2,6 +2,8 @@ import { and, count, desc, eq, gte, ne, or, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/db";
 import { companies, loads, trucks, users } from "@/db/schema";
+import { NEAR_KM, distSql } from "./geo-sql";
+import { findCityByName } from "./places";
 import type { Filters } from "./queries";
 import { slugify } from "./text";
 
@@ -9,18 +11,21 @@ export const LIST_SIZE = 20;
 
 /* Cereri „Caută camion” = mărfuri (loads) deschise; cereri „Caută marfă” = camioane (trucks) deschise. */
 
-const openLoad = () => and(eq(loads.status, "active"), gte(loads.loadDate, sql`current_date - 1`));
-const openTruck = () =>
+export const openLoad = () => and(eq(loads.status, "active"), gte(loads.loadDate, sql`current_date - 1`));
+export const openTruck = () =>
   and(eq(trucks.status, "active"), or(gte(trucks.availableFrom, sql`current_date - 1`), gte(trucks.availableTo, sql`current_date`)));
 
-export type ListFilters = Pick<Filters, "from" | "to" | "fromCity" | "toCity" | "date" | "vehicle" | "weight"> & { verified?: boolean; page: number };
+export type ListFilters = Pick<Filters, "from" | "to" | "fromCity" | "toCity" | "date" | "vehicle" | "weight" | "near"> & { verified?: boolean; page: number };
 
 export async function listOpenLoads(f: ListFilters) {
   const w: (SQL | undefined)[] = [openLoad()];
-  if (f.from) w.push(eq(loads.fromCountry, f.from));
-  if (f.to) w.push(eq(loads.toCountry, f.to));
-  if (f.fromCity) w.push(sql`${loads.fromCitySlug} like ${slugify(f.fromCity) + "%"}`);
-  if (f.toCity) w.push(sql`${loads.toCitySlug} like ${slugify(f.toCity) + "%"}`);
+  const around = f.near ? { from: f.from && f.fromCity ? await findCityByName(f.from, f.fromCity) : undefined, to: f.to && f.toCity ? await findCityByName(f.to, f.toCity) : undefined } : null;
+  if (f.from && !around?.from) w.push(eq(loads.fromCountry, f.from));
+  if (f.to && !around?.to) w.push(eq(loads.toCountry, f.to));
+  if (around?.from) w.push(sql`coalesce(${distSql(loads.fromLat, loads.fromLng, around.from)} <= ${NEAR_KM}, false)`);
+  else if (f.fromCity) w.push(sql`${loads.fromCitySlug} like ${slugify(f.fromCity) + "%"}`);
+  if (around?.to) w.push(sql`coalesce(${distSql(loads.toLat, loads.toLng, around.to)} <= ${NEAR_KM}, false)`);
+  else if (f.toCity) w.push(sql`${loads.toCitySlug} like ${slugify(f.toCity) + "%"}`);
   if (f.date) w.push(gte(loads.loadDate, f.date));
   if (f.vehicle) w.push(eq(loads.vehicle, f.vehicle));
   if (f.weight) w.push(sql`${loads.weightT} <= ${f.weight}`);

@@ -55,6 +55,20 @@
   }
   /* Paginile de cereri (Caută marfă / camion, Am marfă / camion liber, Firme, Contul meu) au fundal cald:
      aceeași culoare și sub conținut, până la subsol, nu o bandă de altă culoare. */
+  /* marginea din stânga și din dreapta: aceeași la navbar, hero, casete și subsol */
+  :root {
+    --margine: 16px;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --margine: max(clamp(24px, 5vw, 72px), (100vw - 1480px) / 2);
+    }
+  }
+  /* prima pagină: subsolul pe aceeași margine cu casetele */
+  body:has([data-margine]) footer .container-page {
+    max-width: none !important;
+    padding-inline: var(--margine) !important;
+  }
   body:has([data-fundal-cald]) {
     background-color: #f3f1f0;
   }

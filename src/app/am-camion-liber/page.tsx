@@ -31,7 +31,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
   const newId = Number(sp.nou) || 0;
   const [user, { items, total }, countries] = await Promise.all([
     getCurrentUser(),
-    listOpenLoads({ from: f.from, to: f.to, fromCity: f.fromCity, toCity: f.toCity, date: f.date, vehicle: f.vehicle, weight: f.weight, verified, page: f.page }),
+    listOpenLoads({ from: f.from, to: f.to, fromCity: f.fromCity, toCity: f.toCity, date: f.date, vehicle: f.vehicle, weight: f.weight, near: f.near, verified, page: f.page }),
     listCountries(),
   ]);
   const pages = Math.max(1, Math.ceil(total / LIST_SIZE));

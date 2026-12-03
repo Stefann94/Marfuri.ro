@@ -118,7 +118,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
         </FormSection>
 
         <FormSection n={3} title="Marfa" hint="Cu cât e mai clar, cu atât primești mai repede un camion potrivit.">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div className="grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
             <div className="col-span-2 md:col-span-1">
               <Input name="marfa" label="Ce transporți" required placeholder="ex. Paleți cu piese auto" icon="box" />
             </div>

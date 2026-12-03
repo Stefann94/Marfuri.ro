@@ -112,6 +112,10 @@ export default async function AccountPage() {
             <Skew tone="light" />
             Caută marfă
           </Link>
+          <Link href="/cont/zona" className={btnCls("md", "light")}>
+            <Skew tone="light" />
+            Zona și rutele mele
+          </Link>
         </Band>
       }
     >

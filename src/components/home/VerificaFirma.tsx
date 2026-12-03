@@ -37,7 +37,7 @@ export function VerificaFirma() {
           <input name="q" value={cui} onChange={(e) => setCui(e.target.value)} placeholder="Scrie CUI-ul firmei" inputMode="numeric" autoComplete="off" maxLength={14} />
         </label>
         <button type="submit" disabled={st.kind === "busy"} className={s.btn}>
-          {st.kind === "busy" ? "Caut la ANAF…" : "Verifică firma"}
+          {st.kind === "busy" ? "Caut la ANAF…" : "Caută la ANAF"}
         </button>
       </form>
       <div aria-live="polite">

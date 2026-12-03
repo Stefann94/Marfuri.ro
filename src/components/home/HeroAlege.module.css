@@ -126,13 +126,39 @@
     padding-inline: 28px;
   }
   .in {
-    inset-inline: 40px;
+    inset-inline: var(--margine);
+  }
+}
+
+/* umbra e plină de la marginea de sus a titlului până jos, pe toată lățimea pozei, cu o trecere de 44 px deasupra;
+   e legată de blocul de text, deci crește și scade odată cu el */
+@media (min-width: 768px) {
+  .photo {
+    height: 100%;
+  }
+  .shade {
+    display: none;
+  }
+  .in {
+    isolation: isolate;
+    width: fit-content;
+  }
+  .in::before {
+    content: "";
+    position: absolute;
+    inset: -44px -100vw -60px;
+    z-index: -1;
+    background: linear-gradient(rgb(12 14 18 / 0), rgb(12 14 18 / 0.36) 22px, rgb(12 14 18 / 0.72) 48px, rgb(12 14 18 / 0.92) 100%);
+  }
+  .title,
+  .sub {
+    text-shadow: 0 1px 10px rgb(12 14 18 / 0.6);
   }
 }
 
 @media (min-width: 1024px) {
   .hero {
-    --hh: clamp(560px, calc(100vh - 126px), 800px);
+    --hh: clamp(480px, calc(100vh - 166px), 960px);
     --x: calc(var(--hh) / 4); /* panta 1:4 ≈ 14°, ca în navbar, dar pe grila de pixeli */
     height: var(--hh);
     background: #fff;
@@ -153,37 +179,44 @@
     right: 0;
     clip-path: polygon(var(--x) 0, 100% 0, 100% 100%, 0 100%);
   }
-  .photo {
-    height: 100%;
-  }
   .camion .photo {
     object-position: 74% 50%;
   }
   .marfa .photo {
     object-position: 6% 60%;
   }
-  .shade {
-    background: linear-gradient(0deg, rgb(12 14 18 / 0.94) 0%, rgb(12 14 18 / 0.84) 30%, rgb(12 14 18 / 0.3) 46%, rgb(12 14 18 / 0) 60%);
-  }
   .camion .in {
-    inset: auto var(--x) 52px max(40px, calc((100vw - 1680px) / 2 + 24px));
+    inset: auto var(--x) 46px var(--margine);
   }
   .marfa .in {
-    inset: auto 32px 52px calc(var(--x) * 0.55 + 10px);
+    inset: auto 32px 46px calc(var(--x) * 0.55 + 10px);
   }
   .title {
-    font-size: 56px;
+    font-size: 40px;
   }
   .sub {
-    margin-top: 10px;
-    font-size: 20px;
+    margin-top: 6px;
+    font-size: 19px;
   }
   .acts {
-    margin: 24px 0 0;
+    align-items: center;
+    gap: 12px 16px;
+    margin: 18px 0 0;
   }
-  .btn {
-    min-height: 62px;
-    font-size: 19px;
+  /* butonul principal e mai mare decât celălalt */
+  .red {
+    min-height: 56px;
+    padding-inline: 22px;
+    font-size: 18px;
+  }
+  .line {
+    min-height: 52px;
+    padding-inline: 16px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .line svg {
+    width: 21px;
   }
   .bar {
     display: block;
@@ -198,11 +231,38 @@
   }
 }
 
+/* jumătățile sunt prea înguste pentru două butoane alăturate */
+@media (min-width: 1024px) and (max-width: 1219px) {
+  .acts {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: 46px;
+  }
+  .acts {
+    gap: 14px 18px;
+  }
+  .red {
+    min-height: 60px;
+    padding-inline: 28px;
+    font-size: 19px;
+  }
+  .line {
+    padding-inline: 20px;
+    font-size: 17px;
+  }
+}
+
 /* înălțime multiplu de 4 px, ca dunga de pe mijloc să cadă pe pixeli întregi */
 @supports (width: round(down, 5px, 4px)) {
   @media (min-width: 1024px) {
     .hero {
-      --hh: round(down, clamp(560px, calc(100vh - 126px), 800px), 4px);
+      /* 166 = banda + navbarul + fâșia de fundal care se vede sub hero */
+      --hh: round(down, clamp(480px, calc(100vh - 166px), 960px), 4px);
     }
   }
 }

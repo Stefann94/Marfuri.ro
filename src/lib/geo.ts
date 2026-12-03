@@ -3,6 +3,9 @@
  * Aici rămâne doar calculul distanței.
  */
 
+/** Cât e mai lung drumul pe șosea decât linia dreaptă, în medie, în Europa. */
+export const ROAD = 1.3;
+
 /** Distanța în linie dreaptă (km). */
 export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number) {
   const R = 6371;

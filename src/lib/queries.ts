@@ -20,6 +20,8 @@ export type Filters = {
   vehicle?: string;
   /** Greutatea mărfii, în tone: marfă de cel mult atât / camion care duce cel puțin atât. */
   weight?: number;
+  /** Și localitățile din jurul orașelor alese (link-urile de pe „Rutele tale”). */
+  near?: boolean;
   page: number;
 };
 
@@ -45,6 +47,7 @@ export function parseFilters(sp: SP, ref: Ref): Filters {
     dateTo: date && dateTo && dateTo >= date ? dateTo : undefined,
     vehicle: ref.vehicleBySlug(one(sp.vehicul))?.slug,
     weight: weight > 0 && weight <= 40 ? Math.round(weight * 10) / 10 : undefined,
+    near: one(sp.raza) === "1" || undefined,
     page,
   };
 }
@@ -59,6 +62,7 @@ export function filtersToQuery(f: Filters, page?: number) {
   if (f.dateTo) p.set("pana", f.dateTo);
   if (f.vehicle) p.set("vehicul", f.vehicle);
   if (f.weight) p.set("tone", String(f.weight));
+  if (f.near) p.set("raza", "1");
   if (page && page > 1) p.set("pagina", String(page));
   const s = p.toString();
   return s ? `?${s}` : "";

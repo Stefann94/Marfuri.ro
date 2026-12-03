@@ -22,6 +22,7 @@ export default async function MenuPage() {
       {user && inbox ? (
         <>
           <TOption href="/cont" icon="user" title="Contul meu" text={user.company.name} dark />
+          <TOption href="/cont/zona" icon="pin" title="Zona și rutele mele" text="Ce oferte vezi întâi" dark />
           <TOption href="/cont/alerte" icon="bell" title="Notificări" dark end={dot(unreadNotif)} />
           <TOption href="/cont/mesaje" icon="chat" title="Mesaje" dark end={dot(inbox.unreadMessages)} />
           <form action="/cont/iesire" method="post" className="mt-4">

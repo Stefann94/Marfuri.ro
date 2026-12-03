@@ -1,10 +1,7 @@
-import { haversineKm } from "@/lib/geo";
+import { ROAD, haversineKm } from "@/lib/geo";
 import { findCityByName } from "@/lib/places";
 
 export const dynamic = "force-dynamic";
-
-/** Cât e mai lung drumul pe șosea decât linia dreaptă, în medie, în Europa. */
-const ROAD = 1.3;
 
 /** Distanța aproximativă pe șosea dintre două orașe: ?din=RO&oras_din=Cluj-Napoca&spre=DE&oras_spre=München */
 export async function GET(req: Request) {

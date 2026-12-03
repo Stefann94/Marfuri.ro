@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Plus, RouteIcon, Shield, Star, Truck, Users,
+  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, Users,
 } from "@/components/icons";
 import { Dropdown, NavLink } from "./NavClient";
 import { navItem, navItemIdle } from "./styles";
@@ -25,6 +25,7 @@ const TOOLS = [
 
 const ACCOUNT = [
   { href: "/cont", label: "Panoul meu", icon: Grid },
+  { href: "/cont/zona", label: "Zona și rutele mele", icon: Pin },
   { href: "/cont/firma", label: "Firma mea (fișa de încredere)", icon: Building },
   { href: "/cont/flota", label: "Flota mea", icon: Truck },
   { href: "/cont/alerte", label: "Alerte", icon: Bell },
@@ -108,12 +109,17 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
   return (
     <Dropdown
       align="right"
-      className="flex self-stretch"
-      buttonClass="group relative isolate flex cursor-pointer items-center self-stretch pr-3 pl-11 text-[17px] font-bold whitespace-nowrap text-white wide:pr-4 wide:pl-12 wide:text-[18px]"
+      buttonClass="group relative flex min-h-[50px] cursor-pointer items-center px-6 text-[17px] font-extrabold whitespace-nowrap text-white xl:max-wide:px-5 wide:text-[18px]"
       trigger={
         <>
-          <span aria-hidden className="absolute inset-y-0 -right-[100vw] left-[18px] -z-10 -skew-x-[14deg] bg-gradient-to-b from-[#D6261E] to-[#B8190F] transition-[filter] group-hover:brightness-110 group-aria-expanded:brightness-90" />
-          <span className="flex translate-y-[2px] items-center gap-2">
+          <span
+            aria-hidden
+            className="absolute inset-0 -skew-x-[14deg] overflow-hidden rounded-[4px] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_2px_rgb(255_255_255/0.22)] transition-[filter] group-hover:brightness-110 group-aria-expanded:brightness-90"
+          >
+            {/* strălucirea la hover, aceeași ca pe butoanele din hero */}
+            <span className="absolute inset-y-0 -left-[70px] w-11 bg-gradient-to-r from-white/0 via-white/50 to-white/0 motion-safe:group-hover:animate-[mf-shine_1.1s_ease-in-out_infinite]" />
+          </span>
+          <span className="relative flex items-center gap-2">
             <Plus width={21} height={21} strokeWidth={2.8} />
             Publică
             {loggedIn && <ChevronDown className="xl:max-wide:hidden" />}
@@ -134,13 +140,13 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
         <div className="flex flex-col gap-2">
           <Link href="/cauta-camion" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-brand-600 bg-[#FFF8F7] p-3.5 hover:bg-brand-50">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#DC2A21] to-[#B8190F] text-white"><Box width={24} height={24} /></span>
-            <span><span className="block text-[15px] font-bold text-ink">Am marfă de transportat</span><span className="text-[13px] text-muted">Transportatorii te sună direct</span></span>
+            <span><span className="block text-[15px] font-bold text-ink">Am marfă de transportat</span><span className="text-[13px] text-muted">Transportatorii o văd și o pot accepta</span></span>
           </Link>
           <Link href="/cauta-marfa" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#CFC8C6] hover:bg-[#F7F4F3]">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-graphite text-white"><Truck width={24} height={24} /></span>
-            <span><span className="block text-[15px] font-bold text-ink">Am camion liber</span><span className="text-[13px] text-muted">Primești marfă potrivită pe ruta ta</span></span>
+            <span><span className="block text-[15px] font-bold text-ink">Am camion liber</span><span className="text-[13px] text-muted">Firmele cu marfă îl văd și îl pot accepta</span></span>
           </Link>
-          <p className="mx-1.5 mt-1 text-[13px] text-muted">Contul îl faci în timpul publicării, în mai puțin de un minut.</p>
+          <p className="mx-1.5 mt-1 text-[13px] text-muted">Ca să publici, ai nevoie de un cont.</p>
         </div>
       )}
     </Dropdown>
@@ -214,9 +220,9 @@ function AccountMenu({ user }: { user: NavUser }) {
     <Dropdown
       align="right"
       label="Contul meu"
-      buttonClass="ml-1.5 flex items-center gap-1 rounded-full border-2 border-[#8A8F97] p-[3px] pr-3 text-graphite transition-colors hover:border-brand-600 hover:bg-[#FFF8F7]"
+      buttonClass="mr-1.5 ml-1.5 flex items-center gap-1 rounded-full border-2 border-[#8A8F97] p-[3px] pr-3 text-graphite transition-colors hover:border-brand-600 hover:bg-[#FFF8F7]"
       openClass="border-brand-600 bg-[#FFF8F7]"
-      trigger={<><span className="flex size-[38px] items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[190px] truncate text-[16px] font-bold text-ink xl:max-wide:max-w-[110px] wide:max-w-[160px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
+      trigger={<><span className="flex size-[38px] items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[110px] truncate text-[16px] font-bold text-ink lg:max-xl:max-w-[190px] wide:max-w-[130px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
       title="Contul meu"
       meta={user.company}
       width={540}
@@ -247,8 +253,8 @@ function AccountMenu({ user }: { user: NavUser }) {
             {a.label}
           </Link>
         ))}
-        {/* al zecelea, în colțul din dreapta jos */}
-        <form action="/cont/iesire" method="post" className="flex">
+        {/* ultimul, pe rândul lui */}
+        <form action="/cont/iesire" method="post" className="col-span-2 flex border-t border-line pt-0.5">
           <button type="submit" className="flex min-h-[46px] w-full cursor-pointer items-center gap-3 rounded-[9px] px-3 py-2 text-[15.5px] font-semibold text-brand-700 hover:bg-[#FFF8F7]">
             <LogOut width={20} height={20} className="shrink-0" />
             Ieși din cont
@@ -265,7 +271,7 @@ function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
   const ic = { width: 18, height: 18, className: "text-[#7FD39A]" };
   return (
     <div className="t-pc bg-[#23272E] text-[14.5px] font-medium text-[#E3E6EA]">
-      <div className="mx-auto flex h-[38px] max-w-[1680px] items-center gap-6 px-6">
+      <div className="flex h-[38px] items-center gap-6 px-(--margine)">
         <span className={item}>
           <Shield {...ic} />
           Verificare la ANAF
@@ -300,7 +306,7 @@ function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
   );
 }
 
-/** Bara principală: logo-ul, opțiunile, contul și „Publică”, un bloc roșu cu înclinarea logo-ului, până în margine. */
+/** Bara principală: logo-ul, opțiunile, contul și butonul „Publică”. */
 export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUser | null; loads?: number; trucks?: number; sticky?: boolean }) {
   const unreadNotif = user?.notifications.filter((n) => n.unread).length ?? 0;
   const ic = { width: 22, height: 22, className: "shrink-0 text-brand-600" };
@@ -310,21 +316,20 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
       <TrustStrip loads={loads} trucks={trucks} />
       {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} />}
       <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_3px_10px_rgb(20_22_26/0.12)]`}>
-        <div data-rand className="relative z-10 mx-auto flex h-[88px] max-w-[1680px] items-center gap-4 px-6 wide:gap-5 min-[100rem]:gap-7">
+        <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) wide:gap-5 min-[100rem]:gap-7">
           <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">
             <Logo className="h-[32px] w-auto wide:h-[37px]" />
           </Link>
-          <nav aria-label="Principal" className="hidden translate-y-[4px] items-center min-[100rem]:gap-1 xl:flex">
+          <nav aria-label="Principal" className={`mx-auto hidden translate-y-[4px] items-center xl:flex ${user ? "gap-[clamp(2px,calc(3.6vw-47px),22px)]" : "gap-[clamp(4px,1.1vw,22px)]"}`}>
             <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
             <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
-            {user && <NavLink href="/cont">Contul meu</NavLink>}
             <NavLink href="/firme">Firme</NavLink>
             <ToolsMenu />
             {!user && <NavLink href="/preturi">Prețuri</NavLink>}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center self-stretch">
-            <div className="flex translate-y-[4px] items-center gap-1">
+          <div className="ml-auto flex shrink-0 translate-y-[4px] items-center gap-2 xl:ml-0">
+            <div className="flex items-center gap-1">
               {user ? (
                 <>
                   <Link href="/cont/mesaje" aria-label={`Mesaje${user.unreadMessages ? `, ${user.unreadMessages} necitite` : ""}`} className={iconBtn}>
@@ -335,7 +340,10 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
                   <AccountMenu user={user} />
                 </>
               ) : (
-                <Link href="/cont/autentificare" className={`${navItem} ${navItemIdle}`}>
+                <Link
+                  href="/cont/autentificare"
+                  className="relative isolate mx-2 flex min-h-[50px] shrink-0 items-center px-6 text-[16px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:-skew-x-[14deg] before:rounded-[4px] before:border-2 before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7] wide:text-[17px]"
+                >
                   Intră în cont
                 </Link>
               )}
@@ -344,10 +352,9 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           </div>
         </div>
         {/* Pe tabletă: opțiunile pe un rând care se derulează */}
-        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E3DFDD] px-4 py-1 [scrollbar-width:none] xl:hidden">
+        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E3DFDD] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] xl:hidden">
           <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
           <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
-          {user && <NavLink href="/cont">Contul meu</NavLink>}
           <NavLink href="/firme">Firme</NavLink>
           <NavLink href="/instrumente">Instrumente</NavLink>
           <NavLink href="/preturi">Prețuri</NavLink>
