@@ -71,7 +71,7 @@ export function routeFaq(ref: Ref, from: string, to: string, s: RouteStats): Faq
   const faq: Faq[] = [
     {
       q: `Cum găsesc transport de marfă ${label}?`,
-      a: `Publică gratuit oferta de marfă cu ruta, data, greutatea și tipul de vehicul, iar transportatorii interesați te contactează. Poți căuta și direct printre camioanele libere care merg ${domestic ? `în ${A}` : `spre ${B}`}.`,
+      a: `Publică oferta de marfă cu ruta, data, greutatea și tipul de vehicul, iar transportatorii interesați te contactează. Poți căuta și direct printre camioanele libere care merg ${domestic ? `în ${A}` : `spre ${B}`}.`,
     },
     {
       q: `Cum găsesc marfă pentru camionul meu ${label}?`,

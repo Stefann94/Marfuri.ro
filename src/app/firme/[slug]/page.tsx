@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCompany } from "@/lib/queries";
@@ -31,7 +32,24 @@ export default async function CompanyPage({ params }: Props) {
   const { company: c, loads, trucks } = await resolve(params);
   const { kindLabel, countryName } = await getRef();
   return (
-    <div className="container-page pt-8">
+    <>
+    <Band
+      img="drona"
+      wide
+      crumbs={
+      <Breadcrumbs items={[{ name: "Firme", href: "/transport-marfa" }, { name: c.name, href: `/firme/${c.slug}` }]} />
+      }
+      title={c.name}
+      sub={
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {c.verifiedAt && <VerifiedBadge />}
+          <span>
+            {kindLabel(c.kind)} - {c.city}, {countryName(c.country)} - membru din {fmtMonthYear(c.createdAt)}
+          </span>
+        </span>
+      }
+    />
+    <div className="container-page pt-2">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -43,17 +61,9 @@ export default async function CompanyPage({ params }: Props) {
           address: { "@type": "PostalAddress", addressLocality: c.city, addressCountry: c.country },
         }}
       />
-      <Breadcrumbs items={[{ name: "Firme", href: "/transport-marfa" }, { name: c.name, href: `/firme/${c.slug}` }]} />
-      <header className="card mt-5 p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold sm:text-3xl">{c.name}</h1>
-          {c.verifiedAt && <VerifiedBadge />}
-        </div>
-        <p className="mt-2 text-slate-600">
-          {kindLabel(c.kind)} · {c.city}, {countryName(c.country)} · membru din {fmtMonthYear(c.createdAt)}
-        </p>
-        {c.description && <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">{c.description}</p>}
-        <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+      <header className="card mt-6 p-6 sm:p-8">
+        {c.description && <p className="max-w-3xl leading-relaxed text-slate-700">{c.description}</p>}
+        <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm">
           {c.vatCode && (
             <div>
               <dt className="inline text-slate-500">CUI: </dt>
@@ -94,5 +104,6 @@ export default async function CompanyPage({ params }: Props) {
         </section>
       )}
     </div>
+    </>
   );
 }

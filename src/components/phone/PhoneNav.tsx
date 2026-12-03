@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Logo } from "@/components/brand/Logo";
+import { SITE } from "@/lib/site";
 import { Sheet } from "./Sheet";
 import { TIc, TOption, type TIcon } from "./ui";
 
@@ -34,9 +35,23 @@ export function PhoneHeader({ unread }: { unread: number }) {
       </header>
     );
   return (
+    <>
+    <div className="t-trust t-tel">
+      {SITE.phone ? (
+        <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="flex h-full items-center gap-2 font-bold text-white">
+          <TIc n="phone" size={18} w={2.2} />
+          Sună-ne: {SITE.phone}
+        </a>
+      ) : (
+        <>
+          <TIc n="shield" size={18} w={2.2} />
+          Verificare la ANAF
+        </>
+      )}
+    </div>
     <header className="t-top t-tel">
       <Link href="/" aria-label="Mărfuri.ro, pagina principală">
-        <Image src="/brand/marfuri-tir-foto.webp" alt="Mărfuri.ro" width={992} height={261} sizes="170px" />
+        <Logo className="t-logo" />
       </Link>
       <Link href="/meniu" className="t-top-menu">
         <TIc n="menu" size={26} w={2.6} />
@@ -44,6 +59,7 @@ export function PhoneHeader({ unread }: { unread: number }) {
         {unread > 0 && <span className="t-dot" aria-label={`${unread} noi`}>{unread}</span>}
       </Link>
     </header>
+    </>
   );
 }
 

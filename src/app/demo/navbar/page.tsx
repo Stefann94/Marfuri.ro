@@ -5,7 +5,7 @@ import { SiteHeader, type NavUser } from "@/components/nav/SiteHeader";
 export const metadata: Metadata = { title: "Previzualizare meniu", robots: { index: false, follow: false } };
 
 const demoUser: NavUser = {
-  company: "Firma mea SRL",
+  name: "Andrei Popescu", company: "Firma mea SRL",
   initials: "FM",
   verified: true,
   unreadMessages: 3,

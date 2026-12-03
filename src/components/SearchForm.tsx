@@ -1,4 +1,7 @@
 import type { CountryItem } from "@/lib/places";
+import { todayISO } from "@/lib/format";
+import { DateField } from "./cereri/DateField";
+import { SelectField } from "./cereri/PickFields";
 import { PlaceField } from "./cereri/PlaceField";
 import { startPlace } from "@/lib/start-place";
 import { getRef } from "@/lib/ref";
@@ -13,7 +16,7 @@ export async function SearchForm({ defaults, mode = "both", countries }: { defau
   const d = defaults ?? {};
   const { vehicles: VEHICLES } = await getRef();
   return (
-    <form method="get" action={mode === "trucks" ? "/camioane" : "/marfa"} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_10rem_11rem_auto] lg:items-end">
+    <form method="get" action={mode === "trucks" ? "/camioane" : "/marfa"} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_11.5rem_11.5rem_auto] lg:items-end">
       <div className="min-w-0">
         <span className="field-label">De la</span>
         <PlaceField bare compact label="De la" cityName="oras_din" countryName="din" countries={countries} defaultPlace={startPlace(d.from, d.fromCity, countries)} placeholder="Oricare" />
@@ -22,19 +25,14 @@ export async function SearchForm({ defaults, mode = "both", countries }: { defau
         <span className="field-label">Până la</span>
         <PlaceField bare compact label="Până la" cityName="oras_spre" countryName="spre" countries={countries} defaultPlace={startPlace(d.to, d.toCity, countries)} placeholder="Oricare" />
       </div>
-      <label className="block">
+      <div className="min-w-0">
         <span className="field-label">Data</span>
-        <input type="date" name="data" defaultValue={d.date} className="field" />
-      </label>
-      <label className="block">
+        <DateField bare compact label="Data" name="data" today={todayISO()} defaultValue={d.date} />
+      </div>
+      <div className="min-w-0">
         <span className="field-label">Vehicul</span>
-        <select name="vehicul" defaultValue={d.vehicle ?? ""} className="field">
-          <option value="">Orice tip</option>
-          {VEHICLES.map((v) => (
-            <option key={v.slug} value={v.slug}>{v.short}</option>
-          ))}
-        </select>
-      </label>
+        <SelectField bare compact label="Vehicul" name="vehicul" icon="truck" defaultValue={d.vehicle ?? ""} options={[{ value: "", label: "Orice tip" }, ...VEHICLES.map((v) => ({ value: v.slug, label: v.short }))]} />
+      </div>
       <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
         {mode !== "trucks" && (
           <button type="submit" formAction="/marfa" className="btn btn-primary h-11 flex-1 lg:flex-none">

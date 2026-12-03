@@ -1,15 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Image from "next/image";
 import {
-  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Plus, RouteIcon, Shield, Star, Truck, Users,
+  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Plus, RouteIcon, Shield, Star, Truck, Users,
 } from "@/components/icons";
-import { Dropdown, NavLink, navTrack, skewBg } from "./NavClient";
+import { Dropdown, NavLink } from "./NavClient";
+import { navItem, navItemIdle } from "./styles";
 import { PhoneHeader, PhoneTabs } from "@/components/phone/PhoneNav";
-import { LiveTicker } from "./LiveTicker";
+import { loadsOf, trucksOf } from "@/components/phone/ui";
+import { Logo } from "@/components/brand/Logo";
+import { initials } from "@/lib/auth";
+import { SITE } from "@/lib/site";
 
 export type NavNotification = { id: string; title: string; text: string; href: string; when: string; unread: boolean; kind: "load" | "offer" | "doc" | "rating" };
-export type NavUser = { company: string; initials: string; verified: boolean; unreadMessages: number; notifications: NavNotification[] };
+export type NavUser = { name: string; company: string; initials: string; verified: boolean; unreadMessages: number; notifications: NavNotification[] };
 
 const TOOLS = [
   { href: "/instrumente/calculator-cursa", title: "Calculator de cursă", text: "Km, taxe de drum, motorină, cost pe km", icon: Calc },
@@ -73,18 +76,14 @@ const footLink = "inline-flex items-center gap-1.5 font-extrabold text-brand-700
 function ToolsMenu() {
   return (
     <Dropdown
-      buttonClass="group relative flex flex-col justify-center px-3.5 py-[7px] text-left wide:px-3 xwide:px-3.5"
+      buttonClass={`group ${navItem} ${navItemIdle} cursor-pointer aria-expanded:text-brand-600`}
       trigger={
         <>
-          <span aria-hidden className={`${skewBg} group-hover:bg-white/10 group-aria-expanded:bg-white/10`} />
-          <span className="relative flex items-center gap-1 font-logo text-[13px] wide:text-[14px] xwide:text-[15px] tracking-[0.03em] text-[#E6E9EC] uppercase">
-            Instrumente
-            <ChevronDown className="transition-transform group-aria-expanded:rotate-180" />
-          </span>
-          <span className="relative mt-0.5 text-[11px] wide:text-xs font-semibold whitespace-nowrap text-[#9AA0A8]">calculatoare, rute</span>
+          Instrumente
+          <ChevronDown className="transition-transform group-aria-expanded:rotate-180" />
         </>
       }
-      title="Instrumente gratuite"
+      title="Instrumente"
       meta={`${TOOLS.length} unelte`}
       width={560}
       panelClass="grid grid-cols-2 gap-0.5 p-2"
@@ -109,26 +108,19 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
   return (
     <Dropdown
       align="right"
-      buttonClass="group relative flex cursor-pointer items-center px-5 py-3 text-[15px] font-extrabold text-white"
+      className="flex self-stretch"
+      buttonClass="group relative isolate flex cursor-pointer items-center self-stretch pr-3 pl-11 text-[17px] font-bold whitespace-nowrap text-white wide:pr-4 wide:pl-12 wide:text-[18px]"
       trigger={
         <>
-          <span
-            aria-hidden
-            className="absolute inset-0 -skew-x-[14deg] overflow-hidden rounded-[4px] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_2px_rgb(255_255_255/0.22)] transition-[filter] group-hover:brightness-110 group-aria-expanded:brightness-90"
-          >
-            <span className="absolute inset-y-0 -left-[70px] w-11 bg-gradient-to-r from-white/0 via-white/50 to-white/0 motion-safe:group-hover:animate-[mf-shine_1.1s_ease-in-out_infinite]" />
-          </span>
-          <span className="relative flex items-center gap-2">
-            <Plus strokeWidth={2.8} width={16} height={16} />
-            <span>
-              Publică{!loggedIn && <span className="xl:hidden wide:inline"> gratuit</span>}
-            </span>
-            {loggedIn && <ChevronDown />}
+          <span aria-hidden className="absolute inset-y-0 -right-[100vw] left-[18px] -z-10 -skew-x-[14deg] bg-gradient-to-b from-[#D6261E] to-[#B8190F] transition-[filter] group-hover:brightness-110 group-aria-expanded:brightness-90" />
+          <span className="flex translate-y-[2px] items-center gap-2">
+            <Plus width={21} height={21} strokeWidth={2.8} />
+            Publică
+            {loggedIn && <ChevronDown className="xl:max-wide:hidden" />}
           </span>
         </>
       }
       title={loggedIn ? "Ce publici?" : "Ce vrei să publici?"}
-      meta="gratuit"
       width={loggedIn ? 380 : 420}
       panelClass={loggedIn ? "p-2" : "p-3"}
     >
@@ -222,9 +214,9 @@ function AccountMenu({ user }: { user: NavUser }) {
     <Dropdown
       align="right"
       label="Contul meu"
-      buttonClass="ml-1 flex items-center gap-1 rounded-full p-1 pr-1.5 text-graphite hover:bg-slate-100"
+      buttonClass="ml-1 flex items-center gap-1 rounded-full p-1 pr-2 text-graphite hover:bg-slate-100"
       openClass="bg-slate-100"
-      trigger={<><span className="flex size-[38px] items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">{user.initials}</span><ChevronDown /></>}
+      trigger={<><span className="flex size-[38px] items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[190px] truncate text-[16px] font-bold text-ink xl:max-wide:max-w-[110px] wide:max-w-[160px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
       title="Contul meu"
       meta={user.company}
       width={330}
@@ -265,151 +257,98 @@ function AccountMenu({ user }: { user: NavUser }) {
   );
 }
 
-/**
- * Separatorul dintre TIR și butoane (varianta B, „Diagonală dublă”): o dungă roșie de 12 px și una grafit
- * de 2,5 px, drepte, înclinate exact ca butoanele (−14°, adică 1 px pe orizontală la 4 px pe verticală).
- * Stă la jumătatea distanței dintre TIR și butoane; zona roz din stânga ține logo-ul.
- */
-function Livery() {
+/** Banda de sus: pe scurt, de ce poți avea încredere. */
+function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
+  const item = "flex items-center gap-2 whitespace-nowrap";
+  const ic = { width: 18, height: 18, className: "text-[#7FD39A]" };
   return (
-    <div aria-hidden className="relative h-full min-w-[56px] flex-1 xl:flex-[2_1_28px]">
-      <div className="absolute inset-y-0 right-[calc(50%+100px)] w-screen bg-[#FBEDEC]" />
-      {/*
-        Coordonate în pixeli, centrate pe mijlocul spațiului liber; y=0 e marginea de sus a barei.
-        SVG-ul acoperă și dungile de sus (−6…0) și de jos și le redesenează peste capetele dungilor înclinate.
-      */}
-      <svg viewBox="-100 -6 200 76" className="pointer-events-none absolute -top-1.5 left-1/2 h-[76px] w-[200px] -translate-x-1/2 md:hidden">
-        <polygon points="-100,-6 1,-6 -18,70 -100,70" fill="#FBEDEC" />
-        <polygon points="21,-6 23.5,-6 4.5,70 2,70" fill="#2A2E35" />
-        <polygon points="1,-6 13,-6 -6,70 -18,70" fill="#C8201A" />
-        <rect x="-100" y="-4" width="200" height="4" fill="#C8201A" />
-        <rect x="-100" y="-6" width="200" height="2" fill="#2A2E35" />
-        <rect x="-100" y="64" width="200" height="4" fill="#C8201A" />
-        <rect x="-100" y="68" width="200" height="2" fill="#2A2E35" />
-      </svg>
-      <svg viewBox="-100 -6 200 100" className="pointer-events-none absolute -top-1.5 left-1/2 hidden h-[100px] w-[200px] -translate-x-1/2 md:block">
-        <polygon points="-100,-6 4,-6 -21,94 -100,94" fill="#FBEDEC" />
-        <polygon points="24,-6 26.5,-6 1.5,94 -1,94" fill="#2A2E35" />
-        <polygon points="4,-6 16,-6 -9,94 -21,94" fill="#C8201A" />
-        <rect x="-100" y="-4" width="200" height="4" fill="#C8201A" />
-        <rect x="-100" y="-6" width="200" height="2" fill="#2A2E35" />
-        <rect x="-100" y="88" width="200" height="4" fill="#C8201A" />
-        <rect x="-100" y="92" width="200" height="2" fill="#2A2E35" />
-      </svg>
+    <div className="t-pc bg-[#23272E] text-[14.5px] font-medium text-[#E3E6EA]">
+      <div className="mx-auto flex h-[38px] max-w-[1680px] items-center gap-6 px-6">
+        <span className={item}>
+          <Shield {...ic} />
+          Verificare la ANAF
+        </span>
+        {loads ? (
+          <span className={item}>
+            <Box {...ic} />
+            <span>
+              <b className="font-extrabold text-white">{loadsOf(loads)}</b> {loads === 1 ? "activă" : "active"}
+            </span>
+          </span>
+        ) : null}
+        {trucks ? (
+          <span className={`${item} max-lg:hidden`}>
+            <Truck {...ic} />
+            <span>
+              <b className="font-extrabold text-white">{trucksOf(trucks)}</b> {trucks === 1 ? "liber" : "libere"}
+            </span>
+          </span>
+        ) : null}
+        {SITE.phone && (
+          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} aria-label={`Sună-ne la ${SITE.phone}`} className={`${item} ml-auto text-[16px] font-bold text-white underline-offset-4 hover:underline`}>
+            <Phone {...ic} />
+            {SITE.phone}
+          </a>
+        )}
+        <Link href="/#intrebari" className={`${SITE.phone ? "" : "ml-auto "}font-semibold text-white underline-offset-4 hover:underline`}>
+          Întrebări
+        </Link>
+      </div>
     </div>
   );
 }
 
-/** Linie subțire, înclinată ca pista, între două butoane din meniu. */
-function NavSep() {
-  return (
-    <span
-      aria-hidden
-      className="relative shrink-0"
-      style={{ width: 1, height: 28, background: "rgb(255 255 255 / 0.25)", transform: "skewX(-14deg)" }}
-    />
-  );
-}
-
-/** Bara principală a site-ului (alb, roșu & grafit), cu TIR-ul Mărfuri.ro ca logo. */
-export function SiteHeader({ user, sticky = true }: { user: NavUser | null; sticky?: boolean }) {
+/** Bara principală: logo-ul, opțiunile, contul și „Publică”, un bloc roșu cu înclinarea logo-ului, până în margine. */
+export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUser | null; loads?: number; trucks?: number; sticky?: boolean }) {
   const unreadNotif = user?.notifications.filter((n) => n.unread).length ?? 0;
+  const ic = { width: 22, height: 22, className: "shrink-0 text-brand-600" };
 
   return (
     <>
-      <div className="t-pc">
-        <LiveTicker />
-      </div>
+      <TrustStrip loads={loads} trucks={trucks} />
       {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} />}
-      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90`}>
-        {/* Dungile de sus: oglinda celor de jos (grafit la margine, apoi roșu) */}
-        <div aria-hidden className="h-0.5 bg-graphite" />
-        <div aria-hidden className="h-1 bg-brand-600" />
-        {/*
-          Logo stânga · dungile la jumătatea distanței dintre TIR și butoane · butoanele fix la mijloc între dungi
-          și „Intră în cont” · cont și Publică în dreapta.
-          Spațiul liber se împarte 2:1 (stânga:dreapta) plus 28 px în stânga: așa dungile stau la mijlocul
-          spațiului din stânga, iar distanța de la dunga grafit (la jumătatea înălțimii, 14 px dreapta de centru)
-          până la butoane e egală cu distanța de la butoane până la „Intră în cont”.
-        */}
-        <div className="mx-auto flex h-16 max-w-[1680px] items-center px-3.5 md:h-[88px] md:px-6">
-          <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="relative z-10 shrink-0">
-            <Image
-              src="/brand/marfuri-tir-foto.webp"
-              alt="Mărfuri.ro"
-              width={992}
-              height={261}
-              priority
-              sizes="(min-width: 768px) 282px, 206px"
-              className="h-[54px] w-auto md:h-[74px] xl:h-[56px] wide:h-[64px] xwide:h-[74px]"
-            />
+      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_3px_10px_rgb(20_22_26/0.12)]`}>
+        <div data-rand className="relative z-10 mx-auto flex h-[88px] max-w-[1680px] items-center gap-4 px-6 wide:gap-5 min-[100rem]:gap-7">
+          <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">
+            <Logo className="h-[32px] w-auto wide:h-[37px]" />
           </Link>
-          <Livery />
-
-          <nav aria-label="Principal" className="relative hidden shrink-0 items-center gap-0.5 p-1 xl:flex">
-            <span aria-hidden className={navTrack} />
-            <NavLink href="/cauta-marfa" sub="pentru camionul tău">Caută marfă</NavLink>
-            <NavSep />
-            <NavLink href="/cauta-camion" sub="pentru marfa ta">Caută camion</NavLink>
-            <NavSep />
-            {user ? (
-              <>
-                <NavLink href="/cont" sub="cereri și acceptări">Contul meu</NavLink>
-                <NavSep />
-                <NavLink href="/firme" sub="verificate la ANAF">Firme</NavLink>
-              </>
-            ) : (
-              <NavLink href="/firme" sub="verificate la ANAF">Firme verificate</NavLink>
-            )}
-            <NavSep />
+          <nav aria-label="Principal" className="hidden translate-y-[4px] items-center min-[100rem]:gap-1 xl:flex">
+            <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
+            <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
+            {user && <NavLink href="/cont">Contul meu</NavLink>}
+            <NavLink href="/firme">Firme</NavLink>
             <ToolsMenu />
-            {!user && (
-              <>
-                <NavSep />
-                <NavLink href="/preturi" sub="publicare gratuită">Prețuri</NavLink>
-              </>
-            )}
+            {!user && <NavLink href="/preturi">Prețuri</NavLink>}
           </nav>
-          <div aria-hidden className="hidden min-w-0 xl:block xl:flex-[1_1_0px]" />
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            {user ? (
-              <>
-                <Link href="/cont/mesaje" aria-label={`Mesaje${user.unreadMessages ? `, ${user.unreadMessages} necitite` : ""}`} className={`${iconBtn} hidden md:flex`}>
-                  <Chat width={22} height={22} />
-                  <Badge n={user.unreadMessages} />
+          <div className="ml-auto flex shrink-0 items-center self-stretch">
+            <div className="flex translate-y-[4px] items-center gap-1">
+              {user ? (
+                <>
+                  <Link href="/cont/mesaje" aria-label={`Mesaje${user.unreadMessages ? `, ${user.unreadMessages} necitite` : ""}`} className={iconBtn}>
+                    <Chat width={23} height={23} />
+                    <Badge n={user.unreadMessages} />
+                  </Link>
+                  <NotificationsMenu user={user} />
+                  <AccountMenu user={user} />
+                </>
+              ) : (
+                <Link href="/cont/autentificare" className={`${navItem} ${navItemIdle}`}>
+                  Intră în cont
                 </Link>
-                <div className="hidden md:block"><NotificationsMenu user={user} /></div>
-                <Link href="/cont/alerte" aria-label={`Notificări${unreadNotif ? `, ${unreadNotif} noi` : ""}`} className={`${iconBtn} md:hidden`}>
-                  <Bell width={22} height={22} />
-                  <Badge n={unreadNotif} />
-                </Link>
-                <div className="ml-1 hidden md:block"><PublishMenu loggedIn /></div>
-                <div className="hidden md:block"><AccountMenu user={user} /></div>
-              </>
-            ) : (
-              <>
-                <Link href="/cont/autentificare" className="group relative mr-2 flex items-center px-3.5 py-2.5 text-sm font-bold text-ink md:px-4 md:text-[15px]">
-                  <span aria-hidden className="absolute inset-0 -skew-x-[14deg] rounded-[4px] border-2 border-graphite transition-colors group-hover:border-brand-600 group-hover:bg-brand-600" />
-                  <span className="relative transition-colors group-hover:text-white">
-                    Intră<span className="hidden md:inline xl:hidden wide:inline"> în cont</span>
-                  </span>
-                </Link>
-                <div className="hidden md:block"><PublishMenu loggedIn={false} /></div>
-              </>
-            )}
+              )}
+            </div>
+            <PublishMenu loggedIn={!!user} />
           </div>
         </div>
-        {/* Dungile de pe prelată: roșu + grafit, pe toată lățimea */}
-        <div aria-hidden className="h-1 bg-brand-600" />
-        <div aria-hidden className="h-0.5 bg-graphite" />
-        {/* Între telefon și ecran mare: linkurile principale pe un rând care se derulează */}
-        <nav aria-label="Principal (tabletă)" className="hidden justify-center gap-1 overflow-x-auto border-b border-line px-6 py-1.5 text-sm font-semibold md:flex xl:hidden">
-          <Link href="/cauta-marfa" className="rounded-lg px-3 py-2 whitespace-nowrap text-graphite hover:bg-slate-100">Caută marfă</Link>
-          <Link href="/cauta-camion" className="rounded-lg px-3 py-2 whitespace-nowrap text-graphite hover:bg-slate-100">Caută camion</Link>
-          <Link href="/firme" className="rounded-lg px-3 py-2 whitespace-nowrap text-graphite hover:bg-slate-100">Firme verificate</Link>
-          <Link href="/instrumente" className="rounded-lg px-3 py-2 whitespace-nowrap text-graphite hover:bg-slate-100">Instrumente</Link>
-          <Link href="/preturi" className="rounded-lg px-3 py-2 whitespace-nowrap text-graphite hover:bg-slate-100">Prețuri</Link>
+        {/* Pe tabletă: opțiunile pe un rând care se derulează */}
+        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E3DFDD] px-4 py-1 [scrollbar-width:none] xl:hidden">
+          <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
+          <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
+          {user && <NavLink href="/cont">Contul meu</NavLink>}
+          <NavLink href="/firme">Firme</NavLink>
+          <NavLink href="/instrumente">Instrumente</NavLink>
+          <NavLink href="/preturi">Prețuri</NavLink>
         </nav>
       </header>
       {sticky && <PhoneTabs loggedIn={!!user} unread={user?.unreadMessages ?? 0} />}

@@ -157,7 +157,7 @@ function NeedAccountPhone({ next, title }: { next: string; title: string }) {
       </div>
       <div className="t-pg">
         <h1 className="t-h1">{title}</h1>
-        <p className="t-lead">Ai nevoie de un cont de firmă. Îl faci într-un minut, gratuit.</p>
+        <p className="t-lead">Ai nevoie de un cont de firmă. Îl faci într-un minut.</p>
         <div className="t-box">
           <AccountButtons next={next} />
         </div>

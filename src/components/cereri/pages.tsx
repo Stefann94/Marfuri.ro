@@ -4,9 +4,10 @@ import { getRef } from "@/lib/ref";
 import { Skew, btnCls } from "./ui";
 
 /** Fundalul și lățimea paginilor de cereri (ca în machete). */
-export function CereriShell({ children }: { children: ReactNode }) {
+export function CereriShell({ children, band }: { children: ReactNode; band?: ReactNode }) {
   return (
     <div data-fundal-cald className="bg-[#F3F1F0]">
+      {band}
       <div className="mx-auto max-w-[1240px] px-3.5 sm:px-6">{children}</div>
     </div>
   );
@@ -23,7 +24,7 @@ export function NeedAccountCard({ next, what }: { next: string; what: string }) 
         </p>
       </div>
       <ul className="flex flex-col gap-2 px-6 py-3 text-[14.5px] font-semibold text-[#3A404A] sm:px-8">
-        {["Gratuit, fără card", "Firma ta apare cu „Verificată ANAF”", "Vezi în cont cine îți acceptă cererile"].map((t) => (
+        {["Firma ta apare cu „Verificată ANAF”", "Vezi în cont cine îți acceptă cererile"].map((t) => (
           <li key={t} className="flex items-center gap-2.5">
             <span className="flex size-5 items-center justify-center rounded-md bg-brand-600 text-white">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -104,7 +104,7 @@ export function AcceptPhone({
       <Sheet open={open} title={label} onClose={() => setOpen(false)}>
         {guest || state.login ? (
           <>
-            <p className="mb-4">Ai nevoie de un cont de firmă. Îl faci într-un minut, gratuit.</p>
+            <p className="mb-4">Ai nevoie de un cont de firmă. Îl faci într-un minut.</p>
             <AccountButtons next={load ? `/marfa/${id}` : `/camioane/${id}`} />
           </>
         ) : (

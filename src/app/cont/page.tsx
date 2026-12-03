@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
@@ -87,32 +88,34 @@ export default async function AccountPage() {
   const accepted = acc.loads.length + acc.trucks.length;
 
   return (
-    <CereriShell>
-      <div className="pt-[30px] pb-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[13.5px] font-medium text-[#6B717A]">Contul meu</p>
-            <h1 className="mt-1 font-logo text-[28px] leading-tight font-normal tracking-normal sm:text-[34px]">{user.company.name}</h1>
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-[14.5px] text-[#3A404A]">
+    <CereriShell
+      band={
+        <Band
+          img="drona"
+          crumbs={<>Acasă / Contul meu</>}
+          title={user.company.name}
+          sub={
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <VerifiedPill ok={user.company.verified} />
               {user.company.vatCode && <span>CUI {user.company.vatCode}</span>}
               <span>
-                {user.name} · {user.phone}
+                {user.name} - {user.phone}
               </span>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-3.5">
-            <Link href="/cauta-camion" className={btnCls("md")}>
-              <Skew />
-              Caută camion
-            </Link>
-            <Link href="/cauta-marfa" className={btnCls("md", "dark")}>
-              <Skew tone="dark" />
-              Caută marfă
-            </Link>
-          </div>
-        </div>
-
+            </span>
+          }
+        >
+          <Link href="/cauta-camion" className={btnCls("md")}>
+            <Skew />
+            Caută camion
+          </Link>
+          <Link href="/cauta-marfa" className={btnCls("md", "light")}>
+            <Skew tone="light" />
+            Caută marfă
+          </Link>
+        </Band>
+      }
+    >
+      <div className="pb-16">
         <Section
           title="Ce am publicat"
           count={published}

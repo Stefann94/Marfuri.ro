@@ -29,7 +29,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className={s.text}>
           <h2>Marfă și camioane, într-un singur loc</h2>
           <ul>
-            {["Publici gratuit marfă sau camion", "Vezi cine îți acceptă cererea", "Vezi ce firme sunt verificate"].map((t) => (
+            {["Publici marfă sau camion", "Vezi cine îți acceptă cererea", "Vezi ce firme sunt verificate"].map((t) => (
               <li key={t}>
                 <i>
                   <Check width={19} height={19} strokeWidth={3} />

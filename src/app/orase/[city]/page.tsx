@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city, from, to, trucks } = await resolve(params);
   return {
     title: `Transport marfă ${city.name}: curse și camioane libere`,
-    description: `Oferte de transport marfă cu încărcare sau descărcare în ${city.name} (${countryName(city.country)}) și camioane libere în zonă. Firme verificate, publicare gratuită.`,
+    description: `Oferte de transport marfă cu încărcare sau descărcare în ${city.name} (${countryName(city.country)}) și camioane libere în zonă. Firme verificate.`,
     alternates: { canonical: `/orase/${city.slug}` },
     robots: from.length + to.length + trucks.length === 0 ? { index: false, follow: true } : undefined,
   };
@@ -34,7 +35,11 @@ export default async function CityPage({ params }: Props) {
   const neighbours = (await featuredCities()).filter((c) => c.country === city.country && c.slug !== city.slug);
 
   return (
-    <div className="container-page pt-8">
+    <>
+    <Band
+      img="drona"
+      wide
+      crumbs={
       <Breadcrumbs
         items={[
           { name: "Rute", href: "/transport-marfa" },
@@ -42,12 +47,11 @@ export default async function CityPage({ params }: Props) {
           { name: city.name, href: `/orase/${city.slug}` },
         ]}
       />
-      <header className="mt-4 max-w-3xl">
-        <h1 className="text-3xl font-bold sm:text-4xl">Transport marfă {city.name}</h1>
-        <p className="mt-3 text-lg text-slate-600">
-          Curse cu încărcare și descărcare în {city.name}, plus camioane libere în zonă, publicate de transportatori și expeditori verificați.
-        </p>
-      </header>
+      }
+      title={<>Transport marfă {city.name}</>}
+      sub={<>Curse cu încărcare și descărcare în {city.name}, plus camioane libere în zonă, publicate de transportatori și expeditori verificați.</>}
+    />
+    <div className="container-page pt-2">
       <section className="mt-10">
         <h2 className="mb-4 text-2xl font-bold">Marfă cu încărcare în {city.name}</h2>
         <LoadList items={from} />
@@ -73,5 +77,6 @@ export default async function CityPage({ params }: Props) {
         </section>
       )}
     </div>
+    </>
   );
 }

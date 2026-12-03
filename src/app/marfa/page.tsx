@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { filtersToQuery, hasFilters, parseFilters, searchLoads, PAGE_SIZE } from "@/lib/queries";
@@ -36,15 +37,18 @@ export default async function LoadsPage({ searchParams }: Props) {
     <>
     <ListPhone kind="marfa" items={items} action="/marfa" f={f} total={total} pages={totalPages} href={(p) => `/marfa${filtersToQuery(f, p)}`} />
     <div className="t-pc">
-    <div className="container-page pt-8">
+    <Band
+      img="marfa"
+      wide
+      crumbs={
       <Breadcrumbs items={[{ name: "Marfă de transportat", href: "/marfa" }]} />
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold sm:text-4xl">Marfă de transportat {desc && <span className="text-slate-500">{desc}</span>}</h1>
-          <p className="mt-2 text-slate-600">{fmtInt(total)} oferte active{f.page > 1 && ` · pagina ${f.page}`}</p>
-        </div>
-        <Link href="/cont/inregistrare" className="btn btn-accent">+ Publică marfă gratuit</Link>
-      </div>
+      }
+      title={<>Marfă de transportat {desc}</>}
+      sub={<>{fmtInt(total)} oferte active{f.page > 1 && ` · pagina ${f.page}`}</>}
+    >
+      <Link href="/cont/inregistrare" className="btn btn-primary">+ Publică marfă</Link>
+    </Band>
+    <div className="container-page pt-2">
       <div className="card mt-6 p-4 sm:p-5">
         <SearchForm defaults={f} mode="loads" countries={await listCountries()} />
       </div>

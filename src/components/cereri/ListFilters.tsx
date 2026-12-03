@@ -3,9 +3,10 @@ import { getRef } from "@/lib/ref";
 import type { CountryItem } from "@/lib/places";
 import { todayISO } from "@/lib/format";
 import { DateField } from "./DateField";
+import { WeightField } from "./PickFields";
 import { PlacePair } from "./PlacePair";
 import { startPlace } from "@/lib/start-place";
-import { Field, Ico, ICONS, Skew, btnCls, inputBox, inputCls } from "./ui";
+import { Field, Skew, btnCls } from "./ui";
 
 export type ListParams = { from?: string; to?: string; fromCity?: string; toCity?: string; date?: string; vehicle?: string; weight?: number; verified?: boolean };
 
@@ -14,7 +15,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
   const { vehicles } = await getRef();
   const n = [p.from || p.fromCity, p.to || p.toCity, p.date, p.vehicle, p.weight, p.verified].filter(Boolean).length;
   return (
-    <div className="lg:sticky lg:top-[173px] xl:top-[124px]">
+    <div className="lg:sticky lg:top-[165px] xl:top-[112px]">
       {/* Pe telefon filtrele stau ascunse sub un buton, ca rezultatele să apară imediat (merge fără JavaScript). */}
       <input type="checkbox" id="arata-filtre" className="peer sr-only" />
       <label
@@ -30,13 +31,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
       <h2 className="hidden font-logo text-base font-normal tracking-normal lg:block">Filtrează</h2>
       <PlacePair countries={countries} from={startPlace(p.from, p.fromCity, countries)} to={startPlace(p.to, p.toCity, countries)} />
       <DateField label="De la data" name="data" today={todayISO()} defaultValue={p.date} />
-      <Field label={weightLabel} htmlFor="flt-tone">
-        <div className={inputBox}>
-          <Ico d={ICONS.weight} size={18} className="text-[#6B717A]" />
-          <input id="flt-tone" name="tone" inputMode="decimal" defaultValue={p.weight ?? ""} placeholder="oricât" className={inputCls} />
-          <span className="text-sm font-bold text-[#6B717A]">t</span>
-        </div>
-      </Field>
+      <WeightField label={weightLabel} name="tone" defaultValue={p.weight} placeholder="Oricât" />
       <Field label="Tip camion" htmlFor="flt-veh">
         <div className="flex flex-wrap gap-2">
           <label className="cursor-pointer">

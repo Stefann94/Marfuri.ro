@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: domestic
-      ? `${fmtInt(s.loads)} oferte de transport marfă intern în ${a.name} și ${fmtInt(s.trucks)} camioane libere. Firme verificate, publicare gratuită.`
-      : `${fmtInt(s.loads)} oferte de marfă din ${a.name} în ${b.name} și ${fmtInt(s.trucks)} camioane libere pe rută.${s.median ? ` Preț median ~${fmtInt(s.median)} €.` : ""} Firme verificate, publicare gratuită.`,
+      ? `${fmtInt(s.loads)} oferte de transport marfă intern în ${a.name} și ${fmtInt(s.trucks)} camioane libere. Firme verificate.`
+      : `${fmtInt(s.loads)} oferte de marfă din ${a.name} în ${b.name} și ${fmtInt(s.trucks)} camioane libere pe rută.${s.median ? ` Preț median ~${fmtInt(s.median)} €.` : ""} Firme verificate.`,
     alternates: { canonical: routePath(a.code, b.code) },
     // rutele rare fără nicio ofertă nu se indexează (conținut subțire)
     robots: s.loads + s.trucks === 0 && !isPopularRoute(a.code, b.code) ? { index: false, follow: true } : undefined,
@@ -53,7 +54,11 @@ export default async function RoutePage({ params }: Props) {
   const related = POPULAR_DESTINATIONS.filter((c) => c !== b.code && c !== a.code).slice(0, 8);
 
   return (
-    <div className="container-page pt-8">
+    <>
+    <Band
+      img="drona"
+      wide
+      crumbs={
       <Breadcrumbs
         items={[
           { name: "Rute", href: "/transport-marfa" },
@@ -61,10 +66,11 @@ export default async function RoutePage({ params }: Props) {
           { name: domestic ? "Intern" : b.name, href: routePath(a.code, b.code) },
         ]}
       />
-      <header className="mt-4 max-w-3xl">
-        <h1 className="text-3xl font-bold sm:text-4xl">{h1}</h1>
-        <p className="mt-3 text-lg text-slate-600">{routeIntro(ref, a.code, b.code, s)}</p>
-      </header>
+      }
+      title={<>{h1}</>}
+      sub={<>{routeIntro(ref, a.code, b.code, s)}</>}
+    />
+    <div className="container-page pt-2">
 
       <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Oferte de marfă" value={fmtInt(s.loads)} hint="active acum" />
@@ -78,7 +84,7 @@ export default async function RoutePage({ params }: Props) {
           <h2 className="text-2xl font-bold">Marfă de transportat {domestic ? `în ${a.name}` : `${a.name} → ${b.name}`}</h2>
           <Link href={`/marfa${query}`} className="btn btn-ghost text-brand-700">Filtrează toate <ArrowRight /></Link>
         </div>
-        <LoadList items={loadsRes.items} empty={<>Fii primul care publică o ofertă pe această rută. <Link className="text-brand-700 underline" href="/cont/inregistrare">Publică gratuit</Link></>} />
+        <LoadList items={loadsRes.items} empty={<>Fii primul care publică o ofertă pe această rută. <Link className="text-brand-700 underline" href="/cont/inregistrare">Publică</Link></>} />
       </section>
 
       <section className="mt-12">
@@ -119,6 +125,7 @@ export default async function RoutePage({ params }: Props) {
         </aside>
       </div>
     </div>
+    </>
   );
 }
 

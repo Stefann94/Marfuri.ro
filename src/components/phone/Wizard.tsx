@@ -410,7 +410,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
           <div className="t-bar">
             <Send>
               <TIc n="check" size={28} w={2.8} />
-              Publică gratuit
+              Publică
             </Send>
           </div>
         </form>

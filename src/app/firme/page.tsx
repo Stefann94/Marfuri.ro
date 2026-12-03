@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -10,7 +11,7 @@ import { Building, Truck } from "@/components/icons";
 import { CereriShell } from "@/components/cereri/pages";
 import { FirmsPhone } from "@/components/phone/pages";
 import { PlaceField } from "@/components/cereri/PlaceField";
-import { CC, Check, Field, Ico, ICONS, PageHead, Skew, VerifiedPill, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
+import { CC, Check, Field, Ico, ICONS, Skew, VerifiedPill, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
 import { Pagination } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -61,12 +62,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
     <>
     <FirmsPhone q={f.q} items={items} total={total} page={f.page} pages={pages} href={qs} />
     <div className="t-pc">
-    <CereriShell>
-      <PageHead
-        crumb="Firme verificate"
-        title="Firme verificate"
-        sub="Transportatori, expeditori și case de expediții. Vezi flota, de când sunt pe site și dacă au codul fiscal validat la ANAF."
-      />
+    <CereriShell band={<Band img="drona" crumbs={<>Acasă / Firme verificate</>} title="Firme verificate" sub="Transportatori, expeditori și case de expediții. Vezi flota, de când sunt pe site și dacă au codul fiscal validat la ANAF." />}>
       <div className="grid grid-cols-1 items-start gap-[26px] pt-[26px] pb-[70px] lg:grid-cols-[280px_minmax(0,1fr)]">
         <Filters f={f} countries={countries} kinds={ref.kinds} />
         <div className="min-w-0">
@@ -169,7 +165,7 @@ function Filters({ f, countries, kinds }: { f: { q?: string; kind?: string; coun
     </label>
   );
   return (
-    <div className="lg:sticky lg:top-[173px] xl:top-[124px]">
+    <div className="lg:sticky lg:top-[165px] xl:top-[112px]">
       {/* pe telefon filtrele stau ascunse sub un buton (merge și fără JavaScript) */}
       <input type="checkbox" id="arata-filtre-firme" className="peer sr-only" />
       <label

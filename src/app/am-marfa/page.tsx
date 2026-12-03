@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
@@ -6,7 +7,7 @@ import { parseFilters } from "@/lib/queries";
 import { listCountries } from "@/lib/places";
 import { getRef } from "@/lib/ref";
 import { fmtDate, fmtInt, fmtNum } from "@/lib/format";
-import { MetaItem, PageHead, ReqCard, RouteLine, Skew, ago, btnCls, isFresh } from "@/components/cereri/ui";
+import { MetaItem, ReqCard, RouteLine, Skew, ago, btnCls, isFresh } from "@/components/cereri/ui";
 import { AcceptTruck } from "@/components/cereri/client";
 import { CereriShell } from "@/components/cereri/pages";
 import { ListPhone } from "@/components/phone/pages";
@@ -48,12 +49,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
     <>
     <ListPhone kind="camion" items={items} action="/am-marfa" f={f} total={total} pages={pages} href={qs} myCompany={user?.company.id} newId={newId} />
     <div className="t-pc">
-    <CereriShell>
-      <PageHead
-        crumb="Am marfă de transportat"
-        title="Camioane libere care caută marfă"
-        sub="Transportatorii care au anunțat un camion liber, la „Caută marfă”. Acceptă unul potrivit pentru marfa ta: îi trimiți marfa, iar el primește datele tale."
-      />
+    <CereriShell band={<Band img="camion" crumbs={<>Acasă / Am marfă de transportat</>} title="Camioane libere care caută marfă" sub="Transportatorii care au anunțat un camion liber, la „Caută marfă”. Acceptă unul potrivit pentru marfa ta: îi trimiți marfa, iar el primește datele tale." />}>
       <div className="grid grid-cols-1 items-start gap-[26px] pt-[26px] pb-[70px] lg:grid-cols-[280px_minmax(0,1fr)]">
         <ListFilters action="/am-marfa" p={{ from: f.from, to: f.to, fromCity: f.fromCity, toCity: f.toCity, date: f.date, vehicle: f.vehicle, weight: f.weight, verified }} countries={countries} weightLabel="Capacitate de cel puțin" />
         <div>

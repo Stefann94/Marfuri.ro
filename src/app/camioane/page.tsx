@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { filtersToQuery, hasFilters, parseFilters, searchTrucks, PAGE_SIZE } from "@/lib/queries";
@@ -35,15 +36,18 @@ export default async function TrucksPage({ searchParams }: Props) {
     <>
     <ListPhone kind="camion" items={items.map((t) => ({ ...t, verified: t.companyVerified }))} action="/camioane" f={f} total={total} pages={totalPages} href={(p) => `/camioane${filtersToQuery(f, p)}`} />
     <div className="t-pc">
-    <div className="container-page pt-8">
+    <Band
+      img="camion"
+      wide
+      crumbs={
       <Breadcrumbs items={[{ name: "Camioane libere", href: "/camioane" }]} />
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold sm:text-4xl">Camioane libere {desc && <span className="text-slate-500">{desc}</span>}</h1>
-          <p className="mt-2 text-slate-600">{fmtInt(total)} camioane disponibile{f.page > 1 && ` · pagina ${f.page}`}</p>
-        </div>
-        <Link href="/cont/inregistrare" className="btn btn-primary">+ Anunță camion liber</Link>
-      </div>
+      }
+      title={<>Camioane libere {desc}</>}
+      sub={<>{fmtInt(total)} camioane disponibile{f.page > 1 && ` · pagina ${f.page}`}</>}
+    >
+      <Link href="/cont/inregistrare" className="btn btn-primary">+ Anunță camion liber</Link>
+    </Band>
+    <div className="container-page pt-2">
       <div className="card mt-6 p-4 sm:p-5">
         <SearchForm defaults={f} mode="trucks" countries={await listCountries()} />
       </div>

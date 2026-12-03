@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,7 +46,10 @@ export default async function TruckDetailPage({ params }: Props) {
     <>
     <TruckPhone t={t} company={company} isActive={isActive} />
     <div className="t-pc">
-    <div className="container-page pt-8">
+    <Band
+      img="camion"
+      wide
+      crumbs={
       <Breadcrumbs
         items={[
           { name: "Camioane libere", href: "/camioane" },
@@ -53,16 +57,17 @@ export default async function TruckDetailPage({ params }: Props) {
           { name: `${t.fromCity} → ${dest}`, href: `/camioane/${t.id}` },
         ]}
       />
+      }
+      eyebrow={<>Camion liber #{t.id}</>}
+      title={<>Camion liber în {t.fromCity}, direcția {dest}</>}
+      sub={<>{vehicleLabel(t.vehicle)}</>}
+    />
+    <div className="container-page pt-2">
       {!isActive && (
         <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">Acest anunț a expirat.</p>
       )}
       <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <article className="min-w-0">
-          <p className="eyebrow">Camion liber #{t.id}</p>
-          <h1 className="mt-1 text-3xl font-bold sm:text-4xl">
-            Camion liber în {t.fromCity}, direcția {dest}
-          </h1>
-          <p className="mt-2 text-slate-600">{vehicleLabel(t.vehicle)}</p>
           <div className="mt-6">
             <RouteHero
               from={{ city: t.fromCity, country: t.fromCountry, date: t.availableFrom, dateLabel: "Liber din" }}

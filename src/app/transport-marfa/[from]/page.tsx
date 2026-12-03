@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await resolve(params);
   return {
     title: `Transport marfă ${c.name}: curse din și spre ${c.name}, camioane libere`,
-    description: `Oferte de transport marfă din ${c.name} și spre ${c.name}, camioane libere și rute active. Firme verificate, publicare gratuită.`,
+    description: `Oferte de transport marfă din ${c.name} și spre ${c.name}, camioane libere și rute active. Firme verificate.`,
     alternates: { canonical: `/transport-marfa/${c.slug}` },
   };
 }
@@ -41,14 +42,17 @@ export default async function CountryPage({ params }: Props) {
   const cities = (await featuredCities()).filter((x) => x.country === c.code);
 
   return (
-    <div className="container-page pt-8">
+    <>
+    <Band
+      img="drona"
+      wide
+      crumbs={
       <Breadcrumbs items={[{ name: "Rute", href: "/transport-marfa" }, { name: c.name, href: `/transport-marfa/${c.slug}` }]} />
-      <header className="mt-4 max-w-3xl">
-        <h1 className="text-3xl font-bold sm:text-4xl">Transport marfă {c.name}</h1>
-        <p className="mt-3 text-lg text-slate-600">
-          Curse de transport din {c.name} spre Europa și din Europa spre {c.name}: {fmtInt(fromLoads.total)} oferte de marfă cu încărcare în {c.name}, {fmtInt(toLoads.total)} cu descărcare în {c.name} și {fmtInt(trucksHere.total)} camioane libere.
-        </p>
-      </header>
+      }
+      title={<>Transport marfă {c.name}</>}
+      sub={<>Curse de transport din {c.name} spre Europa și din Europa spre {c.name}: {fmtInt(fromLoads.total)} oferte de marfă cu încărcare în {c.name}, {fmtInt(toLoads.total)} cu descărcare în {c.name} și {fmtInt(trucksHere.total)} camioane libere.</>}
+    />
+    <div className="container-page pt-2">
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <RouteCounts title={`Din ${c.name} spre`} rows={outbound.map((r) => ({ href: routePath(c.code, r.country), label: r.country === c.code ? `Intern ${c.name}` : countryName(r.country), n: r.n }))} />
@@ -92,6 +96,7 @@ export default async function CountryPage({ params }: Props) {
         </section>
       )}
     </div>
+    </>
   );
 }
 

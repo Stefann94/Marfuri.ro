@@ -7,7 +7,9 @@ export const SITE = {
   ).replace(/\/$/, ""),
   tagline: "Bursă de transport marfă",
   description:
-    "Bursă de transport marfă pentru România și Europa: oferte de marfă și camioane libere de la firme verificate. Publici gratuit, găsești curse rapid.",
+    "Bursă de transport marfă pentru România și Europa: oferte de marfă și camioane libere de la firme verificate. Publici rapid, găsești curse ușor.",
+  // Telefonul afișat sus. Pe live apare doar dacă e setat NEXT_PUBLIC_PHONE; local ținem locul lui.
+  phone: process.env.NEXT_PUBLIC_PHONE || (process.env.NODE_ENV === "development" ? "07XX XXX XXX" : ""),
 };
 
 export const absUrl = (path = "/") => `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;

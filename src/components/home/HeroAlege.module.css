@@ -132,7 +132,7 @@
 
 @media (min-width: 1024px) {
   .hero {
-    --hh: clamp(560px, calc(100vh - 136px), 800px);
+    --hh: clamp(560px, calc(100vh - 126px), 800px);
     --x: calc(var(--hh) / 4); /* panta 1:4 ≈ 14°, ca în navbar, dar pe grila de pixeli */
     height: var(--hh);
     background: #fff;
@@ -202,7 +202,7 @@
 @supports (width: round(down, 5px, 4px)) {
   @media (min-width: 1024px) {
     .hero {
-      --hh: round(down, clamp(560px, calc(100vh - 136px), 800px), 4px);
+      --hh: round(down, clamp(560px, calc(100vh - 126px), 800px), 4px);
     }
   }
 }

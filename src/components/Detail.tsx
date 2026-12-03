@@ -73,9 +73,9 @@ export async function CompanyCard(props: { name: string; slug: string; city: str
         <p className="flex items-center gap-2 font-semibold text-slate-900">
           <Lock className="text-slate-500" /> Date de contact
         </p>
-        <p className="mt-1 text-sm text-slate-600">Telefonul și e-mailul sunt vizibile gratuit după autentificare.</p>
+        <p className="mt-1 text-sm text-slate-600">Telefonul și e-mailul sunt vizibile după autentificare.</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href="/cont/inregistrare" className="btn btn-primary flex-1">Creează cont gratuit</Link>
+          <Link href="/cont/inregistrare" className="btn btn-primary flex-1">Creează cont</Link>
           <Link href="/cont/autentificare" className="btn btn-outline flex-1">Am cont</Link>
         </div>
       </div>

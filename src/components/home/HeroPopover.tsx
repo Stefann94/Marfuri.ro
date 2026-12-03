@@ -164,7 +164,7 @@ export function PickRow({
       className={`relative flex w-full cursor-pointer items-center gap-2.5 px-3.5 text-left text-ink transition-colors ${selected || active ? "bg-[#F7F4F3]" : "hover:bg-[#F7F4F3]"}`}
       style={{ minHeight: h }}
     >
-      {selected && <span aria-hidden className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-[3px] bg-brand-600" />}
+      {(selected || active) && <span aria-hidden className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-[3px] bg-brand-600" />}
       {children}
       {selected && (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">

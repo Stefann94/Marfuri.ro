@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { getRef } from "@/lib/ref";
-import { TruckLogo } from "@/components/brand/TruckLogo";
+import { Logo } from "@/components/brand/Logo";
 
 export async function SiteFooter() {
   const { countries, popular, countryName, routePath } = await getRef();
@@ -32,7 +32,7 @@ export async function SiteFooter() {
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label={`${SITE.name}, pagina principală`} className="inline-block">
-            <TruckLogo idPrefix="mff" className="h-[52px] w-auto" />
+            <Logo onDark className="h-[38px] w-auto" />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#C9CDD2]">
             {SITE.tagline} pentru România și Europa. Transportatori și expeditori verificați, care se găsesc rapid unii pe alții.

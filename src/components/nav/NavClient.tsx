@@ -4,27 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { navItem, navItemIdle, navItemOn } from "./styles";
 
-/**
- * Meniul „Pistă înclinată” (varianta F): butoanele stau pe o pistă grafit înclinată ca diagonala;
- * fiecare buton are în spate un segment înclinat care se aprinde roșu când ești pe pagina lui.
- */
-export const navTrack =
-  "absolute inset-0 -skew-x-[14deg] rounded-[6px] bg-gradient-to-b from-[#363B43] to-[#1B1E23] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]";
-export const skewBg = "absolute inset-0 -skew-x-[14deg] rounded-[4px] transition-colors";
-export const skewActive = "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[0_0_14px_rgb(200_32_26/0.55)]";
 
-/** Link din meniul principal: titlu cu fontul din logo, cifra live dedesubt; segment roșu când ești pe pagina lui. */
-export function NavLink({ href, children, sub }: { href: string; children: ReactNode; sub?: ReactNode }) {
+export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
   const path = usePathname();
   const active = path === href || path.startsWith(`${href}/`);
   return (
-    <Link href={href} aria-current={active ? "page" : undefined} className="group relative flex flex-col justify-center px-3.5 py-[7px] wide:px-3 xwide:px-3.5">
-      <span aria-hidden className={`${skewBg} ${active ? skewActive : "group-hover:bg-white/10"}`} />
-      <span className={`relative flex items-center gap-1.5 font-logo text-[13px] wide:text-[14px] xwide:text-[15px] tracking-[0.03em] uppercase ${active ? "text-white" : "text-[#E6E9EC]"}`}>
-        {children}
-      </span>
-      {sub && <span className={`relative mt-0.5 text-[11px] wide:text-xs font-semibold whitespace-nowrap ${active ? "text-white/85" : "text-[#9AA0A8]"}`}>{sub}</span>}
+    <Link href={href} aria-current={active ? "page" : undefined} className={`${navItem} ${active ? navItemOn : navItemIdle}`}>
+      {icon}
+      {children}
     </Link>
   );
 }
@@ -74,7 +63,7 @@ export function Dropdown({
     if (!open) return setPlace(null);
     const measure = () => {
       const box = ref.current?.getBoundingClientRect();
-      const header = ref.current?.closest("header")?.getBoundingClientRect();
+      const header = ref.current?.closest("[data-rand], header")?.getBoundingClientRect();
       const b = btn.current?.getBoundingClientRect();
       const p = pop.current?.getBoundingClientRect();
       if (!box || !header || !b || !p) return;

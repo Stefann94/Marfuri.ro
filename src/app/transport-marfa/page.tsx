@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui";
@@ -13,14 +14,17 @@ export const metadata: Metadata = {
 export default async function RoutesIndexPage() {
   const { countryName, countryPath, routePath, popular: POPULAR_DESTINATIONS, countries: COUNTRIES } = await getRef();
   return (
-    <div className="container-page pt-8">
+    <>
+    <Band
+      img="drona"
+      wide
+      crumbs={
       <Breadcrumbs items={[{ name: "Rute", href: "/transport-marfa" }]} />
-      <header className="mt-4 max-w-3xl">
-        <h1 className="text-3xl font-bold sm:text-4xl">Rute de transport marfă</h1>
-        <p className="mt-3 text-lg text-slate-600">
-          Alege ruta care te interesează ca să vezi ofertele de marfă active, camioanele libere și prețul median al transporturilor publicate.
-        </p>
-      </header>
+      }
+      title={<>Rute de transport marfă</>}
+      sub={<>Alege ruta care te interesează ca să vezi ofertele de marfă active, camioanele libere și prețul median al transporturilor publicate.</>}
+    />
+    <div className="container-page pt-2">
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <RouteGrid title="Din România spre" links={["RO", ...POPULAR_DESTINATIONS].map((c) => ({ href: routePath("RO", c), label: c === "RO" ? "Transport intern România" : `România → ${countryName(c)}` }))} />
@@ -41,6 +45,7 @@ export default async function RoutesIndexPage() {
         </ul>
       </section>
     </div>
+    </>
   );
 }
 

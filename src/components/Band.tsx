@@ -1,0 +1,53 @@
+import { getImageProps, type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
+import camion from "../../public/brand/intra-in-cont.webp";
+import drona from "../../public/brand/hero-drona.jpg";
+import marfa from "../../public/brand/hero-marfa.webp";
+import s from "./Band.module.css";
+
+const PHOTOS: Record<"camion" | "marfa" | "drona", StaticImageData> = { camion, marfa, drona };
+const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+/**
+ * Banda cu poză din capul paginilor (PC și tabletă): titlul pe grafit, poza în dreapta, linie roșie jos.
+ * Pe telefon rămâne doar textul, iar poza nici nu se descarcă.
+ */
+export function Band({
+  img,
+  crumbs,
+  eyebrow,
+  title,
+  sub,
+  wide,
+  children,
+}: {
+  img: keyof typeof PHOTOS;
+  /** firul paginilor: „Acasă / …” */
+  crumbs?: ReactNode;
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  sub?: ReactNode;
+  /** paginile pe containerul mai lat (container-page) */
+  wide?: boolean;
+  /** butoanele de sub text */
+  children?: ReactNode;
+}) {
+  const { props } = getImageProps({ src: PHOTOS[img], alt: "", sizes: "70vw", quality: 75 });
+  return (
+    <div className={s.band}>
+      <picture>
+        <source media="(min-width: 768px)" srcSet={props.srcSet} sizes={props.sizes} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={EMPTY} alt="" width={props.width} height={props.height} decoding="async" fetchPriority="high" className={`${s.img} ${s[img]}`} />
+      </picture>
+      <div aria-hidden className={s.shade} />
+      <div className={wide ? "container-page" : "mx-auto max-w-[1240px] px-3.5 sm:px-6"}>
+        {crumbs && <div className={s.crumbs}>{crumbs}</div>}
+        {eyebrow && <p className={s.eyebrow}>{eyebrow}</p>}
+        <h1 className={s.title}>{title}</h1>
+        {sub && <div className={s.sub}>{sub}</div>}
+        {children && <div className={s.acts}>{children}</div>}
+      </div>
+    </div>
+  );
+}

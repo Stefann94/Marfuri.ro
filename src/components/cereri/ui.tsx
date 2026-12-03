@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
    în stilul machetelor alese: alb + grafit + roșu, Russo One la titluri, butoane înclinate. */
 
 export const inputBox =
-  "flex h-[50px] items-center gap-2.5 rounded-[11px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)]";
+  "flex h-[50px] items-center gap-2.5 rounded-[11px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
 export const inputCls = "min-w-0 flex-1 bg-transparent text-[15.5px] text-ink outline-none placeholder:text-[#8A9099]";
 
 /** Butoane înclinate, ca pe site: roșu (principal), grafit, alb cu contur. */
@@ -23,18 +23,6 @@ export const btnCls = (size: "sm" | "md" | "lg" = "md", tone: "red" | "dark" | "
   `group relative isolate inline-flex cursor-pointer items-center justify-center gap-2.5 font-extrabold whitespace-nowrap disabled:cursor-wait disabled:opacity-70 ${
     tone === "light" ? "text-ink" : "text-white"
   } ${size === "sm" ? "h-[38px] px-4 text-sm" : size === "lg" ? "h-[54px] px-7 text-[16.5px]" : "h-[46px] px-[22px] text-[15px]"}`;
-
-export function PageHead({ crumb, title, sub }: { crumb: string; title: string; sub: ReactNode }) {
-  return (
-    <div className="pt-[30px] pb-2">
-      <nav aria-label="Navigare" className="text-[13.5px] font-medium text-[#6B717A]">
-        <Link href="/" className="hover:text-brand-600">Acasă</Link> / {crumb}
-      </nav>
-      <h1 className="mt-2 font-logo text-[25px] leading-[1.15] font-normal tracking-normal text-ink sm:text-[34px]">{title}</h1>
-      <p className="mt-2 max-w-[760px] text-[15px] text-[#3A404A] sm:text-[16.5px]">{sub}</p>
-    </div>
-  );
-}
 
 export function FormSection({ n, title, hint, children }: { n: number; title: ReactNode; hint?: ReactNode; children: ReactNode }) {
   return (
@@ -118,6 +106,11 @@ export const ICONS = {
   truck: "M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8zM6 17.5a1.8 1.8 0 1 0 .01 0M17 17.5a1.8 1.8 0 1 0 .01 0",
   weight: "M6.5 8h11l2.5 12H4zM12 3a2.5 2.5 0 1 0 .01 0",
   right: "M5 12h14M13 6l6 6-6 6",
+  clock: "M12 3.5a8.5 8.5 0 1 0 .01 0M12 7v5l3.5 2",
+  card: "M3 5h18v14H3zM3 10h18M7 15h4",
+  doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+  user: "M12 4a4 4 0 1 0 .01 0M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7",
+  euro: "M18 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9",
   pin: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 .01 0",
   phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
 };

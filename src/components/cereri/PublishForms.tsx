@@ -3,6 +3,8 @@
 import { useActionState, useRef, useState, type ReactNode } from "react";
 import { publishLoad, publishTruck, type PublishState } from "@/lib/cereri-actions";
 import { ErrorBox, SubmitButton, type CountryOpt } from "./client";
+import { DateField } from "./DateField";
+import { SelectField, TimeField, TruckField, WeightField } from "./PickFields";
 import { PlaceField } from "./PlaceField";
 import { Check, Chip, Field, FormSection, Ico, ICONS, inputBox, inputCls, ReqCard, RouteLine, MetaItem, Shield } from "./ui";
 
@@ -24,23 +26,9 @@ function Input({ name, label, optional, unit, icon, ...rest }: { name: string; l
   );
 }
 
-function Select({ name, label, options, optional }: { name: string; label: string; options: string[]; optional?: boolean }) {
-  return (
-    <Field label={label} optional={optional} htmlFor={`f-${name}`}>
-      <div className={inputBox}>
-        <select id={`f-${name}`} name={name} className={`${inputCls} cursor-pointer`}>
-          {options.map((o) => (
-            <option key={o}>{o}</option>
-          ))}
-        </select>
-      </div>
-    </Field>
-  );
-}
-
 function Side({ who, preview, button, note, after }: { who: Who; preview: ReactNode; button: ReactNode; note: string; after: string[] }) {
   return (
-    <aside className="flex flex-col gap-4 lg:sticky lg:top-[173px] xl:top-[124px]">
+    <aside className="flex flex-col gap-4 lg:sticky lg:top-[165px] xl:top-[112px]">
       <div>
         <div className="mb-2 ml-0.5 text-[11.5px] font-extrabold tracking-[0.07em] text-[#6B717A] uppercase">Publici ca</div>
         <div className="flex items-center gap-3 rounded-2xl border border-[#E4E0DE] bg-white px-4 py-3.5">
@@ -113,16 +101,16 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
             <PlaceField label="Până unde" cityName="spre_oras" countryName="spre_tara" countries={countries} required placeholder="Orașul de descărcare" />
           </div>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input name="adresa_inc" label="Adresa de încărcare" optional placeholder="Strada, nr., zona industrială" />
-            <Input name="adresa_desc" label="Adresa de descărcare" optional placeholder="Strada, nr." />
+            <Input name="adresa_inc" label="Adresa de încărcare" optional icon="pin" placeholder="Strada, nr., zona industrială" />
+            <Input name="adresa_desc" label="Adresa de descărcare" optional icon="pin" placeholder="Strada, nr." />
           </div>
         </FormSection>
 
         <FormSection n={2} title="Când" hint="Data la care marfa e gata de încărcare.">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <Input name="data" label="Data încărcării" type="date" min={today} defaultValue={today} required icon="cal" />
-            <Input name="ora" label="Interval orar" optional placeholder="08:00 – 14:00" />
-            <Input name="descarcare" label="Descărcare până la" optional type="date" min={today} className={inputCls} />
+            <DateField name="data" label="Data încărcării" today={today} defaultValue={today} required />
+            <TimeField name="ora" label="Interval orar" optional />
+            <DateField name="descarcare" label="Descărcare până la" optional today={today} placeholder="Alege ziua" clearLabel="Nu contează" />
           </div>
           <div className="mt-3.5 flex flex-wrap gap-x-[22px] gap-y-3">
             <Check name="flexibil" label="Data e flexibilă (± 1 zi)" defaultChecked />
@@ -134,7 +122,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
             <div className="col-span-2 md:col-span-1">
               <Input name="marfa" label="Ce transporți" required placeholder="ex. Paleți cu piese auto" icon="box" />
             </div>
-            <Input name="tone" label="Greutate" required inputMode="decimal" placeholder="12" unit="t" />
+            <WeightField name="tone" label="Greutate" required />
             <Input name="lungime" label="Lungime ocupată" optional inputMode="decimal" placeholder="6,8" unit="m" />
             <Input name="paleti" label="Paleți" optional inputMode="numeric" placeholder="14" unit="buc." />
           </div>
@@ -146,10 +134,8 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
         </FormSection>
 
         <FormSection n={4} title="Camionul de care ai nevoie" hint="Poți alege mai multe tipuri.">
-          <div className="flex flex-wrap gap-2">
-            {vehicles.map((x) => (
-              <Chip key={x.slug} name="vehicul" value={x.slug} label={x.short} defaultChecked={x.slug === "prelata"} />
-            ))}
+          <div className="max-w-[420px]">
+            <TruckField label="Tipul camionului" name="vehicul" vehicles={vehicles} multi defaultValue={["prelata"]} />
           </div>
           <div className="mt-3.5 text-[11.5px] font-extrabold tracking-[0.06em] text-[#4A4F57] uppercase">Încărcare</div>
           <div className="mt-1.5 flex flex-wrap gap-2">
@@ -175,9 +161,9 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
           </div>
           {!askOffers && (
             <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Input name="pret" label="Preț" inputMode="numeric" placeholder="1.250" unit="€" />
-              <Select name="plata" label="Plata la" options={["30 de zile", "La descărcare", "15 zile", "45 de zile", "60 de zile"]} />
-              <Select name="factura" label="Factură" options={["Cu TVA", "Fără TVA"]} />
+              <Input name="pret" label="Preț" icon="euro" inputMode="numeric" placeholder="1.250" unit="€" />
+              <SelectField name="plata" label="Plata la" icon="card" defaultValue="30 de zile" options={["La descărcare", "15 zile", "30 de zile", "45 de zile", "60 de zile"].map((x) => ({ value: x, label: x }))} />
+              <SelectField name="factura" label="Factură" icon="doc" options={["Cu TVA", "Fără TVA"].map((x) => ({ value: x, label: x }))} />
             </div>
           )}
         </FormSection>
@@ -193,8 +179,8 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
             />
           </Field>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input name="contact_nume" label="Persoana de contact" defaultValue={who.name} />
-            <Input name="contact_tel" label="Telefon" defaultValue={who.phone} inputMode="tel" />
+            <Input name="contact_nume" label="Persoana de contact" icon="user" defaultValue={who.name} />
+            <Input name="contact_tel" label="Telefon" icon="phone" defaultValue={who.phone} inputMode="tel" />
           </div>
         </FormSection>
       </div>
@@ -258,8 +244,8 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
 
         <FormSection n={2} title="Când e liber">
           <div className="grid grid-cols-2 gap-3">
-            <Input name="liber_de" label="Liber de la" type="date" min={today} defaultValue={today} required icon="cal" />
-            <Input name="liber_pana" label="Până la" optional type="date" min={today} icon="cal" />
+            <DateField name="liber_de" label="Liber de la" today={today} defaultValue={today} required />
+            <DateField name="liber_pana" label="Până la" optional today={today} placeholder="Alege ziua" clearLabel="Nu contează" />
           </div>
         </FormSection>
 
@@ -291,13 +277,11 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
         </FormSection>
 
         <FormSection n={4} title="Camionul">
-          <div className="flex flex-wrap gap-2">
-            {vehicles.map((x) => (
-              <Chip key={x.slug} type="radio" name="vehicul" value={x.slug} label={x.short} defaultChecked={x.slug === "prelata"} />
-            ))}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <TruckField label="Tipul camionului" name="vehicul" vehicles={vehicles} defaultValue={["prelata"]} />
+            <WeightField name="capacitate" label="Capacitate" required />
           </div>
-          <div className="mt-3.5 grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Input name="capacitate" label="Capacitate" required inputMode="decimal" placeholder="24" unit="t" />
+          <div className="mt-3.5 grid grid-cols-2 gap-3 md:grid-cols-3">
             <Input name="lungime" label="Lungime" optional inputMode="decimal" placeholder="13,6" unit="m" />
             <Input name="volum" label="Volum" optional inputMode="decimal" placeholder="90" unit="m³" />
             <Input name="nr" label="Nr. înmatriculare" optional placeholder="CJ 12 ABC" />
@@ -328,8 +312,8 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
             />
           </Field>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input name="contact_nume" label="Șofer sau dispecer" defaultValue={who.name} />
-            <Input name="contact_tel" label="Telefon" defaultValue={who.phone} inputMode="tel" />
+            <Input name="contact_nume" label="Șofer sau dispecer" icon="user" defaultValue={who.name} />
+            <Input name="contact_tel" label="Telefon" icon="phone" defaultValue={who.phone} inputMode="tel" />
           </div>
         </FormSection>
       </div>

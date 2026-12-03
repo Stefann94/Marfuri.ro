@@ -204,7 +204,7 @@
 
 @media (min-width: 1024px) {
   .page {
-    --hh: max(660px, calc(100vh - 136px));
+    --hh: max(660px, calc(100vh - 126px));
     --x: calc(var(--hh) / 4);
     min-height: var(--hh);
   }
@@ -324,7 +324,7 @@
 @supports (width: round(down, 5px, 4px)) {
   @media (min-width: 1024px) {
     .page {
-      --hh: round(down, max(660px, calc(100vh - 136px)), 4px);
+      --hh: round(down, max(660px, calc(100vh - 126px)), 4px);
     }
   }
 }

@@ -94,7 +94,7 @@ export default async function HomePage() {
           {[
             { icon: Shield, title: "Firme verificate", text: "Fiecare CUI e validat automat la ANAF. Vezi din prima cu cine lucrezi." },
             { icon: Bolt, title: "Rapidă pe telefon", text: "Se încarcă instant, chiar și pe 4G slab, din cabină sau din depozit." },
-            { icon: Box, title: "Publicare gratuită", text: "Pui oferta de marfă sau camionul liber în mai puțin de un minut." },
+            { icon: Box, title: "Publicare rapidă", text: "Pui oferta de marfă sau camionul liber în mai puțin de un minut." },
             { icon: Bell, title: "Alerte pe rută", text: "Primești notificare când apare marfă pe ruta camionului tău. (în curând)" },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="card p-6">
@@ -149,14 +149,14 @@ export default async function HomePage() {
           icon={<Box />}
           eyebrow="Ai marfă"
           title="Găsește transportator în câteva minute"
-          steps={["Publică oferta gratuit: rută, dată, greutate, vehicul.", "Transportatorii interesați te contactează direct.", "Sau caută tu printre camioanele libere de pe rută."]}
+          steps={["Publică oferta: rută, dată, greutate, vehicul.", "Transportatorii interesați te contactează direct.", "Sau caută tu printre camioanele libere de pe rută."]}
           cta={{ href: "/camioane", label: "Vezi camioanele libere" }}
           accent
         />
       </section>
 
       {/* FAQ */}
-      <section className="container-page mt-24 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <section id="intrebari" className="scroll-mt-28 container-page mt-24 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <p className="eyebrow">Întrebări frecvente</p>
           <h2 className="section-title mt-1">Despre bursa de transport</h2>

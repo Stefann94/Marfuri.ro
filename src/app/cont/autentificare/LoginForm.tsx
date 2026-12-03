@@ -12,7 +12,7 @@ function Submit() {
   const { pending } = useFormStatus();
   return (
     <button type="submit" disabled={pending} className={`group ${s.btn}`}>
-      {/* strălucirea la hover, aceeași ca pe „Publică gratuit” din navbar */}
+      {/* strălucirea la hover, aceeași ca pe „Publică” din navbar */}
       <span aria-hidden className="absolute inset-0 -z-1 -skew-x-[10deg] overflow-hidden rounded-[6px]">
         <span className="absolute inset-y-0 -left-[70px] w-11 bg-gradient-to-r from-white/0 via-white/50 to-white/0 motion-safe:group-hover:animate-[mf-shine_1.1s_ease-in-out_infinite]" />
       </span>
@@ -60,7 +60,7 @@ export function LoginForm({ next }: { next: string }) {
       <Submit />
       <p className={s.or}>Nu ai cont?</p>
       <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={`${s.btn} ${s.light}`}>
-        Fă cont nou, gratuit
+        Fă cont nou
       </Link>
     </form>
   );

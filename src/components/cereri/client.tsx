@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { acceptLoad, acceptTruck, type AcceptState } from "@/lib/cereri-actions";
+import { WinHead, WinRow } from "./Win";
 import { Check, Field, Ico, ICONS, Skew, btnCls, inputBox, inputCls } from "./ui";
 
 export type CountryOpt = { code: string; name: string };
@@ -46,12 +47,11 @@ function Modal({ open, onClose, title, children }: { open: boolean; onClose: () 
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[calc(100%-32px)] max-w-[520px] overflow-hidden rounded-[18px] border-t-[3px] border-brand-600 bg-white p-0 text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] backdrop:bg-[rgb(20_22_26/0.55)]"
+      aria-label={title}
+      className="m-auto w-[calc(100%-32px)] max-w-[520px] overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white p-0 text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] backdrop:bg-[rgb(20_22_26/0.55)]"
     >
-      <div className="px-6 pt-5 pb-1.5">
-        <h2 className="font-logo text-[21px] font-normal tracking-normal">{title}</h2>
-      </div>
-      {children}
+      <WinHead title={title} onClose={onClose} />
+      <div className="pt-4">{children}</div>
     </dialog>
   );
 }
@@ -141,7 +141,7 @@ export function AcceptLoad({ id, summary, hasPrice, loggedIn, next }: { id: numb
             <Summary>{summary}</Summary>
             <Field label="Cu ce camion faci cursa" htmlFor={`cam-${id}`}>
               <div className={inputBox}>
-                <input id={`cam-${id}`} name="camion" required placeholder="ex. Prelată 24 t · CJ 12 ABC" className={inputCls} />
+                <input id={`cam-${id}`} name="camion" required placeholder="ex. Prelată 24 t - CJ 12 ABC" className={inputCls} />
               </div>
             </Field>
             {!hasPrice && (
@@ -206,18 +206,18 @@ export function AcceptTruck({
         ) : (
           <form action={action} className="flex flex-col gap-3.5 px-6 pt-2 pb-6">
             <Summary>{summary}</Summary>
-            <Field label="Pentru ce marfă" htmlFor={`mf-${id}`}>
-              <div className={inputBox}>
-                <select id={`mf-${id}`} name="marfa_id" value={choice} onChange={(e) => setChoice(e.target.value)} className={`${inputCls} cursor-pointer`}>
-                  {myLoads.map((l) => (
-                    <option key={l.id} value={l.id}>
-                      {l.label} (cererea ta)
-                    </option>
+            <input type="hidden" name="marfa_id" value={choice} />
+            {myLoads.length > 0 && (
+              <Field label="Pentru ce marfă">
+                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[176px] overflow-y-auto rounded-[11px] border-[1.5px] border-[#D9D2D0] py-1">
+                  {[...myLoads.map((l) => ({ v: String(l.id), t: l.label })), { v: "nou", t: "+ Descriu o marfă nouă" }].map((o) => (
+                    <WinRow key={o.v} on={choice === o.v} onPick={() => setChoice(o.v)}>
+                      {o.t}
+                    </WinRow>
                   ))}
-                  <option value="nou">+ Descriu o marfă nouă</option>
-                </select>
-              </div>
-            </Field>
+                </div>
+              </Field>
+            )}
             {choice === "nou" && (
               <Field label="Marfa ta" htmlFor={`md-${id}`}>
                 <textarea

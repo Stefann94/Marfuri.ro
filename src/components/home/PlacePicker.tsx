@@ -295,7 +295,7 @@ export function PlacePicker({
                   </svg>
                 </span>
                 <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
-                  Toată țara <span className="font-medium text-[#6B717A]">· {country.name}</span>
+                  Toată țara <span className="font-medium text-[#6B717A]">- {country.name}</span>
                 </span>
               </PickRow>
             )}

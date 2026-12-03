@@ -18,7 +18,7 @@ export default async function MenuPage() {
       <TOption href="/am-marfa" icon="box" title="Am marfă" text="Vezi camioanele libere" />
       <TOption href="/firme" icon="shield" title="Firme verificate" text="Vezi cu cine lucrezi" dark />
       <TOption href="/instrumente" icon="calc" title="Instrumente" text="Calculatoare și restricții" dark />
-      <TOption href="/preturi" icon="help" title="Prețuri" text="Publicarea e gratuită" dark />
+      <TOption href="/preturi" icon="help" title="Prețuri" text="Abonamente, în lei" dark />
       {user && inbox ? (
         <>
           <TOption href="/cont" icon="user" title="Contul meu" text={user.company.name} dark />

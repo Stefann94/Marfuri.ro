@@ -1,3 +1,4 @@
+import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,7 +44,10 @@ export default async function LoadDetailPage({ params }: Props) {
     <>
     <LoadPhone l={l} company={company} isActive={isActive} />
     <div className="t-pc">
-    <div className="container-page pt-8">
+    <Band
+      img="marfa"
+      wide
+      crumbs={
       <Breadcrumbs
         items={[
           { name: "Marfă", href: "/marfa" },
@@ -51,6 +55,12 @@ export default async function LoadDetailPage({ params }: Props) {
           { name: `${l.fromCity} → ${l.toCity}`, href: `/marfa/${l.id}` },
         ]}
       />
+      }
+      eyebrow={<>Ofertă de marfă #{l.id}</>}
+      title={<>Transport marfă {l.fromCity} → {l.toCity}</>}
+      sub={<>{l.goods ?? "Marfă generală"} · {vehicleLabel(l.vehicle)}</>}
+    />
+    <div className="container-page pt-2">
       {!isActive && (
         <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
           Această ofertă a expirat. Vezi mai jos oferte active pe aceeași rută.
@@ -58,13 +68,6 @@ export default async function LoadDetailPage({ params }: Props) {
       )}
       <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <article className="min-w-0">
-          <p className="eyebrow">Ofertă de marfă #{l.id}</p>
-          <h1 className="mt-1 text-3xl font-bold sm:text-4xl">
-            Transport marfă {l.fromCity} → {l.toCity}
-          </h1>
-          <p className="mt-2 text-slate-600">
-            {l.goods ?? "Marfă generală"} · {vehicleLabel(l.vehicle)}
-          </p>
 
           <div className="mt-6">
             <RouteHero

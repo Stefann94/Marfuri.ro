@@ -147,7 +147,7 @@ export function HeroPrimEcran({
             <span className="text-[12.5px] text-[#C9CDD2]">ANAF · insolvență · incidente de plată · recenzii de la alți transportatori</span>
           </form>
 
-          <nav aria-label="Unelte gratuite" className="flex flex-wrap gap-3">
+          <nav aria-label="Unelte" className="flex flex-wrap gap-3">
             {TOOLS.map((t) => (
               <Link key={t.href} href={t.href} className="group relative flex items-center gap-2 px-4 py-2.5 text-sm font-bold whitespace-nowrap text-white">
                 <Skew className="border-[1.5px] border-white/35 bg-white/[0.08] transition-colors group-hover:bg-white/[0.16]" />

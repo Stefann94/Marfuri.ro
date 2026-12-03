@@ -8,6 +8,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteHeader, type NavUser } from "@/components/nav/SiteHeader";
 import { getCurrentUser, initials } from "@/lib/auth";
 import { navInbox } from "@/lib/inbox";
+import { siteStats } from "@/lib/queries";
 import { ago } from "@/components/cereri/ui";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
@@ -38,11 +39,12 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const me = await getCurrentUser();
+  const [me, stats] = await Promise.all([getCurrentUser(), siteStats().catch(() => null)]);
   const inbox = me ? await navInbox(me.company.id) : null;
   const navUser: NavUser | null =
     me && inbox
       ? {
+          name: me.name,
           company: me.company.name,
           initials: initials(me.company.name),
           verified: me.company.verified,
@@ -58,7 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Sari la conținut
         </a>
         <ScrollToTop />
-        <SiteHeader user={navUser} />
+        <SiteHeader user={navUser} loads={stats?.loads} trucks={stats?.trucks} />
         <main id="continut" className="flex-1">
           {children}
         </main>
