@@ -81,7 +81,7 @@ function ToolsMenu() {
       trigger={
         <>
           Instrumente
-          <ChevronDown className="transition-transform group-aria-expanded:rotate-180" />
+          <ChevronDown strokeWidth={2.6} className="transition-transform group-aria-expanded:rotate-180" />
         </>
       }
       title="Instrumente"
@@ -112,13 +112,7 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
       buttonClass="group relative flex min-h-[50px] cursor-pointer items-center px-6 text-[17px] font-extrabold whitespace-nowrap text-white xl:max-wide:px-5 wide:text-[18px]"
       trigger={
         <>
-          <span
-            aria-hidden
-            className="absolute inset-0 -skew-x-[14deg] overflow-hidden rounded-[4px] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_2px_rgb(255_255_255/0.22)] transition-[filter] group-hover:brightness-110 group-aria-expanded:brightness-90"
-          >
-            {/* strălucirea la hover, aceeași ca pe butoanele din hero */}
-            <span className="absolute inset-y-0 -left-[70px] w-11 bg-gradient-to-r from-white/0 via-white/50 to-white/0 motion-safe:group-hover:animate-[mf-shine_1.1s_ease-in-out_infinite]" />
-          </span>
+          <span aria-hidden className="absolute inset-0 -skew-x-[6deg] rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F] group-aria-expanded:bg-[#A8180F]" />
           <span className="relative flex items-center gap-2">
             <Plus width={21} height={21} strokeWidth={2.8} />
             Publică
@@ -309,13 +303,13 @@ function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
 /** Bara principală: logo-ul, opțiunile, contul și butonul „Publică”. */
 export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUser | null; loads?: number; trucks?: number; sticky?: boolean }) {
   const unreadNotif = user?.notifications.filter((n) => n.unread).length ?? 0;
-  const ic = { width: 22, height: 22, className: "shrink-0 text-brand-600" };
+  const ic = { width: 24, height: 24, strokeWidth: 2.4, className: "shrink-0 text-brand-600" };
 
   return (
     <>
       <TrustStrip loads={loads} trucks={trucks} />
       {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} />}
-      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_3px_10px_rgb(20_22_26/0.12)]`}>
+      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DDD8D5,0_8px_18px_rgb(20_22_26/0.18)]`}>
         <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) wide:gap-5 min-[100rem]:gap-7">
           <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">
             <Logo className="h-[32px] w-auto wide:h-[37px]" />
@@ -342,7 +336,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
               ) : (
                 <Link
                   href="/cont/autentificare"
-                  className="relative isolate mx-2 flex min-h-[50px] shrink-0 items-center px-6 text-[16px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:-skew-x-[14deg] before:rounded-[4px] before:border-2 before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7] wide:text-[17px]"
+                  className="relative isolate mx-2 flex min-h-[50px] shrink-0 items-center px-6 text-[16px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:-skew-x-[6deg] before:rounded-[4px] before:border-2 before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7] wide:text-[17px]"
                 >
                   Intră în cont
                 </Link>

@@ -149,11 +149,11 @@
   inset: 0;
   z-index: -1;
   border-radius: 6px;
-  background: linear-gradient(#dc2a21, #b8190f);
-  transform: skewX(-10deg);
+  background: var(--color-brand-600);
+  transform: skewX(-6deg);
 }
 .arrows button:hover::before {
-  filter: brightness(1.1);
+  background: #a8180f;
 }
 .arrows button:disabled {
   color: #8a8f97;
@@ -161,7 +161,6 @@
 }
 .arrows button:disabled::before {
   background: #ddd7d5;
-  filter: none;
 }
 
 /* ofertele */
@@ -358,11 +357,11 @@
   inset: 0;
   z-index: -1;
   border-radius: 6px;
-  background: linear-gradient(#dc2a21, #b8190f);
-  transform: skewX(-10deg);
+  background: var(--color-brand-600);
+  transform: skewX(-6deg);
 }
 .btn:hover::before {
-  filter: brightness(1.1);
+  background: #a8180f;
 }
 .btn:disabled {
   cursor: wait;

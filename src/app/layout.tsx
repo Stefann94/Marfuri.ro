@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Barlow_Semi_Condensed, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -14,6 +14,8 @@ import { ago } from "@/components/cereri/ui";
 const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
 // Fontul titlurilor și al meniului: Russo One cu Ț/ț corecte (vezi src/app/fonts/MarfuriTitluri-OFL.txt)
 const russo = localFont({ src: "./fonts/MarfuriTitluri.woff2", weight: "400", display: "swap", variable: "--font-russo" });
+// Titlurile și cifrele din pagini, pe PC (logoul rămâne cu Russo One)
+const titlu = Barlow_Semi_Condensed({ weight: "700", subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-titlu" });
 // Titlurile mari (hero)
 const jakarta = Plus_Jakarta_Sans({ weight: "800", subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-jakarta" });
 
@@ -53,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         }
       : null;
   return (
-    <html lang="ro" className={`${inter.variable} ${russo.variable} ${jakarta.variable}`}>
+    <html lang="ro" className={`${inter.variable} ${russo.variable} ${titlu.variable} ${jakarta.variable}`}>
       {/* pe telefon lăsăm loc pentru bara de jos */}
       <body className="flex min-h-dvh flex-col pb-[calc(74px+env(safe-area-inset-bottom))] md:pb-0">
         <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">

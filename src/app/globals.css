@@ -216,3 +216,11 @@
   border-radius: 8px;
   background: #c9c2c0;
 }
+
+/* PC: titlurile și cifrele din pagini cu Barlow Semi Condensed. Logoul din navbar și subsol rămâne cu Russo One. */
+@media (min-width: 768px) {
+  main,
+  footer :is(h2, h3, h4) {
+    --font-logo: var(--font-titlu), "Barlow Semi Condensed", sans-serif;
+  }
+}
