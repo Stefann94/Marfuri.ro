@@ -1,6 +1,6 @@
 import { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
-import { Box, Plus, Truck } from "@/components/icons";
+import { ArrowDown, Box, Plus, Truck } from "@/components/icons";
 import camionImg from "../../../public/brand/hero-camion.webp";
 import marfaImg from "../../../public/brand/hero-marfa.webp";
 import s from "./HeroAlege.module.css";
@@ -24,7 +24,7 @@ const HALVES = [
     cls: s.camion,
     img: camionImg,
     title: "Am camion",
-    sub: "Caut marfă pentru el",
+    sub: "Găsește marfă sau lasă clienții să te găsească",
     see: { href: "/am-camion-liber", label: "Vezi marfa", Icon: Box },
     publish: { href: "/cauta-marfa", label: "Anunță camionul liber" },
   },
@@ -32,7 +32,7 @@ const HALVES = [
     cls: s.marfa,
     img: marfaImg,
     title: "Am marfă",
-    sub: "Caut camion pentru ea",
+    sub: "Găsește un camion sau lasă transportatorii să te găsească",
     see: { href: "/am-marfa", label: "Vezi camioanele", Icon: Truck },
     publish: { href: "/cauta-camion", label: "Publică marfa" },
   },
@@ -74,6 +74,13 @@ export function HeroAlege() {
           <line key={dx} x1="105%" y1="-5%" x2="-5%" y2="105%" stroke={color} strokeWidth={width * PERP} transform={`translate(${dx})`} />
         ))}
       </svg>
+      {/* Pe PC hero-ul umple ecranul; semnul că pagina continuă dedesubt */}
+      <a href="#aproape" className={s.jos}>
+        <span className={s.josText}>Oferte mai jos</span>
+        <span aria-hidden className={s.josIc}>
+          <ArrowDown width={22} height={22} strokeWidth={2.4} />
+        </span>
+      </a>
     </section>
   );
 }

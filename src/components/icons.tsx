@@ -80,6 +80,7 @@ const mk = (paths: React.ReactNode, size = 20) => {
   return Icon;
 };
 
+export const ArrowDown = mk(<path d="M12 5v14M5 12l7 7 7-7" />, 22);
 export const ChevronDown = mk(<path d="m6 9 6 6 6-6" />, 16);
 export const ChevronRight = mk(<path d="m9 6 6 6-6 6" />, 16);
 export const Plus = mk(<path d="M12 5v14M5 12h14" />, 18);
