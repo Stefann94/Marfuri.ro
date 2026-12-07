@@ -176,8 +176,8 @@ export function PlacePicker({
   };
 
   const search = (
-    <div className="sticky top-0 z-10 border-b border-[#EEE7E6] bg-white px-3 py-2.5">
-      <label className="flex h-[42px] items-center gap-2.5 rounded-[10px] border-[1.5px] border-[#D2CBC9] bg-white px-3 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)]">
+    <div className="sticky top-0 z-10 bg-white px-4 pt-1 pb-2.5">
+      <label className="flex h-[46px] items-center gap-2.5 rounded-[8px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 focus-within:border-ink focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)]">
         <SearchIcon />
         <input
           ref={input}
@@ -209,7 +209,7 @@ export function PlacePicker({
     return (
       <PickRow key={key} id={`${which}-${key}`} selected={sel} active={opts[active]?.key === key} onHover={() => setActive(idx(key))} onPick={() => pickCity(c)}>
         {showCountry && <CountryBadge code={c.country} />}
-        <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
+        <span className="min-w-0 flex-1 truncate text-[16px] font-semibold">
           <Highlight text={c.name} q={q} />
           {c.region && c.region !== c.name && <span className="font-medium text-[#6B717A]">, {c.region}</span>}
         </span>
@@ -220,8 +220,8 @@ export function PlacePicker({
   return (
     <div key={step} className={dir === "in" && step === "cities" ? "animate-[pp-in_.28s_cubic-bezier(.22,1,.36,1)]" : step === "countries" && dir === "back" ? "animate-[pp-back_.28s_cubic-bezier(.22,1,.36,1)]" : ""}>
       {step === "cities" && country && (
-        <div className="flex items-center gap-2 border-b border-[#EEE7E6] px-2 py-1.5">
-          <button type="button" onClick={back} className="flex h-9 cursor-pointer items-center gap-1 rounded-lg px-2 text-sm font-bold text-[#4A4F57] hover:bg-[#F7F4F3] hover:text-ink">
+        <div className="flex items-center gap-2 border-b border-[#E2DEDB] px-2 py-1.5">
+          <button type="button" onClick={back} className="flex h-9 cursor-pointer items-center gap-1 rounded-md px-2 text-sm font-bold text-[#4A505A] hover:bg-[#F4F2F1] hover:text-ink">
             <Chevron left />
             Toate țările
           </button>
@@ -238,7 +238,7 @@ export function PlacePicker({
           type="button"
           onClick={onLocate}
           disabled={locating === "busy"}
-          className="flex h-10 w-full cursor-pointer items-center gap-2.5 border-b border-[#EEE7E6] px-3.5 text-left text-sm font-extrabold text-[#B8190F] hover:bg-[#F7F4F3] disabled:cursor-wait"
+          className="flex h-11 w-full cursor-pointer items-center gap-2.5 border-b border-[#E2DEDB] px-5 text-left text-sm font-extrabold text-brand-600 hover:bg-[#F4F2F1] disabled:cursor-wait"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
             <circle cx="12" cy="12" r="4" />
@@ -256,7 +256,7 @@ export function PlacePicker({
             return (
               <PickRow key={key} id={`${which}-${key}`} selected={place.country === c.code} active={opts[active]?.key === key} onHover={() => setActive(idx(key))} onPick={() => openCountry(c)}>
                 <CountryBadge code={c.code} />
-                <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
+                <span className="min-w-0 flex-1 truncate text-[16px] font-semibold">
                   <Highlight text={c.name} q={q} />
                 </span>
                 <span className="text-[#9AA0A8]">
@@ -269,11 +269,11 @@ export function PlacePicker({
             <>
               <SectionLabel>Orașe</SectionLabel>
               {loading && cityList.length === 0 ? (
-                <p className="px-3.5 py-2.5 text-sm text-[#6B717A]">Caut…</p>
+                <p className="px-5 py-2.5 text-sm text-[#6B717A]">Caut…</p>
               ) : cityList.length ? (
                 cityList.slice(0, 12).map((c) => cityRow(c, true))
               ) : (
-                <p className="px-3.5 py-2.5 text-sm text-[#4A4F57]">Nu am găsit „{q.trim()}”. Încearcă fără diacritice sau alege întâi țara.</p>
+                <p className="px-5 py-2.5 text-sm text-[#4A4F57]">Nu am găsit „{q.trim()}”. Încearcă fără diacritice sau alege întâi țara.</p>
               )}
             </>
           )}
@@ -289,19 +289,19 @@ export function PlacePicker({
                 onHover={() => setActive(idx("whole"))}
                 onPick={() => pickWhole(country)}
               >
-                <span className="flex size-5 items-center justify-center rounded-full bg-graphite text-white">
+                <span className="flex size-5 items-center justify-center rounded-full bg-brand-600 text-white">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden>
                     <circle cx="12" cy="12" r="8" />
                   </svg>
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
+                <span className="min-w-0 flex-1 truncate text-[16px] font-semibold">
                   Toată țara <span className="font-medium text-[#6B717A]">- {country.name}</span>
                 </span>
               </PickRow>
             )}
             <SectionLabel>{q.trim() ? "Rezultate" : "Cele mai mari orașe"}</SectionLabel>
             {loading && cityList.length === 0 ? (
-              <div className="flex flex-col gap-2 px-3.5 py-2" aria-hidden>
+              <div className="flex flex-col gap-2 px-5 py-2" aria-hidden>
                 {[70, 55, 62, 48].map((w) => (
                   <span key={w} className="h-4 animate-pulse rounded bg-[#EEEAE9]" style={{ width: `${w}%` }} />
                 ))}
@@ -309,7 +309,7 @@ export function PlacePicker({
             ) : cityList.length ? (
               <div className={loading ? "opacity-60 transition-opacity" : "transition-opacity"}>{cityList.map((c) => cityRow(c, false))}</div>
             ) : (
-              <p className="px-3.5 py-2.5 text-sm text-[#4A4F57]">
+              <p className="px-5 py-2.5 text-sm text-[#4A4F57]">
                 Nu am găsit „{q.trim()}” în {country.name}. Poți alege „Toată țara” sau încearcă altfel.
               </p>
             )}

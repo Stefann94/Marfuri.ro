@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/auth";
 import { listCountries } from "@/lib/places";
 import { zoneCounts } from "@/lib/recomandari";
 import { getRef } from "@/lib/ref";
-import { getRoutes, getZone, type End } from "@/lib/zona";
+import { getRoutes, myZone, type End } from "@/lib/zona";
 import { deleteRoute } from "@/lib/zona-actions";
 import { RutaNoua, ZonaForm } from "./Formulare";
 import s from "./zona.module.css";
@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Zona și rutele mele", robots: { ind
 
 export default async function ZonaPage() {
   const user = await requireUser("/cont/zona");
-  const [zone, routes, countries, { countryName }] = await Promise.all([getZone(user.id), getRoutes(user.id), listCountries(), getRef()]);
+  const [zone, routes, countries, { countryName }] = await Promise.all([myZone(user.id), getRoutes(user.id), listCountries(), getRef()]);
   const n = await zoneCounts(zone, routes, user.company.id);
   const name = (e: End) => e.city ?? countryName(e.country);
   const some = (n: number) => (n ? loadsOf(n) : "Nicio marfă");

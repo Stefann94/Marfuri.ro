@@ -47,32 +47,27 @@ function Badge({ n }: { n: number }) {
   );
 }
 
-/** Rândul unui meniu (varianta A): plăcuță cu iconiță; la trecere și la cel evidențiat, fundal cald și bară roșie. */
+/** Rândul unui meniu: plăcuță cu iconiță; la trecere, fundal gri și plăcuța devine roșie. Cel evidențiat are plăcuța roșie din start. */
 function MenuRow({ href, icon, title, text, highlight }: { href: string; icon: ReactNode; title: string; text?: string; highlight?: boolean }) {
   return (
-    <Link
-      href={href}
-      className={`relative flex items-center gap-3 rounded-[10px] px-3 py-[11px] transition-colors before:absolute before:top-[9px] before:bottom-[9px] before:left-0 before:w-[3px] before:rounded-r-[3px] before:bg-brand-600 after:absolute after:top-[9px] after:right-0 after:bottom-[9px] after:w-[3px] after:rounded-l-[3px] after:bg-brand-600 hover:bg-[#F7F4F3] hover:before:opacity-100 hover:after:opacity-100 ${
-        highlight ? "bg-[#F7F4F3] before:opacity-100 after:opacity-100" : "before:opacity-0 after:opacity-0"
-      }`}
-    >
+    <Link href={href} className="group/row flex items-center gap-3.5 rounded-[6px] p-3 transition-colors hover:bg-[#F4F2F1]">
       <span
-        className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] ${
-          highlight ? "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] text-white" : "bg-[#EEEAE9] text-graphite"
+        className={`flex size-[42px] shrink-0 items-center justify-center rounded-[6px] transition-colors ${
+          highlight ? "bg-brand-600 text-white" : "bg-[#F4F2F1] text-ink group-hover/row:bg-brand-600 group-hover/row:text-white"
         }`}
       >
         {icon}
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[15px] leading-tight font-bold text-ink">{title}</span>
-        {text && <span className="mt-0.5 text-[13px] leading-snug text-muted">{text}</span>}
+        <span className="text-[16px] leading-tight font-bold text-ink">{title}</span>
+        {text && <span className="mt-0.5 text-[14px] leading-snug text-muted">{text}</span>}
       </span>
     </Link>
   );
 }
 
 /** Legătura roșie din subsolul unui meniu. */
-const footLink = "inline-flex items-center gap-1.5 font-extrabold text-brand-700 hover:text-brand-800";
+const footLink = "inline-flex items-center gap-1.5 font-bold text-brand-600 hover:text-brand-700";
 
 function ToolsMenu() {
   return (
@@ -87,14 +82,14 @@ function ToolsMenu() {
       title="Instrumente"
       meta={`${TOOLS.length} unelte`}
       width={560}
-      panelClass="grid grid-cols-2 gap-0.5 p-2"
+      panelClass="grid grid-cols-2 gap-1 px-2.5 pt-1.5 pb-2.5"
       footer={
         <Link href="/ghiduri" className={`${footLink} w-full justify-between`}>
           <span className="flex items-center gap-2">
             <Book width={17} height={17} />
             Ghiduri pentru transportatori și expeditori
           </span>
-          <ArrowRight width={16} height={16} className="text-ink" />
+          <ArrowRight width={18} height={18} />
         </Link>
       }
     >
@@ -185,13 +180,11 @@ function NotificationsMenu({ user }: { user: NavUser }) {
             <Link
               key={n.id}
               href={n.href}
-              className={`relative flex gap-3 border-b border-[#EEE7E6] px-4 py-3 last:border-b-0 hover:bg-[#F7F4F3] ${
-                n.unread ? "bg-[#FFF8F7] before:absolute before:top-3 before:bottom-3 before:left-0 before:w-[3px] before:rounded-r-[3px] before:bg-brand-600" : ""
-              }`}
+              className={`relative flex gap-3 border-b border-[#E2DEDB] px-5 py-3 last:border-b-0 hover:bg-[#F4F2F1] ${n.unread ? "bg-[#FBECEB]" : ""}`}
             >
               <span
-                className={`flex size-9 shrink-0 items-center justify-center rounded-[9px] ${
-                  n.kind === "load" ? "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] text-white" : "bg-[#EEEAE9] text-graphite"
+                className={`flex size-9 shrink-0 items-center justify-center rounded-[6px] ${
+                  n.kind === "load" ? "bg-brand-600 text-white" : "bg-[#F4F2F1] text-ink"
                 }`}
               >
                 <Icon width={19} height={19} />
@@ -241,7 +234,7 @@ function AccountMenu({ user }: { user: NavUser }) {
           <Link
             key={a.href}
             href={a.href}
-            className={`flex min-h-[46px] items-center gap-3 rounded-[9px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#F7F4F3] ${i === 0 ? "bg-[#F7F4F3]" : ""}`}
+            className={`flex min-h-[46px] items-center gap-3 rounded-[6px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#F4F2F1] ${i === 0 ? "bg-[#F4F2F1]" : ""}`}
           >
             <a.icon width={20} height={20} className={`shrink-0 ${i === 0 ? "text-brand-600" : "text-muted"}`} />
             {a.label}
@@ -249,7 +242,7 @@ function AccountMenu({ user }: { user: NavUser }) {
         ))}
         {/* ultimul, pe rândul lui */}
         <form action="/cont/iesire" method="post" className="col-span-2 flex border-t border-line pt-0.5">
-          <button type="submit" className="flex min-h-[46px] w-full cursor-pointer items-center gap-3 rounded-[9px] px-3 py-2 text-[15.5px] font-semibold text-brand-700 hover:bg-[#FFF8F7]">
+          <button type="submit" className="flex min-h-[46px] w-full cursor-pointer items-center gap-3 rounded-[6px] px-3 py-2 text-[15.5px] font-semibold text-brand-700 hover:bg-[#FBECEB]">
             <LogOut width={20} height={20} className="shrink-0" />
             Ieși din cont
           </button>

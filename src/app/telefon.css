@@ -653,7 +653,7 @@ li + li > .t-of {
   color: #6b717a;
 }
 
-/* ——— foaia de jos ——— */
+/* ——— foaia de jos (ca ferestrele de pe PC: albă, linie roșie sus, colțuri ușor rotunjite) ——— */
 .t-sheet {
   position: fixed;
   inset: auto 0 0;
@@ -661,15 +661,25 @@ li + li > .t-of {
   max-width: none;
   max-height: 92dvh;
   margin: 0;
-  padding: 20px 16px calc(22px + env(safe-area-inset-bottom));
+  padding: 8px 16px calc(22px + env(safe-area-inset-bottom));
   overflow-y: auto;
-  background: #f3f1f0;
+  background: #fff;
   border: 0;
-  border-top: 6px solid var(--color-brand-600);
-  border-radius: 22px 22px 0 0;
+  border-top: 3px solid var(--color-brand-600);
+  border-radius: 14px 14px 0 0;
   color: var(--color-ink);
   font-size: 18px;
   line-height: 1.4;
+}
+/* mânerul de sus */
+.t-sheet::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto 10px;
+  border-radius: 3px;
+  background: #d3cecb;
 }
 .t-sheet::backdrop {
   background: rgb(10 12 15 / 0.62);
@@ -683,19 +693,25 @@ li + li > .t-of {
 }
 .t-sheet-h .t-h2 {
   margin: 0;
+  font: 700 24px/1.1 var(--font-titlu), "Barlow Semi Condensed", sans-serif;
 }
 .t-x {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  min-height: 50px;
-  padding: 0 14px;
-  background: #fff;
-  border: 2px solid var(--t-field);
-  border-radius: 10px;
-  font-size: 18px;
+  min-height: 48px;
+  margin-right: -6px;
+  padding: 0 12px;
+  background: #f4f2f1;
+  border: 0;
+  border-radius: 6px;
+  color: var(--color-ink);
+  font-size: 17px;
   font-weight: 700;
+}
+.t-x:active {
+  background: #e9e5e3;
 }
 
 /* ——— rânduri de detalii ——— */

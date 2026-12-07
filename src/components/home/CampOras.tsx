@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import type { CountryItem } from "@/lib/places";
 import { PlaceField } from "@/components/cereri/PlaceField";
 import { setCity, type ZoneState } from "@/lib/zona-actions";
@@ -50,11 +50,34 @@ export function ButonLocatie({ onPlace, onError, busy }: { onPlace: (p: Place) =
   );
 }
 
-/** Orașul, ales direct pe prima pagină. Se salvează imediat ce e ales. */
-export function CampOras({ countries, place }: { countries: CountryItem[]; place?: Place }) {
+const SCHIMBA = "mf-schimba-oras";
+
+/** Linkul „Schimbă orașul”: arată din nou câmpul de sus. */
+export function SchimbaOras({ className }: { className?: string }) {
+  return (
+    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(SCHIMBA))}>
+      Schimbă orașul
+    </button>
+  );
+}
+
+/** Orașul, ales direct pe prima pagină. Se salvează imediat ce e ales.
+    `ascuns`: orașul e deja ales, așa că nu-l mai cerem; câmpul apare doar la „Schimbă orașul”. */
+export function CampOras({ countries, place, ascuns = false }: { countries: CountryItem[]; place?: Place; ascuns?: boolean }) {
   const [state, action, pending] = useActionState<ZoneState, FormData>(setCity, {});
   const [cur, setCur] = useState(place);
   const [err, setErr] = useState("");
+  const [arata, setArata] = useState(!ascuns);
+  useEffect(() => {
+    if (!ascuns) return;
+    const on = () => setArata(true);
+    window.addEventListener(SCHIMBA, on);
+    return () => window.removeEventListener(SCHIMBA, on);
+  }, [ascuns]);
+  // după ce l-a ales, câmpul se ascunde din nou
+  useEffect(() => {
+    if (state.ok && ascuns) setArata(false);
+  }, [state, ascuns]);
   const pick = (p: Place) => {
     if (!p.country || !p.text || p.whole) return;
     setErr("");
@@ -65,6 +88,7 @@ export function CampOras({ countries, place }: { countries: CountryItem[]; place
     startTransition(() => action(fd));
   };
   const error = err || state.error;
+  if (!arata) return null;
   return (
     <div className={s.city}>
       <div className={s.cityRow}>

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
    în stilul machetelor alese: alb + grafit + roșu, Russo One la titluri, butoane înclinate. */
 
 export const inputBox =
-  "flex h-[50px] items-center gap-2.5 rounded-[11px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
+  "flex h-[50px] items-center gap-2.5 rounded-[8px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
 export const inputCls = "min-w-0 flex-1 bg-transparent text-[15.5px] text-ink outline-none placeholder:text-[#8A9099]";
 
 /** Butoane înclinate, ca pe site: roșu (principal), grafit, alb cu contur. */

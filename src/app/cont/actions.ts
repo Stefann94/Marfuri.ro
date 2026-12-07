@@ -5,6 +5,7 @@ import { count, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { companies, users } from "@/db/schema";
 import { cleanCui, lookupAnaf, validCui, type AnafCompany } from "@/lib/anaf";
+import { adoptVisitorCity } from "@/lib/zona";
 import { createSession, destroySession, hashPassword, safeNext, verifyPassword } from "@/lib/auth";
 import { attemptOk, banMessage, bannedUntil, beginAttempt, clientIp, triesLeft } from "@/lib/login-guard";
 import { slugify } from "@/lib/text";
@@ -36,6 +37,7 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
   }
   await attemptOk(ip, email);
   await createSession(u.id);
+  await adoptVisitorCity(u.id);
   redirect(next);
 }
 
@@ -109,6 +111,7 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
     .values({ email, passwordHash: await hashPassword(password), name, phone, companyId })
     .returning({ id: users.id });
   await createSession(u.id);
+  await adoptVisitorCity(u.id);
   redirect(anafDown ? `${next}${next.includes("?") ? "&" : "?"}anaf=neverificat` : next);
 }
 

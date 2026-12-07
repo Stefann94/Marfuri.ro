@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { navItem, navItemIdle, navItemOn } from "./styles";
-import { Sageata } from "@/components/Sageata";
+import { winPanel } from "@/components/cereri/Win";
 
 export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
   const path = usePathname();
@@ -42,11 +42,11 @@ export function Dropdown({
   openClass?: string;
   /** clasele conținutului (spațiere, grilă) */
   panelClass?: string;
-  /** titlul din antetul grafit al meniului */
+  /** titlul din antetul meniului */
   title: string;
   /** text mic în dreapta antetului */
   meta?: ReactNode;
-  /** bandă deschisă la culoare, jos, cu legături */
+  /** bandă jos, cu legături */
   footer?: ReactNode;
   /** lățimea meniului, în pixeli */
   width: number;
@@ -55,8 +55,8 @@ export function Dropdown({
   const ref = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const pop = useRef<HTMLDivElement>(null);
-  // poziția meniului: începe sub linia barei de sus; săgeata stă deasupra butonului
-  const [place, setPlace] = useState<{ top: number; arrow: number } | null>(null);
+  // poziția meniului: începe chiar sub linia barei de sus
+  const [place, setPlace] = useState<{ top: number } | null>(null);
   const path = usePathname();
 
   useLayoutEffect(() => {
@@ -67,8 +67,7 @@ export function Dropdown({
       const b = btn.current?.getBoundingClientRect();
       const p = pop.current?.getBoundingClientRect();
       if (!box || !header || !b || !p) return;
-      const arrow = Math.min(Math.max(b.left + b.width / 2 - p.left, 22), p.width - 22);
-      setPlace({ top: header.bottom - box.top + 18, arrow });
+      setPlace({ top: header.bottom - box.top + 8 });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -122,20 +121,14 @@ export function Dropdown({
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}
         >
-          {/* săgeata spre butonul care a deschis meniul: roșie cu margine albă, ca să se vadă și peste poze */}
-          <Sageata width={36} className="-top-[17px] -translate-x-1/2" left={place?.arrow ?? 24} />
-          {/* varianta A: antet grafit cu linie roșie (ca ferestrele din căutarea hero), conținut alb */}
-          <div
-            className="relative overflow-hidden border border-[#D2CBC9] bg-white shadow-[0_28px_56px_-18px_rgb(0_0_0/0.55),0_4px_14px_rgb(20_22_26/0.18)]"
-            style={{ width }}
-          >
-            <div className="flex h-[42px] items-center justify-between gap-3 border-b-[3px] border-brand-600 bg-gradient-to-b from-[#363B43] to-[#1B1E23] px-4 text-white">
-              <span className="font-logo text-xs tracking-[0.07em] uppercase">{title}</span>
-              {meta && <span className="truncate text-xs font-semibold text-[#AEB3BA]">{meta}</span>}
+          <div className={winPanel} style={{ width }}>
+            <div className="flex min-h-[50px] items-center gap-3 px-5">
+              <span className="font-[family-name:var(--font-titlu)] text-[20px] leading-none font-bold text-ink">{title}</span>
+              {meta && <span className="ml-auto truncate text-[13px] font-semibold text-[#6B717B]">{meta}</span>}
             </div>
             <div className={panelClass}>{children}</div>
             {footer && (
-              <div className="flex items-center justify-between gap-3 border-t border-line bg-[#F7F5F4] px-4 py-3 text-[13.5px]">{footer}</div>
+              <div className="flex items-center justify-between gap-3 border-t border-[#E2DEDB] px-5 py-3.5 text-[15px]">{footer}</div>
             )}
           </div>
         </div>

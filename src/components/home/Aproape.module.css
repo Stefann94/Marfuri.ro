@@ -29,6 +29,7 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   white-space: nowrap;
+  cursor: pointer;
 }
 .link:hover {
   color: #14161a;

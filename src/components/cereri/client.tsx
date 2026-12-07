@@ -48,10 +48,10 @@ function Modal({ open, onClose, title, children }: { open: boolean; onClose: () 
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
-      className="m-auto w-[calc(100%-32px)] max-w-[520px] overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white p-0 text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] backdrop:bg-[rgb(20_22_26/0.55)]"
+      className="m-auto w-[calc(100%-32px)] max-w-[520px] overflow-hidden rounded-b-[8px] border-0 border-t-[3px] border-brand-600 bg-white p-0 text-ink shadow-[0_0_0_1px_rgb(16_18_22/0.08),0_40px_80px_-30px_rgb(0_0_0/0.6)] backdrop:bg-[rgb(20_22_26/0.55)]"
     >
       <WinHead title={title} onClose={onClose} />
-      <div className="pt-4">{children}</div>
+      <div className="pt-1">{children}</div>
     </dialog>
   );
 }
@@ -209,7 +209,7 @@ export function AcceptTruck({
             <input type="hidden" name="marfa_id" value={choice} />
             {myLoads.length > 0 && (
               <Field label="Pentru ce marfă">
-                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[176px] overflow-y-auto rounded-[11px] border-[1.5px] border-[#D9D2D0] py-1">
+                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[190px] overflow-y-auto rounded-[8px] border-[1.5px] border-[#CFCAC6] py-1">
                   {[...myLoads.map((l) => ({ v: String(l.id), t: l.label })), { v: "nou", t: "+ Descriu o marfă nouă" }].map((o) => (
                     <WinRow key={o.v} on={choice === o.v} onPick={() => setChoice(o.v)}>
                       {o.t}
@@ -226,7 +226,7 @@ export function AcceptTruck({
                   required
                   rows={3}
                   placeholder="ex. Cluj-Napoca → Stuttgart, 28 nov., 12 t paleți"
-                  className="w-full resize-y rounded-[11px] border-[1.5px] border-[#D9D2D0] px-3.5 py-3 text-[15px] outline-none focus:border-graphite"
+                  className="w-full resize-y rounded-[8px] border-[1.5px] border-[#CFCAC6] px-3.5 py-3 text-[15px] outline-none focus:border-graphite"
                 />
               </Field>
             )}

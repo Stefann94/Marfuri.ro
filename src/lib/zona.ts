@@ -40,3 +40,18 @@ export async function visitorZone(): Promise<Zone | null> {
   const c = await findCityByName(country, city);
   return c ? { country, city: c.name, lat: c.lat, lng: c.lng, radiusKm: DEFAULT_RADIUS, want: "ambele" } : null;
 }
+
+/** Orașul omului: din cont, iar dacă acolo nu e încă, cel ales înainte, fără cont. Așa nu-l mai cerem a doua oară. */
+export async function myZone(userId: number): Promise<Zone | null> {
+  return (await getZone(userId)) ?? (await visitorZone());
+}
+
+/** La intrarea în cont: orașul ales fără cont trece în cont, dacă acolo nu e încă unul. */
+export async function adoptVisitorCity(userId: number) {
+  const v = await visitorZone();
+  if (!v || (await getZone(userId))) return;
+  await db
+    .insert(userZones)
+    .values({ userId, country: v.country, city: v.city, lat: v.lat, lng: v.lng, radiusKm: DEFAULT_RADIUS, want: "ambele" })
+    .onConflictDoNothing({ target: userZones.userId });
+}

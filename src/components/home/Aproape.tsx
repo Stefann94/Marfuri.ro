@@ -11,7 +11,7 @@ import dubaImg from "../../../public/brand/oferta-duba.webp";
 import frigorificImg from "../../../public/brand/oferta-frigorific.webp";
 import platformaImg from "../../../public/brand/oferta-platforma.webp";
 import prelataImg from "../../../public/brand/oferta-prelata.webp";
-import { CampOras } from "./CampOras";
+import { CampOras, SchimbaOras } from "./CampOras";
 import { Carusel, type Fila } from "./Carusel";
 import { Ruta } from "./Ruta";
 import s from "./Aproape.module.css";
@@ -81,6 +81,7 @@ export async function Aproape() {
   const [user, countries, nom] = await Promise.all([getCurrentUser(), listCountries(), getRef()]);
   const saved = user ? await getZone(user.id) : null;
   const routes = user ? await getRoutes(user.id) : [];
+  // orașul se cere o singură dată: din cont sau, fără cont, cel ales înainte pe site
   const zone = saved ?? (await visitorZone());
   const want = saved?.want ?? "ambele";
   const co = user?.company.id;
@@ -101,7 +102,7 @@ export async function Aproape() {
 
   return (
     <section id="aproape" className={s.sec}>
-      {!saved && <CampOras countries={countries} place={zone ? { text: zone.city, country: zone.country } : undefined} />}
+      {!saved && <CampOras countries={countries} place={zone ? { text: zone.city, country: zone.country } : undefined} ascuns={!!zone} />}
       <Carusel
         key={`${zone?.country}|${zone?.city}|${zone?.radiusKm}|${want}|${routes.map((r) => r.id).join()}`}
         tabs={tabs}
@@ -110,10 +111,14 @@ export async function Aproape() {
             <h2>{title}</h2>
             <p className={s.sub}>
               {text}{" "}
-              {user && (
-                <Link href="/cont/zona" className={s.link}>
-                  {saved ? "Schimbă zona" : "Alege zona și rutele"}
-                </Link>
+              {user ? (
+                (zone || !routes.length) && (
+                  <Link href={zone ? "/cont/zona" : "/cont/zona#rute"} className={s.link}>
+                    {zone ? "Schimbă zona" : "Adaugă rutele tale"}
+                  </Link>
+                )
+              ) : (
+                zone && <SchimbaOras className={s.link} />
               )}
             </p>
           </div>

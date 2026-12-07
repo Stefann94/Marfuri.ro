@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { Sageata } from "@/components/Sageata";
+import { WinClose, winPanel } from "@/components/cereri/Win";
 
-type Pos = { left: number; top: number; width: number; arrowX: number; above: boolean; maxH: number };
+type Pos = { left: number; top: number; width: number; above: boolean; maxH: number };
 
-const GAP = 12; // distanța dintre câmp și fereastră (acolo stă săgeata)
+const GAP = 8; // distanța dintre câmp și fereastră
 const EDGE = 8; // marginea minimă față de ecran
 
 /**
@@ -51,9 +51,8 @@ export function HeroPopover({
     const w = Math.min(cr.width < 560 ? cr.width : Math.min(width, cr.width), vw - 2 * EDGE);
     let left = Math.min(Math.max(ar.left - 4, cr.left), cr.right - w);
     left = Math.max(EDGE, Math.min(left, vw - w - EDGE));
-    const arrowX = Math.min(Math.max(ar.left + ar.width / 2 - left, 22), w - 22);
 
-    const natural = head.current.offsetHeight + body.current.scrollHeight + 2;
+    const natural = head.current.offsetHeight + body.current.scrollHeight + 3; // + linia roșie de sus
     const headerBottom = Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 0);
     const tabBar = vw < 768 ? 76 : 0; // bara de jos de pe telefon
     const spaceBelow = vh - tabBar - ar.bottom - GAP - EDGE;
@@ -72,7 +71,7 @@ export function HeroPopover({
     const above = natural > spaceBelow && spaceAbove > spaceBelow;
     const maxH = Math.max(200, above ? spaceAbove : spaceBelow);
     const h = Math.min(natural, maxH);
-    setPos({ left, top: above ? ar.top - GAP - h : ar.bottom + GAP, width: w, arrowX, above, maxH });
+    setPos({ left, top: above ? ar.top - GAP - h : ar.bottom + GAP, width: w, above, maxH });
   }, [anchor, card, width]);
 
   useLayoutEffect(place, [place]);
@@ -105,24 +104,12 @@ export function HeroPopover({
       className="fixed z-30"
       style={pos ? { left: pos.left, top: pos.top, width: pos.width } : { left: 0, top: 0, width, visibility: "hidden" }}
     >
-      {/* săgeata roșie spre câmp */}
-      <Sageata width={26} down={pos?.above} className={pos?.above ? "-bottom-[12px]" : "-top-[12px]"} left={(pos?.arrowX ?? 40) - 13} />
-      <div
-        className="relative flex flex-col overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white shadow-[0_28px_56px_-18px_rgb(0_0_0/0.55),0_4px_14px_rgb(20_22_26/0.18)]"
-        style={{ maxHeight: pos?.maxH }}
-      >
-        <div ref={head} className="flex h-10 shrink-0 items-center justify-between border-b-[3px] border-brand-600 bg-gradient-to-b from-[#363B43] to-[#1B1E23] pr-1.5 pl-3.5">
-          <span className="font-logo text-xs tracking-[0.06em] text-white uppercase">{title}</span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Închide"
-            className="flex size-8 cursor-pointer items-center justify-center rounded-md text-[#C9CDD2] hover:bg-white/10 hover:text-white"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
+      <div className={`relative flex flex-col ${winPanel}`} style={{ maxHeight: pos?.maxH }}>
+        <div ref={head} className="flex min-h-[50px] shrink-0 items-center gap-2.5 pr-2 pl-5">
+          <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[20px] leading-none font-bold text-ink">{title}</span>
+          <span className="ml-auto">
+            <WinClose onClose={onClose} />
+          </span>
         </div>
         <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div ref={inner}>{children}</div>
@@ -132,14 +119,14 @@ export function HeroPopover({
   );
 }
 
-/** Rândul unei liste (varianta A): fundal cald + bară roșie + bifă când e ales. */
+/** Rândul unei liste: gri la hover sau la tastatură, roz deschis și bifă roșie când e ales. */
 export function PickRow({
   selected,
   active,
   onPick,
   onHover,
   children,
-  h = 40,
+  h = 46,
   id,
 }: {
   selected?: boolean;
@@ -158,10 +145,9 @@ export function PickRow({
       aria-selected={!!selected}
       onClick={onPick}
       onMouseEnter={onHover}
-      className={`relative flex w-full cursor-pointer items-center gap-2.5 px-3.5 text-left text-ink transition-colors ${selected || active ? "bg-[#F7F4F3]" : "hover:bg-[#F7F4F3]"}`}
+      className={`relative flex w-full cursor-pointer items-center gap-3 px-5 text-left text-ink transition-colors ${selected ? "bg-[#FBECEB]" : active ? "bg-[#F4F2F1]" : "hover:bg-[#F4F2F1]"}`}
       style={{ minHeight: h }}
     >
-      {(selected || active) && <span aria-hidden className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-[3px] bg-brand-600" />}
       {children}
       {selected && (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
@@ -173,26 +159,26 @@ export function PickRow({
 }
 
 export function SectionLabel({ children }: { children: ReactNode }) {
-  return <div className="px-3.5 pt-2.5 pb-1.5 font-logo text-[11px] tracking-[0.08em] text-[#4A4F57] uppercase">{children}</div>;
+  return <div className="px-5 pt-2.5 pb-1.5 text-[11.5px] leading-none font-bold tracking-[0.08em] text-[#6B717B] uppercase">{children}</div>;
 }
 
 export function CountryBadge({ code }: { code: string }) {
   return (
-    <span className="flex h-5 w-[30px] shrink-0 items-center justify-center rounded bg-[#EEEAE9] text-[11px] font-extrabold tracking-[0.04em] text-graphite">
+    <span className="flex h-[22px] min-w-[30px] shrink-0 items-center justify-center rounded px-[5px] bg-[#F4F2F1] text-[11px] font-bold tracking-[0.04em] text-[#4A505A]">
       {code}
     </span>
   );
 }
 
-/** Buton mic (scurtături: Azi, Mâine, țări); cel ales e grafit. */
+/** Buton mic (scurtături: Azi, Mâine, țări); cel ales e roșu deschis. */
 export function Chip({ on, onClick, children }: { on?: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`inline-flex cursor-pointer items-center gap-[7px] rounded-lg border-[1.5px] px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
-        on ? "border-graphite bg-graphite font-extrabold text-white" : "border-[#D2CBC9] bg-white font-bold text-ink hover:border-graphite"
+      className={`inline-flex cursor-pointer items-center gap-[7px] rounded-[6px] border-[1.5px] px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
+        on ? "border-brand-600 bg-[#FBECEB] font-extrabold text-brand-700" : "border-[#CFCAC6] bg-white font-bold text-ink hover:border-ink"
       }`}
     >
       {children}

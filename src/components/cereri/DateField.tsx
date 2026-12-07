@@ -64,7 +64,7 @@ export function DateField({
   const count = new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate();
   const cells: (string | null)[] = [...Array<null>(lead).fill(null), ...Array.from({ length: count }, (_, i) => iso(view.y, view.m, i + 1))];
   const quick: [string, string][] = [...(required ? [] : ([[clearLabel, ""]] as [string, string][])), ["Azi", today], ["Mâine", plus(today, 1)], ...(required ? ([["Poimâine", plus(today, 2)]] as [string, string][]) : [])];
-  const arrow = "flex size-9 items-center justify-center rounded-lg border-[1.5px] border-[#D2CBC9] text-ink transition-colors enabled:hover:border-graphite disabled:opacity-35";
+  const arrow = "flex size-9 items-center justify-center rounded-md border-[1.5px] border-[#CFCAC6] text-ink transition-colors enabled:hover:border-ink disabled:opacity-35";
 
   return (
     <WinField
@@ -124,10 +124,10 @@ export function DateField({
                 aria-label={`${parts(d)[2]} ${MONTHS[view.m]} ${view.y}`}
                 className={`flex size-9 items-center justify-center rounded-full text-[15px] transition-colors ${
                   d === value
-                    ? "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] font-extrabold text-white"
+                    ? "bg-brand-600 font-extrabold text-white"
                     : past
                       ? "font-semibold text-[#5E636B] opacity-45"
-                      : `font-bold text-ink hover:bg-[#EEEAE9] ${d === today ? "ring-[1.5px] ring-graphite ring-inset" : ""}`
+                      : `font-bold text-ink hover:bg-[#F4F2F1] ${d === today ? "ring-[1.5px] ring-ink ring-inset" : ""}`
                 }`}
               >
                 {parts(d)[2]}

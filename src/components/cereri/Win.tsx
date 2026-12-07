@@ -2,37 +2,58 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Field, Ico, ICONS } from "./ui";
-import { Sageata } from "@/components/Sageata";
 
-/* Fereastra comună a site-ului (varianta „Antet grafit”): antet grafit cu linie roșie, ca meniurile din bara de sus. */
+/* Fereastra comună a site-ului (varianta C din machete/ferestre-2): albă, cu linie roșie sus și colțuri ușor rotunjite,
+   titlu Barlow, rânduri fără dungă, buton „Gata” roșu plat, ca butoanele din hero și din navbar. */
 
-export function WinHead({ title, onClose }: { title: string; onClose: () => void }) {
+/** Panoul alb al ferestrei: linia roșie de sus și umbra. */
+export const winPanel =
+  "overflow-hidden rounded-b-[8px] border-t-[3px] border-brand-600 bg-white shadow-[0_0_0_1px_rgb(16_18_22/0.08),0_22px_48px_-12px_rgb(16_18_22/0.32)]";
+
+/** Butonul × din colțul ferestrei. */
+export function WinClose({ onClose }: { onClose: () => void }) {
   return (
-    <div className="flex h-11 items-center justify-between border-b-[3px] border-brand-600 bg-gradient-to-b from-[#363B43] to-[#1B1E23] pr-1.5 pl-4">
-      <span className="truncate font-logo text-[13px] tracking-[0.06em] text-white uppercase">{title}</span>
-      <button type="button" onClick={onClose} aria-label="Închide" className="flex size-9 shrink-0 items-center justify-center rounded-md text-[#D9DCE1] transition-colors hover:bg-white/10 hover:text-white">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
-      </button>
+    <button type="button" onClick={onClose} aria-label="Închide" className="flex size-10 shrink-0 items-center justify-center rounded-md text-[#4A505A] transition-colors hover:bg-[#F4F2F1] hover:text-ink">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  );
+}
+
+export function WinHead({ title, onClose, count }: { title: string; onClose: () => void; count?: ReactNode }) {
+  return (
+    <div className="flex min-h-[50px] items-center gap-2.5 pr-2 pl-5">
+      <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[20px] leading-none font-bold text-ink">{title}</span>
+      {count != null && <span className="ml-auto shrink-0 text-[13px] font-semibold text-[#6B717B]">{count}</span>}
+      <span className={count != null ? "" : "ml-auto"}>
+        <WinClose onClose={onClose} />
+      </span>
     </div>
+  );
+}
+
+/** Butonul roșu plat „Gata”: înclinat ușor, colțuri de 6 px. */
+export function WinDone({ onDone, children = "Gata", className = "" }: { onDone: () => void; children?: ReactNode; className?: string }) {
+  return (
+    <button type="button" onClick={onDone} className={`group relative isolate flex h-11 shrink-0 items-center px-[26px] text-[16px] font-extrabold text-white ${className}`}>
+      <span aria-hidden className="absolute inset-0 -z-10 -skew-x-[6deg] rounded-[6px] bg-brand-600 transition-colors group-hover:bg-[#A8180F]" />
+      {children}
+    </button>
   );
 }
 
 /** Banda de jos a ferestrei: ce e ales acum și „Gata”. */
 export function WinFoot({ children, onDone }: { children?: ReactNode; onDone: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-[#E4E0DE] bg-[#F7F5F4] px-4 py-2.5 text-[14.5px] font-bold text-[#3A404A]">
+    <div className="flex items-center justify-between gap-3 border-t border-[#E2DEDB] py-3 pr-4 pl-5 text-[14.5px] font-bold text-[#4A505A]">
       <span>{children}</span>
-      <button type="button" onClick={onDone} className="group relative isolate flex h-[38px] items-center px-[22px] font-extrabold text-white">
-        <span aria-hidden className="absolute inset-0 -z-10 -skew-x-[10deg] rounded-[5px] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] transition group-hover:brightness-110" />
-        Gata
-      </button>
+      <WinDone onDone={onDone} />
     </div>
   );
 }
 
-/** Rând dintr-o listă: dungă roșie în stânga, bifă când e ales. */
+/** Rând dintr-o listă: gri la hover, roz deschis și bifă roșie când e ales. */
 export function WinRow({ on, onPick, children, center }: { on: boolean; onPick: () => void; children: ReactNode; center?: boolean }) {
   return (
     <button
@@ -40,13 +61,13 @@ export function WinRow({ on, onPick, children, center }: { on: boolean; onPick: 
       role="option"
       aria-selected={on}
       onClick={onPick}
-      className={`relative flex min-h-[42px] w-full items-center gap-2.5 px-4 text-left text-[15.5px] font-bold transition-colors ${center ? "justify-center" : ""} ${
-        on ? (center ? "bg-graphite text-white" : "bg-[#F7F4F3] before:opacity-100") : "hover:bg-[#F7F4F3] hover:before:opacity-100"
-      } ${center ? "" : "before:absolute before:top-[7px] before:bottom-[7px] before:left-0 before:w-[3px] before:rounded-r-[3px] before:bg-brand-600 before:opacity-0"}`}
+      className={`relative flex min-h-[46px] w-full items-center gap-3 px-5 text-left text-[16px] font-semibold transition-colors ${center ? "justify-center" : ""} ${
+        on ? (center ? "bg-brand-600 text-white" : "bg-[#FBECEB]") : "hover:bg-[#F4F2F1]"
+      }`}
     >
       <span className="min-w-0 truncate">{children}</span>
       {on && !center && (
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="ml-auto shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="ml-auto shrink-0">
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
       )}
@@ -60,7 +81,7 @@ export function WinChip({ on, onClick, children }: { on: boolean; onClick: () =>
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`h-[38px] flex-1 rounded-[10px] border-[1.5px] px-2 text-[14.5px] font-bold whitespace-nowrap transition-colors ${on ? "border-graphite bg-graphite text-white" : "border-[#D9D2D0] bg-white text-ink hover:border-graphite"}`}
+      className={`h-[40px] flex-1 rounded-[6px] border-[1.5px] px-2 text-[14.5px] font-bold whitespace-nowrap transition-colors ${on ? "border-brand-600 bg-[#FBECEB] text-brand-700" : "border-[#CFCAC6] bg-white text-ink hover:border-ink"}`}
     >
       {children}
     </button>
@@ -167,8 +188,8 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
         aria-expanded={open}
         aria-label={bare && ariaText ? `${label}: ${ariaText}` : undefined}
         onClick={() => setOpen(!open)}
-        className={`flex w-full items-center gap-2.5 rounded-[11px] border-[1.5px] bg-white text-left transition-colors ${compact ? "h-11 px-3" : "h-[50px] px-3.5"} ${
-          open ? "border-graphite border-b-brand-600 shadow-[0_0_0_3px_rgb(42_46_53/0.12)]" : "border-[#D9D2D0] hover:border-[#B9B1AF]"
+        className={`flex w-full items-center gap-2.5 rounded-[8px] border-[1.5px] bg-white text-left transition-colors ${compact ? "h-11 px-3" : "h-[50px] px-3.5"} ${
+          open ? "border-ink shadow-[0_0_0_3px_rgb(42_46_53/0.1)]" : "border-[#CFCAC6] hover:border-[#A9A3A0]"
         }`}
       >
         <Ico d={ICONS[icon]} size={18} className="text-[#6B717A]" />
@@ -202,12 +223,10 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
           ref={pop}
           role="dialog"
           aria-label={label}
-          className={`absolute z-20 w-full animate-[dd-drop_.16s_ease-out] sm:w-[max(100%,var(--w))] ${place.right ? "right-0" : "left-0"} ${place.up ? "bottom-full mb-2.5" : "top-full mt-2.5"}`}
+          className={`absolute z-20 w-full animate-[dd-drop_.16s_ease-out] sm:w-[max(100%,var(--w))] ${place.right ? "right-0" : "left-0"} ${place.up ? "bottom-full mb-2" : "top-full mt-2"}`}
           style={{ "--w": `${width}px`, marginTop: place.shift ? 10 - place.shift : undefined } as React.CSSProperties}
         >
-          {/* săgeata roșie spre câmp; lipsește când fereastra acoperă câmpul */}
-          {place.shift === 0 && <Sageata width={24} down={place.up} className={`${place.right ? "right-5" : "left-5"} ${place.up ? "-bottom-[11px]" : "-top-[11px]"}`} />}
-          <div className="relative overflow-hidden rounded-[14px] border border-[#D2CBC9] bg-white shadow-[0_22px_44px_-16px_rgb(0_0_0/0.4),0_4px_12px_rgb(20_22_26/0.12)]">
+          <div className={`relative ${winPanel}`}>
             <WinHead title={label} onClose={close} />
             {children}
             {footer}

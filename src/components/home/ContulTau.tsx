@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CurrentUser } from "@/lib/auth";
-import { Bell, Check, ChevronRight, Phone, Pin, Plus, RouteIcon } from "@/components/icons";
+import { Bell, Check, ChevronRight, Phone, Plus, RouteIcon } from "@/components/icons";
 import { countOf, loadsOf } from "@/components/phone/ui";
 import { lastMonth, nextTrip, todos } from "@/lib/cont-stats";
 import { addDaysISO, fmtDate, fmtInt, fmtNum, fmtPrice, todayISO } from "@/lib/format";
 import { getRef } from "@/lib/ref";
 import { directions, routeMarket } from "@/lib/recomandari";
-import { getRoutes, getZone, type End } from "@/lib/zona";
+import { getRoutes, myZone, type End } from "@/lib/zona";
 import cursaImg from "../../../public/brand/cursa-urmatoare.webp";
 import { Ruta } from "./Ruta";
 import s from "./Aproape.module.css";
@@ -45,7 +45,7 @@ function Line({ label, value, note, good }: { label: string; value: string; note
 /** Pentru cine e în cont: cursa următoare, ce are de făcut, ultimele 30 de zile și rutele lui. */
 export async function ContulTau({ user }: { user: CurrentUser }) {
   const co = user.company.id;
-  const [nom, zone, routes] = await Promise.all([getRef(), getZone(user.id), getRoutes(user.id)]);
+  const [nom, zone, routes] = await Promise.all([getRef(), myZone(user.id), getRoutes(user.id)]);
   const dirs = directions(routes).slice(0, 4);
   const [trip, todo, month, market] = await Promise.all([nextTrip(co), todos(co, routes), lastMonth(co), Promise.all(dirs.map((d) => routeMarket(d)))]);
 
@@ -64,7 +64,7 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
       };
     return { icon: <Bell {...ic} />, title: t.n === 1 ? "O marfă nouă azi pe rutele tale" : `${loadsOf(t.n)} noi azi pe rutele tale`, act: t.n === 1 ? "Vezi-o" : "Vezi-le", href: "#aproape" };
   });
-  if (rows.length < 3 && !zone) rows.push({ icon: <Pin {...ic} />, title: "Spune-ne în ce oraș ești", act: "Îți arătăm ofertele din apropiere", href: "/cont/zona" });
+  // orașul nu-l cerem aici: îl cere câmpul de sus, „În ce oraș ești?”
   if (rows.length < 3 && !routes.length) rows.push({ icon: <RouteIcon {...ic} />, title: "Adaugă rutele pe care le faci", act: "Vezi ce marfă e pe ele", href: "/cont/zona#rute" });
   if (rows.length < 3) rows.push({ icon: <Plus {...ic} />, title: wantsTrucks ? "Publică o marfă" : "Publică un camion liber", act: "Firmele interesate te sună direct", href: wantsTrucks ? "/cauta-camion" : "/cauta-marfa" });
 

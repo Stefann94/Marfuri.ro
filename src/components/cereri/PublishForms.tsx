@@ -175,7 +175,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
               name="detalii"
               rows={3}
               placeholder="Rampă de încărcare, documente, cerințe speciale…"
-              className="min-h-24 w-full resize-y rounded-[11px] border-[1.5px] border-[#D9D2D0] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
+              className="min-h-24 w-full resize-y rounded-[8px] border-[1.5px] border-[#CFCAC6] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
             />
           </Field>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -308,7 +308,7 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
               name="detalii"
               rows={3}
               placeholder="Restricții, documente, preferințe…"
-              className="min-h-24 w-full resize-y rounded-[11px] border-[1.5px] border-[#D9D2D0] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
+              className="min-h-24 w-full resize-y rounded-[8px] border-[1.5px] border-[#CFCAC6] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
             />
           </Field>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">

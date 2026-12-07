@@ -143,16 +143,6 @@
   }
 }
 
-/* la hover, poza se apropie foarte puțin și repede */
-@media (min-width: 768px) and (hover: hover) {
-  .photo {
-    transition: transform 0.18s ease-out;
-  }
-  .half:hover .photo {
-    transform: scale(1.015);
-  }
-}
-
 /* textul stă pe o bandă închisă, dreaptă, lipită de marginea de jos, pe toată lățimea;
    banda e legată de blocul de text, deci crește și scade odată cu el */
 @media (min-width: 768px) {
