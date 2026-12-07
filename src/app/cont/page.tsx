@@ -12,9 +12,9 @@ import { CereriShell } from "@/components/cereri/pages";
 export const metadata: Metadata = { title: "Contul meu", robots: { index: false, follow: false } };
 
 const STATUS: Record<string, [string, string]> = {
-  active: ["Așteaptă", "bg-[#EEEAE9] text-graphite"],
+  active: ["Așteaptă", "bg-[#EEEEF0] text-graphite"],
   accepted: ["Acceptată", "bg-[#E6F4EA] text-[#157F3B]"],
-  closed: ["Închisă", "bg-[#F1EFEE] text-[#6B717A]"],
+  closed: ["Închisă", "bg-[#F4F4F5] text-[#6B717A]"],
 };
 
 function Phone({ phone }: { phone: string | null }) {
@@ -33,7 +33,7 @@ function Section({ title, empty, children, count }: { title: string; empty: Reac
       <h2 className="mb-3 font-logo text-[20px] font-normal tracking-normal">
         {title} <span className="text-[#6B717A]">({count})</span>
       </h2>
-      {count === 0 ? <div className="rounded-2xl border border-[#E4E0DE] bg-white px-6 py-8 text-center text-[15px] text-[#3A404A]">{empty}</div> : <div className="flex flex-col gap-3">{children}</div>}
+      {count === 0 ? <div className="rounded-2xl border border-[#E4E4E7] bg-white px-6 py-8 text-center text-[15px] text-[#3A404A]">{empty}</div> : <div className="flex flex-col gap-3">{children}</div>}
     </section>
   );
 }
@@ -41,7 +41,7 @@ function Section({ title, empty, children, count }: { title: string; empty: Reac
 function Row({ route, meta, status, children, close }: { route: React.ReactNode; meta: React.ReactNode; status?: string; children?: React.ReactNode; close?: () => Promise<void> }) {
   const [label, cls] = STATUS[status ?? "accepted"] ?? STATUS.active;
   return (
-    <article className="rounded-2xl border border-[#E4E0DE] bg-white px-4 py-4 sm:px-5">
+    <article className="rounded-2xl border border-[#E4E4E7] bg-white px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-[7px] text-[17px] font-extrabold">{route}</div>
@@ -58,7 +58,7 @@ function Row({ route, meta, status, children, close }: { route: React.ReactNode;
           )}
         </div>
       </div>
-      {children && <div className="mt-3 rounded-xl border border-[#E4E0DE] bg-[#F7F5F4] px-4 py-3 text-[14.5px]">{children}</div>}
+      {children && <div className="mt-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-[14.5px]">{children}</div>}
     </article>
   );
 }

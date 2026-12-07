@@ -72,7 +72,7 @@
   gap: 10px;
   min-height: 60px;
   padding: 0 20px;
-  border: 1.5px solid #cfcac6;
+  border: 1.5px solid #d4d4d8;
   border-radius: 8px;
   background: #fff;
   color: var(--color-ink);
@@ -83,7 +83,7 @@
   transition: background-color 0.15s, color 0.15s;
 }
 .locate:hover {
-  background: #f4f2f1;
+  background: #f4f4f5;
   color: var(--color-brand-600);
 }
 /* câmpul orașului și „Folosește locația mea”, într-o singură casetă */
@@ -192,7 +192,7 @@
   cursor: default;
 }
 .arrows button:disabled::before {
-  background: #ddd7d5;
+  background: #dcdce0;
 }
 
 /* ofertele */
@@ -296,7 +296,7 @@
 }
 .none {
   padding: 28px 0;
-  border-block: 1px solid #ddd7d5;
+  border-block: 1px solid #dcdce0;
 }
 .foot {
   display: flex;
@@ -331,7 +331,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid #ddd7d5;
+  border: 1px solid #dcdce0;
   background: #fff;
 }
 .pad {
@@ -418,7 +418,7 @@
   min-height: 68px;
   max-height: 104px;
   padding: 12px 0;
-  border-top: 1px solid #e6e1de;
+  border-top: 1px solid #e4e4e7;
   line-height: 1.35;
 }
 h3 + .line {
@@ -469,7 +469,7 @@ a.line:hover .route {
 }
 .more {
   padding: 14px 0 8px;
-  border-top: 1px solid #e6e1de;
+  border-top: 1px solid #e4e4e7;
   color: #b8190f;
   font-weight: 800;
 }

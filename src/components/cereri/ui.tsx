@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
    în stilul machetelor alese: alb + grafit + roșu, Russo One la titluri, butoane înclinate. */
 
 export const inputBox =
-  "flex h-[50px] items-center gap-2.5 rounded-[8px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
+  "flex h-[50px] items-center gap-2.5 rounded-[8px] border-[1.5px] border-[#D4D4D8] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
 export const inputCls = "min-w-0 flex-1 bg-transparent text-[15.5px] text-ink outline-none placeholder:text-[#8A9099]";
 
 /** Butoane înclinate, ca pe site: roșu (principal), grafit, alb cu contur. */
@@ -15,7 +15,7 @@ export function Skew({ tone = "red", className = "" }: { tone?: "red" | "dark" |
       ? "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] group-hover:brightness-110"
       : tone === "dark"
         ? "bg-gradient-to-b from-[#3A3F47] to-[#1B1E23] group-hover:brightness-125"
-        : "bg-white shadow-[inset_0_0_0_1.5px_#CFC8C6] group-hover:shadow-[inset_0_0_0_1.5px_#2A2E35]";
+        : "bg-white shadow-[inset_0_0_0_1.5px_#D4D4D8] group-hover:shadow-[inset_0_0_0_1.5px_#2A2E35]";
   return <span aria-hidden className={`absolute inset-0 -z-10 -skew-x-[14deg] rounded-[4px] transition ${bg} ${className}`} />;
 }
 
@@ -26,7 +26,7 @@ export const btnCls = (size: "sm" | "md" | "lg" = "md", tone: "red" | "dark" | "
 
 export function FormSection({ n, title, hint, children }: { n: number; title: ReactNode; hint?: ReactNode; children: ReactNode }) {
   return (
-    <section className="border-t border-[#E4E0DE] px-4 pt-[18px] pb-5 first:border-t-0 sm:px-6 sm:pt-[22px] sm:pb-6">
+    <section className="border-t border-[#E4E4E7] px-4 pt-[18px] pb-5 first:border-t-0 sm:px-6 sm:pt-[22px] sm:pb-6">
       <h2 className="mb-1 flex items-center gap-2.5 font-logo text-lg font-normal tracking-normal text-ink">
         <span className="flex size-[26px] items-center justify-center rounded-[7px] bg-graphite text-[13px] text-white">{n}</span>
         {title}
@@ -54,7 +54,7 @@ export function Chip({ name, value, label, type = "checkbox", defaultChecked }: 
   return (
     <label className="cursor-pointer select-none">
       <input type={type} name={name} value={value} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 text-sm font-bold text-ink transition-colors peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 hover:border-graphite">
+      <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#D4D4D8] bg-white px-3.5 text-sm font-bold text-ink transition-colors peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 hover:border-graphite">
         {label}
       </span>
     </label>
@@ -66,7 +66,7 @@ export function Check({ name, label, defaultChecked, value = "1" }: { name: stri
   return (
     <label className="inline-flex cursor-pointer items-center gap-[9px] text-[14.5px] font-semibold text-ink select-none">
       <input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span className="flex size-5 items-center justify-center rounded-md border-[1.5px] border-[#BDB5B3] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
+      <span className="flex size-5 items-center justify-center rounded-md border-[1.5px] border-[#B4B4BB] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
@@ -83,7 +83,7 @@ export function VerifiedPill({ ok }: { ok: boolean }) {
       Verificată ANAF
     </span>
   ) : (
-    <span className="inline-flex h-[22px] items-center rounded-full bg-[#F1EFEE] px-2 text-xs font-bold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
+    <span className="inline-flex h-[22px] items-center rounded-full bg-[#F4F4F5] px-2 text-xs font-bold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
   );
 }
 
@@ -116,7 +116,7 @@ export const ICONS = {
 };
 
 export const CC = ({ code }: { code: string | null }) =>
-  code ? <span className="rounded-[5px] bg-[#EEEAE9] px-1.5 py-0.5 text-[11px] font-extrabold tracking-[0.04em] text-graphite">{code}</span> : null;
+  code ? <span className="rounded-[5px] bg-[#EEEEF0] px-1.5 py-0.5 text-[11px] font-extrabold tracking-[0.04em] text-graphite">{code}</span> : null;
 
 /** Cardul unei cereri, în listă și în panoul contului. */
 export function ReqCard({
@@ -146,8 +146,8 @@ export function ReqCard({
   return (
     <article
       id={id}
-      className={`grid scroll-mt-24 grid-cols-1 items-center gap-3 rounded-2xl border bg-white p-4 transition hover:border-[#BDB5B3] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
-        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E0DE]"
+      className={`grid scroll-mt-24 grid-cols-1 items-center gap-3 rounded-2xl border bg-white p-4 transition hover:border-[#B4B4BB] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
+        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
       }`}
     >
       <div className="min-w-0">

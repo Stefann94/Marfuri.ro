@@ -31,7 +31,7 @@ function Side({ who, preview, button, note, after }: { who: Who; preview: ReactN
     <aside className="flex flex-col gap-4 lg:sticky lg:top-[165px] xl:top-[112px]">
       <div>
         <div className="mb-2 ml-0.5 text-[11.5px] font-extrabold tracking-[0.07em] text-[#6B717A] uppercase">Publici ca</div>
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E4E0DE] bg-white px-4 py-3.5">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E4E4E7] bg-white px-4 py-3.5">
           <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[10px] bg-graphite font-logo text-base text-white">
             {who.company.slice(0, 2).toUpperCase()}
           </span>
@@ -54,12 +54,12 @@ function Side({ who, preview, button, note, after }: { who: Who; preview: ReactN
       </div>
       {button}
       <p className="mx-1.5 text-center text-[13px] leading-[1.45] font-medium text-[#6B717A]">{note}</p>
-      <div className="rounded-2xl border border-[#E4E0DE] bg-white px-[18px] py-4">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white px-[18px] py-4">
         <div className="mb-2.5 text-[11.5px] font-extrabold tracking-[0.07em] text-[#6B717A] uppercase">După ce publici</div>
         <ol className="flex flex-col gap-2.5">
           {after.map((t, i) => (
             <li key={i} className="flex gap-2.5 text-sm leading-[1.4] font-medium text-[#3A404A]">
-              <span className="flex size-[22px] shrink-0 items-center justify-center rounded-md border border-[#E4E0DE] bg-[#F7F5F4] font-logo text-xs text-graphite">{i + 1}</span>
+              <span className="flex size-[22px] shrink-0 items-center justify-center rounded-md border border-[#E4E4E7] bg-[#FAFAFA] font-logo text-xs text-graphite">{i + 1}</span>
               {t}
             </li>
           ))}
@@ -94,7 +94,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
 
   return (
     <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-7 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_380px]">
-      <div className="rounded-2xl border border-[#E4E0DE] bg-white">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white">
         <FormSection n={1} title="Traseu" hint="De unde se încarcă marfa și unde trebuie să ajungă.">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <PlaceField label="De unde" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Orașul de încărcare" />
@@ -146,7 +146,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
         </FormSection>
 
         <FormSection n={5} title="Preț" hint="Un preț clar aduce acceptări mai rapide.">
-          <div className="inline-flex rounded-xl border border-[#E4E0DE] bg-[#F7F5F4] p-1">
+          <div className="inline-flex rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-1">
             {[
               ["pret", "Ofer un preț"],
               ["oferte", "Aștept oferte"],
@@ -175,7 +175,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
               name="detalii"
               rows={3}
               placeholder="Rampă de încărcare, documente, cerințe speciale…"
-              className="min-h-24 w-full resize-y rounded-[8px] border-[1.5px] border-[#CFCAC6] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
+              className="min-h-24 w-full resize-y rounded-[8px] border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
             />
           </Field>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -234,7 +234,7 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
 
   return (
     <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-7 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_380px]">
-      <div className="rounded-2xl border border-[#E4E0DE] bg-white">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white">
         <FormSection n={1} title="Unde e camionul" hint="Locul de unde poate pleca la încărcare.">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <PlaceField label="Oraș" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Unde e camionul acum" />
@@ -250,7 +250,7 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
         </FormSection>
 
         <FormSection n={3} title="Unde vrei să ajungi" hint="Spune unde ai vrea să descarci; „oriunde” aduce mai multe oferte.">
-          <div className="inline-flex rounded-xl border border-[#E4E0DE] bg-[#F7F5F4] p-1">
+          <div className="inline-flex rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-1">
             {[
               ["tara", "Spre o țară sau un oraș"],
               ["oriunde", "Oriunde"],
@@ -308,7 +308,7 @@ export function PublishTruckForm({ who, countries, today, vehicles }: Common) {
               name="detalii"
               rows={3}
               placeholder="Restricții, documente, preferințe…"
-              className="min-h-24 w-full resize-y rounded-[8px] border-[1.5px] border-[#CFCAC6] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
+              className="min-h-24 w-full resize-y rounded-[8px] border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
             />
           </Field>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">

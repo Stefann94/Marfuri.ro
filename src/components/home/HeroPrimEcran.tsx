@@ -130,7 +130,7 @@ export function HeroPrimEcran({
               <Shield width={18} height={18} className="text-[#FF8A80]" />
               Verifică o firmă înainte să lucrezi cu ea
             </label>
-            <div className="flex h-[52px] items-center rounded-xl border border-[#E4DFDD] bg-white pr-1.5 pl-4">
+            <div className="flex h-[52px] items-center rounded-xl border border-[#E4E4E7] bg-white pr-1.5 pl-4">
               <Search width={18} height={18} className="shrink-0 text-[#6B717A]" />
               <input
                 id="verifica-firma"

@@ -45,7 +45,7 @@ export function PlacePair({ countries, from, to }: { countries: CountryItem[]; f
           onClick={swap}
           aria-label="Schimbă între ele „De unde” și „Până unde”"
           title="Schimbă între ele"
-          className="group absolute -top-3 right-3 flex size-[34px] items-center justify-center rounded-full border-[1.5px] border-[#B9B1AF] bg-white text-graphite transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+          className="group absolute -top-3 right-3 flex size-[34px] items-center justify-center rounded-full border-[1.5px] border-[#B4B4BB] bg-white text-graphite transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
         >
           <svg
             width="17"

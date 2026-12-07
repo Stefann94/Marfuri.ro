@@ -145,7 +145,7 @@ export function PickRow({
       aria-selected={!!selected}
       onClick={onPick}
       onMouseEnter={onHover}
-      className={`relative flex w-full cursor-pointer items-center gap-3 px-5 text-left text-ink transition-colors ${selected ? "bg-[#FBECEB]" : active ? "bg-[#F4F2F1]" : "hover:bg-[#F4F2F1]"}`}
+      className={`relative flex w-full cursor-pointer items-center gap-3 px-5 text-left text-ink transition-colors ${selected ? "bg-[#FBECEB]" : active ? "bg-[#F4F4F5]" : "hover:bg-[#F4F4F5]"}`}
       style={{ minHeight: h }}
     >
       {children}
@@ -164,7 +164,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 
 export function CountryBadge({ code }: { code: string }) {
   return (
-    <span className="flex h-[22px] min-w-[30px] shrink-0 items-center justify-center rounded px-[5px] bg-[#F4F2F1] text-[11px] font-bold tracking-[0.04em] text-[#4A505A]">
+    <span className="flex h-[22px] min-w-[30px] shrink-0 items-center justify-center rounded px-[5px] bg-[#F4F4F5] text-[11px] font-bold tracking-[0.04em] text-[#4A505A]">
       {code}
     </span>
   );
@@ -178,7 +178,7 @@ export function Chip({ on, onClick, children }: { on?: boolean; onClick: () => v
       onClick={onClick}
       aria-pressed={on}
       className={`inline-flex cursor-pointer items-center gap-[7px] rounded-[6px] border-[1.5px] px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
-        on ? "border-brand-600 bg-[#FBECEB] font-extrabold text-brand-700" : "border-[#CFCAC6] bg-white font-bold text-ink hover:border-ink"
+        on ? "border-brand-600 bg-[#FBECEB] font-extrabold text-brand-700" : "border-[#D4D4D8] bg-white font-bold text-ink hover:border-ink"
       }`}
     >
       {children}

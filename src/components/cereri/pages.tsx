@@ -6,7 +6,7 @@ import { Skew, btnCls } from "./ui";
 /** Fundalul și lățimea paginilor de cereri (ca în machete). */
 export function CereriShell({ children, band }: { children: ReactNode; band?: ReactNode }) {
   return (
-    <div data-fundal-cald className="bg-[#F3F1F0]">
+    <div data-fundal-cald className="bg-[#F4F4F5]">
       {band}
       <div className="mx-auto max-w-[1240px] px-3.5 sm:px-6">{children}</div>
     </div>
@@ -35,7 +35,7 @@ export function NeedAccountCard({ next, what }: { next: string; what: string }) 
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap gap-3.5 border-t border-[#E4E0DE] px-6 py-5 sm:px-8">
+      <div className="flex flex-wrap gap-3.5 border-t border-[#E4E4E7] px-6 py-5 sm:px-8">
         <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={btnCls("lg")}>
           <Skew />
           Creează cont de firmă

@@ -128,7 +128,7 @@ export function Dropdown({
             </div>
             <div className={panelClass}>{children}</div>
             {footer && (
-              <div className="flex items-center justify-between gap-3 border-t border-[#E2DEDB] px-5 py-3.5 text-[15px]">{footer}</div>
+              <div className="flex items-center justify-between gap-3 border-t border-[#E4E4E7] px-5 py-3.5 text-[15px]">{footer}</div>
             )}
           </div>
         </div>

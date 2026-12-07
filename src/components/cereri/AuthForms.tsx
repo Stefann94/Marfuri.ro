@@ -57,7 +57,7 @@ export function RegisterForm({ next }: { next: string }) {
             placeholder="ex. 14399840"
             className={inputCls}
           />
-          <button type="button" onClick={() => check(cui)} className="cursor-pointer rounded-lg bg-[#EEEAE9] px-3 py-1.5 text-[13px] font-bold text-graphite hover:bg-[#E2DCDA]">
+          <button type="button" onClick={() => check(cui)} className="cursor-pointer rounded-lg bg-[#EEEEF0] px-3 py-1.5 text-[13px] font-bold text-graphite hover:bg-[#E4E4E7]">
             {anaf.loading ? "Caut…" : "Caută la ANAF"}
           </button>
         </div>

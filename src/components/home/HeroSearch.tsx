@@ -80,7 +80,7 @@ function Field({
       ref={fieldRef}
       onClick={onClick}
       className={`group/f relative flex h-[46px] min-w-[40%] cursor-pointer items-center gap-[11px] rounded-[10px] px-3 transition-colors sm:min-w-0 sm:px-4 ${
-        open ? "bg-[#F7F4F3] shadow-[inset_0_0_0_2px_#2A2E35]" : "hover:bg-[#F7F4F3]"
+        open ? "bg-[#FAFAFA] shadow-[inset_0_0_0_2px_#2A2E35]" : "hover:bg-[#FAFAFA]"
       }`}
       style={{ flex: grow }}
     >
@@ -93,7 +93,7 @@ function Field({
       <span
         aria-hidden
         className={`pointer-events-none absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md transition-colors ${
-          open ? "bg-graphite text-white" : "bg-[#EEEAE9] text-graphite group-hover/f:bg-graphite group-hover/f:text-white"
+          open ? "bg-graphite text-white" : "bg-[#EEEEF0] text-graphite group-hover/f:bg-graphite group-hover/f:text-white"
         }`}
       >
         <ChevronDown width={15} height={15} strokeWidth={2.6} className={`transition-transform ${open ? "rotate-180" : ""}`} />
@@ -104,7 +104,7 @@ function Field({
 
 const valueText = (empty: boolean) =>
   `block w-full truncate pr-8 text-left text-base ${empty ? "font-semibold text-[#5E636B]" : "font-bold text-ink"}`;
-const Div = () => <span aria-hidden className="hidden h-[34px] w-px shrink-0 bg-[#D9D2D0] sm:block" />;
+const Div = () => <span aria-hidden className="hidden h-[34px] w-px shrink-0 bg-[#D4D4D8] sm:block" />;
 
 /* ------------------------------------------------------------------ calendarul */
 
@@ -179,7 +179,7 @@ function DatePicker({
           onClick={() => move(-1)}
           disabled={atFirst}
           aria-label="Luna anterioară"
-          className="flex size-[30px] cursor-pointer items-center justify-center rounded-lg border-[1.5px] border-[#D2CBC9] text-ink hover:border-graphite disabled:cursor-default disabled:opacity-35 disabled:hover:border-[#D2CBC9]"
+          className="flex size-[30px] cursor-pointer items-center justify-center rounded-lg border-[1.5px] border-[#D4D4D8] text-ink hover:border-graphite disabled:cursor-default disabled:opacity-35 disabled:hover:border-[#D4D4D8]"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m15 6-6 6 6 6" />
@@ -192,7 +192,7 @@ function DatePicker({
           type="button"
           onClick={() => move(1)}
           aria-label="Luna următoare"
-          className="flex size-[30px] cursor-pointer items-center justify-center rounded-lg border-[1.5px] border-[#D2CBC9] text-ink hover:border-graphite"
+          className="flex size-[30px] cursor-pointer items-center justify-center rounded-lg border-[1.5px] border-[#D4D4D8] text-ink hover:border-graphite"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m9 6 6 6-6 6" />
@@ -225,7 +225,7 @@ function DatePicker({
                     ? "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] font-extrabold text-white"
                     : past
                       ? "cursor-default font-semibold text-[#5E636B] line-through opacity-55"
-                      : `cursor-pointer font-bold text-ink hover:bg-[#EEEAE9] ${d === today ? "ring-[1.5px] ring-graphite ring-inset" : ""}`
+                      : `cursor-pointer font-bold text-ink hover:bg-[#EEEEF0] ${d === today ? "ring-[1.5px] ring-graphite ring-inset" : ""}`
                 }`}
               >
                 {parse(d).getDate()}
@@ -234,7 +234,7 @@ function DatePicker({
           );
         })}
       </div>
-      <div className="mt-1.5 flex items-center justify-between gap-3 border-t border-[#EEE7E6] px-3.5 pt-3 pb-3.5">
+      <div className="mt-1.5 flex items-center justify-between gap-3 border-t border-[#EEEEF0] px-3.5 pt-3 pb-3.5">
         <span className="min-w-0 text-[13px] font-bold text-[#5E636B]">
           {start ? (
             <>
@@ -442,14 +442,14 @@ export function HeroSearch({
           </Link>
         </div>
 
-        <div className="flex flex-col gap-2.5 bg-[#F7F5F4] px-4 pt-3.5 pb-4">
-          <div className="flex h-[58px] items-center rounded-xl border-[1.5px] border-[#D2CBC9] bg-white px-1.5">
+        <div className="flex flex-col gap-2.5 bg-[#FAFAFA] px-4 pt-3.5 pb-4">
+          <div className="flex h-[58px] items-center rounded-xl border-[1.5px] border-[#D4D4D8] bg-white px-1.5">
             {cityField("from")}
             <button
               type="button"
               onClick={swap}
               aria-label="Inversează ruta"
-              className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#B9B1AF] bg-white text-graphite hover:border-graphite"
+              className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#B4B4BB] bg-white text-graphite hover:border-graphite"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
@@ -458,7 +458,7 @@ export function HeroSearch({
             {cityField("to")}
           </div>
 
-          <div className="flex flex-wrap items-center gap-y-1 rounded-xl border-[1.5px] border-[#D2CBC9] bg-white px-1.5 py-[5px] sm:h-[58px] sm:flex-nowrap sm:py-0">
+          <div className="flex flex-wrap items-center gap-y-1 rounded-xl border-[1.5px] border-[#D4D4D8] bg-white px-1.5 py-[5px] sm:h-[58px] sm:flex-nowrap sm:py-0">
             <Field label="Data încărcării" grow={1.2} open={open === "date"} fieldRef={refs.date} onClick={() => toggle("date")} icon={<Calendar width={20} height={20} className="shrink-0 text-graphite" />}>
               {listButton("date", dLabel ?? "Oricând", !dLabel, "Data încărcării")}
             </Field>
@@ -540,7 +540,7 @@ export function HeroSearch({
             <button
               type="button"
               onClick={() => setMoreTrucks(true)}
-              className="mt-1 flex w-full cursor-pointer items-center justify-between border-t border-[#EEE7E6] px-3.5 pt-2.5 pb-3 text-left text-[13px] font-extrabold text-[#B8190F] hover:bg-[#F7F4F3]"
+              className="mt-1 flex w-full cursor-pointer items-center justify-between border-t border-[#EEEEF0] px-3.5 pt-2.5 pb-3 text-left text-[13px] font-extrabold text-[#B8190F] hover:bg-[#FAFAFA]"
             >
               Încă {hidden.length} tipuri: {hidden.slice(0, 2).map((s) => truckName(s).toLowerCase()).join(", ")}…
               <ChevronDown width={15} height={15} className="shrink-0 text-[#5E636B]" />
@@ -569,16 +569,16 @@ export function HeroSearch({
                     {w.name}
                     {w.sub && <span className="text-[13px] font-medium text-[#5E636B]"> · {w.sub}</span>}
                   </span>
-                  <span aria-hidden className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-[#E6E0DE]">
+                  <span aria-hidden className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-[#E4E4E7]">
                     {w.fill > 0 && <span className={`block h-full ${on ? "bg-brand-600" : "bg-graphite"}`} style={{ width: `${w.fill * 100}%` }} />}
                   </span>
                 </PickRow>
               );
             })}
           </div>
-          <label className="mt-1.5 flex items-center gap-2.5 border-t border-[#EEE7E6] px-3.5 pt-3 pb-3.5">
+          <label className="mt-1.5 flex items-center gap-2.5 border-t border-[#EEEEF0] px-3.5 pt-3 pb-3.5">
             <span className="text-[13px] font-bold text-[#5E636B]">Exact:</span>
-            <span className="flex h-[34px] flex-1 items-center rounded-lg border-[1.5px] border-[#D2CBC9] bg-white px-2.5 focus-within:border-graphite">
+            <span className="flex h-[34px] flex-1 items-center rounded-lg border-[1.5px] border-[#D4D4D8] bg-white px-2.5 focus-within:border-graphite">
               <input
                 type="number"
                 inputMode="decimal"

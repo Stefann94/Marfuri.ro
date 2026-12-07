@@ -5,8 +5,8 @@
 @layer components {
 :root {
   --t-bar: 74px; /* înălțimea barei de jos */
-  --t-line: #ddd6d3;
-  --t-field: #8f8783;
+  --t-line: #dcdce0;
+  --t-field: #8b8b94;
   --t-txt: #3a404a;
 }
 .t-ic {
@@ -26,7 +26,7 @@
   padding-left: 16px;
   overflow: hidden;
   background: #fff;
-  border-bottom: 1px solid #e3dfdd;
+  border-bottom: 1px solid #e4e4e7;
 }
 .t-logo {
   display: block;
@@ -207,7 +207,7 @@
   color: #5b5f66;
 }
 .t-b:disabled::before {
-  background: #dad5d3;
+  background: #dcdce0;
 }
 
 /* ——— pagină ——— */
@@ -454,7 +454,7 @@ li + li > .t-of {
   bottom: 15px;
   left: 8px;
   width: 3px;
-  background: #c9c2c0;
+  background: #c8c8cd;
 }
 .t-rt > span {
   position: relative;
@@ -507,7 +507,7 @@ li + li > .t-of {
   gap: 12px;
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1.5px solid #eae5e3;
+  border-top: 1.5px solid #e8e8eb;
 }
 .t-pr {
   font: 400 25px/1 var(--font-logo);
@@ -539,7 +539,7 @@ li + li > .t-of {
 .t-mine {
   padding: 10px 14px;
   border-radius: 10px;
-  background: #eeeae9;
+  background: #eeeef0;
   font-size: 17px;
   font-weight: 700;
 }
@@ -679,7 +679,7 @@ li + li > .t-of {
   height: 5px;
   margin: 0 auto 10px;
   border-radius: 3px;
-  background: #d3cecb;
+  background: #d4d4d8;
 }
 .t-sheet::backdrop {
   background: rgb(10 12 15 / 0.62);
@@ -703,7 +703,7 @@ li + li > .t-of {
   min-height: 48px;
   margin-right: -6px;
   padding: 0 12px;
-  background: #f4f2f1;
+  background: #f4f4f5;
   border: 0;
   border-radius: 6px;
   color: var(--color-ink);
@@ -711,7 +711,7 @@ li + li > .t-of {
   font-weight: 700;
 }
 .t-x:active {
-  background: #e9e5e3;
+  background: #e8e8eb;
 }
 
 /* ——— rânduri de detalii ——— */
@@ -721,7 +721,7 @@ li + li > .t-of {
   justify-content: space-between;
   gap: 14px;
   padding: 13px 0;
-  border-top: 1.5px solid #eae5e3;
+  border-top: 1.5px solid #e8e8eb;
 }
 .t-row:first-child {
   padding-top: 0;
@@ -811,7 +811,7 @@ li + li > .t-of {
   height: 9px;
   border-radius: 3px;
   transform: skewX(-14deg);
-  background: #d6d0cd;
+  background: #d4d4d8;
 }
 .t-prog i.t-on {
   background: var(--color-brand-600);
@@ -961,7 +961,7 @@ li + li > .t-of {
   }
   body:has(.t-home),
   body:has(.t-pg) {
-    background-color: #f3f1f0;
+    background-color: #f4f4f5;
   }
   /* paginile rămase (cont, rute, orașe, firme): text și butoane mai mari pe telefon */
   main :is(.text-xs, .text-sm, .eyebrow, .field-label) {

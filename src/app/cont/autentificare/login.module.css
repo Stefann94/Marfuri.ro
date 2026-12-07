@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #f3f1f0;
+  background: #f4f4f5;
   color: var(--color-ink);
 }
 .photo {
@@ -83,7 +83,7 @@
   height: 64px;
   padding: 0 16px 0 50px;
   background: #fff;
-  border: 2px solid #8f8783;
+  border: 2px solid #8b8b94;
   border-radius: 8px;
   color: var(--color-ink);
   font-size: 20px;
@@ -108,7 +108,7 @@
   right: 9px;
   height: 44px;
   padding: 0 14px;
-  background: #eeeae9;
+  background: #eeeef0;
   border-radius: 8px;
   color: var(--color-graphite);
   font-size: 16px;
@@ -116,7 +116,7 @@
   transform: translateY(-50%);
 }
 .eye:hover {
-  background: #e2dcda;
+  background: #e4e4e7;
 }
 .error {
   margin-top: 16px;
@@ -170,7 +170,7 @@
 }
 .light::before {
   background: #fff;
-  box-shadow: inset 0 0 0 2px #a8a09d;
+  box-shadow: inset 0 0 0 2px #a1a1aa;
 }
 .light:hover::before {
   filter: none;
@@ -190,7 +190,7 @@
   content: "";
   flex: 1;
   height: 1.5px;
-  background: #dcd6d3;
+  background: #dcdce0;
 }
 
 @media (min-width: 640px) {
@@ -303,7 +303,7 @@
   }
   .input {
     height: 58px;
-    border-color: #b9b1af;
+    border-color: #b4b4bb;
     border-radius: 12px;
     font-size: 18px;
   }

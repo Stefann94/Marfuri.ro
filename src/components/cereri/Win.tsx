@@ -13,7 +13,7 @@ export const winPanel =
 /** Butonul × din colțul ferestrei. */
 export function WinClose({ onClose }: { onClose: () => void }) {
   return (
-    <button type="button" onClick={onClose} aria-label="Închide" className="flex size-10 shrink-0 items-center justify-center rounded-md text-[#4A505A] transition-colors hover:bg-[#F4F2F1] hover:text-ink">
+    <button type="button" onClick={onClose} aria-label="Închide" className="flex size-10 shrink-0 items-center justify-center rounded-md text-[#4A505A] transition-colors hover:bg-[#F4F4F5] hover:text-ink">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
@@ -46,7 +46,7 @@ export function WinDone({ onDone, children = "Gata", className = "" }: { onDone:
 /** Banda de jos a ferestrei: ce e ales acum și „Gata”. */
 export function WinFoot({ children, onDone }: { children?: ReactNode; onDone: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-[#E2DEDB] py-3 pr-4 pl-5 text-[14.5px] font-bold text-[#4A505A]">
+    <div className="flex items-center justify-between gap-3 border-t border-[#E4E4E7] py-3 pr-4 pl-5 text-[14.5px] font-bold text-[#4A505A]">
       <span>{children}</span>
       <WinDone onDone={onDone} />
     </div>
@@ -62,7 +62,7 @@ export function WinRow({ on, onPick, children, center }: { on: boolean; onPick: 
       aria-selected={on}
       onClick={onPick}
       className={`relative flex min-h-[46px] w-full items-center gap-3 px-5 text-left text-[16px] font-semibold transition-colors ${center ? "justify-center" : ""} ${
-        on ? (center ? "bg-brand-600 text-white" : "bg-[#FBECEB]") : "hover:bg-[#F4F2F1]"
+        on ? (center ? "bg-brand-600 text-white" : "bg-[#FBECEB]") : "hover:bg-[#F4F4F5]"
       }`}
     >
       <span className="min-w-0 truncate">{children}</span>
@@ -81,7 +81,7 @@ export function WinChip({ on, onClick, children }: { on: boolean; onClick: () =>
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`h-[40px] flex-1 rounded-[6px] border-[1.5px] px-2 text-[14.5px] font-bold whitespace-nowrap transition-colors ${on ? "border-brand-600 bg-[#FBECEB] text-brand-700" : "border-[#CFCAC6] bg-white text-ink hover:border-ink"}`}
+      className={`h-[40px] flex-1 rounded-[6px] border-[1.5px] px-2 text-[14.5px] font-bold whitespace-nowrap transition-colors ${on ? "border-brand-600 bg-[#FBECEB] text-brand-700" : "border-[#D4D4D8] bg-white text-ink hover:border-ink"}`}
     >
       {children}
     </button>
@@ -189,7 +189,7 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
         aria-label={bare && ariaText ? `${label}: ${ariaText}` : undefined}
         onClick={() => setOpen(!open)}
         className={`flex w-full items-center gap-2.5 rounded-[8px] border-[1.5px] bg-white text-left transition-colors ${compact ? "h-11 px-3" : "h-[50px] px-3.5"} ${
-          open ? "border-ink shadow-[0_0_0_3px_rgb(42_46_53/0.1)]" : "border-[#CFCAC6] hover:border-[#A9A3A0]"
+          open ? "border-ink shadow-[0_0_0_3px_rgb(42_46_53/0.1)]" : "border-[#D4D4D8] hover:border-[#A1A1AA]"
         }`}
       >
         <Ico d={ICONS[icon]} size={18} className="text-[#6B717A]" />

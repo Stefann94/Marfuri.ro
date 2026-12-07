@@ -35,7 +35,7 @@
 form + .part {
   margin-top: 30px;
   padding-top: 30px;
-  border-top: 1px solid #d6d0cd;
+  border-top: 1px solid #d4d4d8;
 }
 .row {
   display: flex;
@@ -69,7 +69,7 @@ form + .part {
   gap: 10px;
   min-height: 58px;
   padding: 6px 20px;
-  border: 1.5px solid #cfcac6;
+  border: 1.5px solid #d4d4d8;
   border-radius: 8px;
   background: #fff;
   font-weight: 700;
@@ -80,7 +80,7 @@ form + .part {
   flex-shrink: 0;
 }
 .choices span:hover {
-  border-color: #a9a3a0;
+  border-color: #a1a1aa;
 }
 .choices input:checked + span {
   border-color: var(--color-brand-600);
@@ -122,7 +122,7 @@ form + .part {
   gap: 2px 18px;
   min-height: 72px;
   padding: 10px 0;
-  border-bottom: 1px solid #d6d0cd;
+  border-bottom: 1px solid #d4d4d8;
   color: #3a404a;
 }
 .route > span:first-child {

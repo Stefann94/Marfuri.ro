@@ -63,7 +63,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
             </Link>
           </div>
           {items.length === 0 ? (
-            <p className="rounded-2xl border border-[#E4E0DE] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Niciun camion pentru filtrele alese. Încearcă fără unele filtre.</p>
+            <p className="rounded-2xl border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Niciun camion pentru filtrele alese. Încearcă fără unele filtre.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {items.map((t) => {
@@ -94,7 +94,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                       <>
                         <div className="text-[14.5px] font-bold text-[#6B717A]">Caută marfă</div>
                         {own ? (
-                          <span className="inline-flex h-[30px] items-center rounded-full bg-[#EEEAE9] px-3 text-[13px] font-bold text-graphite">Camionul tău · așteaptă</span>
+                          <span className="inline-flex h-[30px] items-center rounded-full bg-[#EEEEF0] px-3 text-[13px] font-bold text-graphite">Camionul tău · așteaptă</span>
                         ) : (
                           <AcceptTruck
                             id={t.id}

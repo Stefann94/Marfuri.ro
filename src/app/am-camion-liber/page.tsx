@@ -61,7 +61,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
             </Link>
           </div>
           {items.length === 0 ? (
-            <p className="rounded-2xl border border-[#E4E0DE] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Nicio cerere pentru filtrele alese. Încearcă fără unele filtre.</p>
+            <p className="rounded-2xl border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Nicio cerere pentru filtrele alese. Încearcă fără unele filtre.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {items.map((l) => {
@@ -95,7 +95,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                           <div className="text-[14.5px] font-bold text-[#6B717A]">Așteaptă oferte</div>
                         )}
                         {mine ? (
-                          <span className="inline-flex h-[30px] items-center rounded-full bg-[#EEEAE9] px-3 text-[13px] font-bold text-graphite">Cererea ta · așteaptă</span>
+                          <span className="inline-flex h-[30px] items-center rounded-full bg-[#EEEEF0] px-3 text-[13px] font-bold text-graphite">Cererea ta · așteaptă</span>
                         ) : (
                           <AcceptLoad
                             id={l.id}

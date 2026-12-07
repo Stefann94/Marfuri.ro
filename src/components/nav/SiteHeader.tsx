@@ -50,10 +50,10 @@ function Badge({ n }: { n: number }) {
 /** Rândul unui meniu: plăcuță cu iconiță; la trecere, fundal gri și plăcuța devine roșie. Cel evidențiat are plăcuța roșie din start. */
 function MenuRow({ href, icon, title, text, highlight }: { href: string; icon: ReactNode; title: string; text?: string; highlight?: boolean }) {
   return (
-    <Link href={href} className="group/row flex items-center gap-3.5 rounded-[6px] p-3 transition-colors hover:bg-[#F4F2F1]">
+    <Link href={href} className="group/row flex items-center gap-3.5 rounded-[6px] p-3 transition-colors hover:bg-[#F4F4F5]">
       <span
         className={`flex size-[42px] shrink-0 items-center justify-center rounded-[6px] transition-colors ${
-          highlight ? "bg-brand-600 text-white" : "bg-[#F4F2F1] text-ink group-hover/row:bg-brand-600 group-hover/row:text-white"
+          highlight ? "bg-brand-600 text-white" : "bg-[#F4F4F5] text-ink group-hover/row:bg-brand-600 group-hover/row:text-white"
         }`}
       >
         {icon}
@@ -131,7 +131,7 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#DC2A21] to-[#B8190F] text-white"><Box width={24} height={24} /></span>
             <span><span className="block text-[15px] font-bold text-ink">Am marfă de transportat</span><span className="text-[13px] text-muted">Transportatorii o văd și o pot accepta</span></span>
           </Link>
-          <Link href="/cauta-marfa" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#CFC8C6] hover:bg-[#F7F4F3]">
+          <Link href="/cauta-marfa" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#D4D4D8] hover:bg-[#FAFAFA]">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-graphite text-white"><Truck width={24} height={24} /></span>
             <span><span className="block text-[15px] font-bold text-ink">Am camion liber</span><span className="text-[13px] text-muted">Firmele cu marfă îl văd și îl pot accepta</span></span>
           </Link>
@@ -180,11 +180,11 @@ function NotificationsMenu({ user }: { user: NavUser }) {
             <Link
               key={n.id}
               href={n.href}
-              className={`relative flex gap-3 border-b border-[#E2DEDB] px-5 py-3 last:border-b-0 hover:bg-[#F4F2F1] ${n.unread ? "bg-[#FBECEB]" : ""}`}
+              className={`relative flex gap-3 border-b border-[#E4E4E7] px-5 py-3 last:border-b-0 hover:bg-[#F4F4F5] ${n.unread ? "bg-[#FBECEB]" : ""}`}
             >
               <span
                 className={`flex size-9 shrink-0 items-center justify-center rounded-[6px] ${
-                  n.kind === "load" ? "bg-brand-600 text-white" : "bg-[#F4F2F1] text-ink"
+                  n.kind === "load" ? "bg-brand-600 text-white" : "bg-[#F4F4F5] text-ink"
                 }`}
               >
                 <Icon width={19} height={19} />
@@ -234,7 +234,7 @@ function AccountMenu({ user }: { user: NavUser }) {
           <Link
             key={a.href}
             href={a.href}
-            className={`flex min-h-[46px] items-center gap-3 rounded-[6px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#F4F2F1] ${i === 0 ? "bg-[#F4F2F1]" : ""}`}
+            className={`flex min-h-[46px] items-center gap-3 rounded-[6px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#F4F4F5] ${i === 0 ? "bg-[#F4F4F5]" : ""}`}
           >
             <a.icon width={20} height={20} className={`shrink-0 ${i === 0 ? "text-brand-600" : "text-muted"}`} />
             {a.label}
@@ -302,7 +302,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
     <>
       <TrustStrip loads={loads} trucks={trucks} />
       {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} />}
-      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DDD8D5,0_8px_18px_rgb(20_22_26/0.18)]`}>
+      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DCDCE0,0_8px_18px_rgb(20_22_26/0.18)]`}>
         <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) wide:gap-5 min-[100rem]:gap-7">
           <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">
             <Logo className="h-[32px] w-auto wide:h-[37px]" />
@@ -339,7 +339,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           </div>
         </div>
         {/* Pe tabletă: opțiunile pe un rând care se derulează */}
-        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E3DFDD] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] xl:hidden">
+        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E4E4E7] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] xl:hidden">
           <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
           <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
           <NavLink href="/firme">Firme</NavLink>

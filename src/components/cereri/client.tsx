@@ -57,7 +57,7 @@ function Modal({ open, onClose, title, children }: { open: boolean; onClose: () 
 }
 
 function Summary({ children }: { children: ReactNode }) {
-  return <div className="rounded-xl border border-[#E4E0DE] bg-[#F7F5F4] px-4 py-3.5 text-[14.5px] font-semibold">{children}</div>;
+  return <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 text-[14.5px] font-semibold">{children}</div>;
 }
 
 function Done({ state, onClose, what }: { state: AcceptState; onClose: () => void; what: string }) {
@@ -209,7 +209,7 @@ export function AcceptTruck({
             <input type="hidden" name="marfa_id" value={choice} />
             {myLoads.length > 0 && (
               <Field label="Pentru ce marfă">
-                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[190px] overflow-y-auto rounded-[8px] border-[1.5px] border-[#CFCAC6] py-1">
+                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[190px] overflow-y-auto rounded-[8px] border-[1.5px] border-[#D4D4D8] py-1">
                   {[...myLoads.map((l) => ({ v: String(l.id), t: l.label })), { v: "nou", t: "+ Descriu o marfă nouă" }].map((o) => (
                     <WinRow key={o.v} on={choice === o.v} onPick={() => setChoice(o.v)}>
                       {o.t}
@@ -226,7 +226,7 @@ export function AcceptTruck({
                   required
                   rows={3}
                   placeholder="ex. Cluj-Napoca → Stuttgart, 28 nov., 12 t paleți"
-                  className="w-full resize-y rounded-[8px] border-[1.5px] border-[#CFCAC6] px-3.5 py-3 text-[15px] outline-none focus:border-graphite"
+                  className="w-full resize-y rounded-[8px] border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] outline-none focus:border-graphite"
                 />
               </Field>
             )}

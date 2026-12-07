@@ -99,7 +99,7 @@ export function TimeField({ label, name, optional }: { label: string; name: stri
           </WinChip>
         ))}
       </div>
-      <div className="grid grid-cols-2 divide-x divide-[#E2DEDB] border-t border-[#E2DEDB]">
+      <div className="grid grid-cols-2 divide-x divide-[#E4E4E7] border-t border-[#E4E4E7]">
         <HourList title="De la" value={v?.a} hours={HOURS.slice(0, -1)} onPick={setA} />
         <HourList title="Până la" value={v?.b} hours={HOURS.slice(1)} onPick={setB} />
       </div>
@@ -160,7 +160,7 @@ export function TruckField({ label, name, vehicles, multi, defaultValue }: { lab
               aria-pressed={on}
               onClick={() => pick(v.slug)}
               className={`flex min-h-[86px] flex-col items-center justify-center gap-1.5 rounded-[6px] border-[1.5px] px-1 text-center text-[14.5px] leading-tight font-bold transition-colors ${
-                on ? "border-brand-600 bg-[#FBECEB] shadow-[inset_0_0_0_1px_#C8201A]" : "border-[#CFCAC6] bg-white hover:border-ink"
+                on ? "border-brand-600 bg-[#FBECEB] shadow-[inset_0_0_0_1px_#C8201A]" : "border-[#D4D4D8] bg-white hover:border-ink"
               }`}
             >
               <VehicleIcon slug={v.slug} width={52} height={32} strokeWidth={1.4} />
@@ -186,7 +186,7 @@ export function WeightField({ label, name, defaultValue, required, placeholder =
   const n = toNum(value);
   const ok = n > 0 && n <= MAX_T;
   const step = (k: number) => setValue(toText(Math.min(MAX_T, Math.max(0.5, n ? n + k : k > 0 ? 1 : 0.5))));
-  const btn = "flex size-[50px] shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[#CFCAC6] transition-colors hover:border-ink";
+  const btn = "flex size-[50px] shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[#D4D4D8] transition-colors hover:border-ink";
   const text = ok ? `${value} t` : placeholder;
   return (
     <WinField
@@ -226,7 +226,7 @@ export function WeightField({ label, name, defaultValue, required, placeholder =
             inputMode="decimal"
             placeholder="0"
             aria-label={`${label}, în tone`}
-            className="w-[96px] rounded-md border-b-2 border-[#D9D2D0] bg-transparent text-center font-logo text-[30px] leading-[1.2] outline-none placeholder:text-[#B9B1AF] focus:border-brand-600"
+            className="w-[96px] rounded-md border-b-2 border-[#D4D4D8] bg-transparent text-center font-logo text-[30px] leading-[1.2] outline-none placeholder:text-[#B4B4BB] focus:border-brand-600"
           />
           <span className="font-bold text-[#6B717A]">tone</span>
         </label>

@@ -26,8 +26,8 @@
   --color-ink: #14161a;
   --color-graphite: #2a2e35;
   --color-muted: #5e636b;
-  --color-line: #eee7e6;
-  --color-soft: #f7f5f5;
+  --color-line: #eeeef0;
+  --color-soft: #fafafa;
 }
 
 /* Navbar: banda live, punctul care pulsează, lumina de pe „Publică” */
@@ -53,7 +53,7 @@
     @apply bg-slate-50 text-slate-800 antialiased;
     font-feature-settings: "cv11", "ss01";
   }
-  /* Paginile de cereri (Caută marfă / camion, Am marfă / camion liber, Firme, Contul meu) au fundal cald:
+  /* Paginile de cereri (Caută marfă / camion, Am marfă / camion liber, Firme, Contul meu) au fundal gri neutru (#f4f4f5):
      aceeași culoare și sub conținut, până la subsol, nu o bandă de altă culoare. */
   /* marginea din stânga și din dreapta: aceeași la navbar, hero, casete și subsol */
   :root {
@@ -70,7 +70,7 @@
     padding-inline: var(--margine) !important;
   }
   body:has([data-fundal-cald]) {
-    background-color: #f3f1f0;
+    background-color: #f4f4f5;
   }
   /* pagini cu poză până jos: subsolul vine lipit de ele */
   body:has([data-lipit-subsol]) footer {
@@ -206,7 +206,7 @@
 /* Lista de țări / orașe: bară de derulare subțire, discretă. */
 .pp-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #c9c2c0 transparent;
+  scrollbar-color: #c8c8cd transparent;
 }
 .pp-scroll::-webkit-scrollbar {
   width: 8px;
@@ -214,7 +214,7 @@
 .pp-scroll::-webkit-scrollbar-thumb {
   border: 2px solid #fff;
   border-radius: 8px;
-  background: #c9c2c0;
+  background: #c8c8cd;
 }
 
 /* PC: titlurile și cifrele din pagini cu Barlow Semi Condensed. Logoul din navbar și subsol rămâne cu Russo One. */
