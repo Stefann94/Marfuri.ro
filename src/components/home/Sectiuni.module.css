@@ -556,8 +556,12 @@
     border: 0;
     color: #fff;
   }
+  /* umbra stă doar sub text, ca poza (și ecranele cu site-ul) să rămână luminoasă */
   .steps li::after {
     display: block;
+    inset: auto 0 0;
+    height: 46%;
+    background: linear-gradient(rgb(15 17 20 / 0), rgb(15 17 20 / 0.55) 45%, rgb(15 17 20 / 0.85));
   }
   .steps .photo {
     position: absolute;
