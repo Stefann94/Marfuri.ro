@@ -52,12 +52,9 @@
   letter-spacing: 0;
   text-transform: none;
 }
+/* câmpurile ca în restul site-ului (colțuri 8 px, contur subțire); aici doar mai înalte */
 .field [aria-haspopup="dialog"] {
-  height: 64px;
-  border-radius: 0;
-  border-width: 2px;
-  border-color: #cfc9c6;
-  background: #fff;
+  height: 60px;
 }
 .field [aria-haspopup="dialog"] > span {
   font-size: 18px;
@@ -67,26 +64,60 @@
   height: 24px;
   color: var(--color-brand-600);
 }
-.field [role="dialog"] > div {
-  border-radius: 0;
-}
+/* buton alb, ca un câmp: stă lângă câmpuri („Adaugă ruta”) sau lipit de câmpul orașului („Folosește locația mea”) */
 .locate {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 64px;
-  padding: 0 18px;
-  border: 2px solid #23272e;
+  min-height: 60px;
+  padding: 0 20px;
+  border: 1.5px solid #cfcac6;
+  border-radius: 8px;
   background: #fff;
   color: var(--color-ink);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
 .locate:hover {
-  background: #f7f4f3;
+  background: #f4f2f1;
+  color: var(--color-brand-600);
+}
+/* câmpul orașului și „Folosește locația mea”, într-o singură casetă */
+/* !important: trece peste rândurile în care stă (.cityRow aici, .row în „Zona și rutele mele”) */
+.joined {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 0 !important;
+}
+.joined > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.joined [aria-haspopup="dialog"] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.joined .locate {
+  flex-shrink: 0;
+  gap: 7px;
+  height: 60px;
+  padding: 0 12px;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+}
+.joined .locate svg {
+  width: 22px;
+  height: 22px;
+}
+.long {
+  display: none;
 }
 .locate:disabled {
   cursor: wait;
@@ -470,6 +501,24 @@ a.line:hover .route {
   .field {
     width: 360px;
     max-width: 100%;
+  }
+  .joined > :first-child {
+    flex: 0 1 360px;
+  }
+  .joined .locate {
+    gap: 10px;
+    padding: 0 20px;
+    font-size: 16.5px;
+  }
+  .joined .locate svg {
+    width: 26px;
+    height: 26px;
+  }
+  .long {
+    display: inline;
+  }
+  .short {
+    display: none;
   }
   .locate {
     padding: 0 22px;

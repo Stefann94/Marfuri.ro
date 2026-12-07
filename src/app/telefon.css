@@ -259,7 +259,7 @@
   padding: 8px 12px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--color-ink);
   font-size: 18px;
   font-weight: 700;
@@ -555,7 +555,7 @@ li + li > .t-of {
   padding: 11px 16px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 14px;
+  border-radius: 8px;
   text-align: left;
 }
 .t-flt svg {
@@ -590,7 +590,7 @@ li + li > .t-of {
   padding: 0 16px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 14px;
+  border-radius: 8px;
   color: var(--color-ink);
   font-size: 20px;
   font-weight: 500;
@@ -836,7 +836,7 @@ li + li > .t-of {
   padding: 10px 16px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 14px;
+  border-radius: 8px;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;

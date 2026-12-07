@@ -186,14 +186,20 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  height: 64px;
+  height: 60px;
   padding: 0 16px;
-  border: 2px solid #cfc9c6;
+  border: 1.5px solid #cfcac6;
+  border-radius: 8px;
   background: #fff;
   color: var(--color-brand-600);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:hover {
+  border-color: #a9a3a0;
 }
 .input:focus-within {
-  border-color: var(--color-graphite);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgb(42 46 53 / 0.1);
 }
 .input input {
   flex: 1;
@@ -231,10 +237,7 @@
   text-transform: none;
 }
 .calc [aria-haspopup="dialog"] {
-  height: 64px;
-  border-radius: 0;
-  border-width: 2px;
-  border-color: #cfc9c6;
+  height: 60px;
 }
 .calc [aria-haspopup="dialog"] > span {
   font-size: 18px;
@@ -275,9 +278,6 @@
   margin-top: 12px;
   color: #5e636b;
   font-size: 16px;
-}
-.calc [role="dialog"] > div {
-  border-radius: 0;
 }
 
 /* verificarea firmei */
@@ -497,7 +497,9 @@
   }
   .help {
     grid-column: span 5;
-    min-height: 372px;
+    /* poza are înălțimea ei și stă pe loc: când deschizi întrebări, se lungește doar caseta din dreapta */
+    align-self: start;
+    height: 372px;
     margin-top: 30px;
   }
   .faq {

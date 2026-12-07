@@ -45,7 +45,14 @@ export function ButonLocatie({ onPlace, onError, busy }: { onPlace: (p: Place) =
   return (
     <button type="button" className={s.locate} onClick={locate} disabled={wait || busy}>
       <Target />
-      {wait ? "Caut…" : "Folosește locația mea"}
+      {wait ? (
+        "Caut…"
+      ) : (
+        <>
+          <span className={s.long}>Folosește locația mea</span>
+          <span className={s.short}>Locația mea</span>
+        </>
+      )}
     </button>
   );
 }
@@ -91,7 +98,7 @@ export function CampOras({ countries, place, ascuns = false }: { countries: Coun
   if (!arata) return null;
   return (
     <div className={s.city}>
-      <div className={s.cityRow}>
+      <div className={`${s.cityRow} ${s.joined}`}>
         <div className={s.field}>
           <PlaceField key={`${cur?.country}|${cur?.text}`} label="În ce oraș ești?" cityName="oras" countryName="tara" countries={countries} defaultPlace={cur} placeholder="Alege orașul" allowWhole={false} onPlace={pick} />
         </div>

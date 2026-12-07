@@ -159,7 +159,7 @@ function Filters({ f, countries, kinds }: { f: { q?: string; kind?: string; coun
   const chip = (value: string, label: string) => (
     <label key={value || "toate"} className="cursor-pointer">
       <input type="radio" name="tip" value={value} defaultChecked={(f.kind ?? "") === value} className="peer sr-only" />
-      <span className="inline-flex h-[38px] items-center rounded-[10px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
+      <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
         {label}
       </span>
     </label>

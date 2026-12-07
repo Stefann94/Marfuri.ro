@@ -54,7 +54,7 @@ export function Chip({ name, value, label, type = "checkbox", defaultChecked }: 
   return (
     <label className="cursor-pointer select-none">
       <input type={type} name={name} value={value} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span className="inline-flex h-[38px] items-center rounded-[10px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 text-sm font-bold text-ink transition-colors peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 hover:border-graphite">
+      <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 text-sm font-bold text-ink transition-colors peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 hover:border-graphite">
         {label}
       </span>
     </label>

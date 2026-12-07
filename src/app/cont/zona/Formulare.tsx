@@ -70,7 +70,7 @@ export function ZonaForm({ countries, zone }: { countries: CountryItem[]; zone: 
     >
       <section className={s.part}>
         <h2>Unde ești?</h2>
-        <div className={s.row}>
+        <div className={`${s.row} ${a.joined}`}>
           <div className={a.field}>
             <PlaceField bare key={`${place?.country}|${place?.text}`} label="Orașul tău" cityName="oras" countryName="tara" countries={countries} defaultPlace={place} placeholder="Alege orașul" allowWhole={false} onPlace={setPlace} />
           </div>

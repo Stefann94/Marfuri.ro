@@ -36,12 +36,12 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
         <div className="flex flex-wrap gap-2">
           <label className="cursor-pointer">
             <input type="radio" name="vehicul" value="" defaultChecked={!p.vehicle} className="peer sr-only" />
-            <span className="inline-flex h-[38px] items-center rounded-[10px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white">Oricare</span>
+            <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white">Oricare</span>
           </label>
           {vehicles.filter((v) => v.common).map((v) => (
             <label key={v.slug} className="cursor-pointer">
               <input type="radio" name="vehicul" value={v.slug} defaultChecked={p.vehicle === v.slug} className="peer sr-only" />
-              <span className="inline-flex h-[38px] items-center rounded-[10px] border-[1.5px] border-[#D9D2D0] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white">
+              <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#CFCAC6] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white">
                 {v.short}
               </span>
             </label>
