@@ -96,9 +96,21 @@ export async function Aproape() {
   if (trucks) tabs.push({ key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/am-marfa", count: trucks.length, cards: cards(trucks) });
 
   const only = tabs.length > 1 ? "" : loads ? "Marfă " : "Camioane ";
-  const title = zone ? `${only ? `${only}aproape` : "Aproape"} de ${zone.city}` : routes.length ? `${only}${only ? "pe" : "Pe"} rutele tale` : "Oferte noi";
-  const radius = !zone ? "" : zone.radiusKm == null ? `Din toată țara: ${nom.countryName(zone.country)}` : `Până la ${zone.radiusKm} km${user ? " de tine" : ""}`;
-  const text = zone ? `${radius}${routes.length ? " și pe rutele tale" : ""}.` : user && routes.length ? "Alege și orașul, ca să vezi ce e aproape de tine." : "Alege orașul și vezi ce e aproape de tine.";
+  const all = [...(loads ?? []), ...(trucks ?? [])];
+  // rândul se completează cu oferte de mai departe când în zonă sunt prea puține: o spunem
+  const near = all.some((o) => o.inZone || o.onRoute);
+  const far = all.some((o) => !o.inZone && !o.onRoute);
+  const onlyRoutes = all.length > 0 && all.every((o) => o.onRoute);
+  const title = zone ? `${only ? `${only}aproape` : "Aproape"} de ${zone.city}` : routes.length && onlyRoutes ? `${only}${only ? "pe" : "Pe"} rutele tale` : "Oferte noi";
+  const area = !zone ? "" : zone.radiusKm == null ? nom.countryName(zone.country) : `${zone.radiusKm} km${user ? " de tine" : ""}`;
+  const radius = !zone ? "" : zone.radiusKm == null ? `Din toată țara: ${area}` : `Până la ${area}`;
+  const text = zone
+    ? far && !near
+      ? `Acum nu e nimic ${zone.radiusKm == null ? `în ${area}` : `pe ${area}`}. Iată cele mai apropiate.`
+      : `${radius}${routes.length ? " și pe rutele tale" : ""}${far ? ", apoi cele mai apropiate" : ""}.`
+    : user && routes.length
+      ? "Alege și orașul, ca să vezi ce e aproape de tine."
+      : "Alege orașul și vezi ce e aproape de tine.";
 
   return (
     <section id="aproape" className={s.sec}>

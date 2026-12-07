@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, ne, or, sql, type SQL, type SQLWrapper } from "drizzle-orm";
+import { and, count, gte, ne, sql, type SQL, type SQLWrapper } from "drizzle-orm";
 import { db } from "@/db";
 import { loads, trucks } from "@/db/schema";
 import { openLoad, openTruck } from "./cereri";
@@ -7,7 +7,14 @@ import { NEAR_KM, distSql } from "./geo-sql";
 import { slugify } from "./text";
 import type { End, UserRoute, Zone } from "./zona";
 
-/* Ofertele potrivite omului: aproape de orașul lui sau pe rutele lui (dus-întors). */
+/* Ofertele de pe prima pagină, mereu din cele deschise din baza de date, cel mult 12:
+   - întâi cele de pe rutele omului (dus-întors);
+   - cu oraș: cele de pe raza aleasă, cele mai apropiate primele; dacă sunt mai puțin de 12, rândul se completează
+     cu următoarele ca distanță, ca să nu fie niciodată gol;
+   - fără oraș: cele publicate în ultimele 3 zile, amestecate (altele la fiecare vizită), apoi cele mai noi. */
+
+/** Câte zile are o ofertă „nouă” pentru amestecul de pe prima pagină. */
+const FRESH_DAYS = 3;
 
 export const SHOWN = 12;
 
@@ -45,6 +52,8 @@ export type Offer = {
   currency: string;
   /** km de la orașul omului până la încărcare (pe șosea) */
   away: number | null;
+  /** în zona aleasă (false = adăugată ca să se umple rândul) */
+  inZone: boolean;
   /** lungimea drumului (doar la marfă) */
   km: number | null;
   onRoute: boolean;
@@ -53,10 +62,23 @@ export type Offer = {
 const inZone = (country: SQLWrapper, dist: SQL<number> | null, zone: Zone | null): SQL | undefined =>
   !zone || !dist ? undefined : zone.radiusKm == null ? sql`${country} = ${zone.country}` : sql`coalesce(${dist} * ${ROAD}::float8 <= ${zone.radiusKm}, false)`;
 
+/** Ordinea: pe rută, apoi în zonă și cele mai apropiate; fără oraș, cele noi amestecate. */
+function order(on: SQL, routes: UserRoute[], zoneHit: SQL | undefined, dist: SQL<number> | null, created: SQLWrapper, id: SQLWrapper): SQL[] {
+  const fresh = sql`${created} >= now() - make_interval(days => ${FRESH_DAYS})`;
+  return [
+    ...(routes.length ? [sql`${on} desc`] : []),
+    ...(zoneHit ? [sql`${zoneHit} desc`] : []),
+    ...(dist ? [sql`${dist} asc nulls last`] : [sql`${fresh} desc`, sql`case when ${fresh} then random() end`]),
+    sql`${created} desc`,
+    sql`${id} desc`,
+  ];
+}
+
 export async function recommendLoads(zone: Zone | null, routes: UserRoute[], companyId?: number): Promise<Offer[]> {
   const dist = zone ? distSql(loads.fromLat, loads.fromLng, zone) : null;
   const on = anyOf(directions(routes).map(loadOn));
-  const where = and(openLoad(), companyId ? ne(loads.companyId, companyId) : undefined, zone || routes.length ? or(inZone(loads.fromCountry, dist, zone), on) : undefined);
+  const hit = inZone(loads.fromCountry, dist, zone);
+  const where = and(openLoad(), companyId ? ne(loads.companyId, companyId) : undefined);
   const rows = await db
     .select({
       id: loads.id,
@@ -74,10 +96,11 @@ export async function recommendLoads(zone: Zone | null, routes: UserRoute[], com
       price: loads.price,
       currency: loads.currency,
       onRoute: sql<boolean>`${on}`,
+      inZone: hit ? sql<boolean>`${hit}` : sql<boolean>`true`,
     })
     .from(loads)
     .where(where)
-    .orderBy(...(routes.length ? [sql`${on} desc`] : []), ...(dist ? [sql`${dist} asc nulls last`] : []), desc(loads.createdAt), desc(loads.id))
+    .orderBy(...order(on, routes, hit, dist, loads.createdAt, loads.id))
     .limit(SHOWN);
   return rows.map((r) => ({
     ...r,
@@ -91,7 +114,8 @@ export async function recommendLoads(zone: Zone | null, routes: UserRoute[], com
 export async function recommendTrucks(zone: Zone | null, routes: UserRoute[], companyId?: number): Promise<Offer[]> {
   const dist = zone ? distSql(trucks.fromLat, trucks.fromLng, zone) : null;
   const on = anyOf(directions(routes).map(truckOn));
-  const where = and(openTruck(), companyId ? ne(trucks.companyId, companyId) : undefined, zone || routes.length ? or(inZone(trucks.fromCountry, dist, zone), on) : undefined);
+  const hit = inZone(trucks.fromCountry, dist, zone);
+  const where = and(openTruck(), companyId ? ne(trucks.companyId, companyId) : undefined);
   const rows = await db
     .select({
       id: trucks.id,
@@ -106,10 +130,11 @@ export async function recommendTrucks(zone: Zone | null, routes: UserRoute[], co
       vehicle: trucks.vehicle,
       tons: trucks.capacityT,
       onRoute: sql<boolean>`${on}`,
+      inZone: hit ? sql<boolean>`${hit}` : sql<boolean>`true`,
     })
     .from(trucks)
     .where(where)
-    .orderBy(...(routes.length ? [sql`${on} desc`] : []), ...(dist ? [sql`${dist} asc nulls last`] : []), desc(trucks.createdAt), desc(trucks.id))
+    .orderBy(...order(on, routes, hit, dist, trucks.createdAt, trucks.id))
     .limit(SHOWN);
   return rows.map((r) => ({ ...r, kind: "camion", price: null, currency: "EUR", away: zone ? roadKm(zone, { lat: r.fromLat, lng: r.fromLng }) : null, km: null }));
 }
