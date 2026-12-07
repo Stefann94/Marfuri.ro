@@ -6,7 +6,6 @@ import { listCountries } from "@/lib/places";
 import { getRef, type Ref } from "@/lib/ref";
 import { recommendLoads, recommendTrucks, type Offer } from "@/lib/recomandari";
 import { getRoutes, getZone, visitorZone, type Zone } from "@/lib/zona";
-import camioaneImg from "../../../public/brand/acasa-camioane.webp";
 import dubaImg from "../../../public/brand/oferta-duba.webp";
 import frigorificImg from "../../../public/brand/oferta-frigorific.webp";
 import platformaImg from "../../../public/brand/oferta-platforma.webp";
@@ -33,44 +32,100 @@ function days(o: Offer) {
   return `${o.dateTo.slice(0, 7) === o.date.slice(0, 7) ? Number(o.date.slice(8)) : fmtDate(o.date)} – ${fmtDate(o.dateTo)}`;
 }
 
+/** „acum 25 min”, „acum 3 ore”, „ieri”, „acum 4 zile”, apoi data. */
+function ago(d: Date) {
+  const min = Math.floor((Date.now() - d.getTime()) / 60_000);
+  if (min < 1) return "chiar acum";
+  if (min < 60) return `acum ${min} min`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return h === 1 ? "acum o oră" : `acum ${h} ore`;
+  const days = Math.floor(h / 24);
+  if (days < 2) return "ieri";
+  return days < 7 ? `acum ${days} zile` : fmtDate(d.toISOString().slice(0, 10));
+}
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((w) => /^[\p{L}\d]/u.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+/* Cardul: poza firmei sus, cu prețul și vechimea pe ea; fără poză, o bandă grafit cu un camion.
+   Jos: firma și dacă e verificată la ANAF. */
 function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boolean; nom: Ref }) {
   const load = o.kind === "marfa";
   const near = !zone || o.away == null ? null : o.away < 8 ? (mine ? "În orașul tău" : `În ${zone.city}`) : `La ${Math.round(o.away)} km de ${mine ? "tine" : zone.city}`;
   const perKm = o.price && o.currency === "EUR" && o.km && o.km > 30 ? (o.price / o.km).toFixed(2).replace(".", ",") : null;
   const tons = o.tons != null ? `${fmtNum(o.tons)} t` : null;
+  // poze de probă până când firmele își pun pozele lor
+  const photo = PHOTO[o.vehicle];
   return (
     <Link href={`/${load ? "marfa" : "camioane"}/${o.id}`} className={s.card}>
-      <span className={s.photo}>
-        <Image src={PHOTO[o.vehicle] ?? camioaneImg} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1219px) 50vw, 25vw" placeholder="blur" />
-        {o.onRoute && <span className={s.tag}>Pe ruta ta</span>}
-      </span>
-      <Ruta from={o.fromCity} fromCountry={o.fromCountry} to={o.toCity || (o.toCountry ? nom.countryName(o.toCountry) : "Oriunde")} toCountry={o.toCity ? o.toCountry : null} />
-      <span className={s.meta}>
-        {near && (
-          <>
-            {near}
-            <br />
-          </>
-        )}
-        {days(o)} · {nom.vehicleShort(o.vehicle)}
-        {load && tons && `, ${tons}`}
-      </span>
-      <span className={s.price}>
-        {load ? (
-          o.price ? (
-            <>
-              <b>{fmtPrice(o.price, o.currency)}</b>
-              {perKm && <span>{perKm} €/km</span>}
-            </>
-          ) : (
-            <span className={s.talk}>Preț de stabilit</span>
-          )
+      <span className={`${s.photo} ${photo ? "" : s.noPhoto}`}>
+        {photo ? (
+          <Image src={photo} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1219px) 50vw, 25vw" placeholder="blur" />
         ) : (
-          <>
-            {tons && <b>{tons}</b>}
-            <span>loc liber</span>
-          </>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z" />
+            <circle cx="6" cy="17" r="2" />
+            <circle cx="17" cy="17" r="2" />
+          </svg>
         )}
+        {o.onRoute && <span className={s.tag}>Pe ruta ta</span>}
+        <span className={s.over}>
+          <span className={s.price}>
+            {load ? (
+              o.price ? (
+                <>
+                  <b>{fmtPrice(o.price, o.currency)}</b>
+                  {perKm && <span>{perKm} €/km</span>}
+                </>
+              ) : (
+                <span className={s.talk}>Preț de stabilit</span>
+              )
+            ) : (
+              <>
+                {tons && <b>{tons}</b>}
+                <span>loc liber</span>
+              </>
+            )}
+          </span>
+          <span className={s.ago}>{ago(o.created)}</span>
+        </span>
+      </span>
+      <span className={s.body}>
+        <Ruta from={o.fromCity} fromCountry={o.fromCountry} to={o.toCity || (o.toCountry ? nom.countryName(o.toCountry) : "Oriunde")} toCountry={o.toCity ? o.toCountry : null} />
+        <span className={s.meta}>
+          {near && (
+            <>
+              <span className={s.near}>{near}</span>
+              <br />
+            </>
+          )}
+          {days(o)} · {nom.vehicleShort(o.vehicle)}
+          {load && tons && `, ${tons}`}
+        </span>
+        <span className={s.firm}>
+          <span className={s.av} aria-hidden>
+            {initials(o.firm)}
+          </span>
+          <span className={s.fn}>
+            <b>{o.firm}</b>
+            {o.verified ? (
+              <span className={s.ver}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+                Verificată ANAF
+              </span>
+            ) : (
+              <span className={s.nover}>Neverificată încă</span>
+            )}
+          </span>
+        </span>
       </span>
     </Link>
   );

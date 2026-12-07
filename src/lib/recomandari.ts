@@ -1,6 +1,6 @@
-import { and, count, gte, ne, sql, type SQL, type SQLWrapper } from "drizzle-orm";
+import { and, count, eq, gte, ne, sql, type SQL, type SQLWrapper } from "drizzle-orm";
 import { db } from "@/db";
-import { loads, trucks } from "@/db/schema";
+import { companies, loads, trucks } from "@/db/schema";
 import { openLoad, openTruck } from "./cereri";
 import { ROAD, haversineKm } from "./geo";
 import { NEAR_KM, distSql } from "./geo-sql";
@@ -57,6 +57,10 @@ export type Offer = {
   /** lungimea drumului (doar la marfă) */
   km: number | null;
   onRoute: boolean;
+  /** firma care a publicat oferta */
+  firm: string;
+  verified: boolean;
+  created: Date;
 };
 
 const inZone = (country: SQLWrapper, dist: SQL<number> | null, zone: Zone | null): SQL | undefined =>
@@ -97,8 +101,12 @@ export async function recommendLoads(zone: Zone | null, routes: UserRoute[], com
       currency: loads.currency,
       onRoute: sql<boolean>`${on}`,
       inZone: hit ? sql<boolean>`${hit}` : sql<boolean>`true`,
+      firm: companies.name,
+      verified: sql<boolean>`${companies.verifiedAt} is not null`,
+      created: loads.createdAt,
     })
     .from(loads)
+    .innerJoin(companies, eq(companies.id, loads.companyId))
     .where(where)
     .orderBy(...order(on, routes, hit, dist, loads.createdAt, loads.id))
     .limit(SHOWN);
@@ -131,8 +139,12 @@ export async function recommendTrucks(zone: Zone | null, routes: UserRoute[], co
       tons: trucks.capacityT,
       onRoute: sql<boolean>`${on}`,
       inZone: hit ? sql<boolean>`${hit}` : sql<boolean>`true`,
+      firm: companies.name,
+      verified: sql<boolean>`${companies.verifiedAt} is not null`,
+      created: trucks.createdAt,
     })
     .from(trucks)
+    .innerJoin(companies, eq(companies.id, trucks.companyId))
     .where(where)
     .orderBy(...order(on, routes, hit, dist, trucks.createdAt, trucks.id))
     .limit(SHOWN);

@@ -208,8 +208,21 @@
 }
 .card {
   flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #fff;
   scroll-snap-align: start;
+  transition:
+    border-color 0.18s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+.card:hover {
+  border-color: #c8c8cd;
+  box-shadow: 0 12px 26px -16px rgb(16 18 22 / 0.4);
 }
 .card:focus-visible {
   outline: 3px solid var(--color-brand-600);
@@ -218,23 +231,61 @@
 .photo {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #434a54;
 }
+/* fără poză: bandă grafit cu un camion */
+.noPhoto {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#363b43, #1b1e23);
+  color: #6b7280;
+}
+.noPhoto svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 28px;
+}
+/* prețul și vechimea, scrise pe poză */
+.over {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 34px 14px 10px;
+  background: linear-gradient(rgb(15 17 20 / 0), rgb(15 17 20 / 0.85));
+  color: #fff;
+}
+.ago {
+  flex: none;
+  color: #e4e4e7;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 31px;
+}
 .photo img {
   object-fit: cover;
-  transition: transform 0.3s;
+  /* poza stă tot timpul pe stratul ei: altfel, la capătul animației, browserul o redesenează
+     aliniată la pixel și pare că sare puțin */
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
-.card:hover .photo img {
-  transform: scale(1.04);
+/* zoom fin doar cu mouse-ul (pe telefon nu), și doar dacă omul nu a cerut mai puțină mișcare */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .photo img {
+    transform: scale(1.025);
+  }
 }
 .card:hover .route {
   color: #b8190f;
 }
 .tag {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
   padding: 5px 12px;
   background: var(--color-brand-600);
@@ -255,7 +306,7 @@
   white-space: nowrap;
 }
 .route i {
-  margin: 0 7px 0 2px;
+  margin: 0 0 0 7px;
   color: var(--color-brand-600);
   font-style: normal;
 }
@@ -265,30 +316,93 @@
   font-size: 15px;
   font-weight: 700;
 }
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+}
 .card .route {
-  margin-top: 14px;
   font-size: 21px;
 }
 .meta {
   display: block;
   margin-top: 5px;
   color: #3a404a;
-  font-size: 18px;
+  margin-bottom: 14px;
+  font-size: 17px;
   line-height: 1.45;
+}
+.near {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 .price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 12px;
-  margin-top: 8px;
-  color: #3a404a;
-  font-size: 17px;
+  gap: 2px 10px;
+  min-width: 0;
+  color: #fff;
+  font-size: 15px;
   white-space: nowrap;
 }
 .price b {
+  color: #fff;
+  font: 400 25px/1.2 var(--font-logo);
+}
+/* firma, jos în card */
+.firm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #e4e4e7;
+}
+.av {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #2a2e35;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.fn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fn b {
+  overflow: hidden;
   color: var(--color-ink);
-  font: 400 26px/1.2 var(--font-logo);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ver,
+.nover {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ver {
+  color: #157f3b;
+}
+.ver svg {
+  width: 13px;
+  height: 13px;
+}
+.nover {
+  color: #5e636b;
+  font-weight: 600;
 }
 .talk {
   font-weight: 700;
