@@ -267,7 +267,7 @@
   .jos {
     position: absolute;
     z-index: 2;
-    right: var(--margine);
+    right: 40px; /* mai spre marginea ecranului decât restul conținutului */
     bottom: clamp(16px, calc(var(--u) * 24), 26px);
     display: inline-flex;
     align-items: center;
