@@ -135,7 +135,18 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                                 {size && ` · ${size}`} · {vehicleShort(l.vehicle)}
                                 {l.price ? ` · ${fmtInt(l.price)} €` : ""}
                               </span>
-                              <span className="mt-1 block">{l.companyName}</span>
+                              <span className="mt-2 flex items-center gap-2">
+                                {logo ? (
+                                  <span className="size-6 shrink-0 overflow-hidden rounded-[5px] border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
+                                    {logo}
+                                  </span>
+                                ) : (
+                                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-graphite text-[9.5px] font-extrabold text-white" aria-hidden>
+                                    {initials(l.companyName)}
+                                  </span>
+                                )}
+                                {l.companyName}
+                              </span>
                             </>
                           }
                         />

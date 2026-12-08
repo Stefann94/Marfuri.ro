@@ -24,7 +24,7 @@ export function WinClose({ onClose }: { onClose: () => void }) {
 export function WinHead({ title, onClose, count }: { title: string; onClose: () => void; count?: ReactNode }) {
   return (
     <div className="flex min-h-[50px] items-center gap-2.5 pr-2 pl-5">
-      <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[20px] leading-[1.4] font-bold text-ink">{title}</span>
+      <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[22px] leading-[1.4] font-bold text-ink">{title}</span>
       {count != null && <span className="ml-auto shrink-0 text-[13px] font-semibold text-[#6B717B]">{count}</span>}
       <span className={count != null ? "" : "ml-auto"}>
         <WinClose onClose={onClose} />

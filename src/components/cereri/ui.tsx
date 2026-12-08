@@ -240,7 +240,7 @@ export function TripCard({
             {isNew && <span className="rounded-[4px] bg-[#FDECEA] px-[7px] py-0.5 text-[11.5px] font-extrabold tracking-[0.03em] text-brand-700 uppercase">Nou</span>}
           </div>
         </div>
-        <div className="flex items-center justify-between gap-3 md:flex-col md:items-stretch md:text-right">
+        <div className="flex items-center justify-between gap-3 md:flex-col md:items-end md:text-right">
           {price}
           {action}
         </div>
