@@ -30,7 +30,34 @@ export function PlacePair({ countries, from, to, compact }: { countries: Country
         placeholder="Oriunde"
         compact={compact}
       />
-      <div className="relative">
+      {/* eticheta „Până unde” cu linkul „Inversează” în dreapta ei; câmpul e fără etichetă proprie */}
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11.5px] font-extrabold tracking-[0.06em] text-[#4A4F57] uppercase">Până unde</span>
+          <button
+            type="button"
+            onClick={swap}
+            aria-label="Inversează „De unde” și „Până unde”"
+            className="inline-flex items-center gap-[5px] text-[12.5px] font-bold text-[#6B717A] transition-colors hover:text-brand-600"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+              className="transition-transform duration-200"
+              style={{ transform: `rotate(${start.n * 180}deg)` }}
+            >
+              <path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4" />
+            </svg>
+            Inversează
+          </button>
+        </div>
         <PlaceField
           key={`spre-${start.n}`}
           label="Până unde"
@@ -41,30 +68,8 @@ export function PlacePair({ countries, from, to, compact }: { countries: Country
           onPlace={(p) => (cur.current.to = p)}
           placeholder="Oriunde"
           compact={compact}
+          bare
         />
-        <button
-          type="button"
-          onClick={swap}
-          aria-label="Schimbă între ele „De unde” și „Până unde”"
-          title="Schimbă între ele"
-          className="group absolute -top-3 right-3 flex size-[34px] items-center justify-center rounded-full border-[1.5px] border-[#B4B4BB] bg-white text-graphite transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
-        >
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-            className="transition-transform duration-200"
-            style={{ transform: `rotate(${start.n * 180}deg)` }}
-          >
-            <path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4" />
-          </svg>
-        </button>
       </div>
     </>
   );

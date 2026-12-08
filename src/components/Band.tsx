@@ -3,9 +3,12 @@ import type { ReactNode } from "react";
 import camion from "../../public/brand/intra-in-cont.webp";
 import drona from "../../public/brand/hero-drona.jpg";
 import marfa from "../../public/brand/hero-marfa.webp";
+import autostrada from "../../public/brand/banner-autostrada.webp";
 import s from "./Band.module.css";
 
-const PHOTOS: Record<"camion" | "marfa" | "drona", StaticImageData> = { camion, marfa, drona };
+const PHOTOS: Record<"camion" | "marfa" | "drona" | "autostrada", StaticImageData> = { camion, marfa, drona, autostrada };
+/** cât din lățimea ecranului ocupă poza și la ce calitate o recomprimă Next (implicit 70% și 75) */
+const FIT: Partial<Record<keyof typeof PHOTOS, { sizes: string; quality: number }>> = { autostrada: { sizes: "100vw", quality: 90 } };
 const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 /**
@@ -32,9 +35,9 @@ export function Band({
   /** butoanele de sub text */
   children?: ReactNode;
 }) {
-  const { props } = getImageProps({ src: PHOTOS[img], alt: "", sizes: "70vw", quality: 75 });
+  const { props } = getImageProps({ src: PHOTOS[img], alt: "", sizes: FIT[img]?.sizes ?? "70vw", quality: FIT[img]?.quality ?? 75 });
   return (
-    <div className={s.band}>
+    <div className={`${s.band} ${s[`band-${img}`] ?? ""}`}>
       <picture>
         <source media="(min-width: 768px)" srcSet={props.srcSet} sizes={props.sizes} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
