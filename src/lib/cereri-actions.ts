@@ -11,7 +11,7 @@ import { findCityByName } from "./places";
 import { slugify } from "./text";
 
 export type PublishState = { error?: string };
-export type AcceptState = { ok?: boolean; error?: string; login?: boolean; contact?: { company: string; name: string | null; phone: string | null } };
+export type AcceptState = { ok?: boolean; error?: string; login?: boolean; contact?: { company: string; name: string | null; phone: string | null; verified: boolean } };
 
 const str = (fd: FormData, k: string, max = 200) => String(fd.get(k) ?? "").trim().slice(0, max);
 const num = (fd: FormData, k: string) => {
@@ -191,9 +191,9 @@ export async function acceptLoad(id: number, _: AcceptState, fd: FormData): Prom
     .where(and(eq(loads.id, id), eq(loads.status, "active"), ne(loads.companyId, user.company.id)))
     .returning({ companyId: loads.companyId, contactName: loads.contactName, contactPhone: loads.contactPhone });
   if (!row) return { error: "Cererea nu mai e disponibilă: a acceptat-o deja altcineva sau e chiar cererea ta." };
-  const [co] = await db.select({ name: companies.name, phone: companies.phone }).from(companies).where(eq(companies.id, row.companyId));
+  const [co] = await db.select({ name: companies.name, phone: companies.phone, verifiedAt: companies.verifiedAt }).from(companies).where(eq(companies.id, row.companyId));
   // fără revalidatePath: lista s-ar reîncărca și ar scoate cardul (cu fereastra) înainte să vezi telefonul
-  return { ok: true, contact: { company: co?.name ?? "", name: row.contactName, phone: row.contactPhone ?? co?.phone ?? null } };
+  return { ok: true, contact: { company: co?.name ?? "", name: row.contactName, phone: row.contactPhone ?? co?.phone ?? null, verified: co?.verifiedAt != null } };
 }
 
 export async function acceptTruck(id: number, _: AcceptState, fd: FormData): Promise<AcceptState> {
@@ -225,9 +225,9 @@ export async function acceptTruck(id: number, _: AcceptState, fd: FormData): Pro
     .where(and(eq(trucks.id, id), eq(trucks.status, "active"), ne(trucks.companyId, user.company.id)))
     .returning({ companyId: trucks.companyId, contactName: trucks.contactName, contactPhone: trucks.contactPhone });
   if (!row) return { error: "Camionul nu mai e disponibil: l-a acceptat deja altcineva sau e chiar camionul tău." };
-  const [co] = await db.select({ name: companies.name, phone: companies.phone }).from(companies).where(eq(companies.id, row.companyId));
+  const [co] = await db.select({ name: companies.name, phone: companies.phone, verifiedAt: companies.verifiedAt }).from(companies).where(eq(companies.id, row.companyId));
   // fără revalidatePath: lista s-ar reîncărca și ar scoate cardul (cu fereastra) înainte să vezi telefonul
-  return { ok: true, contact: { company: co?.name ?? "", name: row.contactName, phone: row.contactPhone ?? co?.phone ?? null } };
+  return { ok: true, contact: { company: co?.name ?? "", name: row.contactName, phone: row.contactPhone ?? co?.phone ?? null, verified: co?.verifiedAt != null } };
 }
 
 /** Închide o cerere proprie (nu mai apare în liste). */

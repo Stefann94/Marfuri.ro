@@ -122,7 +122,7 @@ function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"]
         {initials(c.name)}
       </span>
       <span className="min-w-0">
-        <h2 className="truncate text-[18px] leading-tight font-extrabold tracking-normal text-ink">{c.name}</h2>
+        <h2 className="truncate text-[18px] leading-[1.4] font-extrabold tracking-normal text-ink">{c.name}</h2>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm text-[#3A404A]">
           <span className="inline-flex items-center gap-1.5">
             <KindIcon width={16} height={16} className="text-[#6B717A]" />

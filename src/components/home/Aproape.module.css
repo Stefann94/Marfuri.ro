@@ -373,6 +373,20 @@
   font-size: 13px;
   font-weight: 800;
 }
+/* logoul firmei: pătrat cu contur subțire, ca și logourile pe fond alb să aibă margine */
+.logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+}
+.logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .fn {
   display: flex;
   flex-direction: column;

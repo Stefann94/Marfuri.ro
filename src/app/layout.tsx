@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Semi_Condensed, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -15,7 +15,8 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable
 // Fontul titlurilor și al meniului: Russo One cu Ț/ț corecte (vezi src/app/fonts/MarfuriTitluri-OFL.txt)
 const russo = localFont({ src: "./fonts/MarfuriTitluri.woff2", weight: "400", display: "swap", variable: "--font-russo" });
 // Titlurile și cifrele din pagini, pe PC (logoul rămâne cu Russo One)
-const titlu = Barlow_Semi_Condensed({ weight: "700", subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-titlu" });
+// Barlow Semi Condensed Bold cu virgula de sub Ș/ș/Ț/ț vizibilă (vezi src/app/fonts/MarfuriTitluriPC-OFL.txt)
+const titlu = localFont({ src: "./fonts/MarfuriTitluriPC.woff2", weight: "700", display: "swap", variable: "--font-titlu" });
 // Titlurile mari (hero)
 const jakarta = Plus_Jakarta_Sans({ weight: "800", subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-jakarta" });
 

@@ -25,7 +25,7 @@ const HALVES = [
     img: camionImg,
     title: "Am camion",
     sub: "Găsește marfă sau lasă clienții să te găsească",
-    see: { href: "/am-camion-liber", label: "Vezi marfa", Icon: Box },
+    see: { href: "/am-camion-liber", label: "Vezi mărfuri", Icon: Box },
     publish: { href: "/cauta-marfa", label: "Anunță camionul liber" },
   },
   {

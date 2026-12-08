@@ -180,7 +180,7 @@ const MAX_T = 40;
 const toNum = (s: string) => Number.parseFloat(s.replace(/\./g, "").replace(",", ".")) || 0;
 const toText = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
 
-export function WeightField({ label, name, defaultValue, required, placeholder = "Câte tone" }: { label: string; name: string; defaultValue?: number; required?: boolean; placeholder?: string }) {
+export function WeightField({ label, name, defaultValue, required, placeholder = "Câte tone", compact }: { label: string; name: string; defaultValue?: number; required?: boolean; placeholder?: string; compact?: boolean }) {
   const [value, setValue] = useState(defaultValue ? toText(defaultValue) : "");
   const [open, setOpen] = useState(false);
   const n = toNum(value);
@@ -201,6 +201,7 @@ export function WeightField({ label, name, defaultValue, required, placeholder =
       filled={ok}
       inputs={ok && <input type="hidden" name={name} value={value} />}
       width={350}
+      compact={compact}
       footer={
         <WinFoot onDone={() => setOpen(false)}>
           {n > MAX_T ? <span className="text-brand-700">Cel mult {MAX_T} de tone</span> : `cel mult ${MAX_T} de tone`}
@@ -236,7 +237,8 @@ export function WeightField({ label, name, defaultValue, required, placeholder =
           </svg>
         </button>
       </div>
-      <div className="flex gap-2 p-3">
+      {/* butoane strânse, ca rândul să încapă și în ferestrele înguste din filtre (290 px) */}
+      <div className="flex gap-1.5 p-3 [&>button]:px-1.5 [&>button]:text-[14px]">
         {!required && (
           <WinChip
             on={!value}

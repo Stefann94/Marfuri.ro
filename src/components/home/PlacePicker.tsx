@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { normalize } from "@/lib/text";
 import type { CityItem, CountryItem } from "@/lib/places";
 import { CountryBadge, PickRow, SectionLabel } from "./HeroPopover";
@@ -41,8 +42,29 @@ function useCities(country: string | null, q: string, enabled: boolean) {
       ctrl.abort();
     };
   }, [key, country, q, enabled]);
-  return { items: state?.key === key ? state.items : null, stale: state && state.key !== key ? state.items : null };
+  // din cache se citește direct, ca lista să fie gata chiar în prima randare (fără bare gri care sar)
+  const hit = enabled ? cache.get(key) : undefined;
+  return { items: state?.key === key ? state.items : (hit ?? null), stale: state && state.key !== key ? state.items : null };
 }
+
+const inflight = new Map<string, Promise<void>>();
+/** Încarcă dinainte orașele unei țări (la trecerea mouse-ului peste ea), ca lista să fie gata când o deschizi. */
+function prefetchCities(country: string) {
+  const key = `${country}|`;
+  if (cache.has(key)) return Promise.resolve();
+  let p = inflight.get(key);
+  if (!p) {
+    p = fetch(`/api/localitati?tara=${country}`)
+      .then((r) => r.json())
+      .then((j) => void cache.set(key, j.cities ?? []))
+      .catch(() => {})
+      .finally(() => inflight.delete(key));
+    inflight.set(key, p);
+  }
+  return p;
+}
+
+type VTDoc = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
 
 function Highlight({ text, q }: { text: string; q: string }) {
   const i = normalize(text).indexOf(normalize(q));
@@ -102,7 +124,9 @@ export function PlacePicker({
 }) {
   const startCountry = place.country ? (countries.find((c) => c.code === place.country) ?? null) : null;
   const [country, setCountry] = useState<CountryItem | null>(startCountry);
-  const [dir, setDir] = useState<"in" | "back">("in");
+  // "none" = trecerea o face browserul (View Transitions), nu animația CSS de rezervă
+  const [dir, setDir] = useState<"in" | "back" | "none">("none");
+  const pane = useRef<HTMLDivElement>(null);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -124,17 +148,53 @@ export function PlacePicker({
     return countries.filter((c) => normalize(c.name).includes(n) || c.code.toLowerCase() === n);
   }, [q, countries]);
 
-  const openCountry = (c: CountryItem) => {
-    setDir("in");
-    setCountry(c);
-    setQ("");
-    setActive(0);
+  /* Trecerea țări ⇄ orașe: lista veche iese într-o parte, cea nouă intră din cealaltă, iar fereastra
+     își schimbă înălțimea și locul lin (View Transitions). Unde browserul nu le are, sau cu mișcare redusă,
+     rămâne glisarea simplă a listei noi. */
+  const swap = (to: "in" | "back", update: () => void) => {
+    const doc = document as VTDoc;
+    const el = pane.current;
+    if (!doc.startViewTransition || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDir(to);
+      update();
+      return;
+    }
+    const win = el.closest<HTMLElement>('[role="dialog"]');
+    const root = document.documentElement;
+    root.dataset.pp = to;
+    el.style.setProperty("view-transition-name", "pp-pane");
+    win?.style.setProperty("view-transition-name", "pp-win");
+    const t = doc.startViewTransition(() =>
+      flushSync(() => {
+        setDir("none");
+        update();
+      }),
+    );
+    t.finished.finally(() => {
+      delete root.dataset.pp;
+      el.style.removeProperty("view-transition-name");
+      win?.style.removeProperty("view-transition-name");
+    });
+  };
+  const opening = useRef("");
+  const openCountry = async (c: CountryItem) => {
+    opening.current = c.code;
+    // așteptăm orașele cel mult 400 ms, ca fereastra să nu sară a doua oară când sosesc
+    await Promise.race([prefetchCities(c.code), new Promise((r) => setTimeout(r, 400))]);
+    if (opening.current !== c.code) return;
+    swap("in", () => {
+      setCountry(c);
+      setQ("");
+      setActive(0);
+    });
   };
   const back = () => {
-    setDir("back");
-    setCountry(null);
-    setQ("");
-    setActive(0);
+    opening.current = "";
+    swap("back", () => {
+      setCountry(null);
+      setQ("");
+      setActive(0);
+    });
   };
   const pickCity = (c: CityItem) => onPick({ text: c.name, country: c.country });
   const pickWhole = (c: CountryItem) => onPick({ text: c.name, country: c.code, whole: true });
@@ -218,7 +278,8 @@ export function PlacePicker({
   };
 
   return (
-    <div key={step} className={dir === "in" && step === "cities" ? "animate-[pp-in_.28s_cubic-bezier(.22,1,.36,1)]" : step === "countries" && dir === "back" ? "animate-[pp-back_.28s_cubic-bezier(.22,1,.36,1)]" : ""}>
+    <div ref={pane}>
+    <div key={step} className={dir === "in" && step === "cities" ? "animate-[pp-in_.2s_cubic-bezier(.22,1,.36,1)]" : step === "countries" && dir === "back" ? "animate-[pp-back_.2s_cubic-bezier(.22,1,.36,1)]" : ""}>
       {step === "cities" && country && (
         <div className="flex items-center gap-2 border-b border-[#E4E4E7] px-2 py-1.5">
           <button type="button" onClick={back} className="flex h-9 cursor-pointer items-center gap-1 rounded-md px-2 text-sm font-bold text-[#4A505A] hover:bg-[#F4F4F5] hover:text-ink">
@@ -254,7 +315,17 @@ export function PlacePicker({
           {matchedCountries.map((c) => {
             const key = `c-${c.code}`;
             return (
-              <PickRow key={key} id={`${which}-${key}`} selected={place.country === c.code} active={opts[active]?.key === key} onHover={() => setActive(idx(key))} onPick={() => openCountry(c)}>
+              <PickRow
+                key={key}
+                id={`${which}-${key}`}
+                selected={place.country === c.code}
+                active={opts[active]?.key === key}
+                onHover={() => {
+                  setActive(idx(key));
+                  void prefetchCities(c.code);
+                }}
+                onPick={() => openCountry(c)}
+              >
                 <CountryBadge code={c.code} />
                 <span className="min-w-0 flex-1 truncate text-[16px] font-semibold">
                   <Highlight text={c.name} q={q} />
@@ -316,6 +387,7 @@ export function PlacePicker({
           </div>
         )
       )}
+    </div>
     </div>
   );
 }

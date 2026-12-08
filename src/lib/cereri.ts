@@ -1,7 +1,8 @@
-import { and, count, desc, eq, gte, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, ne, or, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/db";
 import { companies, loads, trucks, users } from "@/db/schema";
+import { ROAD, haversineKm } from "./geo";
 import { NEAR_KM, distSql } from "./geo-sql";
 import { findCityByName } from "./places";
 import type { Filters } from "./queries";
@@ -17,7 +18,15 @@ export const openTruck = () =>
 
 export type ListFilters = Pick<Filters, "from" | "to" | "fromCity" | "toCity" | "date" | "vehicle" | "weight" | "near"> & { verified?: boolean; page: number };
 
-export async function listOpenLoads(f: ListFilters) {
+/** Ordinea listei de mărfuri: cele mai noi, cele care se încarcă primele sau cele mai bine plătite. */
+export const LOAD_SORTS = [
+  { value: "noi", label: "Cele mai noi" },
+  { value: "incarcare", label: "Încărcare cea mai apropiată" },
+  { value: "pret", label: "Prețul cel mai mare" },
+] as const;
+export type LoadSort = (typeof LOAD_SORTS)[number]["value"];
+
+export async function listOpenLoads(f: ListFilters & { sort?: LoadSort }) {
   const w: (SQL | undefined)[] = [openLoad()];
   const around = f.near ? { from: f.from && f.fromCity ? await findCityByName(f.from, f.fromCity) : undefined, to: f.to && f.toCity ? await findCityByName(f.to, f.toCity) : undefined } : null;
   if (f.from && !around?.from) w.push(eq(loads.fromCountry, f.from));
@@ -48,18 +57,33 @@ export async function listOpenLoads(f: ListFilters) {
         price: loads.price,
         currency: loads.currency,
         createdAt: loads.createdAt,
+        fromLat: loads.fromLat,
+        fromLng: loads.fromLng,
+        toLat: loads.toLat,
+        toLng: loads.toLng,
         companyName: companies.name,
         verified: sql<boolean>`${companies.verifiedAt} is not null`,
       })
       .from(loads)
       .innerJoin(companies, eq(companies.id, loads.companyId))
       .where(where)
-      .orderBy(desc(loads.createdAt))
+      .orderBy(
+        ...(f.sort === "incarcare"
+          ? [asc(loads.loadDate), desc(loads.createdAt)]
+          : f.sort === "pret"
+            ? [sql`${loads.price} desc nulls last`, desc(loads.createdAt)]
+            : [desc(loads.createdAt)]),
+      )
       .limit(LIST_SIZE)
       .offset((f.page - 1) * LIST_SIZE),
     db.select({ total: count() }).from(loads).innerJoin(companies, eq(companies.id, loads.companyId)).where(where),
   ]);
-  return { items, total };
+  // km pe șosea, aproximativ (null dacă nu știm coordonatele)
+  const withKm = items.map(({ fromLat, fromLng, toLat, toLng, ...r }) => ({
+    ...r,
+    km: fromLat == null || fromLng == null || toLat == null || toLng == null ? null : Math.round(haversineKm(fromLat, fromLng, toLat, toLng) * ROAD),
+  }));
+  return { items: withKm, total };
 }
 
 export async function listOpenTrucks(f: ListFilters) {

@@ -6,7 +6,7 @@ import type { Place } from "@/components/home/PlacePicker";
 import { PlaceField } from "./PlaceField";
 
 /** „De unde” și „Până unde” din filtre, cu butonul care le schimbă între ele. */
-export function PlacePair({ countries, from, to }: { countries: CountryItem[]; from?: Place; to?: Place }) {
+export function PlacePair({ countries, from, to, compact }: { countries: CountryItem[]; from?: Place; to?: Place; compact?: boolean }) {
   // ce e ales acum în fiecare câmp; la schimb, câmpurile repornesc cu valorile inversate
   const cur = useRef<{ from?: Place; to?: Place }>({ from, to });
   const [start, setStart] = useState<{ n: number; from?: Place; to?: Place }>({ n: 0, from, to });
@@ -28,6 +28,7 @@ export function PlacePair({ countries, from, to }: { countries: CountryItem[]; f
         defaultPlace={start.from}
         onPlace={(p) => (cur.current.from = p)}
         placeholder="Oriunde"
+        compact={compact}
       />
       <div className="relative">
         <PlaceField
@@ -39,6 +40,7 @@ export function PlacePair({ countries, from, to }: { countries: CountryItem[]; f
           defaultPlace={start.to}
           onPlace={(p) => (cur.current.to = p)}
           placeholder="Oriunde"
+          compact={compact}
         />
         <button
           type="button"

@@ -183,6 +183,82 @@
   }
 }
 
+/* Aceeași trecere, cu View Transitions: lista veche iese într-o parte în timp ce noua intră din cealaltă,
+   iar fereastra își schimbă înălțimea și locul lin. Restul paginii nu se mișcă. */
+html[data-pp]::view-transition-old(root),
+html[data-pp]::view-transition-new(root) {
+  animation: none;
+}
+html[data-pp]::view-transition-group(pp-win),
+html[data-pp]::view-transition-group(pp-pane) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* listele alunecă doar în interiorul ferestrei */
+html[data-pp]::view-transition-group(pp-pane),
+html[data-pp]::view-transition-image-pair(pp-pane) {
+  overflow: hidden;
+}
+/* fereastra: doar forma ei se schimbă; conținutul (titlul) nu clipește */
+html[data-pp]::view-transition-old(pp-win) {
+  animation: none;
+  opacity: 0;
+}
+html[data-pp]::view-transition-new(pp-win) {
+  animation: none;
+  height: 100%;
+}
+/* lista veche pleacă repede, cea nouă intră imediat după ea: nu se amestecă textele */
+html[data-pp]::view-transition-old(pp-pane) {
+  height: auto;
+  animation-duration: 0.1s;
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  animation-fill-mode: both;
+}
+html[data-pp]::view-transition-new(pp-pane) {
+  height: auto;
+  animation-duration: 0.2s;
+  animation-delay: 0.04s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+html[data-pp="in"]::view-transition-old(pp-pane) {
+  animation-name: pp-old-left;
+}
+html[data-pp="in"]::view-transition-new(pp-pane) {
+  animation-name: pp-new-right;
+}
+html[data-pp="back"]::view-transition-old(pp-pane) {
+  animation-name: pp-old-right;
+}
+html[data-pp="back"]::view-transition-new(pp-pane) {
+  animation-name: pp-new-left;
+}
+@keyframes pp-old-left {
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+@keyframes pp-old-right {
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+@keyframes pp-new-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes pp-new-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
 /* Fundalul de sub meniurile din bara de sus */
 @keyframes dd-fade {
   from {

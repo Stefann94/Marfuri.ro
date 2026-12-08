@@ -106,7 +106,7 @@ export function HeroPopover({
     >
       <div className={`relative flex flex-col ${winPanel}`} style={{ maxHeight: pos?.maxH }}>
         <div ref={head} className="flex min-h-[50px] shrink-0 items-center gap-2.5 pr-2 pl-5">
-          <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[20px] leading-none font-bold text-ink">{title}</span>
+          <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[20px] leading-[1.4] font-bold text-ink">{title}</span>
           <span className="ml-auto">
             <WinClose onClose={onClose} />
           </span>

@@ -98,6 +98,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                         ) : (
                           <AcceptTruck
                             id={t.id}
+                            route={{ from: t.fromCity, to: t.toCountry ? t.toCity || countryName(t.toCountry) : "orice destinație" }}
                             loggedIn={!!user}
                             next={qs(f.page)}
                             myLoads={myLoads}

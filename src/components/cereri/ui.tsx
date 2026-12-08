@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { fmtInt } from "@/lib/format";
 
 /* Componentele paginilor de cereri (Caută camion / Caută marfă / Am camion liber / Am marfă),
    în stilul machetelor alese: alb + grafit + roșu, Russo One la titluri, butoane înclinate. */
@@ -163,6 +164,107 @@ export function ReqCard({
     </article>
   );
 }
+
+/** Cardul unei mărfi din listă (varianta C1): traseul pe orizontală cu km pe o linie subțire,
+    etichetele mărfii, prețul cu €/km și butonul; jos, o bandă cu firma și de când e publicată. */
+export function TripCard({
+  id,
+  from,
+  fromCountry,
+  to,
+  toCountry,
+  km,
+  when,
+  tags,
+  isNew,
+  price,
+  action,
+  logo,
+  company,
+  verified,
+  posted,
+  mine,
+  highlight,
+}: {
+  id?: string;
+  from: string;
+  fromCountry: string;
+  to: string;
+  toCountry: string;
+  km: number | null;
+  /** „încărcare marți, 8 dec.” */
+  when: string;
+  tags: string[];
+  isNew?: boolean;
+  price: ReactNode;
+  action: ReactNode;
+  logo: ReactNode;
+  company: string;
+  verified: boolean;
+  posted: string;
+  mine?: boolean;
+  highlight?: boolean;
+}) {
+  return (
+    <article
+      id={id}
+      className={`scroll-mt-24 overflow-hidden rounded-[10px] border bg-white transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] ${
+        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
+      }`}
+    >
+      <div className="grid gap-4 px-4 pt-4 pb-3.5 sm:px-[22px] sm:pt-[18px] md:grid-cols-[minmax(0,1fr)_190px] md:items-center md:gap-6">
+        <div className="min-w-0">
+          <div className="grid grid-cols-[minmax(0,auto)_minmax(48px,1fr)_minmax(0,auto)] items-center gap-3 sm:gap-4">
+            <div className="min-w-0">
+              <b className="block text-[17px] leading-tight font-extrabold text-ink sm:text-[18.5px]">{from}</b>
+              <small className="mt-0.5 block text-[13.5px] font-semibold text-[#6B717A]">
+                {fromCountry} · {when}
+              </small>
+            </div>
+            <div className="relative h-[1.5px] bg-[#D4D4D8]" aria-hidden={km == null}>
+              <span className="absolute -top-[3px] left-0 size-[7px] rounded-full bg-[#A1A1AA]" />
+              <span className="absolute -top-[3px] right-0 size-[7px] rounded-full bg-brand-600" />
+              {km != null && <span className="absolute bottom-[7px] left-1/2 -translate-x-1/2 text-[13px] font-bold whitespace-nowrap text-[#6B717A]">{fmtKm(km)}</span>}
+            </div>
+            <div className="min-w-0 text-right">
+              <b className="block text-[17px] leading-tight font-extrabold text-ink sm:text-[18.5px]">{to}</b>
+              <small className="mt-0.5 block text-[13.5px] font-semibold text-[#6B717A]">{toCountry}</small>
+            </div>
+          </div>
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+            {tags.map((t) => (
+              <span key={t} className="rounded-[6px] bg-[#F1F1F3] px-[9px] py-1 text-[13px] font-bold text-[#3A404A]">
+                {t}
+              </span>
+            ))}
+            {isNew && <span className="rounded-[4px] bg-[#FDECEA] px-[7px] py-0.5 text-[11.5px] font-extrabold tracking-[0.03em] text-brand-700 uppercase">Nou</span>}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-3 md:flex-col md:items-stretch md:text-right">
+          {price}
+          {action}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E4E4E7] bg-[#FAFAFA] px-4 py-2.5 sm:px-[22px]">
+        {logo}
+        <b className="text-[14.5px] font-bold text-ink">{company}</b>
+        {verified ? (
+          <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#157F3B]">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+            Verificată ANAF
+          </span>
+        ) : (
+          <span className="text-[12.5px] font-semibold text-[#6B717A]">Neverificată încă</span>
+        )}
+        <span className="ml-auto text-[13px] text-[#6B717A]">publicată {posted}</span>
+      </div>
+    </article>
+  );
+}
+
+const fmtKm = (km: number) => `${fmtInt(km)} km`;
 
 export function MetaItem({ icon, children }: { icon: keyof typeof ICONS; children: ReactNode }) {
   return (

@@ -12,6 +12,7 @@ import platformaImg from "../../../public/brand/oferta-platforma.webp";
 import prelataImg from "../../../public/brand/oferta-prelata.webp";
 import { CampOras, SchimbaOras } from "./CampOras";
 import { Carusel, type Fila } from "./Carusel";
+import { logoProba } from "./LogouriProba";
 import { Ruta } from "./Ruta";
 import s from "./Aproape.module.css";
 
@@ -62,6 +63,7 @@ function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boole
   const tons = o.tons != null ? `${fmtNum(o.tons)} t` : null;
   // poze de probă până când firmele își pun pozele lor
   const photo = PHOTO[o.vehicle];
+  const logo = logoProba(o.firm);
   return (
     <Link href={`/${load ? "marfa" : "camioane"}/${o.id}`} className={s.card}>
       <span className={`${s.photo} ${photo ? "" : s.noPhoto}`}>
@@ -109,9 +111,15 @@ function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boole
           {load && tons && `, ${tons}`}
         </span>
         <span className={s.firm}>
-          <span className={s.av} aria-hidden>
-            {initials(o.firm)}
-          </span>
+          {logo ? (
+            <span className={s.logo} aria-hidden>
+              {logo}
+            </span>
+          ) : (
+            <span className={s.av} aria-hidden>
+              {initials(o.firm)}
+            </span>
+          )}
           <span className={s.fn}>
             <b>{o.firm}</b>
             {o.verified ? (
