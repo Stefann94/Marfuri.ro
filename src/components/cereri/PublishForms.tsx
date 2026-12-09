@@ -81,16 +81,24 @@ function useLive(initial: Record<string, string>) {
 
 /* ------------------------------------------------------------ Caută camion */
 
-export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
+/** Datele cu care vine completat formularul „Caută camion” (din căutarea fără rezultate de pe /camioane). */
+export type LoadPrefill = { from?: Place; to?: Place; date?: string; tons?: string; vehicle?: string };
+
+export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Common & { prefill?: LoadPrefill }) {
   const [state, action] = useActionState(publishLoad, {} as PublishState);
   const { ref, v, read } = useLive({ din_oras: "", spre_oras: "", data: today, tone: "", vehicul: "prelata", pret_mod: "pret", pret: "" });
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
   const veh = (v.vehicul ?? "").split(",").filter(Boolean).map(short).join(", ") || "—";
   const askOffers = v.pret_mod === "oferte";
-  const [types, setTypes] = useState<string[]>(["prelata"]);
+  const [types, setTypes] = useState<string[]>([prefill?.vehicle ?? "prelata"]);
   const [ora, setOra] = useState({ a: "", b: "" });
-  const [from, setFrom] = useState<Place>({ text: "" });
-  const [to, setTo] = useState<Place>({ text: "" });
+  const [from, setFrom] = useState<Place>(prefill?.from ?? { text: "" });
+  const [to, setTo] = useState<Place>(prefill?.to ?? { text: "" });
+  // formularul vine completat: previzualizarea citește din prima valorile lui
+  useEffect(() => {
+    if (prefill) read();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const km =
     from.lat != null && from.lng != null && to.lat != null && to.lng != null && !to.whole
       ? Math.round((haversineKm(from.lat, from.lng, to.lat, to.lng) * ROAD) / 10) * 10
@@ -123,7 +131,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
                 De unde
                 <Star />
               </div>
-              <PlaceField big bare label="De unde" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Orașul de încărcare" onPlace={setFrom} />
+              <PlaceField big bare label="De unde" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Orașul de încărcare" defaultPlace={prefill?.from} onPlace={setFrom} />
               <ExactAddress name="adresa_inc" label="Adresa de încărcare" placeholder="Strada, nr., zona industrială" />
             </div>
 
@@ -144,7 +152,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
                 Până unde
                 <Star />
               </div>
-              <PlaceField big flip bare label="Până unde" cityName="spre_oras" countryName="spre_tara" countries={countries} required placeholder="Orașul de descărcare" onPlace={setTo} />
+              <PlaceField big flip bare label="Până unde" cityName="spre_oras" countryName="spre_tara" countries={countries} required placeholder="Orașul de descărcare" defaultPlace={prefill?.to} onPlace={setTo} />
               <ExactAddress right name="adresa_desc" label="Adresa de descărcare" placeholder="Strada, nr." />
             </div>
           </div>
@@ -160,6 +168,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
               startLabel="Data încărcării"
               endLabel="Descărcare până la"
               today={today}
+              defaultStart={prefill?.date}
               between={<span className="text-sm font-bold text-[#6B717A]">descarcă până la</span>}
             />
           </div>
@@ -181,7 +190,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
         </Row>
         <Row label="Cât e" sub="greutate și mărime" req>
           <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
-            <Box name="tone" required inputMode="decimal" placeholder="Greutate" unit="t" aria-label="Greutate, în tone" />
+            <Box name="tone" required inputMode="decimal" placeholder="Greutate" unit="t" aria-label="Greutate, în tone" defaultValue={prefill?.tons} />
             <Box name="lungime" inputMode="decimal" placeholder="Lungime" unit="m" aria-label="Lungime ocupată, în metri (opțional)" />
             <Box name="paleti" inputMode="numeric" placeholder="Paleți" unit="buc." aria-label="Număr de paleți (opțional)" />
             <Box name="volum" inputMode="decimal" placeholder="Volum" unit="m³" aria-label="Volum, în metri cubi (opțional)" />

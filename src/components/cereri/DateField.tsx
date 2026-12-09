@@ -55,6 +55,7 @@ export function DateRangeFields({
   today,
   between,
   tabs = ["Se încarcă", "Descarcă până la"],
+  defaultStart,
 }: {
   startName: string;
   endName: string;
@@ -65,8 +66,10 @@ export function DateRangeFields({
   between?: ReactNode;
   /** titlurile celor două file din fereastră */
   tabs?: [string, string];
+  /** prima dată, venită din filtre (doar dacă nu e în trecut) */
+  defaultStart?: string;
 }) {
-  const [saved, setSaved] = useState({ start: today, end: "" });
+  const [saved, setSaved] = useState({ start: defaultStart && defaultStart > today ? defaultStart : today, end: "" });
   const [draft, setDraft] = useState(saved);
   const [tab, setTab] = useState<0 | 1>(0);
   const [open, setOpen] = useState<0 | 1 | null>(null);
