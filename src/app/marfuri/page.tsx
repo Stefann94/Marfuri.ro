@@ -15,6 +15,7 @@ import { ListPhone } from "@/components/phone/pages";
 import { ListFilters } from "@/components/cereri/ListFilters";
 import { SortMenu } from "@/components/cereri/SortMenu";
 import { Pagination } from "@/components/ui";
+import { NoResults } from "@/components/cereri/NoResults";
 
 export const metadata: Metadata = {
   title: "Mărfuri",
@@ -78,7 +79,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
             </div>
           </div>
           {items.length === 0 ? (
-            <p className=" border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Nicio cerere pentru filtrele alese. Încearcă fără unele filtre.</p>
+            <NoResults f={f} href="/publica/camion" vehicleShort={vehicleShort} what="Nicio marfă" sub="Anunță camionul liber și te găsesc clienții." button="Anunță camionul liber" datePrefix="liber din " toWhole={countryName} />
           ) : (
             <div className="flex flex-col gap-3">
               {items.map((l) => {

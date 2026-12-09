@@ -81,10 +81,10 @@ function useLive(initial: Record<string, string>) {
 
 /* ------------------------------------------------------------ Caută camion */
 
-/** Datele cu care vine completat formularul „Caută camion” (din căutarea fără rezultate de pe /camioane). */
-export type LoadPrefill = { from?: Place; to?: Place; date?: string; tons?: string; vehicle?: string };
+/** Datele cu care vine completat formularul (din căutarea fără rezultate de pe /camioane sau /marfuri). */
+export type FormPrefill = { from?: Place; to?: Place; date?: string; tons?: string; vehicle?: string };
 
-export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Common & { prefill?: LoadPrefill }) {
+export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Common & { prefill?: FormPrefill }) {
   const [state, action] = useActionState(publishLoad, {} as PublishState);
   const { ref, v, read } = useLive({ din_oras: "", spre_oras: "", data: today, tone: "", vehicul: "prelata", pret_mod: "pret", pret: "" });
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
@@ -615,13 +615,15 @@ function SavedPicker({ saved, pick, short, onPick, onNew }: { saved: SavedTruck[
   );
 }
 
-export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }: Common & { saved?: SavedTruck[] }) {
+export function PublishTruckForm({ who, countries, today, vehicles, saved = [], prefill }: Common & { saved?: SavedTruck[]; prefill?: FormPrefill }) {
   const [state, action] = useActionState(publishTruck, {} as PublishState);
-  // primul camion din cont (cel folosit ultima dată) e ales din start
-  const [pick, setPick] = useState<number | null>(saved[0]?.id ?? null);
-  const [spec, setSpec] = useState<Spec>(saved[0] ? specOf(saved[0]) : emptySpec("prelata"));
+  // primul camion din cont (cel folosit ultima dată) e ales din start;
+  // venit din căutare: cu tone, un camion nou cu tonele (și tipul) căutate; doar cu tip, camionul din cont de tipul ăsta, dacă există
+  const start = prefill?.tons ? undefined : prefill?.vehicle ? saved.find((x) => x.vehicle === prefill.vehicle) : saved[0];
+  const [pick, setPick] = useState<number | null>(start?.id ?? null);
+  const [spec, setSpec] = useState<Spec>(start ? specOf(start) : { ...emptySpec(prefill?.vehicle ?? "prelata"), capacitate: prefill?.tons ?? "" });
   const [keep, setKeep] = useState(true);
-  const [nume, setNume] = useState(saved[0]?.name ?? "");
+  const [nume, setNume] = useState(start?.name ?? "");
   const { ref, v, read } = useLive({ din_oras: "", liber_de: today, dest_mod: "tara", spre_tara: "RO", vehicul: spec.vehicul, capacitate: spec.capacitate });
   const anywhere = v.dest_mod === "oriunde";
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
@@ -655,8 +657,13 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
     }
     ref.current?.dispatchEvent(new Event("input", { bubbles: true }));
   }, [spec, ref]);
-  const [from, setFrom] = useState<Place>({ text: "" });
-  const [to, setTo] = useState<Place>({ text: "" });
+  const [from, setFrom] = useState<Place>(prefill?.from ?? { text: "" });
+  const [to, setTo] = useState<Place>(prefill?.to ?? { text: "" });
+  // formularul vine completat: previzualizarea citește din prima valorile lui
+  useEffect(() => {
+    if (prefill) read();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // distanța aproximativă, doar între două orașe alese din listă
   const km =
     !anywhere && from.lat != null && from.lng != null && to.lat != null && to.lng != null && !to.whole
@@ -681,7 +688,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
                 Pleacă din
                 <Star />
               </div>
-              <PlaceField big bare label="Pleacă din" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Unde e camionul" onPlace={setFrom} />
+              <PlaceField big bare label="Pleacă din" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Unde e camionul" defaultPlace={prefill?.from} onPlace={setFrom} />
               <div className="mt-2 flex min-h-[30px] items-center gap-1.5 text-[13px] font-semibold text-[#6B717A]">
                 <label htmlFor="f-distanta">rază</label>
                 <input
@@ -727,7 +734,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
                   countryName="spre_tara"
                   countries={countries}
                   allowWhole
-                  defaultPlace={{ text: countries.find((c) => c.code === "RO")?.name ?? "România", country: "RO", whole: true }}
+                  defaultPlace={prefill?.to ?? { text: countries.find((c) => c.code === "RO")?.name ?? "România", country: "RO", whole: true }}
                   placeholder="Țara sau orașul"
                   onPlace={setTo}
                 />
@@ -762,6 +769,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
               endLabel="Liber până la"
               tabs={["Liber de la", "până la"]}
               today={today}
+              defaultStart={prefill?.date}
               between={<span className="text-sm font-bold text-[#6B717A]">până la</span>}
             />
           </div>

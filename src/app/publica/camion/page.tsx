@@ -5,6 +5,7 @@ import { CereriShell, NeedAccountCard, formData } from "@/components/cereri/page
 import { PublishPhone } from "@/components/phone/pages";
 import { PublishTruckForm } from "@/components/cereri/PublishForms";
 import { listSavedTrucks } from "@/lib/camioane-salvate";
+import { prefillFrom, queryOf, type SP } from "@/components/cereri/prefill";
 
 export const metadata: Metadata = {
   title: "Anunță camionul liber",
@@ -12,8 +13,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/publica/camion" },
 };
 
-export default async function AnuntaCamionPage() {
+export default async function AnuntaCamionPage({ searchParams }: { searchParams: Promise<SP> }) {
+  const sp = await searchParams;
   const user = await getCurrentUser();
+  const prefill = await prefillFrom(sp, true);
+  const qs = queryOf(sp);
   return (
     <>
     <PublishPhone kind="camion" />
@@ -24,9 +28,10 @@ export default async function AnuntaCamionPage() {
           who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }}
           saved={await listSavedTrucks(user.company.id)}
           {...(await formData())}
+          prefill={prefill}
         />
       ) : (
-        <NeedAccountCard next="/publica/camion" what="anunți camionul liber" />
+        <NeedAccountCard next={qs ? `/publica/camion?${qs}` : "/publica/camion"} what="anunți camionul liber" />
       )}
     </CereriShell>
     </div>
