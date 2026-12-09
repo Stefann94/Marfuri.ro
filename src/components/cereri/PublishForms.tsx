@@ -874,11 +874,11 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
               )}
             </div>
             <ErrorBox>{state.error}</ErrorBox>
-            {/* butonul e oblic: îl strângem cu 6 px pe margini, ca vârfurile să rămână în coloană */}
-            <div className="px-1.5">
-              <SubmitButton size="md">
-                <Ico d="m5 12.5 4.5 4.5L19 7.5" size={17} />
-                Anunță camionul liber
+            {/* la fel ca „Publică cererea”: pe trei sferturi din coloană, pe mijloc */}
+            <div className="mx-auto w-3/4">
+              <SubmitButton>
+                <Ico d="m5 12.5 4.5 4.5L19 7.5" size={19} />
+                Publică camionul
               </SubmitButton>
             </div>
           </div>
