@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { VehicleIcon } from "@/components/VehicleIcon";
 import type { ICONS } from "./ui";
 import { WinChip, WinField, WinFoot, WinRow } from "./Win";
 
@@ -49,127 +48,6 @@ function OptionList({ options, value, onPick }: { options: { value: string; labe
         </WinRow>
       ))}
     </div>
-  );
-}
-
-/* ——— interval orar ——— */
-
-const HOURS = Array.from({ length: 15 }, (_, i) => `${String(i + 6).padStart(2, "0")}:00`); // 06:00–20:00
-const DAYPARTS: [string, string, string][] = [
-  ["Dimineața", "08:00", "12:00"],
-  ["După-amiaza", "12:00", "18:00"],
-  ["Toată ziua", "08:00", "18:00"],
-];
-
-export function TimeField({ label, name, optional }: { label: string; name: string; optional?: boolean }) {
-  const [v, setV] = useState<{ a: string; b: string } | null>(null);
-  const [open, setOpen] = useState(false);
-  const text = v ? `${v.a} – ${v.b}` : "Oricând";
-  const at = (i: number) => HOURS[Math.min(HOURS.length - 1, Math.max(0, i))];
-  const setA = (a: string) => setV((o) => ({ a, b: o && o.b > a ? o.b : at(HOURS.indexOf(a) + 4) }));
-  const setB = (b: string) => setV((o) => ({ b, a: o && o.a < b ? o.a : at(HOURS.indexOf(b) - 4) }));
-  return (
-    <WinField
-      label={label}
-      optional={optional}
-      icon="clock"
-      text={text}
-      empty={!v}
-      open={open}
-      setOpen={setOpen}
-      notify={text}
-      inputs={v && <input type="hidden" name={name} value={text} />}
-      width={400}
-      footer={
-        <WinFoot onDone={() => setOpen(false)}>
-          {v ? (
-            <button type="button" onClick={() => setV(null)} className="underline underline-offset-[3px] hover:text-brand-600">
-              Șterge: {text}
-            </button>
-          ) : (
-            "Oricând"
-          )}
-        </WinFoot>
-      }
-    >
-      <div className="flex gap-2 p-3">
-        {DAYPARTS.map(([t, a, b]) => (
-          <WinChip key={t} on={v?.a === a && v.b === b} onClick={() => setV({ a, b })}>
-            {t}
-          </WinChip>
-        ))}
-      </div>
-      <div className="grid grid-cols-2 divide-x divide-[#E4E4E7] border-t border-[#E4E4E7]">
-        <HourList title="De la" value={v?.a} hours={HOURS.slice(0, -1)} onPick={setA} />
-        <HourList title="Până la" value={v?.b} hours={HOURS.slice(1)} onPick={setB} />
-      </div>
-    </WinField>
-  );
-}
-
-function HourList({ title, value, hours, onPick }: { title: string; value?: string; hours: string[]; onPick: (h: string) => void }) {
-  const ref = useShowPicked();
-  return (
-    <div>
-      <p className="pt-2.5 pb-1 text-center text-[11.5px] font-extrabold tracking-[0.07em] text-[#5E636B] uppercase">{title}</p>
-      <div ref={ref} role="listbox" aria-label={title} className={`relative max-h-[176px] ${listCls}`}>
-        {hours.map((h) => (
-          <WinRow key={h} center on={h === value} onPick={() => onPick(h)}>
-            {h}
-          </WinRow>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ——— tipul camionului ——— */
-
-export function TruckField({ label, name, vehicles, multi, defaultValue }: { label: string; name: string; vehicles: { slug: string; short: string }[]; multi?: boolean; defaultValue: string[] }) {
-  const [sel, setSel] = useState(defaultValue);
-  const [open, setOpen] = useState(false);
-  const text = sel.map((s) => vehicles.find((v) => v.slug === s)?.short ?? s).join(", ");
-  const pick = (slug: string) => {
-    if (!multi) {
-      setSel([slug]);
-      setOpen(false);
-    } else setSel((o) => (o.includes(slug) ? (o.length > 1 ? o.filter((x) => x !== slug) : o) : [...o, slug]));
-  };
-  return (
-    <WinField
-      label={label}
-      icon="truck"
-      text={text}
-      empty={false}
-      open={open}
-      setOpen={setOpen}
-      notify={sel.join()}
-      inputs={sel.map((s) => (
-        <input key={s} type="hidden" name={name} value={s} />
-      ))}
-      width={420}
-      footer={multi && <WinFoot onDone={() => setOpen(false)}>{sel.length === 1 ? "1 ales" : `${sel.length} alese`}</WinFoot>}
-    >
-      <div className={`grid max-h-[300px] grid-cols-3 gap-2 p-3 ${listCls}`}>
-        {vehicles.map((v) => {
-          const on = sel.includes(v.slug);
-          return (
-            <button
-              key={v.slug}
-              type="button"
-              aria-pressed={on}
-              onClick={() => pick(v.slug)}
-              className={`flex min-h-[86px] flex-col items-center justify-center gap-1.5 border-[1.5px] px-1 text-center text-[14.5px] leading-tight font-bold transition-colors ${
-                on ? "border-brand-600 bg-[#FBECEB] shadow-[inset_0_0_0_1px_#C8201A]" : "border-[#D4D4D8] bg-white hover:border-ink"
-              }`}
-            >
-              <VehicleIcon slug={v.slug} width={52} height={32} strokeWidth={1.4} />
-              {v.short}
-            </button>
-          );
-        })}
-      </div>
-    </WinField>
   );
 }
 

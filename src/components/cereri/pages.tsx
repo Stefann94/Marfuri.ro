@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { todayISO } from "@/lib/format";
 import { getRef } from "@/lib/ref";
 import { Skew, btnCls } from "./ui";
 
@@ -55,6 +56,6 @@ export async function formData() {
   return {
     countries: ref.countries.map((c) => ({ code: c.code, name: c.name })),
     vehicles: ref.vehicles.map((v) => ({ slug: v.slug, short: v.short })),
-    today: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Bucharest" }),
+    today: todayISO(),
   };
 }

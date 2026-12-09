@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
   compress: true,
   output: "standalone",
   // 90: pozele din bannere (pe toată lățimea ecranului) trebuie să rămână clare
-  images: { qualities: [75, 90] },
+  images: {
+    qualities: [75, 90],
+    // trepte și pentru ecranele de PC obișnuite (1366, 1440, 1600, 2560), ca să nu primească varianta următoare, mult mai mare
+    deviceSizes: [640, 750, 828, 1080, 1200, 1366, 1440, 1600, 1920, 2048, 2560, 3840],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

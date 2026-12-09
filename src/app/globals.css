@@ -4,7 +4,6 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-logo: var(--font-russo), "Russo One", sans-serif;
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", var(--font-inter), sans-serif;
   /* Ecrane late: navbarul are loc pentru logo mare și etichete întregi */
   --breakpoint-wide: 90rem;
   --breakpoint-xwide: 100rem;
@@ -30,15 +29,7 @@
   --color-soft: #fafafa;
 }
 
-/* Navbar: banda live, punctul care pulsează, lumina de pe „Publică” */
-@keyframes mf-ticker {
-  to { transform: translateX(-50%); }
-}
-@keyframes mf-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.75); }
-  70%, 100% { box-shadow: 0 0 0 7px rgb(255 255 255 / 0); }
-}
-/* pornește deja pe buton (la jumătate intrată) și rapid, ca să se vadă din prima clipă a hover-ului */
+/* Navbar: lumina de pe „Publică”; pornește deja pe buton (la jumătate intrată) și rapid, ca să se vadă din prima clipă a hover-ului */
 @keyframes mf-shine {
   0% { left: -22px; animation-timing-function: ease-out; }
   100% { left: 115%; }
@@ -110,9 +101,6 @@
   .btn-primary {
     @apply bg-brand-600 text-white shadow-sm shadow-brand-900/20 hover:bg-brand-700;
   }
-  .btn-accent {
-    @apply bg-accent-500 text-white shadow-sm shadow-accent-600/30 hover:bg-accent-600;
-  }
   .btn-ghost {
     @apply text-slate-700 hover:bg-slate-100 hover:text-slate-900;
   }
@@ -122,17 +110,11 @@
   .card {
     @apply border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_1px_3px_rgba(16,24,40,0.03)];
   }
-  .field-label {
-    @apply mb-1.5 block text-xs font-semibold tracking-wide text-slate-500 uppercase;
-  }
   .field {
     @apply h-11 w-full border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-sm transition outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
   }
   .eyebrow {
     @apply text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase;
-  }
-  .section-title {
-    @apply text-2xl font-bold sm:text-3xl;
   }
   .prose-lite p {
     @apply mb-4 leading-relaxed text-slate-600;
@@ -148,16 +130,6 @@
   }
   .prose-lite a {
     @apply font-medium text-brand-700 underline decoration-brand-200 underline-offset-2 hover:decoration-brand-500;
-  }
-}
-
-/* Derulatorul cu trasee din hero: punctul activ se umple în 7 s, apoi apare ecranul următor (vezi TraseeDerulator.tsx) */
-@keyframes trasee-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 

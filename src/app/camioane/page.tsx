@@ -8,7 +8,7 @@ import { LIST_SIZE, TRUCK_SORTS, listOpenTrucks, myOpenLoads, type TruckSort } f
 import { parseFilters } from "@/lib/queries";
 import { listCountries } from "@/lib/places";
 import { getRef } from "@/lib/ref";
-import { fmtDate, fmtInt, fmtNum } from "@/lib/format";
+import { fmtDate, fmtInt, fmtNum, fmtWeekday } from "@/lib/format";
 import { Skew, TruckCard, ago, btnCls } from "@/components/cereri/ui";
 import { SortMenu } from "@/components/cereri/SortMenu";
 import { logoProba } from "@/components/home/LogouriProba";
@@ -92,7 +92,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                 const day = (iso: string) => Number(iso.slice(8, 10));
                 const to = t.availableTo && t.availableTo !== t.availableFrom ? t.availableTo : null;
                 const when = !to ? `Liber din ${fmtDate(t.availableFrom)}` : to.slice(0, 7) === t.availableFrom.slice(0, 7) ? `Liber ${day(t.availableFrom)}–${fmtDate(to)}` : `Liber ${fmtDate(t.availableFrom)} – ${fmtDate(to)}`;
-                const whenSub = to ? `${weekday(t.availableFrom)} – ${weekday(to)}` : "oricând după";
+                const whenSub = to ? `${fmtWeekday(t.availableFrom)} – ${fmtWeekday(to)}` : "oricând după";
                 const logo = logoProba(t.companyName);
                 const poze = pozeProba(t.id);
                 return (
@@ -166,6 +166,3 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
   );
 }
 
-const wd = new Intl.DateTimeFormat("ro-RO", { weekday: "long", timeZone: "UTC" });
-/** „miercuri” */
-const weekday = (iso: string) => wd.format(new Date(`${iso}T00:00:00Z`));

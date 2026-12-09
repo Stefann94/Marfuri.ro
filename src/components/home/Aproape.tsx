@@ -65,7 +65,7 @@ function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boole
   const photo = PHOTO[o.vehicle];
   const logo = logoProba(o.firm);
   return (
-    <Link href={`/${load ? "marfa" : "camioane"}/${o.id}`} className={s.card}>
+    <Link href={`/${load ? "marfuri" : "camioane"}/${o.id}`} className={s.card}>
       <span className={`${s.photo} ${photo ? "" : s.noPhoto}`}>
         {photo ? (
           <Image src={photo} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1219px) 50vw, 25vw" placeholder="blur" />

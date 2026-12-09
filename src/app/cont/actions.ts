@@ -6,7 +6,7 @@ import { db } from "@/db";
 import { companies, users } from "@/db/schema";
 import { cleanCui, lookupAnaf, validCui, type AnafCompany } from "@/lib/anaf";
 import { adoptVisitorCity } from "@/lib/zona";
-import { createSession, destroySession, hashPassword, safeNext, verifyPassword } from "@/lib/auth";
+import { createSession, hashPassword, safeNext, verifyPassword } from "@/lib/auth";
 import { attemptOk, banMessage, bannedUntil, beginAttempt, clientIp, triesLeft } from "@/lib/login-guard";
 import { slugify } from "@/lib/text";
 
@@ -115,7 +115,3 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
   redirect(anafDown ? `${next}${next.includes("?") ? "&" : "?"}anaf=neverificat` : next);
 }
 
-export async function logout() {
-  await destroySession();
-  redirect("/");
-}

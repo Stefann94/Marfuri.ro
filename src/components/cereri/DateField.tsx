@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { addDaysISO, fmtDate } from "@/lib/format";
 import { WinChip, WinField } from "./Win";
 
 const MONTHS = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
@@ -10,13 +11,8 @@ const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
 const parts = (s: string) => s.split("-").map(Number) as [number, number, number];
 const dLabel = new Intl.DateTimeFormat("ro-RO", { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" });
 const nice = (s: string) => dLabel.format(new Date(`${s}T00:00:00Z`));
-const plus = (s: string, n: number) => {
-  const d = new Date(`${s}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-};
-const sLabel = new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", timeZone: "UTC" });
-const short = (s: string) => sLabel.format(new Date(`${s}T00:00:00Z`));
+const plus = addDaysISO;
+const short = fmtDate;
 const ARROW = "flex size-9 items-center justify-center border-[1.5px] border-[#D4D4D8] text-ink transition-colors enabled:hover:border-ink disabled:opacity-35";
 
 /** săgețile și numele lunii, comune ambelor calendare */

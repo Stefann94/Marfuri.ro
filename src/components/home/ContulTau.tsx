@@ -5,7 +5,7 @@ import type { CurrentUser } from "@/lib/auth";
 import { Bell, Check, ChevronRight, Phone, Plus, RouteIcon } from "@/components/icons";
 import { countOf, loadsOf } from "@/components/phone/ui";
 import { lastMonth, nextTrip, todos } from "@/lib/cont-stats";
-import { addDaysISO, fmtDate, fmtInt, fmtNum, fmtPrice, todayISO } from "@/lib/format";
+import { addDaysISO, fmtDate, fmtInt, fmtNum, fmtPrice, fmtWeekday, todayISO } from "@/lib/format";
 import { getRef } from "@/lib/ref";
 import { directions, routeMarket } from "@/lib/recomandari";
 import { getRoutes, myZone, type End } from "@/lib/zona";
@@ -21,11 +21,10 @@ const Clock = () => (
 );
 const ic = { width: 26, height: 26 };
 
-const weekday = new Intl.DateTimeFormat("ro-RO", { weekday: "long", timeZone: "UTC" });
 /** „Mâine, 4 dec.” */
 function when(iso: string) {
   const today = todayISO();
-  const d = iso === today ? "Azi" : iso === addDaysISO(today, 1) ? "Mâine" : weekday.format(new Date(`${iso}T00:00:00Z`));
+  const d = iso === today ? "Azi" : iso === addDaysISO(today, 1) ? "Mâine" : fmtWeekday(iso);
   return `${d[0].toUpperCase()}${d.slice(1)}, ${fmtDate(iso)}`;
 }
 const dec = (n: number) => n.toFixed(2).replace(".", ",");

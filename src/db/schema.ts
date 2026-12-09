@@ -321,7 +321,4 @@ export const messages = pgTable(
 );
 
 export type Company = typeof companies.$inferSelect;
-export type User = typeof users.$inferSelect;
-export type CityRow = typeof cities.$inferSelect;
-export type Load = typeof loads.$inferSelect;
 export type Truck = typeof trucks.$inferSelect;

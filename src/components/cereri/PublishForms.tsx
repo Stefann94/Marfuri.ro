@@ -11,15 +11,14 @@ import { WinVeil, winPanel } from "./Win";
 import type { Place } from "@/components/home/PlacePicker";
 import { VehicleIcon } from "@/components/VehicleIcon";
 import { ROAD, haversineKm } from "@/lib/geo";
-import { fmtInt } from "@/lib/format";
+import { fmtDate, fmtInt } from "@/lib/format";
 import type { SavedTruck } from "@/lib/camioane-salvate";
 import { Check, Chip, Ico, ICONS, inputBox, inputCls, ReqCard, RouteLine, MetaItem, Shield } from "./ui";
 
 type Who = { company: string; verified: boolean; name: string; phone: string };
 type Common = { who: Who; countries: CountryOpt[]; today: string; vehicles: { slug: string; short: string }[] };
 
-const dShort = new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", timeZone: "UTC" });
-const fmtD = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? dShort.format(new Date(`${iso}T00:00:00Z`)) : "—");
+const fmtD = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? fmtDate(iso) : "—");
 
 function Side({ who, preview, button, note, after }: { who: Who; preview: ReactNode; button: ReactNode; note: string; after?: string[] }) {
   return (

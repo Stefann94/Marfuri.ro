@@ -19,7 +19,7 @@ async function resolve(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { countryName, countryPath } = await getRef();
+  const { countryName } = await getRef();
   const { city, from, to, trucks } = await resolve(params);
   return {
     title: `Transport marfă ${city.name}: curse și camioane libere`,

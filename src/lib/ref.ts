@@ -1,7 +1,7 @@
 import { cache } from "react";
-import { asc, eq } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 import { db } from "@/db";
-import { companyKinds, countries, faqs, vehicleTypes, weightClasses } from "@/db/schema";
+import { companyKinds, countries, vehicleTypes, weightClasses } from "@/db/schema";
 import { memo } from "./memo";
 
 /*
@@ -76,9 +76,3 @@ export type Ref = Awaited<ReturnType<typeof load>>;
 /** Nomenclatoarele (o singură citire pe cerere, ținute în memorie 5 minute). */
 export const getRef = cache((): Promise<Ref> => memo("ref", 300_000, load));
 
-/** Întrebările frecvente ale unei pagini. */
-export const getFaqs = cache((page: string) =>
-  memo(`faqs:${page}`, 300_000, () =>
-    db.select({ q: faqs.question, a: faqs.answer }).from(faqs).where(eq(faqs.page, page)).orderBy(asc(faqs.sort), asc(faqs.id)),
-  ),
-);

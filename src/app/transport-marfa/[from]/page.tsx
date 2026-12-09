@@ -20,7 +20,6 @@ async function resolve(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { countryName, countryBySlug, routePath } = await getRef();
   const c = await resolve(params);
   return {
     title: `Transport marfă ${c.name}: curse din și spre ${c.name}, camioane libere`,
@@ -30,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CountryPage({ params }: Props) {
-  const { countryName, countryBySlug, routePath } = await getRef();
+  const { countryName, routePath } = await getRef();
   const c = await resolve(params);
   const [outbound, inbound, fromLoads, toLoads, trucksHere] = await Promise.all([
     countryRoutes(c.code, "from"),

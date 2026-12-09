@@ -6,7 +6,7 @@ import { LIST_SIZE, LOAD_SORTS, listOpenLoads, type LoadSort } from "@/lib/cerer
 import { parseFilters } from "@/lib/queries";
 import { listCountries } from "@/lib/places";
 import { getRef } from "@/lib/ref";
-import { fmtDate, fmtInt, fmtNum } from "@/lib/format";
+import { fmtDate, fmtInt, fmtNum, fmtWeekday } from "@/lib/format";
 import { Skew, TripCard, ago, btnCls, isFresh } from "@/components/cereri/ui";
 import { logoProba } from "@/components/home/LogouriProba";
 import { AcceptLoad } from "@/components/cereri/client";
@@ -97,7 +97,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                     to={l.toCity}
                     toCountry={countryName(l.toCountry)}
                     km={l.km}
-                    when={`încărcare ${weekday(l.loadDate)}, ${fmtDate(l.loadDate)}`}
+                    when={`încărcare ${fmtWeekday(l.loadDate)}, ${fmtDate(l.loadDate)}`}
                     tags={[vehicleShort(l.vehicle), size, l.goods].filter((x): x is string => !!x)}
                     isNew={isFresh(l.createdAt)}
                     price={
@@ -183,10 +183,6 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
     </>
   );
 }
-
-const wd = new Intl.DateTimeFormat("ro-RO", { weekday: "long", timeZone: "UTC" });
-/** „marți” pentru „2026-12-08” */
-const weekday = (iso: string) => wd.format(new Date(`${iso}T00:00:00Z`));
 
 const initials = (name: string) =>
   name

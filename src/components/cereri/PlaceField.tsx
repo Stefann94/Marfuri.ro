@@ -3,8 +3,7 @@
 import { useId, useState } from "react";
 import type { CountryItem } from "@/lib/places";
 import { PlacePicker, type Place } from "@/components/home/PlacePicker";
-import { CountryBadge } from "@/components/home/HeroPopover";
-import { WinField } from "./Win";
+import { CountryBadge, WinField } from "./Win";
 
 /**
  * Câmp de locație pentru paginile de cereri (formulare și filtre): țara, apoi orașele ei, în fereastra comună.

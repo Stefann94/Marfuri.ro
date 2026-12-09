@@ -11,7 +11,7 @@ import { AccountButtons } from "./AccountButtons";
 import { AcceptPhone } from "./AcceptPhone";
 import { FilterPhone } from "./FilterPhone";
 import { Wizard } from "./Wizard";
-import { TIc, TLoadCard, TOk, TPages, TRoute, TTruckCard, dayOf, initialsOf, loadsOf, tonsOf, truckDest, truckWhen, trucksOf, type PhoneLoad, type PhoneTruck } from "./ui";
+import { TIc, TLoadCard, TOk, TPages, TRoute, TTruckCard, dayOf, initialsOf, loadsOf, tonsOf, truckDest, trucksOf, type PhoneLoad, type PhoneTruck } from "./ui";
 
 /* Paginile versiunii de telefon (componente de server). */
 

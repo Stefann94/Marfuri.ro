@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Logo } from "@/components/brand/Logo";
+import { useEffect, useState, type ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { Sheet } from "./Sheet";
 import { TIc, TOption, type TIcon } from "./ui";
@@ -19,7 +18,8 @@ const INNER: [RegExp, string][] = [
   [/^\/cont\/.+/, "Cont"],
 ];
 
-export function PhoneHeader({ unread }: { unread: number }) {
+/** `logo` vine gata desenat de la server, ca SVG-ul logoului să nu intre în JavaScript. */
+export function PhoneHeader({ unread, logo }: { unread: number; logo: ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   if (WIZARD.includes(path)) return null;
@@ -51,7 +51,7 @@ export function PhoneHeader({ unread }: { unread: number }) {
     </div>
     <header className="t-top t-tel">
       <Link href="/" aria-label="Mărfuri.ro, pagina principală">
-        <Logo className="t-logo" />
+        {logo}
       </Link>
       <Link href="/meniu" className="t-top-menu">
         <TIc n="menu" size={26} w={2.6} />

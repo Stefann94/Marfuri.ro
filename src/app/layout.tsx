@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -17,8 +17,6 @@ const russo = localFont({ src: "./fonts/MarfuriTitluri.woff2", weight: "400", di
 // Titlurile și cifrele din pagini, pe PC (logoul rămâne cu Russo One)
 // Barlow Semi Condensed Bold cu virgula de sub Ș/ș/Ț/ț vizibilă (vezi src/app/fonts/MarfuriTitluriPC-OFL.txt)
 const titlu = localFont({ src: "./fonts/MarfuriTitluriPC.woff2", weight: "700", display: "swap", variable: "--font-titlu" });
-// Titlurile mari (hero)
-const jakarta = Plus_Jakarta_Sans({ weight: "800", subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -56,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         }
       : null;
   return (
-    <html lang="ro" className={`${inter.variable} ${russo.variable} ${titlu.variable} ${jakarta.variable}`}>
+    <html lang="ro" className={`${inter.variable} ${russo.variable} ${titlu.variable}`}>
       {/* pe telefon lăsăm loc pentru bara de jos */}
       <body className="flex min-h-dvh flex-col pb-[calc(74px+env(safe-area-inset-bottom))] md:pb-0">
         <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2">

@@ -52,24 +52,6 @@ export function parseFilters(sp: SP, ref: Ref): Filters {
   };
 }
 
-export function filtersToQuery(f: Filters, page?: number) {
-  const p = new URLSearchParams();
-  if (f.from) p.set("din", f.from);
-  if (f.fromCity) p.set("oras_din", f.fromCity);
-  if (f.to) p.set("spre", f.to);
-  if (f.toCity) p.set("oras_spre", f.toCity);
-  if (f.date) p.set("data", f.date);
-  if (f.dateTo) p.set("pana", f.dateTo);
-  if (f.vehicle) p.set("vehicul", f.vehicle);
-  if (f.weight) p.set("tone", String(f.weight));
-  if (f.near) p.set("raza", "1");
-  if (page && page > 1) p.set("pagina", String(page));
-  const s = p.toString();
-  return s ? `?${s}` : "";
-}
-
-export const hasFilters = (f: Filters) => Boolean(f.from || f.to || f.fromCity || f.toCity || f.date || f.vehicle || f.weight);
-
 /* ------------------------------------------------------------------ marfă */
 
 const activeLoad = () => and(eq(loads.status, "active"), gte(loads.loadDate, sql`current_date - 1`));
@@ -248,93 +230,6 @@ export function siteStats() {
       db.select({ n: count(), verified: sql<number>`count(${companies.verifiedAt})::int` }).from(companies),
     ]);
     return { loads: l.n, trucks: t.n, companies: c.n, verified: c.verified };
-  });
-}
-
-/** Ultimele mărfuri publicate, pentru banda „Bursă live” din navbar. */
-export function latestLoads(limit = 14) {
-  return memo(`latestLoads:${limit}`, 30_000, () =>
-    db
-      .select({
-        id: loads.id,
-        fromCountry: loads.fromCountry,
-        fromCity: loads.fromCity,
-        toCountry: loads.toCountry,
-        toCity: loads.toCity,
-        vehicle: loads.vehicle,
-        weightT: loads.weightT,
-        price: loads.price,
-        currency: loads.currency,
-        createdAt: loads.createdAt,
-      })
-      .from(loads)
-      .where(activeLoad())
-      .orderBy(desc(loads.createdAt))
-      .limit(limit),
-  );
-}
-
-export type TopCity = { name: string; country: string; n: number };
-export type TopCities = { loadsFrom: TopCity[]; loadsTo: TopCity[]; trucksFrom: TopCity[]; trucksTo: TopCity[] };
-
-/** Orașele cu cele mai multe oferte active (plecare / destinație), pentru ferestrele din căutarea de pe prima pagină. */
-export function topCities(limit = 6): Promise<TopCities> {
-  return memo(`topCities:${limit}`, 120_000, async () => {
-    const top = (table: typeof loads | typeof trucks, active: SQL | undefined, dir: "from" | "to") => {
-      const slug = dir === "from" ? table.fromCitySlug : table.toCitySlug;
-      const city = dir === "from" ? table.fromCity : table.toCity;
-      const country = dir === "from" ? table.fromCountry : table.toCountry;
-      return db
-        .select({ name: sql<string>`min(${city})`, country: sql<string>`min(${country})`, n: count() })
-        .from(table)
-        .where(and(active, sql`${slug} is not null`))
-        .groupBy(slug)
-        .orderBy(desc(count()))
-        .limit(limit);
-    };
-    const [loadsFrom, loadsTo, trucksFrom, trucksTo] = await Promise.all([
-      top(loads, activeLoad(), "from"),
-      top(loads, activeLoad(), "to"),
-      top(trucks, activeTruck(), "from"),
-      top(trucks, activeTruck(), "to"),
-    ]);
-    return { loadsFrom, loadsTo, trucksFrom, trucksTo };
-  });
-}
-
-export function topRoutes(limit = 12) {
-  return memo(`topRoutes:${limit}`, 300_000, () =>
-    db
-      .select({ from: loads.fromCountry, to: loads.toCountry, n: count() })
-      .from(loads)
-      .where(activeLoad())
-      .groupBy(loads.fromCountry, loads.toCountry)
-      .orderBy(desc(count()))
-      .limit(limit),
-  );
-}
-
-export type RouteSupply = { from: string; to: string; loads: number; trucks: number };
-
-/**
- * Traseele internaționale cu cele mai multe mărfuri, cu numărul de șoferi (camioane) liberi pe fiecare.
- * Camioanele se numără ca în căutare: plecare din țara traseului, spre țara traseului sau „orice destinație”.
- */
-export function routeSupply(limit = 5): Promise<RouteSupply[]> {
-  return memo(`routeSupply:${limit}`, 120_000, async () => {
-    const [top, t] = await Promise.all([
-      topRoutes(limit * 2),
-      db
-        .select({ from: trucks.fromCountry, to: trucks.toCountry, n: count() })
-        .from(trucks)
-        .where(activeTruck())
-        .groupBy(trucks.fromCountry, trucks.toCountry),
-    ]);
-    const byPair = new Map(t.map((r) => [`${r.from}>${r.to ?? "*"}`, r.n]));
-    return top
-      .filter((r) => r.from !== r.to)
-      .slice(0, limit)
-      .map((r) => ({ from: r.from, to: r.to, loads: r.n, trucks: (byPair.get(`${r.from}>${r.to}`) ?? 0) + (byPair.get(`${r.from}>*`) ?? 0) }));
   });
 }
 

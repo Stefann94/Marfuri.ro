@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { fmtInt } from "@/lib/format";
 import { PhotoCount } from "./Poze";
@@ -26,19 +25,6 @@ export const btnCls = (size: "sm" | "md" | "lg" = "md", tone: "red" | "dark" | "
   `group relative isolate inline-flex cursor-pointer items-center justify-center gap-2.5 font-extrabold whitespace-nowrap disabled:cursor-wait disabled:opacity-70 ${
     tone === "light" ? "text-ink" : "text-white"
   } ${size === "sm" ? "h-[38px] px-4 text-sm" : size === "lg" ? "h-[54px] px-7 text-[16.5px]" : "h-[46px] px-[22px] text-[15px]"}`;
-
-export function FormSection({ n, title, hint, children }: { n: number; title: ReactNode; hint?: ReactNode; children: ReactNode }) {
-  return (
-    <section className="border-t border-[#E4E4E7] px-4 pt-[18px] pb-5 first:border-t-0 sm:px-6 sm:pt-[22px] sm:pb-6">
-      <h2 className="mb-1 flex items-center gap-2.5 font-logo text-lg font-normal tracking-normal text-ink">
-        <span className="flex size-[26px] items-center justify-center bg-graphite text-[13px] text-white">{n}</span>
-        {title}
-      </h2>
-      {hint && <p className="mb-4 text-sm text-[#6B717A]">{hint}</p>}
-      {children}
-    </section>
-  );
-}
 
 export function Field({ label, optional, children, className = "", htmlFor }: { label: string; optional?: boolean; children: ReactNode; className?: string; htmlFor?: string }) {
   return (

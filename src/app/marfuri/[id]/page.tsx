@@ -23,7 +23,7 @@ async function load(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { countryName, routePath, vehicleLabel } = await getRef();
+  const { countryName, vehicleLabel } = await getRef();
   const { load: l, isActive } = await load(params);
   const what = [l.weightT != null && `${fmtNum(l.weightT)} t`, vehicleLabel(l.vehicle).toLowerCase()].filter(Boolean).join(", ");
   return {

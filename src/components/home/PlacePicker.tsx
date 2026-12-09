@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { flushSync } from "react-dom";
 import { normalize } from "@/lib/text";
 import type { CityItem, CountryItem } from "@/lib/places";
-import { CountryBadge, PickRow, SectionLabel } from "./HeroPopover";
+import { CountryBadge, PickRow, SectionLabel } from "@/components/cereri/Win";
 
 /** Un loc ales în căutare: oraș (cu țara) sau țară întreagă. */
 /** `lat`/`lng`: doar când s-a ales un oraș din listă (pentru distanța aproximativă). */

@@ -47,31 +47,13 @@ function Badge({ n }: { n: number }) {
   );
 }
 
-/** Rândul unui meniu: plăcuță cu iconiță; la trecere, fundal gri și plăcuța devine roșie. Cel evidențiat are plăcuța roșie din start. */
-function MenuRow({ href, icon, title, text, highlight }: { href: string; icon: ReactNode; title: string; text?: string; highlight?: boolean }) {
-  return (
-    <Link href={href} className="group/row flex items-center gap-3.5 rounded-[6px] p-3 transition-colors hover:bg-[#F4F4F5]">
-      <span
-        className={`flex size-[42px] shrink-0 items-center justify-center rounded-[6px] transition-colors ${
-          highlight ? "bg-brand-600 text-white" : "bg-[#F4F4F5] text-ink group-hover/row:bg-brand-600 group-hover/row:text-white"
-        }`}
-      >
-        {icon}
-      </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="text-[16px] leading-tight font-bold text-ink">{title}</span>
-        {text && <span className="mt-0.5 text-[14px] leading-snug text-muted">{text}</span>}
-      </span>
-    </Link>
-  );
-}
-
-/** Rând de meniu cu linie roșie la hover: niciun rând nu e marcat dinainte; sub mouse apar linia din stânga, titlul roșu și săgeata. */
-function LineRow({ href, icon, title, text }: { href: string; icon: ReactNode; title: string; text?: string }) {
+/** Rând de meniu cu linie roșie la hover: niciun rând nu e marcat dinainte; sub mouse apar linia din stânga, titlul roșu și săgeata.
+    `pad`: spațierea (în meniul Instrumente, pe două coloane, rândurile sunt puțin mai strânse). */
+function LineRow({ href, icon, title, text, pad = "gap-3.5 px-5" }: { href: string; icon: ReactNode; title: string; text?: string; pad?: string }) {
   return (
     <Link
       href={href}
-      className="group/row flex items-center gap-3.5 border-t border-[#EFEFF1] px-5 py-3.5 transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none"
+      className={`group/row flex items-center ${pad} border-t border-[#EFEFF1] py-3.5 transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
     >
       <span className="flex size-[42px] shrink-0 items-center justify-center bg-[#F4F4F5] text-graphite">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -112,7 +94,7 @@ function ToolsMenu() {
       title="Instrumente"
       meta={`${TOOLS.length} unelte`}
       width={560}
-      panelClass="grid grid-cols-2 gap-1 px-2.5 pt-1.5 pb-2.5"
+      panelClass="grid grid-cols-2 [&>a:nth-child(odd)]:border-r"
       footer={
         <Link href="/ghiduri" className={`${footLink} w-full justify-between`}>
           <span className="flex items-center gap-2">
@@ -123,8 +105,8 @@ function ToolsMenu() {
         </Link>
       }
     >
-      {TOOLS.map((t, i) => (
-        <MenuRow key={t.href} href={t.href} icon={<t.icon />} title={t.title} text={t.text} highlight={i === 0} />
+      {TOOLS.map((t) => (
+        <LineRow key={t.href} href={t.href} icon={<t.icon />} title={t.title} text={t.text} pad="gap-3 pr-3.5 pl-[18px]" />
       ))}
     </Dropdown>
   );
@@ -331,7 +313,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
   return (
     <>
       <TrustStrip loads={loads} trucks={trucks} />
-      {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} />}
+      {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} logo={<Logo className="t-logo" />} />}
       <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DCDCE0,0_8px_18px_rgb(20_22_26/0.18)]`}>
         <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) wide:gap-5 min-[100rem]:gap-7">
           <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">

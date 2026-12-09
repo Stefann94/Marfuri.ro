@@ -267,3 +267,56 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
     </Field>
   );
 }
+
+/* ——— piesele listelor cu țări și orașe (PlacePicker, PlaceField) ——— */
+
+/** Rândul unei liste: gri la hover sau la tastatură, roz deschis și bifă roșie când e ales. */
+export function PickRow({
+  selected,
+  active,
+  onPick,
+  onHover,
+  children,
+  h = 46,
+  id,
+}: {
+  selected?: boolean;
+  active?: boolean;
+  onPick: () => void;
+  onHover?: () => void;
+  children: ReactNode;
+  h?: number;
+  id?: string;
+}) {
+  return (
+    <button
+      type="button"
+      id={id}
+      role="option"
+      aria-selected={!!selected}
+      onClick={onPick}
+      onMouseEnter={onHover}
+      className={`relative flex w-full cursor-pointer items-center gap-3 px-5 text-left text-ink transition-colors ${selected ? "bg-[#FBECEB]" : active ? "bg-[#F4F4F5]" : "hover:bg-[#F4F4F5]"}`}
+      style={{ minHeight: h }}
+    >
+      {children}
+      {selected && (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
+export function SectionLabel({ children }: { children: ReactNode }) {
+  return <div className="px-5 pt-2.5 pb-1.5 text-[11.5px] leading-none font-bold tracking-[0.08em] text-[#6B717B] uppercase">{children}</div>;
+}
+
+export function CountryBadge({ code }: { code: string }) {
+  return (
+    <span className="flex h-[22px] min-w-[30px] shrink-0 items-center justify-center rounded px-[5px] bg-[#F4F4F5] text-[11px] font-bold tracking-[0.04em] text-[#4A505A]">
+      {code}
+    </span>
+  );
+}

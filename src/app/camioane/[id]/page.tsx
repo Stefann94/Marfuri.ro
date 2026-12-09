@@ -22,7 +22,7 @@ async function load(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { countryName, countryPath, vehicleLabel } = await getRef();
+  const { countryName, vehicleLabel } = await getRef();
   const { truck: t, isActive } = await load(params);
   const dest = t.toCity ?? (t.toCountry ? countryName(t.toCountry) : "orice destinație");
   return {
