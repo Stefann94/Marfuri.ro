@@ -10,7 +10,7 @@ import { logoProba } from "@/components/home/LogouriProba";
 
 export type CountryOpt = { code: string; name: string };
 
-export function SubmitButton({ children, size = "lg", full = true }: { children: ReactNode; size?: "md" | "lg"; full?: boolean }) {
+export function SubmitButton({ children, size = "lg", full = true }: { children: ReactNode; size?: "sm" | "md" | "lg"; full?: boolean }) {
   const { pending } = useFormStatus();
   return (
     <button type="submit" disabled={pending} className={`${btnCls(size)} ${full ? "w-full" : ""}`}>

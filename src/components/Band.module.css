@@ -76,12 +76,14 @@
   /* poza pe toată banda: aceeași umbră ușoară peste tot, doar cât să se citească textul */
   .band-autostrada .shade,
   .band-camionLiber .shade,
-  .band-camioane .shade {
+  .band-camioane .shade,
+  .band-paleti .shade {
     background: linear-gradient(90deg, rgb(21 23 27 / 0.66) 0%, rgb(21 23 27 / 0.44) 30%, rgb(21 23 27 / 0.08) 55%, transparent 66%);
   }
   .band-autostrada :is(.crumbs, .title, .sub),
   .band-camionLiber :is(.crumbs, .title, .sub),
-  .band-camioane :is(.crumbs, .title, .sub) {
+  .band-camioane :is(.crumbs, .title, .sub),
+  .band-paleti :is(.crumbs, .title, .sub) {
     text-shadow: 0 1px 14px rgb(0 0 0 / 0.45);
   }
   /* „Anunță camionul liber”: aceeași poză cu camionul, dar pe toată banda, ca la „Mărfuri” */
@@ -96,6 +98,12 @@
     right: -14%;
     width: 120%;
     object-position: 50% 41%;
+  }
+  /* „Caută camion pentru marfa ta” (/publica/marfa): depozit cu paleți de cutii înfoliate, pe toată banda, cu umbra ușoară comună.
+     Poza de dinainte era hero-marfa.webp (aceeași ca pe prima pagină). */
+  .paleti {
+    width: 100%;
+    object-position: 50% 58%;
   }
   .drona {
     object-position: 50% 50%;
@@ -144,7 +152,8 @@
   }
   .band-autostrada .shade,
   .band-camionLiber .shade,
-  .band-camioane .shade {
+  .band-camioane .shade,
+  .band-paleti .shade {
     background: linear-gradient(90deg, rgb(21 23 27 / 0.85) 0%, rgb(21 23 27 / 0.7) 55%, rgb(21 23 27 / 0.3) 100%);
   }
 }

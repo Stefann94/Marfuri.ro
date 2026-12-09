@@ -10,6 +10,15 @@ import { Field, Ico, ICONS } from "./ui";
 export const winPanel =
   "overflow-hidden border-t-[3px] border-brand-600 bg-white shadow-[0_0_0_1px_rgb(16_18_22/0.08),0_22px_48px_-12px_rgb(16_18_22/0.32)]";
 
+/**
+ * Fundalul estompat de sub o fereastră deschisă (același ca sub meniurile din bara de sus).
+ * Se pune în interiorul câmpului, care primește `z-30` cât e deschis: așa câmpul și fereastra rămân clare, restul paginii se estompează.
+ * Un clic pe el închide fereastra.
+ */
+export function WinVeil({ onClose }: { onClose: () => void }) {
+  return <div aria-hidden onPointerDown={onClose} className="fixed inset-0 -z-10 animate-[dd-fade_.18s_ease-out] bg-[rgb(14_16_20/0.24)] backdrop-blur-[3px]" />;
+}
+
 /** Butonul × din colțul ferestrei. */
 export function WinClose({ onClose }: { onClose: () => void }) {
   return (
@@ -184,7 +193,8 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
   }, [open]);
 
   const box = (
-    <div ref={wrap} className="relative">
+    <div ref={wrap} className={`relative ${open ? "z-30" : ""}`}>
+      {open && <WinVeil onClose={() => setOpen(false)} />}
       <button
         ref={btn}
         id={`${id}-b`}

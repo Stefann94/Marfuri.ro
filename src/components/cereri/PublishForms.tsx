@@ -3,11 +3,11 @@
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { publishLoad, publishTruck, type PublishState } from "@/lib/cereri-actions";
 import { ErrorBox, SubmitButton, type CountryOpt } from "./client";
-import { DateField } from "./DateField";
+import { DateRangeFields } from "./DateField";
 import { SelectField } from "./PickFields";
 import { PlaceField } from "./PlaceField";
 import { PhotoCount, PhotoPicker } from "./Poze";
-import { winPanel } from "./Win";
+import { WinVeil, winPanel } from "./Win";
 import type { Place } from "@/components/home/PlacePicker";
 import { VehicleIcon } from "@/components/VehicleIcon";
 import { ROAD, haversineKm } from "@/lib/geo";
@@ -155,9 +155,14 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
               Se încarcă
               <Star />
             </span>
-            <DateField bare name="data" label="Data încărcării" today={today} defaultValue={today} required />
-            <span className="text-sm font-bold text-[#6B717A]">descarcă până la</span>
-            <DateField bare name="descarcare" label="Descărcare până la" optional today={today} placeholder="nu contează" clearLabel="Nu contează" />
+            <DateRangeFields
+              startName="data"
+              endName="descarcare"
+              startLabel="Data încărcării"
+              endLabel="Descărcare până la"
+              today={today}
+              between={<span className="text-sm font-bold text-[#6B717A]">descarcă până la</span>}
+            />
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-x-6 gap-y-2 sm:pl-[106px]">
             <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[#6B717A]">
@@ -270,10 +275,13 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
         button={
           <div className="flex flex-col gap-3">
             <ErrorBox>{state.error}</ErrorBox>
-            <SubmitButton>
-              <Ico d="m5 12.5 4.5 4.5L19 7.5" size={19} />
-              Publică cererea
-            </SubmitButton>
+            {/* butonul pe trei sferturi din coloană, pe mijloc: destul de mare, dar vârfurile oblice nu ies din coloană */}
+            <div className="mx-auto w-3/4">
+              <SubmitButton>
+                <Ico d="m5 12.5 4.5 4.5L19 7.5" size={19} />
+                Publică cererea
+              </SubmitButton>
+            </div>
           </div>
         }
         note="Apare imediat la „Mărfuri”. O poți închide oricând din contul tău."
@@ -288,25 +296,90 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
 }
 
 /** Ora scrisă direct, mereu pe 24 de ore („8” → „08:00”, „1430” → „14:30”). */
+/**
+ * Ora în format 24h, cu „:” fix între ore și minute. Două cifre la oră (sau o cifră de la 3 în sus, care devine „08”)
+ * mută cursorul singur la minute; Backspace sau ← la începutul minutelor te întoarce la oră. Intrând într-o bucată, cifrele se selectează, ca să le scrii peste. La ieșire, „14” devine „14:00”.
+ * Spre formular trimite „HH:MM” doar când e completă; altfel bucata scrisă (sau gol).
+ */
 function HourBox({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
-  const tidy = (raw: string) => {
-    const d = raw.replace(/\D/g, "").slice(0, 4);
-    if (!d) return "";
-    const [h, m] = d.length <= 2 ? [d, "00"] : [d.slice(0, d.length - 2), d.slice(-2)];
-    const hh = Math.min(23, Number(h));
-    const mm = Math.min(59, Number(m));
-    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  const [h, setH] = useState(value.slice(0, 2).replace(/\D/g, ""));
+  const [m, setM] = useState(value.slice(3, 5).replace(/\D/g, ""));
+  const hRef = useRef<HTMLInputElement>(null);
+  const mRef = useRef<HTMLInputElement>(null);
+  const emit = (hh: string, mm: string) => onChange(hh.length === 2 && mm.length === 2 ? `${hh}:${mm}` : hh || mm ? `${hh}:${mm}` : "");
+
+  const typeH = (raw: string) => {
+    let d = raw.replace(/\D/g, "").slice(0, 2);
+    if (d.length === 1 && Number(d) > 2) d = `0${d}`;
+    if (d.length === 2 && Number(d) > 23) d = "23";
+    setH(d);
+    emit(d, m);
+    if (d.length === 2) mRef.current?.focus();
   };
+  const typeM = (raw: string) => {
+    let d = raw.replace(/\D/g, "").slice(0, 2);
+    if (d.length === 1 && Number(d) > 5) d = `0${d}`;
+    setM(d);
+    emit(h, d);
+  };
+  // la ieșirea din câmp completăm ce lipsește: „8” → „08:00”, „14:3” → „14:30”
+  const finish = (e: React.FocusEvent<HTMLSpanElement>) => {
+    if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+    if (!h && !m) return;
+    const hh = (h || "00").padStart(2, "0");
+    const mm = m.length === 1 ? `${m}0` : m || "00";
+    setH(hh);
+    setM(mm);
+    emit(hh, mm);
+  };
+  const part = "w-[2ch] bg-transparent text-center text-[13px] font-bold text-ink outline-none placeholder:font-semibold placeholder:text-[#8A9099]";
+
   return (
-    <input
-      value={value}
-      onChange={(e) => onChange(e.target.value.replace(/[^\d:]/g, "").slice(0, 5))}
-      onBlur={(e) => onChange(tidy(e.target.value))}
-      inputMode="numeric"
-      placeholder="--:--"
+    <span
+      role="group"
       aria-label={label}
-      className="w-[52px] border-b-[1.5px] border-dashed border-[#A1A1AA] bg-transparent text-center text-[13px] font-bold text-ink outline-none placeholder:font-semibold placeholder:text-[#8A9099] focus:border-solid focus:border-graphite"
-    />
+      onBlur={finish}
+      onClick={(e) => e.target === e.currentTarget && (h.length === 2 ? mRef : hRef).current?.focus()}
+      className="inline-flex h-7 cursor-text items-center border-[1.5px] border-[#D4D4D8] bg-white px-2 transition-colors focus-within:border-graphite hover:border-[#A1A1AA]"
+    >
+      <input
+        ref={hRef}
+        value={h}
+        onChange={(e) => typeH(e.target.value)}
+        onKeyDown={(e) => {
+          if ((e.key === ":" || e.key === "ArrowRight") && h) {
+            e.preventDefault();
+            if (h.length === 1) typeH(`0${h}`);
+            mRef.current?.focus();
+          }
+        }}
+        onFocus={(e) => e.currentTarget.select()}
+        inputMode="numeric"
+        placeholder="--"
+        aria-label={`${label}: ora`}
+        className={part}
+      />
+      <span aria-hidden className="px-px text-[13px] font-bold text-[#6B717A]">
+        :
+      </span>
+      <input
+        ref={mRef}
+        value={m}
+        onChange={(e) => typeM(e.target.value)}
+        onKeyDown={(e) => {
+          const atStart = e.currentTarget.selectionStart === 0 && e.currentTarget.selectionEnd === 0;
+          if ((e.key === "Backspace" || e.key === "ArrowLeft") && atStart) {
+            e.preventDefault();
+            hRef.current?.focus();
+          }
+        }}
+        onFocus={(e) => e.currentTarget.select()}
+        inputMode="numeric"
+        placeholder="--"
+        aria-label={`${label}: minutele`}
+        className={part}
+      />
+    </span>
   );
 }
 
@@ -415,7 +488,8 @@ function TruckTiles(props: TilesProps) {
   }, [open]);
 
   return (
-    <div ref={wrap} className="relative grid grid-cols-4 gap-[7px] sm:grid-cols-7">
+    <div ref={wrap} className={`relative grid grid-cols-4 gap-[7px] sm:grid-cols-7 ${open ? "z-30" : ""}`}>
+      {open && <WinVeil onClose={() => setOpen(false)} />}
       {list.map((slug) => (
         <input key={slug} type="hidden" name={name} value={slug} />
       ))}
@@ -673,9 +747,15 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
               E liber
               <Star />
             </span>
-            <DateField bare name="liber_de" label="Liber de la" today={today} defaultValue={today} required />
-            <span className="text-sm font-bold text-[#6B717A]">până la</span>
-            <DateField bare name="liber_pana" label="Liber până la" optional today={today} placeholder="nu contează" clearLabel="Nu contează" />
+            <DateRangeFields
+              startName="liber_de"
+              endName="liber_pana"
+              startLabel="Liber de la"
+              endLabel="Liber până la"
+              tabs={["Liber de la", "până la"]}
+              today={today}
+              between={<span className="text-sm font-bold text-[#6B717A]">până la</span>}
+            />
           </div>
         </div>
 
@@ -794,10 +874,13 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
               )}
             </div>
             <ErrorBox>{state.error}</ErrorBox>
-            <SubmitButton>
-              <Ico d="m5 12.5 4.5 4.5L19 7.5" size={19} />
-              Anunță camionul liber
-            </SubmitButton>
+            {/* butonul e oblic: îl strângem cu 6 px pe margini, ca vârfurile să rămână în coloană */}
+            <div className="px-1.5">
+              <SubmitButton size="md">
+                <Ico d="m5 12.5 4.5 4.5L19 7.5" size={17} />
+                Anunță camionul liber
+              </SubmitButton>
+            </div>
           </div>
         }
         note="Apare imediat la Camioane. Dispare singur după data până la care e liber."

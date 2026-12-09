@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 import camion from "../../public/brand/intra-in-cont.webp";
 import drona from "../../public/brand/hero-drona.jpg";
 import marfa from "../../public/brand/hero-marfa.webp";
+import paleti from "../../public/brand/banner-paleti.webp";
 import autostrada from "../../public/brand/banner-autostrada.webp";
 import camioane from "../../public/brand/banner-camioane-2.webp";
 import s from "./Band.module.css";
 
-const PHOTOS: Record<"camion" | "camionLiber" | "camioane" | "marfa" | "drona" | "autostrada", StaticImageData> = { camion, camionLiber: camion, camioane, marfa, drona, autostrada };
+const PHOTOS: Record<"camion" | "camionLiber" | "camioane" | "marfa" | "paleti" | "drona" | "autostrada", StaticImageData> = { camion, camionLiber: camion, camioane, marfa, paleti, drona, autostrada };
 /** cât din lățimea ecranului ocupă poza și la ce calitate o recomprimă Next (implicit 70% și 75) */
-const FIT: Partial<Record<keyof typeof PHOTOS, { sizes: string; quality: number }>> = { autostrada: { sizes: "100vw", quality: 90 }, camionLiber: { sizes: "100vw", quality: 90 }, camioane: { sizes: "120vw", quality: 90 } };
+const FIT: Partial<Record<keyof typeof PHOTOS, { sizes: string; quality: number }>> = { autostrada: { sizes: "100vw", quality: 90 }, camionLiber: { sizes: "100vw", quality: 90 }, camioane: { sizes: "120vw", quality: 90 }, paleti: { sizes: "100vw", quality: 90 } };
 const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 /**

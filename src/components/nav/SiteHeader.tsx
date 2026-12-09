@@ -66,6 +66,36 @@ function MenuRow({ href, icon, title, text, highlight }: { href: string; icon: R
   );
 }
 
+/** Rând de meniu cu linie roșie la hover: niciun rând nu e marcat dinainte; sub mouse apar linia din stânga, titlul roșu și săgeata. */
+function LineRow({ href, icon, title, text }: { href: string; icon: ReactNode; title: string; text?: string }) {
+  return (
+    <Link
+      href={href}
+      className="group/row flex items-center gap-3.5 border-t border-[#EFEFF1] px-5 py-3.5 transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none"
+    >
+      <span className="flex size-[42px] shrink-0 items-center justify-center bg-[#F4F4F5] text-graphite">{icon}</span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-[16px] leading-tight font-bold text-ink transition-colors group-hover/row:text-brand-600 group-focus-visible/row:text-brand-600">{title}</span>
+        {text && <span className="mt-0.5 text-[14px] leading-snug text-muted">{text}</span>}
+      </span>
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className="shrink-0 -translate-x-1.5 text-brand-600 opacity-0 transition group-hover/row:translate-x-0 group-hover/row:opacity-100 group-focus-visible/row:translate-x-0 group-focus-visible/row:opacity-100"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </Link>
+  );
+}
+
 /** Legătura roșie din subsolul unui meniu. */
 const footLink = "inline-flex items-center gap-1.5 font-bold text-brand-600 hover:text-brand-700";
 
@@ -117,13 +147,13 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
       }
       title={loggedIn ? "Ce publici?" : "Ce vrei să publici?"}
       width={loggedIn ? 380 : 420}
-      panelClass={loggedIn ? "p-2" : "p-3"}
+      panelClass={loggedIn ? "" : "p-3"}
     >
       {loggedIn ? (
         <>
-          <MenuRow href="/publica/marfa" icon={<Box />} title="Publică marfă" text="În 3 pași, cu previzualizare" highlight />
-          <MenuRow href="/publica/camion" icon={<Truck />} title="Anunță camion liber" text="Din flota ta, se republică automat" />
-          <MenuRow href="/publica/whatsapp" icon={<Paste />} title="Lipește din WhatsApp" text="Lipești textul, formularul se completează singur" />
+          <LineRow href="/publica/marfa" icon={<Box />} title="Publică marfă" text="În 3 pași, cu previzualizare" />
+          <LineRow href="/publica/camion" icon={<Truck />} title="Anunță camion liber" text="Din flota ta, se republică automat" />
+          <LineRow href="/publica/whatsapp" icon={<Paste />} title="Lipește din WhatsApp" text="Lipești textul, formularul se completează singur" />
         </>
       ) : (
         <div className="flex flex-col gap-2">
