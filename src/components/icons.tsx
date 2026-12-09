@@ -79,7 +79,7 @@ export const RouteIcon = mk(<><circle cx="6" cy="18" r="2" /><circle cx="18" cy=
 export const Ban = mk(<><circle cx="12" cy="12" r="8.5" /><path d="m6 6 12 12" /></>);
 export const Fuel = mk(<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M5 10h10M15 8l3 3v6a1.5 1.5 0 0 0 3 0V9l-3-3" />);
 export const Doc = mk(<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" />);
-export const Book = mk(<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5" />);
+export const Book = mk(<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-4M9 7.5h6M9 11h4" />);
 export const Grid = mk(<><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>);
 export const Building = mk(<path d="M4 21V5l8-2v18M12 8h8v13M4 21h16M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01" />);
 export const Star = mk(<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />);

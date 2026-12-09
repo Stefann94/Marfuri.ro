@@ -96,7 +96,7 @@ function ToolsMenu() {
       footer={
         <Link href="/ghiduri" className={`${footLink} w-full justify-between`}>
           <span className="flex items-center gap-2">
-            <Book width={17} height={17} />
+            <Book width={19} height={19} />
             Ghiduri pentru transportatori și expeditori
           </span>
           <ArrowRight width={18} height={18} />
