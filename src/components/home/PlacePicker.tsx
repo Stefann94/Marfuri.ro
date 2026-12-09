@@ -120,8 +120,8 @@ export function PlacePicker({
   locating?: "idle" | "busy" | "error";
   /** „Toată țara” ca alegere (nu și la publicare, unde orașul e obligatoriu) */
   allowWhole?: boolean;
-  /** înălțimea maximă a listei, în pixeli */
-  listMax?: number;
+  /** înălțimea maximă a listei (pixeli sau o valoare CSS, de ex. `clamp(...)`) */
+  listMax?: number | string;
 }) {
   const startCountry = place.country ? (countries.find((c) => c.code === place.country) ?? null) : null;
   const [country, setCountry] = useState<CountryItem | null>(startCountry);

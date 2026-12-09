@@ -21,10 +21,11 @@ export function WinClose({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function WinHead({ title, onClose, count }: { title: string; onClose: () => void; count?: ReactNode }) {
+/** `small`: în filtrele înguste titlul e cu fontul de text (fontul de titluri are nevoie de minimum 22 px, altfel se închide „a”) */
+export function WinHead({ title, onClose, count, small }: { title: string; onClose: () => void; count?: ReactNode; small?: boolean }) {
   return (
     <div className="flex min-h-[50px] items-center gap-2.5 pr-2 pl-5">
-      <span className="min-w-0 truncate font-[family-name:var(--font-titlu)] text-[22px] leading-[1.4] font-bold text-ink">{title}</span>
+      <span className={`min-w-0 truncate leading-[1.4] text-ink ${small ? "text-[19px] font-extrabold" : "font-[family-name:var(--font-titlu)] text-[22px] font-bold"}`}>{title}</span>
       {count != null && <span className="ml-auto shrink-0 text-[13px] font-semibold text-[#6B717B]">{count}</span>}
       <span className={count != null ? "" : "ml-auto"}>
         <WinClose onClose={onClose} />
@@ -238,8 +239,9 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
           className={`absolute z-20 w-full animate-[dd-drop_.16s_ease-out] sm:w-[max(100%,var(--w))] ${place.right ? "right-0" : "left-0"} ${place.up ? "bottom-full mb-2" : "top-full mt-2"}`}
           style={{ "--w": `var(--win-w, ${width}px)`, marginTop: place.shift ? 10 - place.shift : undefined } as React.CSSProperties}
         >
-          <div className={`relative ${winPanel}`}>
-            <WinHead title={label} onClose={close} />
+          {/* în filtrele înguste (compact) tot conținutul ferestrei e cu 10% mai mic, ca să se potrivească cu coloana din spate */}
+          <div className={`relative ${winPanel} ${compact ? "[zoom:0.9]" : ""}`}>
+            <WinHead title={label} onClose={close} small={compact} />
             {children}
             {footer}
           </div>

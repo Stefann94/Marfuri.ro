@@ -94,7 +94,8 @@ export function PlaceField({
           setOpen(false);
         }}
         allowWhole={allowWhole}
-        listMax={240}
+        // în filtre lista crește cu ecranul (~8 țări pe laptop), dar nu sub 240 px și nu peste 368 px
+        listMax={compact ? "clamp(240px, calc(100dvh - 330px), 368px)" : 240}
       />
     </WinField>
   );

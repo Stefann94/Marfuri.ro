@@ -18,7 +18,7 @@ export default async function AnuntaCamionPage() {
     <>
     <PublishPhone kind="camion" />
     <div className="t-pc">
-    <CereriShell band={<Band img="camion" crumbs={<>Acasă / Anunță camion liber</>} title="Anunță camionul liber" sub="Spune unde e și când e liber. Firmele cu marfă te sună." />}>
+    <CereriShell band={<Band img="camionLiber" crumbs={<>Acasă / Anunță camion liber</>} title="Anunță camionul liber" sub="Spune unde e și când e liber. Firmele cu marfă te sună." />}>
       {user ? (
         <PublishTruckForm
           who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }}
