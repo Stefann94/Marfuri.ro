@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState, type ReactNode } from "rea
 import { publishLoad, publishTruck, type PublishState } from "@/lib/cereri-actions";
 import { ErrorBox, SubmitButton, type CountryOpt } from "./client";
 import { DateField } from "./DateField";
-import { SelectField, TimeField, TruckField, WeightField } from "./PickFields";
+import { SelectField } from "./PickFields";
 import { PlaceField } from "./PlaceField";
 import { PhotoCount, PhotoPicker } from "./Poze";
 import { winPanel } from "./Win";
@@ -13,25 +13,13 @@ import { VehicleIcon } from "@/components/VehicleIcon";
 import { ROAD, haversineKm } from "@/lib/geo";
 import { fmtInt } from "@/lib/format";
 import type { SavedTruck } from "@/lib/camioane-salvate";
-import { Check, Chip, Field, FormSection, Ico, ICONS, inputBox, inputCls, ReqCard, RouteLine, MetaItem, Shield } from "./ui";
+import { Check, Chip, Ico, ICONS, inputBox, inputCls, ReqCard, RouteLine, MetaItem, Shield } from "./ui";
 
 type Who = { company: string; verified: boolean; name: string; phone: string };
 type Common = { who: Who; countries: CountryOpt[]; today: string; vehicles: { slug: string; short: string }[] };
 
 const dShort = new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", timeZone: "UTC" });
 const fmtD = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? dShort.format(new Date(`${iso}T00:00:00Z`)) : "—");
-
-function Input({ name, label, optional, unit, icon, ...rest }: { name: string; label: string; optional?: boolean; unit?: string; icon?: keyof typeof ICONS } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <Field label={label} optional={optional} htmlFor={`f-${name}`}>
-      <div className={inputBox}>
-        {icon && <Ico d={ICONS[icon]} size={18} className="text-[#6B717A]" />}
-        <input id={`f-${name}`} name={name} className={inputCls} {...rest} />
-        {unit && <span className="text-sm font-bold text-[#6B717A]">{unit}</span>}
-      </div>
-    </Field>
-  );
-}
 
 function Side({ who, preview, button, note, after }: { who: Who; preview: ReactNode; button: ReactNode; note: string; after?: string[] }) {
   return (
@@ -100,98 +88,164 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
   const veh = (v.vehicul ?? "").split(",").filter(Boolean).map(short).join(", ") || "—";
   const askOffers = v.pret_mod === "oferte";
+  const [types, setTypes] = useState<string[]>(["prelata"]);
+  const [ora, setOra] = useState({ a: "", b: "" });
+  const [from, setFrom] = useState<Place>({ text: "" });
+  const [to, setTo] = useState<Place>({ text: "" });
+  const km =
+    from.lat != null && from.lng != null && to.lat != null && to.lng != null && !to.whole
+      ? Math.round((haversineKm(from.lat, from.lng, to.lat, to.lng) * ROAD) / 10) * 10
+      : null;
+  // previzualizarea citește formularul la „input”; plăcuțele schimbă doar starea
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    ref.current?.dispatchEvent(new Event("input", { bubbles: true }));
+  }, [types, ref]);
 
   return (
-    <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-7 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_380px]">
-      <div className=" border border-[#E4E4E7] bg-white">
-        <FormSection n={1} title="Traseu" hint="De unde se încarcă marfa și unde trebuie să ajungă.">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <PlaceField label="De unde" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Orașul de încărcare" />
-            <PlaceField label="Până unde" cityName="spre_oras" countryName="spre_tara" countries={countries} required placeholder="Orașul de descărcare" />
-          </div>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input name="adresa_inc" label="Adresa de încărcare" optional icon="pin" placeholder="Strada, nr., zona industrială" />
-            <Input name="adresa_desc" label="Adresa de descărcare" optional icon="pin" placeholder="Strada, nr." />
-          </div>
-        </FormSection>
+    <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#E4E4E7] px-4 py-[18px] sm:px-6">
+          <h2 className="font-[family-name:var(--font-titlu)] text-[22px] leading-tight font-bold text-ink">Marfa ta</h2>
+          <span className="text-[13px] font-semibold text-[#6B717A]">
+            <span className="text-brand-600">*</span> obligatoriu, restul opțional
+          </span>
+        </div>
 
-        <FormSection n={2} title="Când" hint="Data la care marfa e gata de încărcare.">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <DateField name="data" label="Data încărcării" today={today} defaultValue={today} required />
-            <TimeField name="ora" label="Interval orar" optional />
-            <DateField name="descarcare" label="Descărcare până la" optional today={today} placeholder="Alege ziua" clearLabel="Nu contează" />
-          </div>
-          <div className="mt-3.5 flex flex-wrap gap-x-[22px] gap-y-3">
-            <Check name="flexibil" label="Data e flexibilă (± 1 zi)" defaultChecked />
-          </div>
-        </FormSection>
-
-        <FormSection n={3} title="Marfa" hint="Cu cât e mai clar, cu atât primești mai repede un camion potrivit.">
-          <div className="grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
-            <div className="col-span-2 md:col-span-1">
-              <Input name="marfa" label="Ce transporți" required placeholder="ex. Paleți cu piese auto" icon="box" />
+        {/* traseul, mare, și datele */}
+        <div className="border-b border-[#E4E4E7] bg-gradient-to-b from-white to-[#FAFAFA] px-4 py-5 sm:px-6">
+          <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
+            <div className="min-w-0">
+              <div className={`mb-1.5 ${lab}`}>
+                De unde
+                <Star />
+              </div>
+              <PlaceField big bare label="De unde" cityName="din_oras" countryName="din_tara" countries={countries} required placeholder="Orașul de încărcare" onPlace={setFrom} />
+              <ExactAddress name="adresa_inc" label="Adresa de încărcare" placeholder="Strada, nr., zona industrială" />
             </div>
-            <WeightField name="tone" label="Greutate" required />
-            <Input name="lungime" label="Lungime ocupată" optional inputMode="decimal" placeholder="6,8" unit="m" />
-            <Input name="paleti" label="Paleți" optional inputMode="numeric" placeholder="14" unit="buc." />
-          </div>
-          <div className="mt-3.5 flex flex-wrap gap-x-[22px] gap-y-3">
-            <Check name="stivuibil" label="Marfa se poate stivui" />
-            <Check name="adr" label="Marfă periculoasă (ADR)" />
-            <Check name="temp" label="Temperatură controlată" />
-          </div>
-        </FormSection>
 
-        <FormSection n={4} title="Camionul de care ai nevoie" hint="Poți alege mai multe tipuri.">
-          <div className="max-w-[420px]">
-            <TruckField label="Tipul camionului" name="vehicul" vehicles={vehicles} multi defaultValue={["prelata"]} />
+            <div className="hidden flex-col items-center gap-2.5 pt-[22px] md:flex" aria-hidden>
+              {km != null ? (
+                <span className="border border-[#E4E4E7] bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold whitespace-nowrap text-[#3A404A]">≈ {fmtInt(km)} km</span>
+              ) : (
+                <span className="h-6" />
+              )}
+              <span className="relative block h-[1.5px] w-full bg-[#D4D4D8]">
+                <span className="absolute -top-[3px] left-0 size-[7px] rounded-full bg-[#A1A1AA]" />
+                <span className="absolute -top-[3px] right-0 size-[7px] rounded-full bg-brand-600" />
+              </span>
+            </div>
+
+            <div className="min-w-0 md:text-right">
+              <div className={`mb-1.5 ${lab}`}>
+                Până unde
+                <Star />
+              </div>
+              <PlaceField big flip bare label="Până unde" cityName="spre_oras" countryName="spre_tara" countries={countries} required placeholder="Orașul de descărcare" onPlace={setTo} />
+              <ExactAddress right name="adresa_desc" label="Adresa de descărcare" placeholder="Strada, nr." />
+            </div>
           </div>
-          <div className="mt-3.5 text-[11.5px] font-extrabold tracking-[0.06em] text-[#4A4F57] uppercase">Încărcare</div>
-          <div className="mt-1.5 flex flex-wrap gap-2">
+
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 border-t border-dashed border-[#E1E1E4] pt-4 sm:grid-cols-[96px_minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <span className={`col-span-3 sm:col-span-1 ${lab}`}>
+              Se încarcă
+              <Star />
+            </span>
+            <DateField bare name="data" label="Data încărcării" today={today} defaultValue={today} required />
+            <span className="text-sm font-bold text-[#6B717A]">descarcă până la</span>
+            <DateField bare name="descarcare" label="Descărcare până la" optional today={today} placeholder="nu contează" clearLabel="Nu contează" />
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-6 gap-y-2 sm:pl-[106px]">
+            <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[#6B717A]">
+              între
+              <HourBox value={ora.a} onChange={(a) => setOra({ ...ora, a })} label="Se încarcă de la ora (opțional)" />
+              și
+              <HourBox value={ora.b} onChange={(b) => setOra({ ...ora, b })} label="Se încarcă până la ora (opțional)" />
+              {(/^\d\d:\d\d$/.test(ora.a) || /^\d\d:\d\d$/.test(ora.b)) && <input type="hidden" name="ora" value={ora.a && ora.b ? `${ora.a} – ${ora.b}` : ora.a ? `de la ${ora.a}` : `până la ${ora.b}`} />}
+            </span>
+            <Check name="flexibil" label="± 1 zi" defaultChecked />
+          </div>
+        </div>
+
+        <Group title="Marfa" />
+        <Row label="Ce transporți" sub="pe scurt" req>
+          <Box name="marfa" required icon="box" placeholder="ex. Paleți cu piese auto" aria-label="Ce transporți" maxLength={160} />
+        </Row>
+        <Row label="Cât e" sub="greutate și mărime" req>
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+            <Box name="tone" required inputMode="decimal" placeholder="Greutate" unit="t" aria-label="Greutate, în tone" />
+            <Box name="lungime" inputMode="decimal" placeholder="Lungime" unit="m" aria-label="Lungime ocupată, în metri (opțional)" />
+            <Box name="paleti" inputMode="numeric" placeholder="Paleți" unit="buc." aria-label="Număr de paleți (opțional)" />
+            <Box name="volum" inputMode="decimal" placeholder="Volum" unit="m³" aria-label="Volum, în metri cubi (opțional)" />
+          </div>
+        </Row>
+        <Row label="Are nevoie de" sub="bifează ce se potrivește">
+          <div className="flex flex-wrap gap-2 md:pt-1">
+            <Chip name="stivuibil" value="1" label="Se poate stivui" />
+            <Chip name="adr" value="1" label="Marfă periculoasă (ADR)" />
+            <Chip name="temp" value="1" label="Temperatură controlată" />
+          </div>
+        </Row>
+
+        <Group title="Camionul" />
+        <Row label="Tipul camionului" sub="poți alege mai multe" req>
+          <TruckTiles multi name="vehicul" vehicles={vehicles} value={types} onChange={setTypes} />
+        </Row>
+        <Row label="Încărcare" sub="cum se pune marfa">
+          <div className="flex flex-wrap gap-2 md:pt-1">
             <Chip name="incarcare" value="prin spate" label="Prin spate" defaultChecked />
             <Chip name="incarcare" value="lateral" label="Lateral" />
             <Chip name="incarcare" value="de sus" label="De sus" />
           </div>
-        </FormSection>
+        </Row>
 
-        <FormSection n={5} title="Preț" hint="Un preț clar aduce acceptări mai rapide.">
-          <div className="inline-flex border border-[#E4E4E7] bg-[#FAFAFA] p-1">
-            {[
-              ["pret", "Ofer un preț"],
-              ["oferte", "Aștept oferte"],
-            ].map(([val, label]) => (
-              <label key={val} className="cursor-pointer">
-                <input type="radio" name="pret_mod" value={val} defaultChecked={val === "pret"} className="peer sr-only" />
-                <span className="flex h-[38px] items-center px-4 text-sm font-bold text-[#6B717A] peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-[0_1px_3px_rgb(0_0_0/0.12)] peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
-                  {label}
-                </span>
-              </label>
-            ))}
-          </div>
-          {!askOffers && (
-            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Input name="pret" label="Preț" icon="euro" inputMode="numeric" placeholder="1.250" unit="€" />
-              <SelectField name="plata" label="Plata la" icon="card" defaultValue="30 de zile" options={["La descărcare", "15 zile", "30 de zile", "45 de zile", "60 de zile"].map((x) => ({ value: x, label: x }))} />
-              <SelectField name="factura" label="Factură" icon="doc" options={["Cu TVA", "Fără TVA"].map((x) => ({ value: x, label: x }))} />
+        <Group title="Preț și contact" />
+        <Row label="Preț" sub="un preț clar aduce acceptări mai rapide">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex border border-[#E4E4E7] bg-[#FAFAFA] p-1">
+              {[
+                ["pret", "Ofer un preț"],
+                ["oferte", "Aștept oferte"],
+              ].map(([val, label]) => (
+                <label key={val} className="cursor-pointer">
+                  <input type="radio" name="pret_mod" value={val} defaultChecked={val === "pret"} className="peer sr-only" />
+                  <span className="flex h-[40px] items-center px-4 text-sm font-bold text-[#6B717A] peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-[0_1px_3px_rgb(0_0_0/0.12)] peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
+                    {label}
+                  </span>
+                </label>
+              ))}
             </div>
-          )}
-        </FormSection>
-
-        <FormSection n={6} title="Detalii și contact">
-          <Field label="Alte detalii" optional htmlFor="f-detalii">
-            <textarea
-              id="f-detalii"
-              name="detalii"
-              rows={3}
-              placeholder="Rampă de încărcare, documente, cerințe speciale…"
-              className="min-h-24 w-full resize-y border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
-            />
-          </Field>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input name="contact_nume" label="Persoana de contact" icon="user" defaultValue={who.name} />
-            <Input name="contact_tel" label="Telefon" icon="phone" defaultValue={who.phone} inputMode="tel" />
+            {!askOffers && <Box name="pret" icon="euro" inputMode="numeric" placeholder="1.250" unit="€ pe cursă" aria-label="Prețul oferit, în euro" className="min-w-[200px] flex-1" />}
           </div>
-        </FormSection>
+        </Row>
+        {!askOffers && (
+          <Row label="Plata" sub="termen și factură">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <SelectField bare name="plata" label="Plata la" icon="card" defaultValue="30 de zile" options={["La descărcare", "15 zile", "30 de zile", "45 de zile", "60 de zile"].map((x) => ({ value: x, label: x === "La descărcare" ? x : `La ${x}` }))} />
+              <SelectField bare name="factura" label="Factură" icon="doc" defaultValue="Cu TVA" options={["Cu TVA", "Fără TVA"].map((x) => ({ value: x, label: x === "Cu TVA" ? "Factură cu TVA" : "Factură fără TVA" }))} />
+            </div>
+          </Row>
+        )}
+        <Row label="Cine răspunde" sub="la telefon" req>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <Box name="contact_nume" icon="user" defaultValue={who.name} placeholder="Persoana de contact" aria-label="Persoana de contact" />
+            <Box name="contact_tel" icon="phone" defaultValue={who.phone} inputMode="tel" required placeholder="Telefon" aria-label="Telefon" />
+          </div>
+        </Row>
+        <Row label="Alte detalii" sub="rampă, documente">
+          <textarea
+            id="f-detalii"
+            name="detalii"
+            rows={2}
+            aria-label="Alte detalii (opțional)"
+            placeholder="Rampă de încărcare, documente, cerințe speciale…"
+            className="min-h-16 w-full resize-y border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
+          />
+        </Row>
       </div>
 
       <Side
@@ -222,7 +276,7 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
             </SubmitButton>
           </div>
         }
-        note="Apare imediat la „Am camion liber”. O poți închide oricând din contul tău."
+        note="Apare imediat la „Mărfuri”. O poți închide oricând din contul tău."
         after={[
           "Transportatorii cu camion potrivit o văd în listă.",
           "Unul dintre ei o acceptă: cererea trece în „acceptată” și dispare din listă.",
@@ -230,6 +284,42 @@ export function PublishLoadForm({ who, countries, today, vehicles }: Common) {
         ]}
       />
     </form>
+  );
+}
+
+/** Ora scrisă direct, mereu pe 24 de ore („8” → „08:00”, „1430” → „14:30”). */
+function HourBox({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+  const tidy = (raw: string) => {
+    const d = raw.replace(/\D/g, "").slice(0, 4);
+    if (!d) return "";
+    const [h, m] = d.length <= 2 ? [d, "00"] : [d.slice(0, d.length - 2), d.slice(-2)];
+    const hh = Math.min(23, Number(h));
+    const mm = Math.min(59, Number(m));
+    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  };
+  return (
+    <input
+      value={value}
+      onChange={(e) => onChange(e.target.value.replace(/[^\d:]/g, "").slice(0, 5))}
+      onBlur={(e) => onChange(tidy(e.target.value))}
+      inputMode="numeric"
+      placeholder="--:--"
+      aria-label={label}
+      className="w-[52px] border-b-[1.5px] border-dashed border-[#A1A1AA] bg-transparent text-center text-[13px] font-bold text-ink outline-none placeholder:font-semibold placeholder:text-[#8A9099] focus:border-solid focus:border-graphite"
+    />
+  );
+}
+
+/** „+ adresa exactă”: câmpul apare doar dacă e nevoie de el. */
+function ExactAddress({ name, label, placeholder, right }: { name: string; label: string; placeholder: string; right?: boolean }) {
+  const [open, setOpen] = useState(false);
+  if (open) return <Box name={name} icon="pin" placeholder={placeholder} aria-label={`${label} (opțional)`} maxLength={160} autoFocus className="mt-2" />;
+  return (
+    <div className={`mt-2 flex min-h-[30px] items-center ${right ? "md:justify-end" : ""}`}>
+      <button type="button" onClick={() => setOpen(true)} className="border-b-[1.5px] border-dashed border-[#A1A1AA] text-[13px] font-bold text-[#3A404A] transition-colors hover:border-graphite hover:text-ink">
+        + adresa exactă
+      </button>
+    </div>
   );
 }
 
@@ -288,13 +378,27 @@ const TileCheck = () => (
   </span>
 );
 
-/** Tipul camionului: plăcuțe pentru cele des folosite, „Alt tip” deschide restul. */
-function TruckTiles({ name, vehicles, value: sel, onChange: setSel }: { name: string; vehicles: { slug: string; short: string }[]; value: string; onChange: (slug: string) => void }) {
+type TilesProps = { name: string; vehicles: { slug: string; short: string }[] } & (
+  | { multi?: false; value: string; onChange: (slug: string) => void }
+  | { multi: true; value: string[]; onChange: (slugs: string[]) => void }
+);
+
+/** Tipul camionului: plăcuțe pentru cele des folosite, „Alt tip” deschide restul. Cu `multi` se pot alege mai multe (cel puțin unul). */
+function TruckTiles(props: TilesProps) {
+  const { name, vehicles } = props;
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
+  const list = props.multi ? props.value : [props.value];
+  const isOn = (slug: string) => list.includes(slug);
+  const choose = (slug: string) => {
+    if (!props.multi) return props.onChange(slug);
+    const next = isOn(slug) ? list.filter((x) => x !== slug) : [...list, slug];
+    if (next.length) props.onChange(next);
+  };
   const common = COMMON_TRUCKS.map((s) => vehicles.find((v) => v.slug === s)).filter((v) => !!v);
   const rest = vehicles.filter((v) => !COMMON_TRUCKS.includes(v.slug));
-  const other = rest.find((v) => v.slug === sel);
+  const others = rest.filter((v) => isOn(v.slug));
+  const other = others[0];
 
   useEffect(() => {
     if (!open) return;
@@ -312,12 +416,14 @@ function TruckTiles({ name, vehicles, value: sel, onChange: setSel }: { name: st
 
   return (
     <div ref={wrap} className="relative grid grid-cols-4 gap-[7px] sm:grid-cols-7">
-      <input type="hidden" name={name} value={sel} />
+      {list.map((slug) => (
+        <input key={slug} type="hidden" name={name} value={slug} />
+      ))}
       {common.map((v) => (
-        <button key={v.slug} type="button" aria-pressed={sel === v.slug} onClick={() => setSel(v.slug)} className={tileCls(sel === v.slug)}>
-          <VehicleIcon slug={v.slug} width={30} height={19} strokeWidth={1.5} className={sel === v.slug ? "text-brand-600" : "text-[#6B717A]"} />
+        <button key={v.slug} type="button" aria-pressed={isOn(v.slug)} onClick={() => choose(v.slug)} className={tileCls(isOn(v.slug))}>
+          <VehicleIcon slug={v.slug} width={30} height={19} strokeWidth={1.5} className={isOn(v.slug) ? "text-brand-600" : "text-[#6B717A]"} />
           <b className="max-w-full text-[12.5px] leading-tight font-bold text-ink">{v.short}</b>
-          {sel === v.slug && <TileCheck />}
+          {isOn(v.slug) && <TileCheck />}
         </button>
       ))}
       <button
@@ -330,7 +436,10 @@ function TruckTiles({ name, vehicles, value: sel, onChange: setSel }: { name: st
         {other ? (
           <>
             <VehicleIcon slug={other.slug} width={30} height={19} strokeWidth={1.5} className="text-brand-600" />
-            <b className="max-w-full text-[12.5px] leading-tight font-bold text-ink">{other.short}</b>
+            <b className="max-w-full text-[12.5px] leading-tight font-bold text-ink">
+              {other.short}
+              {others.length > 1 && ` +${others.length - 1}`}
+            </b>
             <TileCheck />
           </>
         ) : (
@@ -347,13 +456,13 @@ function TruckTiles({ name, vehicles, value: sel, onChange: setSel }: { name: st
               <button
                 key={v.slug}
                 type="button"
-                aria-pressed={sel === v.slug}
+                aria-pressed={isOn(v.slug)}
                 onClick={() => {
-                  setSel(v.slug);
-                  setOpen(false);
+                  choose(v.slug);
+                  if (!props.multi) setOpen(false);
                 }}
                 className={`flex items-center gap-2.5 border-[1.5px] px-2.5 py-2 text-left text-[14px] font-bold transition-colors ${
-                  sel === v.slug ? "border-brand-600 bg-[#FBECEB]" : "border-[#D4D4D8] bg-white hover:border-ink"
+                  isOn(v.slug) ? "border-brand-600 bg-[#FBECEB]" : "border-[#D4D4D8] bg-white hover:border-ink"
                 }`}
               >
                 <VehicleIcon slug={v.slug} width={30} height={19} strokeWidth={1.5} className="shrink-0 text-[#6B717A]" />

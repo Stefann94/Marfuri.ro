@@ -65,6 +65,7 @@ export async function publishLoad(_: PublishState, fd: FormData): Promise<Publis
     vehicles.length > 1 && `Accept și: ${vehicles.slice(1).map(ref.vehicleShort).join(", ")}`,
     fd.getAll("incarcare").length > 0 && `Încărcare: ${fd.getAll("incarcare").map(String).join(", ")}`,
     num(fd, "paleti") && `${num(fd, "paleti")} paleți`,
+    num(fd, "volum") && `${num(fd, "volum")} m³`,
     fd.get("stivuibil") && "Marfa se poate stivui",
     fd.get("adr") && "Marfă periculoasă (ADR)",
     fd.get("temp") && "Temperatură controlată",
