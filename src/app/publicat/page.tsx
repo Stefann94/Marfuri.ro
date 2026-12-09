@@ -17,7 +17,7 @@ export default async function PublishedPage({ searchParams }: { searchParams: Pr
       <h1 className="t-h1">E publicat!</h1>
       <p>Te sună cine e interesat.</p>
       {Number.isSafeInteger(n) && n > 0 && (
-        <Link className="t-b" href={truck ? `/camioane/${n}` : `/marfa/${n}`}>
+        <Link className="t-b" href={truck ? `/camioane/${n}` : `/marfuri/${n}`}>
           Vezi ce ai publicat
         </Link>
       )}

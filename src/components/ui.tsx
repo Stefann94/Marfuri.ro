@@ -14,7 +14,7 @@ export async function CountryTag({ code }: { code: string | null }) {
   return (
     <abbr
       title={ref.countryName(code)}
-      className="inline-flex h-5 items-center rounded-md bg-slate-100 px-1.5 text-[11px] font-semibold tracking-wide text-slate-600 no-underline ring-1 ring-slate-200 ring-inset"
+      className="inline-flex h-5 items-center bg-slate-100 px-1.5 text-[11px] font-semibold tracking-wide text-slate-600 no-underline ring-1 ring-slate-200 ring-inset"
     >
       {code}
     </abbr>
@@ -36,7 +36,7 @@ export function VerifiedBadge({ small = false }: { small?: boolean }) {
   return (
     <span
       title="Firmă verificată (CUI validat la ANAF)"
-      className={`inline-flex items-center gap-1 rounded-full bg-emerald-50 font-semibold text-emerald-700 ring-1 ring-emerald-200 ring-inset ${small ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-0.5 text-xs"}`}
+      className={`inline-flex items-center gap-1 bg-emerald-50 font-semibold text-emerald-700 ring-1 ring-emerald-200 ring-inset ${small ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-0.5 text-xs"}`}
     >
       <Check width={small ? 11 : 13} height={small ? 11 : 13} strokeWidth={2.6} />
       Verificată
@@ -112,7 +112,7 @@ export type Faq = { q: string; a: string };
 export function FaqList({ items }: { items: Faq[] }) {
   return (
     <>
-      <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="divide-y divide-slate-200 overflow-hidden border border-slate-200 bg-white">
         {items.map((f) => (
           <details key={f.q} className="group px-5 py-4 open:bg-slate-50/60">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">

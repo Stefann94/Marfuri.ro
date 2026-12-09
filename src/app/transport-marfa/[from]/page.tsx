@@ -62,14 +62,14 @@ export default async function CountryPage({ params }: Props) {
       <section className="mt-12">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-bold">Marfă cu încărcare în {c.name}</h2>
-          <Link href={`/marfa?din=${c.code}`} className="btn btn-ghost text-brand-700">Toate <ArrowRight /></Link>
+          <Link href={`/marfuri?din=${c.code}`} className="btn btn-ghost text-brand-700">Toate <ArrowRight /></Link>
         </div>
         <LoadList items={fromLoads.items} />
       </section>
       <section className="mt-12">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-bold">Marfă cu descărcare în {c.name}</h2>
-          <Link href={`/marfa?spre=${c.code}`} className="btn btn-ghost text-brand-700">Toate <ArrowRight /></Link>
+          <Link href={`/marfuri?spre=${c.code}`} className="btn btn-ghost text-brand-700">Toate <ArrowRight /></Link>
         </div>
         <LoadList items={toLoads.items} />
       </section>
@@ -87,7 +87,7 @@ export default async function CountryPage({ params }: Props) {
           <ul className="mt-4 flex flex-wrap gap-2">
             {cities.map((city) => (
               <li key={city.slug}>
-                <Link href={`/orase/${city.slug}`} className="inline-block rounded-lg bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-brand-700 hover:ring-brand-200">
+                <Link href={`/orase/${city.slug}`} className="inline-block bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-brand-700 hover:ring-brand-200">
                   {city.name}
                 </Link>
               </li>

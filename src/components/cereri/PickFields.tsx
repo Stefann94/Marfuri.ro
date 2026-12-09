@@ -159,7 +159,7 @@ export function TruckField({ label, name, vehicles, multi, defaultValue }: { lab
               type="button"
               aria-pressed={on}
               onClick={() => pick(v.slug)}
-              className={`flex min-h-[86px] flex-col items-center justify-center gap-1.5 rounded-[6px] border-[1.5px] px-1 text-center text-[14.5px] leading-tight font-bold transition-colors ${
+              className={`flex min-h-[86px] flex-col items-center justify-center gap-1.5 border-[1.5px] px-1 text-center text-[14.5px] leading-tight font-bold transition-colors ${
                 on ? "border-brand-600 bg-[#FBECEB] shadow-[inset_0_0_0_1px_#C8201A]" : "border-[#D4D4D8] bg-white hover:border-ink"
               }`}
             >
@@ -186,7 +186,7 @@ export function WeightField({ label, name, defaultValue, required, placeholder =
   const n = toNum(value);
   const ok = n > 0 && n <= MAX_T;
   const step = (k: number) => setValue(toText(Math.min(MAX_T, Math.max(0.5, n ? n + k : k > 0 ? 1 : 0.5))));
-  const btn = "flex size-[50px] shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[#D4D4D8] transition-colors hover:border-ink";
+  const btn = "flex size-[50px] shrink-0 items-center justify-center border-[1.5px] border-[#D4D4D8] transition-colors hover:border-ink";
   const text = ok ? `${value} t` : placeholder;
   return (
     <WinField
@@ -227,7 +227,7 @@ export function WeightField({ label, name, defaultValue, required, placeholder =
             inputMode="decimal"
             placeholder="0"
             aria-label={`${label}, în tone`}
-            className="w-[96px] rounded-md border-b-2 border-[#D4D4D8] bg-transparent text-center font-logo text-[30px] leading-[1.2] outline-none placeholder:text-[#B4B4BB] focus:border-brand-600"
+            className="w-[96px] border-b-2 border-[#D4D4D8] bg-transparent text-center font-logo text-[30px] leading-[1.2] outline-none placeholder:text-[#B4B4BB] focus:border-brand-600"
           />
           <span className="font-bold text-[#6B717A]">tone</span>
         </label>

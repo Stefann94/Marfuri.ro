@@ -6,7 +6,7 @@ import { fmtInt } from "@/lib/format";
    în stilul machetelor alese: alb + grafit + roșu, Russo One la titluri, butoane înclinate. */
 
 export const inputBox =
-  "flex h-[50px] items-center gap-2.5 rounded-[8px] border-[1.5px] border-[#D4D4D8] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
+  "flex h-[50px] items-center gap-2.5 border-[1.5px] border-[#D4D4D8] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
 export const inputCls = "min-w-0 flex-1 bg-transparent text-[15.5px] text-ink outline-none placeholder:text-[#8A9099]";
 
 /** Butoane înclinate, ca pe site: roșu (principal), grafit, alb cu contur. */
@@ -17,7 +17,7 @@ export function Skew({ tone = "red", className = "" }: { tone?: "red" | "dark" |
       : tone === "dark"
         ? "bg-gradient-to-b from-[#3A3F47] to-[#1B1E23] group-hover:brightness-125"
         : "bg-white shadow-[inset_0_0_0_1.5px_#D4D4D8] group-hover:shadow-[inset_0_0_0_1.5px_#2A2E35]";
-  return <span aria-hidden className={`absolute inset-0 -z-10 -skew-x-[14deg] rounded-[4px] transition ${bg} ${className}`} />;
+  return <span aria-hidden className={`absolute inset-0 -z-10 -skew-x-[14deg] transition ${bg} ${className}`} />;
 }
 
 export const btnCls = (size: "sm" | "md" | "lg" = "md", tone: "red" | "dark" | "light" = "red") =>
@@ -29,7 +29,7 @@ export function FormSection({ n, title, hint, children }: { n: number; title: Re
   return (
     <section className="border-t border-[#E4E4E7] px-4 pt-[18px] pb-5 first:border-t-0 sm:px-6 sm:pt-[22px] sm:pb-6">
       <h2 className="mb-1 flex items-center gap-2.5 font-logo text-lg font-normal tracking-normal text-ink">
-        <span className="flex size-[26px] items-center justify-center rounded-[7px] bg-graphite text-[13px] text-white">{n}</span>
+        <span className="flex size-[26px] items-center justify-center bg-graphite text-[13px] text-white">{n}</span>
         {title}
       </h2>
       {hint && <p className="mb-4 text-sm text-[#6B717A]">{hint}</p>}
@@ -51,11 +51,35 @@ export function Field({ label, optional, children, className = "", htmlFor }: { 
 }
 
 /** Opțiune „chip”: checkbox sau radio nativ, stilizat (fără JavaScript). */
-export function Chip({ name, value, label, type = "checkbox", defaultChecked }: { name: string; value: string; label: string; type?: "checkbox" | "radio"; defaultChecked?: boolean }) {
+export function Chip({
+  name,
+  value,
+  label,
+  type = "checkbox",
+  defaultChecked,
+  checked,
+  onChange,
+}: {
+  name: string;
+  value: string;
+  label: string;
+  type?: "checkbox" | "radio";
+  defaultChecked?: boolean;
+  checked?: boolean;
+  onChange?: (on: boolean) => void;
+}) {
   return (
     <label className="cursor-pointer select-none">
-      <input type={type} name={name} value={value} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#D4D4D8] bg-white px-3.5 text-sm font-bold text-ink transition-colors peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 hover:border-graphite">
+      <input
+        type={type}
+        name={name}
+        value={value}
+        defaultChecked={defaultChecked}
+        checked={checked}
+        onChange={onChange && ((e) => onChange(e.target.checked))}
+        className="peer sr-only"
+      />
+      <span className="inline-flex h-[38px] items-center border-[1.5px] border-[#D4D4D8] bg-white px-3.5 text-sm font-bold text-ink transition-colors peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 hover:border-graphite">
         {label}
       </span>
     </label>
@@ -67,7 +91,7 @@ export function Check({ name, label, defaultChecked, value = "1" }: { name: stri
   return (
     <label className="inline-flex cursor-pointer items-center gap-[9px] text-[14.5px] font-semibold text-ink select-none">
       <input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span className="flex size-5 items-center justify-center rounded-md border-[1.5px] border-[#B4B4BB] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
+      <span className="flex size-5 items-center justify-center border-[1.5px] border-[#B4B4BB] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
@@ -79,12 +103,12 @@ export function Check({ name, label, defaultChecked, value = "1" }: { name: stri
 
 export function VerifiedPill({ ok }: { ok: boolean }) {
   return ok ? (
-    <span className="inline-flex h-[22px] items-center gap-1 rounded-full bg-[#E6F4EA] px-2 text-xs font-bold whitespace-nowrap text-[#157F3B]">
+    <span className="inline-flex h-[22px] items-center gap-1 bg-[#E6F4EA] px-2 text-xs font-bold whitespace-nowrap text-[#157F3B]">
       <Shield />
       Verificată ANAF
     </span>
   ) : (
-    <span className="inline-flex h-[22px] items-center rounded-full bg-[#F4F4F5] px-2 text-xs font-bold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
+    <span className="inline-flex h-[22px] items-center bg-[#F4F4F5] px-2 text-xs font-bold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
   );
 }
 
@@ -117,7 +141,7 @@ export const ICONS = {
 };
 
 export const CC = ({ code }: { code: string | null }) =>
-  code ? <span className="rounded-[5px] bg-[#EEEEF0] px-1.5 py-0.5 text-[11px] font-extrabold tracking-[0.04em] text-graphite">{code}</span> : null;
+  code ? <span className=" bg-[#EEEEF0] px-1.5 py-0.5 text-[11px] font-extrabold tracking-[0.04em] text-graphite">{code}</span> : null;
 
 /** Cardul unei cereri, în listă și în panoul contului. */
 export function ReqCard({
@@ -147,7 +171,7 @@ export function ReqCard({
   return (
     <article
       id={id}
-      className={`grid scroll-mt-24 grid-cols-1 items-center gap-3 rounded-2xl border bg-white p-4 transition hover:border-[#B4B4BB] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
+      className={`grid scroll-mt-24 grid-cols-1 items-center gap-3 border bg-white p-4 transition hover:border-[#B4B4BB] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
         highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
       }`}
     >
@@ -208,7 +232,7 @@ export function TripCard({
   return (
     <article
       id={id}
-      className={`scroll-mt-24 overflow-hidden rounded-[10px] border bg-white transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] ${
+      className={`scroll-mt-24 overflow-hidden border bg-white transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] ${
         highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
       }`}
     >
@@ -233,11 +257,11 @@ export function TripCard({
           </div>
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
             {tags.map((t) => (
-              <span key={t} className="rounded-[6px] bg-[#F1F1F3] px-[9px] py-1 text-[13px] font-bold text-[#3A404A]">
+              <span key={t} className=" bg-[#F1F1F3] px-[9px] py-1 text-[13px] font-bold text-[#3A404A]">
                 {t}
               </span>
             ))}
-            {isNew && <span className="rounded-[4px] bg-[#FDECEA] px-[7px] py-0.5 text-[11.5px] font-extrabold tracking-[0.03em] text-brand-700 uppercase">Nou</span>}
+            {isNew && <span className=" bg-[#FDECEA] px-[7px] py-0.5 text-[11.5px] font-extrabold tracking-[0.03em] text-brand-700 uppercase">Nou</span>}
           </div>
         </div>
         <div className="flex items-center justify-between gap-3 md:flex-col md:items-end md:text-right">
@@ -290,7 +314,7 @@ export function RouteLine({ from, fromCc, to, toCc, toName, anyDest, isNew }: { 
           <CC code={toCc ?? null} />
         </>
       )}
-      {isNew && <span className="inline-flex h-5 items-center rounded-[5px] bg-brand-600 px-[7px] text-[10.5px] font-extrabold tracking-[0.06em] text-white">NOU</span>}
+      {isNew && <span className="inline-flex h-5 items-center bg-brand-600 px-[7px] text-[10.5px] font-extrabold tracking-[0.06em] text-white">NOU</span>}
     </>
   );
 }

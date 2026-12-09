@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Marfă ${l.fromCity} → ${l.toCity}, ${fmtDate(l.loadDate)} (${what})`,
     description: `Ofertă de transport marfă din ${l.fromCity} (${countryName(l.fromCountry)}) în ${l.toCity} (${countryName(l.toCountry)}), încărcare ${fmtDate(l.loadDate)}. ${l.goods ?? ""} ${what}.`.trim(),
-    alternates: { canonical: `/marfa/${l.id}` },
+    alternates: { canonical: `/marfuri/${l.id}` },
     robots: isActive ? undefined : { index: false, follow: true },
   };
 }
@@ -50,9 +50,9 @@ export default async function LoadDetailPage({ params }: Props) {
       crumbs={
       <Breadcrumbs
         items={[
-          { name: "Marfă", href: "/marfa" },
+          { name: "Marfă", href: "/marfuri" },
           { name: `${countryName(l.fromCountry)} – ${countryName(l.toCountry)}`, href: route },
-          { name: `${l.fromCity} → ${l.toCity}`, href: `/marfa/${l.id}` },
+          { name: `${l.fromCity} → ${l.toCity}`, href: `/marfuri/${l.id}` },
         ]}
       />
       }
@@ -62,7 +62,7 @@ export default async function LoadDetailPage({ params }: Props) {
     />
     <div className="container-page pt-2">
       {!isActive && (
-        <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+        <p className="mt-4 bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
           Această ofertă a expirat. Vezi mai jos oferte active pe aceeași rută.
         </p>
       )}

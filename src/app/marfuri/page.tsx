@@ -19,7 +19,7 @@ import { Pagination } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Mărfuri",
   description: "Cererile firmelor cu marfă. Acceptă una potrivită pentru camionul tău și firma primește datele tale.",
-  alternates: { canonical: "/am-camion-liber" },
+  alternates: { canonical: "/marfuri" },
 };
 
 type SP = Record<string, string | string[] | undefined>;
@@ -43,7 +43,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
     for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && v && k !== "pagina" && k !== "nou") q.set(k, v);
     if (p > 1) q.set("pagina", String(p));
     const s = q.toString();
-    return `/am-camion-liber${s ? `?${s}` : ""}`;
+    return `/marfuri${s ? `?${s}` : ""}`;
   };
   // aceeași listă, altă ordine (de la prima pagină)
   const sortHref = (v: LoadSort) => {
@@ -51,16 +51,16 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
     for (const [k, val] of Object.entries(sp)) if (typeof val === "string" && val && !["pagina", "nou", "ordine"].includes(k)) q.set(k, val);
     if (v !== "noi") q.set("ordine", v);
     const s = q.toString();
-    return `/am-camion-liber${s ? `?${s}` : ""}`;
+    return `/marfuri${s ? `?${s}` : ""}`;
   };
 
   return (
     <>
-    <ListPhone kind="marfa" items={items} action="/am-camion-liber" f={f} total={total} pages={pages} href={qs} myCompany={user?.company.id} newId={newId} />
+    <ListPhone kind="marfa" items={items} action="/marfuri" f={f} total={total} pages={pages} href={qs} myCompany={user?.company.id} newId={newId} />
     <div className="t-pc">
     <CereriShell band={<Band img="autostrada" crumbs={<>Acasă / Mărfuri</>} title="Marfă care caută camion" sub="Alege o cursă și sună direct firma." />}>
       <div className="grid grid-cols-1 items-start gap-[26px] pt-[26px] pb-[70px] lg:grid-cols-[280px_minmax(0,1fr)]">
-        <ListFilters action="/am-camion-liber" p={{ from: f.from, to: f.to, fromCity: f.fromCity, toCity: f.toCity, date: f.date, vehicle: f.vehicle, weight: f.weight, verified }} countries={countries} weightLabel="Greutate până la" />
+        <ListFilters action="/marfuri" p={{ from: f.from, to: f.to, fromCity: f.fromCity, toCity: f.toCity, date: f.date, vehicle: f.vehicle, weight: f.weight, verified }} countries={countries} weightLabel="Greutate până la" />
         <div>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <b className="text-[15px] font-bold">
@@ -71,14 +71,14 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                 current={LOAD_SORTS.find((s) => s.value === sort)?.label ?? ""}
                 items={LOAD_SORTS.map((s) => ({ href: sortHref(s.value), label: s.label, on: s.value === sort }))}
               />
-              <Link href="/cauta-camion" className={btnCls("sm", "light")}>
+              <Link href="/publica/marfa" className={btnCls("sm", "light")}>
                 <Skew tone="light" />
                 Ai marfă? Publică o cerere
               </Link>
             </div>
           </div>
           {items.length === 0 ? (
-            <p className="rounded-xl border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Nicio cerere pentru filtrele alese. Încearcă fără unele filtre.</p>
+            <p className=" border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#3A404A]">Nicio cerere pentru filtrele alese. Încearcă fără unele filtre.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {items.map((l) => {
@@ -117,7 +117,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                     }
                     action={
                       mine ? (
-                        <span className="inline-flex h-[30px] items-center justify-center rounded-full bg-[#EEEEF0] px-3 text-[13px] font-bold text-graphite">Cererea ta · așteaptă</span>
+                        <span className="inline-flex h-[30px] items-center justify-center bg-[#EEEEF0] px-3 text-[13px] font-bold text-graphite">Cererea ta · așteaptă</span>
                       ) : (
                         <AcceptLoad
                           id={l.id}
@@ -137,7 +137,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                               </span>
                               <span className="mt-2 flex items-center gap-2">
                                 {logo ? (
-                                  <span className="size-6 shrink-0 overflow-hidden rounded-[5px] border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
+                                  <span className="size-6 shrink-0 overflow-hidden border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
                                     {logo}
                                   </span>
                                 ) : (
@@ -154,7 +154,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                     }
                     logo={
                       logo ? (
-                        <span className="size-[30px] shrink-0 overflow-hidden rounded-[6px] border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
+                        <span className="size-[30px] shrink-0 overflow-hidden border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
                           {logo}
                         </span>
                       ) : (

@@ -20,14 +20,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: absUrl("/"), lastModified: now, changeFrequency: "hourly", priority: 1 },
-    { url: absUrl("/marfa"), lastModified: now, changeFrequency: "hourly", priority: 0.9 },
+    { url: absUrl("/marfuri"), lastModified: now, changeFrequency: "hourly", priority: 0.9 },
     { url: absUrl("/camioane"), lastModified: now, changeFrequency: "hourly", priority: 0.9 },
     { url: absUrl("/transport-marfa"), lastModified: now, changeFrequency: "daily", priority: 0.8 },
     ...countries.map((c) => ({ url: absUrl(countryPath(c.code)), lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     ...[...routeSet].map((p) => ({ url: absUrl(p), lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     ...cities.filter((c) => citySlugs.has(c.slug)).map((c) => ({ url: absUrl(`/orase/${c.slug}`), lastModified: now, changeFrequency: "daily" as const, priority: 0.6 })),
     ...firms.map((f) => ({ url: absUrl(`/firme/${f.slug}`), lastModified: f.createdAt, changeFrequency: "weekly" as const, priority: 0.5 })),
-    ...loadIds.map((l) => ({ url: absUrl(`/marfa/${l.id}`), lastModified: l.updatedAt, changeFrequency: "daily" as const, priority: 0.4 })),
+    ...loadIds.map((l) => ({ url: absUrl(`/marfuri/${l.id}`), lastModified: l.updatedAt, changeFrequency: "daily" as const, priority: 0.4 })),
     ...truckIds.map((t) => ({ url: absUrl(`/camioane/${t.id}`), lastModified: t.updatedAt, changeFrequency: "daily" as const, priority: 0.4 })),
   ];
 }

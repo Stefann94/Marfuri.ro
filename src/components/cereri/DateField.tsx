@@ -64,7 +64,7 @@ export function DateField({
   const count = new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate();
   const cells: (string | null)[] = [...Array<null>(lead).fill(null), ...Array.from({ length: count }, (_, i) => iso(view.y, view.m, i + 1))];
   const quick: [string, string][] = [...(required ? [] : ([[clearLabel, ""]] as [string, string][])), ["Azi", today], ["Mâine", plus(today, 1)], ...(required ? ([["Poimâine", plus(today, 2)]] as [string, string][]) : [])];
-  const arrow = "flex size-9 items-center justify-center rounded-md border-[1.5px] border-[#D4D4D8] text-ink transition-colors enabled:hover:border-ink disabled:opacity-35";
+  const arrow = "flex size-9 items-center justify-center border-[1.5px] border-[#D4D4D8] text-ink transition-colors enabled:hover:border-ink disabled:opacity-35";
 
   return (
     <WinField

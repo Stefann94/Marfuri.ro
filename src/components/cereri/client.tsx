@@ -23,7 +23,7 @@ export function SubmitButton({ children, size = "lg", full = true }: { children:
 export function ErrorBox({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p role="alert" className="flex items-start gap-2.5 rounded-xl border border-[#F3C4C0] bg-[#FDF2F1] px-4 py-3 text-[14.5px] font-semibold text-[#9F1A12]">
+    <p role="alert" className="flex items-start gap-2.5 border border-[#F3C4C0] bg-[#FDF2F1] px-4 py-3 text-[14.5px] font-semibold text-[#9F1A12]">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden className="mt-0.5 shrink-0">
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7.5v5.5M12 16.5h.01" />
@@ -49,7 +49,7 @@ function Modal({ open, onClose, title, bare, children }: { open: boolean; onClos
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
-      className="m-auto w-[calc(100%-32px)] max-w-[520px] overflow-hidden rounded-b-[8px] border-0 border-t-[3px] border-brand-600 bg-white p-0 text-left text-ink shadow-[0_0_0_1px_rgb(16_18_22/0.08),0_40px_80px_-30px_rgb(0_0_0/0.6)] backdrop:bg-[rgb(20_22_26/0.55)]"
+      className="m-auto w-[calc(100%-32px)] max-w-[520px] overflow-hidden border-0 border-t-[3px] border-brand-600 bg-white p-0 text-left text-ink shadow-[0_0_0_1px_rgb(16_18_22/0.08),0_40px_80px_-30px_rgb(0_0_0/0.6)] backdrop:bg-[rgb(20_22_26/0.55)]"
     >
       {/* bare: titlul e în fereastră (sub bifă), antetul păstrează doar „×” */}
       <WinHead title={bare ? "" : title} onClose={onClose} />
@@ -59,14 +59,14 @@ function Modal({ open, onClose, title, bare, children }: { open: boolean; onClos
 }
 
 function Summary({ children }: { children: ReactNode }) {
-  return <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 text-[14.5px] font-semibold">{children}</div>;
+  return <div className=" border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 text-[14.5px] font-semibold">{children}</div>;
 }
 
 /** Logoul firmei (deocamdată cel de probă), 64 px, ieșit peste colțul din dreapta-sus al cartonașului; fără logo, inițialele pe grafit. */
 function FirmLogo({ name }: { name: string }) {
   const logo = logoProba(name);
   const box =
-    "absolute -top-[22px] right-[18px] flex size-16 items-center justify-center overflow-hidden rounded-[14px] shadow-[0_0_0_4px_#fff,0_0_0_5px_#E4E4E7,0_14px_24px_-16px_rgb(16_18_22/0.55)]";
+    "absolute -top-[22px] right-[18px] flex size-16 items-center justify-center overflow-hidden shadow-[0_0_0_4px_#fff,0_0_0_5px_#E4E4E7,0_14px_24px_-16px_rgb(16_18_22/0.55)]";
   if (logo) {
     return (
       <span className={`${box} bg-white [&_svg]:size-full`} aria-hidden>
@@ -91,7 +91,7 @@ function FirmLogo({ name }: { name: string }) {
 export type Route = { from: string; to: string };
 
 /** După acceptare: bifa roșie mare, titlul și ruta; dedesubt cartonașul firmei (logo, „Verificată ANAF”, apel). */
-function Done({ state, onClose, what, title, route }: { state: AcceptState; onClose: () => void; what: string; title: string; route?: Route }) {
+function Done({ state, onClose, what, title, route, note = "Firma a fost anunțată în contul ei. Găsești datele oricând în „Contul meu”." }: { state: AcceptState; onClose: () => void; what: string; title: string; route?: Route; note?: string }) {
   const c = state.contact;
   return (
     <div className="flex flex-col px-6 pb-6">
@@ -113,20 +113,20 @@ function Done({ state, onClose, what, title, route }: { state: AcceptState; onCl
         )}
       </div>
       {c && (
-        <div className="relative mt-[30px] rounded-[14px] bg-gradient-to-b from-white to-[#FAFAFA] px-[18px] pt-[18px] pb-4 shadow-[0_0_0_1px_#E4E4E7]">
+        <div className="relative mt-[30px] bg-gradient-to-b from-white to-[#FAFAFA] px-[18px] pt-[18px] pb-4 shadow-[0_0_0_1px_#E4E4E7]">
           <FirmLogo name={c.company} />
           <span className="block text-[12px] font-extrabold tracking-[0.06em] text-[#6B717A] uppercase">Sună acum</span>
           <span className="mt-1 block pr-[84px] font-[family-name:var(--font-titlu)] text-[22px] leading-[1.2] font-bold text-ink">{c.company}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             {c.verified ? (
-              <span className="inline-flex h-6 items-center gap-[5px] rounded-full bg-[#E8F5EC] px-[9px] text-[12.5px] font-extrabold whitespace-nowrap text-[#157F3B]">
+              <span className="inline-flex h-6 items-center gap-[5px] bg-[#E8F5EC] px-[9px] text-[12.5px] font-extrabold whitespace-nowrap text-[#157F3B]">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
                 Verificată ANAF
               </span>
             ) : (
-              <span className="inline-flex h-6 items-center rounded-full bg-[#F1F1F3] px-[9px] text-[12.5px] font-extrabold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
+              <span className="inline-flex h-6 items-center bg-[#F1F1F3] px-[9px] text-[12.5px] font-extrabold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
             )}
             {c.name && <span className="text-[13.5px] font-semibold text-[#6B717A]">{c.name}</span>}
           </span>
@@ -137,7 +137,7 @@ function Done({ state, onClose, what, title, route }: { state: AcceptState; onCl
             >
               <span
                 aria-hidden
-                className="absolute inset-0 -z-10 -skew-x-[6deg] rounded-[6px] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),0_10px_22px_-12px_rgb(184_25_15/0.7)] transition group-hover:brightness-110"
+                className="absolute inset-0 -z-10 -skew-x-[6deg] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),0_10px_22px_-12px_rgb(184_25_15/0.7)] transition group-hover:brightness-110"
               />
               <Ico d={ICONS.phone} size={20} />
               <span>
@@ -147,7 +147,7 @@ function Done({ state, onClose, what, title, route }: { state: AcceptState; onCl
           )}
         </div>
       )}
-      <p className="mt-3.5 text-[13.5px] font-medium text-[#6B717A]">Firma a fost anunțată în contul ei. Găsești datele oricând în „Contul meu”.</p>
+      <p className="mt-3.5 text-[13.5px] font-medium text-[#6B717A]">{note}</p>
       <div className="mt-3.5 flex justify-end gap-3">
         <Link href="/cont" className={btnCls("md", "light")}>
           <Skew tone="light" />
@@ -195,11 +195,11 @@ export function AcceptLoad({ id, summary, route, hasPrice, loggedIn, next }: { i
         <Skew />
         Acceptă cursa
       </button>
-      {open && <Modal open={open} onClose={() => setOpen(false)} title={state.ok ? "Cursa e a ta" : "Accepți această cursă?"} bare={!!state.ok}>
+      {open && <Modal open={open} onClose={() => setOpen(false)} title={state.ok ? "Ai acceptat cursa!" : "Accepți această cursă?"} bare={!!state.ok}>
         {!loggedIn || state.login ? (
           <NeedAccount next={next} onClose={() => setOpen(false)} />
         ) : state.ok ? (
-          <Done state={state} what="cursa" title="Cursa e a ta" route={route} onClose={() => setOpen(false)} />
+          <Done state={state} what="cursa" title="Ai acceptat cursa!" route={route} note="Firma a primit datele tale. Sună-i ca să stabiliți detaliile." onClose={() => setOpen(false)} />
         ) : (
           <form action={action} className="flex flex-col gap-3.5 px-6 pt-2 pb-6">
             <Summary>{summary}</Summary>
@@ -275,7 +275,7 @@ export function AcceptTruck({
             <input type="hidden" name="marfa_id" value={choice} />
             {myLoads.length > 0 && (
               <Field label="Pentru ce marfă">
-                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[190px] overflow-y-auto rounded-[8px] border-[1.5px] border-[#D4D4D8] py-1">
+                <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[190px] overflow-y-auto border-[1.5px] border-[#D4D4D8] py-1">
                   {[...myLoads.map((l) => ({ v: String(l.id), t: l.label })), { v: "nou", t: "+ Descriu o marfă nouă" }].map((o) => (
                     <WinRow key={o.v} on={choice === o.v} onPick={() => setChoice(o.v)}>
                       {o.t}
@@ -292,7 +292,7 @@ export function AcceptTruck({
                   required
                   rows={3}
                   placeholder="ex. Cluj-Napoca → Stuttgart, 28 nov., 12 t paleți"
-                  className="w-full resize-y rounded-[8px] border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] outline-none focus:border-graphite"
+                  className="w-full resize-y border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] outline-none focus:border-graphite"
                 />
               </Field>
             )}
@@ -324,7 +324,7 @@ export function AcceptTruck({
 
 function AcceptedPill() {
   return (
-    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-[#E6F4EA] px-3 text-[13px] font-bold text-[#157F3B]">
+    <span className="inline-flex h-[30px] items-center gap-1.5 bg-[#E6F4EA] px-3 text-[13px] font-bold text-[#157F3B]">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="m5 12.5 4.5 4.5L19 7.5" />
       </svg>

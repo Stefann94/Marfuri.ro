@@ -33,7 +33,7 @@ function Section({ title, empty, children, count }: { title: string; empty: Reac
       <h2 className="mb-3 font-logo text-[20px] font-normal tracking-normal">
         {title} <span className="text-[#6B717A]">({count})</span>
       </h2>
-      {count === 0 ? <div className="rounded-2xl border border-[#E4E4E7] bg-white px-6 py-8 text-center text-[15px] text-[#3A404A]">{empty}</div> : <div className="flex flex-col gap-3">{children}</div>}
+      {count === 0 ? <div className=" border border-[#E4E4E7] bg-white px-6 py-8 text-center text-[15px] text-[#3A404A]">{empty}</div> : <div className="flex flex-col gap-3">{children}</div>}
     </section>
   );
 }
@@ -41,14 +41,14 @@ function Section({ title, empty, children, count }: { title: string; empty: Reac
 function Row({ route, meta, status, children, close }: { route: React.ReactNode; meta: React.ReactNode; status?: string; children?: React.ReactNode; close?: () => Promise<void> }) {
   const [label, cls] = STATUS[status ?? "accepted"] ?? STATUS.active;
   return (
-    <article className="rounded-2xl border border-[#E4E4E7] bg-white px-4 py-4 sm:px-5">
+    <article className=" border border-[#E4E4E7] bg-white px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-[7px] text-[17px] font-extrabold">{route}</div>
           <div className="mt-1.5 flex flex-wrap gap-x-3.5 gap-y-1 text-[13.5px] font-semibold text-[#3A404A]">{meta}</div>
         </div>
         <div className="flex items-center gap-2.5">
-          {status && <span className={`inline-flex h-[30px] items-center rounded-full px-3 text-[13px] font-bold ${cls}`}>{label}</span>}
+          {status && <span className={`inline-flex h-[30px] items-center px-3 text-[13px] font-bold ${cls}`}>{label}</span>}
           {close && (
             <form action={close}>
               <button type="submit" className="cursor-pointer text-[13.5px] font-bold text-[#6B717A] underline underline-offset-[3px] hover:text-brand-600">
@@ -58,7 +58,7 @@ function Row({ route, meta, status, children, close }: { route: React.ReactNode;
           )}
         </div>
       </div>
-      {children && <div className="mt-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-[14.5px]">{children}</div>}
+      {children && <div className="mt-3 border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-[14.5px]">{children}</div>}
     </article>
   );
 }
@@ -104,11 +104,11 @@ export default async function AccountPage() {
             </span>
           }
         >
-          <Link href="/cauta-camion" className={btnCls("md")}>
+          <Link href="/publica/marfa" className={btnCls("md")}>
             <Skew />
             Caută camion
           </Link>
-          <Link href="/cauta-marfa" className={btnCls("md", "light")}>
+          <Link href="/publica/camion" className={btnCls("md", "light")}>
             <Skew tone="light" />
             Caută marfă
           </Link>
@@ -125,8 +125,8 @@ export default async function AccountPage() {
           count={published}
           empty={
             <>
-              Încă nu ai publicat nimic. Ai marfă? <Link href="/cauta-camion" className="font-bold text-brand-600 underline">Caută camion</Link>. Ai camion liber?{" "}
-              <Link href="/cauta-marfa" className="font-bold text-brand-600 underline">Caută marfă</Link>.
+              Încă nu ai publicat nimic. Ai marfă? <Link href="/publica/marfa" className="font-bold text-brand-600 underline">Caută camion</Link>. Ai camion liber?{" "}
+              <Link href="/publica/camion" className="font-bold text-brand-600 underline">Caută marfă</Link>.
             </>
           }
         >
@@ -196,8 +196,8 @@ export default async function AccountPage() {
           count={accepted}
           empty={
             <>
-              Încă n-ai acceptat nimic. Vezi <Link href="/am-camion-liber" className="font-bold text-brand-600 underline">marfa care caută camion</Link> sau{" "}
-              <Link href="/am-marfa" className="font-bold text-brand-600 underline">camioanele libere</Link>.
+              Încă n-ai acceptat nimic. Vezi <Link href="/marfuri" className="font-bold text-brand-600 underline">marfa care caută camion</Link> sau{" "}
+              <Link href="/camioane" className="font-bold text-brand-600 underline">camioanele libere</Link>.
             </>
           }
         >

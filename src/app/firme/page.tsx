@@ -76,7 +76,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
             </Link>
           </div>
           {items.length === 0 ? (
-            <div className="rounded-2xl border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#4A4F57]">
+            <div className=" border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#4A4F57]">
               Nicio firmă nu se potrivește filtrelor.{" "}
               <Link href="/firme" className="font-bold text-brand-600 underline underline-offset-[3px]">
                 Arată toate firmele
@@ -112,12 +112,12 @@ function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"]
   return (
     <Link
       href={`/firme/${c.slug}`}
-      className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3.5 rounded-2xl border border-[#E4E4E7] bg-white p-4 transition-[border-color,box-shadow] hover:border-[#D4D4D8] hover:shadow-[0_14px_30px_-18px_rgb(0_0_0/0.3)] sm:px-[22px] sm:py-[18px] md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:gap-x-[22px]"
+      className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3.5 border border-[#E4E4E7] bg-white p-4 transition-[border-color,box-shadow] hover:border-[#D4D4D8] hover:shadow-[0_14px_30px_-18px_rgb(0_0_0/0.3)] sm:px-[22px] sm:py-[18px] md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:gap-x-[22px]"
     >
       {/* monograma: plăcuță grafit înclinată, ca butoanele site-ului */}
       <span
         aria-hidden
-        className="relative isolate flex h-[52px] w-[58px] items-center justify-center font-logo text-[19px] text-white before:absolute before:inset-0 before:-z-10 before:-skew-x-[10deg] before:rounded-lg before:bg-gradient-to-b before:from-[#3A3F47] before:to-[#1B1E23]"
+        className="relative isolate flex h-[52px] w-[58px] items-center justify-center font-logo text-[19px] text-white before:absolute before:inset-0 before:-z-10 before:-skew-x-[10deg] before:bg-gradient-to-b before:from-[#3A3F47] before:to-[#1B1E23]"
       >
         {initials(c.name)}
       </span>
@@ -159,7 +159,7 @@ function Filters({ f, countries, kinds }: { f: { q?: string; kind?: string; coun
   const chip = (value: string, label: string) => (
     <label key={value || "toate"} className="cursor-pointer">
       <input type="radio" name="tip" value={value} defaultChecked={(f.kind ?? "") === value} className="peer sr-only" />
-      <span className="inline-flex h-[38px] items-center rounded-[6px] border-[1.5px] border-[#D4D4D8] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
+      <span className="inline-flex h-[38px] items-center border-[1.5px] border-[#D4D4D8] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
         {label}
       </span>
     </label>
@@ -170,14 +170,14 @@ function Filters({ f, countries, kinds }: { f: { q?: string; kind?: string; coun
       <input type="checkbox" id="arata-filtre-firme" className="peer sr-only" />
       <label
         htmlFor="arata-filtre-firme"
-        className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#E4E4E7] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:rounded-b-none peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
+        className="flex cursor-pointer items-center justify-between border border-[#E4E4E7] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
       >
         <span>Filtrează{n > 0 && <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 font-sans text-xs font-bold text-white">{n}</span>}</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m6 9 6 6 6-6" />
         </svg>
       </label>
-      <form action="/firme" className="hidden flex-col gap-3.5 rounded-2xl border border-[#E4E4E7] bg-white p-[18px] peer-checked:flex peer-checked:rounded-t-none peer-checked:border-t-0 lg:flex">
+      <form action="/firme" className="hidden flex-col gap-3.5 border border-[#E4E4E7] bg-white p-[18px] peer-checked:flex peer-checked:border-t-0 lg:flex">
         <h2 className="hidden font-logo text-base font-normal tracking-normal lg:block">Filtrează</h2>
         <Field label="Nume sau CUI" htmlFor="fir-q">
           <div className={inputBox}>

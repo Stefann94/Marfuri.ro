@@ -9,8 +9,8 @@ export async function SiteFooter() {
   return (
     <footer className="bg-gradient-to-b from-[#363B43] to-[#1B1E23] text-white mt-10 md:mt-24">
       <div className="t-foot t-tel">
-        <Link href="/am-camion-liber">Caută marfă</Link>
-        <Link href="/am-marfa">Caută camion</Link>
+        <Link href="/marfuri">Caută marfă</Link>
+        <Link href="/camioane">Caută camion</Link>
         <Link href="/firme">Firme verificate</Link>
         <Link href="/ghiduri">Ghiduri</Link>
         <Link href="/transport-marfa">Toate rutele</Link>
@@ -39,7 +39,7 @@ export async function SiteFooter() {
           </p>
         </div>
         <FooterCol title="Platformă">
-          <FooterLink href="/marfa">Caută marfă</FooterLink>
+          <FooterLink href="/marfuri">Caută marfă</FooterLink>
           <FooterLink href="/camioane">Caută camion</FooterLink>
           <FooterLink href="/firme">Firme verificate</FooterLink>
           <FooterLink href="/instrumente">Instrumente</FooterLink>

@@ -70,7 +70,7 @@ await sql.begin(async (tx) => {
     if (n === 0) {
       const ago = (min: number) => new Date(Date.now() - min * 60_000);
       const rows = [
-        { kind: "load", title: "Marfă nouă pe ruta ta", body: "Cluj-Napoca → München · 22 t · prelată", href: "/am-camion-liber", created_at: ago(5), read_at: null },
+        { kind: "load", title: "Marfă nouă pe ruta ta", body: "Cluj-Napoca → München · 22 t · prelată", href: "/marfuri", created_at: ago(5), read_at: null },
         { kind: "offer", title: "Cererea ta a fost acceptată", body: "O firmă a acceptat cererea ta. Vezi datele ei în cont.", href: "/cont", created_at: ago(60), read_at: null },
         { kind: "doc", title: "Document care expiră", body: "Licența comunitară expiră în 14 zile", href: "/cont/firma", created_at: ago(60 * 26), read_at: ago(60 * 20) },
         { kind: "rating", title: "Evaluare nouă", body: "Un partener ți-a dat 5 stele", href: "/cont/evaluari", created_at: ago(60 * 50), read_at: ago(60 * 40) },

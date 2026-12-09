@@ -154,7 +154,7 @@ function CardFoot({ left, mine }: { left: ReactNode; mine?: string }) {
 
 export function TLoadCard({ l, n, mine, fresh }: { l: PhoneLoad; n: Names; mine?: boolean; fresh?: boolean }) {
   return (
-    <Link href={`/marfa/${l.id}`} prefetch={false} id={fresh ? `t${l.id}` : undefined} className={`t-of ${fresh ? "t-of-new" : ""}`}>
+    <Link href={`/marfuri/${l.id}`} prefetch={false} id={fresh ? `t${l.id}` : undefined} className={`t-of ${fresh ? "t-of-new" : ""}`}>
       <TRoute from={l.fromCity} fromCountry={n.countryName(l.fromCountry)} to={l.toCity} toCountry={n.countryName(l.toCountry)} />
       <span className="t-of-m">
         <b>{cap(dayOf(l.loadDate))}</b>

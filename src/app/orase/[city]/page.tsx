@@ -70,7 +70,7 @@ export default async function CityPage({ params }: Props) {
           <ul className="mt-4 flex flex-wrap gap-2">
             {neighbours.map((c) => (
               <li key={c.slug}>
-                <Link href={`/orase/${c.slug}`} className="inline-block rounded-lg bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-brand-700">{c.name}</Link>
+                <Link href={`/orase/${c.slug}`} className="inline-block bg-white px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-brand-700">{c.name}</Link>
               </li>
             ))}
           </ul>

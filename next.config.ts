@@ -16,6 +16,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // adresele vechi duc la cele noi (filtrele din ?... rămân)
+  async redirects() {
+    return [
+      { source: "/am-camion-liber", destination: "/marfuri", permanent: true },
+      { source: "/am-marfa", destination: "/camioane", permanent: true },
+      { source: "/cauta-camion", destination: "/publica/marfa", permanent: true },
+      { source: "/cauta-marfa", destination: "/publica/camion", permanent: true },
+      { source: "/marfa", destination: "/marfuri", permanent: true },
+      { source: "/marfa/:id", destination: "/marfuri/:id", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -22,6 +22,8 @@ export function PlaceField({
   allowWhole = !required,
   compact = false,
   bare = false,
+  big = false,
+  flip = false,
   onPlace,
 }: {
   label: string;
@@ -34,10 +36,13 @@ export function PlaceField({
   required?: boolean;
   optional?: boolean;
   allowWhole?: boolean;
-  /** varianta mai joasă (44px), pentru formularul de căutare de pe /marfa și /camioane */
+  /** varianta mai joasă (44px), pentru formularul de căutare de pe /marfuri și /camioane */
   compact?: boolean;
   /** fără eticheta de deasupra (o pune pagina) */
   bare?: boolean;
+  /** câmp înalt cu text mare; „Toată țara” apare ca etichetă lângă nume */
+  big?: boolean;
+  flip?: boolean;
   /** anunță părintele ce s-a ales (pentru butonul de schimb din filtre) */
   onPlace?: (p: Place) => void;
 }) {
@@ -52,10 +57,16 @@ export function PlaceField({
       label={label}
       optional={optional}
       icon="pin"
-      text={empty ? placeholder : place.whole ? <>Toată țara - {place.text}</> : place.text}
+      text={empty ? placeholder : place.whole && !big ? <>Toată țara - {place.text}</> : place.text}
       ariaText={empty ? placeholder : place.text}
       empty={empty}
-      end={!empty && place.country && !place.whole && <CountryBadge code={place.country} />}
+      end={
+        !empty && place.whole && big ? (
+          <span className="shrink-0 bg-[#EEEEF0] px-[7px] py-0.5 text-[12px] font-extrabold whitespace-nowrap text-[#3A404A]">toată țara</span>
+        ) : (
+          !empty && place.country && !place.whole && <CountryBadge code={place.country} />
+        )
+      }
       open={open}
       setOpen={setOpen}
       notify={`${place.country ?? ""}|${city}|${place.whole ? 1 : 0}`}
@@ -70,6 +81,8 @@ export function PlaceField({
       width={360}
       bare={bare}
       compact={compact}
+      big={big}
+      flip={flip}
     >
       <PlacePicker
         which={`${id}-pp`}

@@ -14,8 +14,8 @@ export default async function MenuPage() {
   return (
     <div className="t-pg mx-auto max-w-[620px]" data-fara-subsol>
       <h1 className="sr-only">Meniu</h1>
-      <TOption href="/am-camion-liber" icon="truck" title="Am camion" text="Vezi marfa care caută camion" />
-      <TOption href="/am-marfa" icon="box" title="Am marfă" text="Vezi camioanele libere" />
+      <TOption href="/marfuri" icon="truck" title="Am camion" text="Vezi marfa care caută camion" />
+      <TOption href="/camioane" icon="box" title="Am marfă" text="Vezi camioanele libere" />
       <TOption href="/firme" icon="shield" title="Firme verificate" text="Vezi cu cine lucrezi" dark />
       <TOption href="/instrumente" icon="calc" title="Instrumente" text="Calculatoare și restricții" dark />
       <TOption href="/preturi" icon="help" title="Prețuri" text="Abonamente, în lei" dark />

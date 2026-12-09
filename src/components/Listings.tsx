@@ -42,7 +42,7 @@ export async function LoadList({ items, empty }: { items: LoadListItem[]; empty?
         {items.map((l) => (
           <li key={l.id}>
             <Link
-              href={`/marfa/${l.id}`}
+              href={`/marfuri/${l.id}`}
               prefetch={false}
               className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3.5 transition-colors hover:bg-brand-50/50 ${loadGrid}`}
             >

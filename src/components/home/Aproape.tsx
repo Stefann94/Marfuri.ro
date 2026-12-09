@@ -155,8 +155,8 @@ export async function Aproape() {
 
   const cards = (items: Offer[]) => items.map((o) => <Card key={o.id} o={o} zone={zone} mine={!!user} nom={nom} />);
   const tabs: Fila[] = [];
-  if (loads) tabs.push({ key: "marfa", label: "Marfă", all: "Vezi toate mărfurile", href: "/am-camion-liber", count: loads.length, cards: cards(loads) });
-  if (trucks) tabs.push({ key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/am-marfa", count: trucks.length, cards: cards(trucks) });
+  if (loads) tabs.push({ key: "marfa", label: "Marfă", all: "Vezi toate mărfurile", href: "/marfuri", count: loads.length, cards: cards(loads) });
+  if (trucks) tabs.push({ key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/camioane", count: trucks.length, cards: cards(trucks) });
 
   const only = tabs.length > 1 ? "" : loads ? "Marfă " : "Camioane ";
   const all = [...(loads ?? []), ...(trucks ?? [])];

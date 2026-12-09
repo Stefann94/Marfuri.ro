@@ -105,7 +105,7 @@ export function AcceptPhone({
         {guest || state.login ? (
           <>
             <p className="mb-4">Ai nevoie de un cont de firmă. Îl faci într-un minut.</p>
-            <AccountButtons next={load ? `/marfa/${id}` : `/camioane/${id}`} />
+            <AccountButtons next={load ? `/marfuri/${id}` : `/camioane/${id}`} />
           </>
         ) : (
         <form action={action}>

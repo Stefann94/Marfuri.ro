@@ -57,13 +57,13 @@ export function RegisterForm({ next }: { next: string }) {
             placeholder="ex. 14399840"
             className={inputCls}
           />
-          <button type="button" onClick={() => check(cui)} className="cursor-pointer rounded-lg bg-[#EEEEF0] px-3 py-1.5 text-[13px] font-bold text-graphite hover:bg-[#E4E4E7]">
+          <button type="button" onClick={() => check(cui)} className="cursor-pointer bg-[#EEEEF0] px-3 py-1.5 text-[13px] font-bold text-graphite hover:bg-[#E4E4E7]">
             {anaf.loading ? "Caut…" : "Caută la ANAF"}
           </button>
         </div>
       </Field>
       {anaf.ok && (
-        <p className={`rounded-xl px-4 py-3 text-[14.5px] font-semibold ${anaf.ok.active ? "bg-[#E6F4EA] text-[#157F3B]" : "bg-[#FDF2F1] text-[#9F1A12]"}`}>
+        <p className={` px-4 py-3 text-[14.5px] font-semibold ${anaf.ok.active ? "bg-[#E6F4EA] text-[#157F3B]" : "bg-[#FDF2F1] text-[#9F1A12]"}`}>
           {anaf.ok.active ? "✓ Am găsit firma la ANAF: " : "Firma apare la ANAF ca inactivă: "}
           <b>{anaf.ok.name}</b>
           {anaf.ok.city && anaf.ok.city !== "—" ? `, ${anaf.ok.city}` : ""}

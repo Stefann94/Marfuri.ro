@@ -220,6 +220,27 @@ export const trucks = pgTable(
   ],
 );
 
+/** Camioanele salvate în contul unei firme („Păstrează camionul în cont”), ca să nu le mai completeze la fiecare anunț. */
+export const savedTrucks = pgTable(
+  "saved_trucks",
+  {
+    id: serial("id").primaryKey(),
+    companyId: integer("company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+    /** cum l-a numit firma, ex. „Volvo-ul lui Mihai” (unic în firmă: același nume îl actualizează) */
+    name: varchar("name", { length: 60 }).notNull(),
+    vehicle: varchar("vehicle", { length: 30 }).notNull(),
+    capacityT: real("capacity_t"),
+    ldm: real("ldm"),
+    volumeM3: real("volume_m3"),
+    plate: varchar("plate", { length: 20 }),
+    /** dotările bifate, despărțite prin „|” */
+    equipment: text("equipment"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("saved_trucks_company_name_idx").on(t.companyId, t.name)],
+).enableRLS();
+
 /** Nomenclator: tipurile de camion (prelată, frigorific…), cu textele din căutare și ordinea. */
 export const vehicleTypes = pgTable("vehicle_types", {
   slug: varchar("slug", { length: 30 }).primaryKey(),

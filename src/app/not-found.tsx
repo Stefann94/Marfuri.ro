@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Pagina nu există sau oferta a fost ștearsă</h1>
       <p className="mt-3 max-w-md text-slate-600">Ofertele de transport expiră repede. Caută printre cele active acum.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/marfa" className="btn btn-primary">Marfă disponibilă</Link>
+        <Link href="/marfuri" className="btn btn-primary">Marfă disponibilă</Link>
         <Link href="/camioane" className="btn btn-outline">Camioane libere</Link>
       </div>
     </div>

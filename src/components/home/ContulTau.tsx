@@ -60,13 +60,13 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
         icon: <Clock />,
         title: t.n > 1 ? `${t.n} anunțuri de-ale tale dispar în curând` : `${t.what === "camion" ? "Camionul" : "Marfa"} din ${t.city} dispare ${t.tomorrow ? "mâine" : "poimâine"}`,
         act: "Publică din nou",
-        href: t.what === "camion" ? "/cauta-marfa" : "/cauta-camion",
+        href: t.what === "camion" ? "/publica/camion" : "/publica/marfa",
       };
     return { icon: <Bell {...ic} />, title: t.n === 1 ? "O marfă nouă azi pe rutele tale" : `${loadsOf(t.n)} noi azi pe rutele tale`, act: t.n === 1 ? "Vezi-o" : "Vezi-le", href: "#aproape" };
   });
   // orașul nu-l cerem aici: îl cere câmpul de sus, „În ce oraș ești?”
   if (rows.length < 3 && !routes.length) rows.push({ icon: <RouteIcon {...ic} />, title: "Adaugă rutele pe care le faci", act: "Vezi ce marfă e pe ele", href: "/cont/zona#rute" });
-  if (rows.length < 3) rows.push({ icon: <Plus {...ic} />, title: wantsTrucks ? "Publică o marfă" : "Publică un camion liber", act: "Firmele interesate te sună direct", href: wantsTrucks ? "/cauta-camion" : "/cauta-marfa" });
+  if (rows.length < 3) rows.push({ icon: <Plus {...ic} />, title: wantsTrucks ? "Publică o marfă" : "Publică un camion liber", act: "Firmele interesate te sună direct", href: wantsTrucks ? "/publica/marfa" : "/publica/camion" });
 
   const diff = month.perKm != null && month.site != null ? month.perKm - month.site : null;
   const note = diff == null || Math.abs(diff) < 0.01 ? undefined : `cu ${dec(Math.abs(diff))} € ${diff > 0 ? "peste" : "sub"} media de pe site`;
@@ -116,7 +116,7 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
             ) : (
               <>
                 <p className={s.empty}>Nu ai nicio cursă. Când accepți o ofertă, o vezi aici, cu telefonul firmei.</p>
-                <Link href={wantsTrucks ? "/am-marfa" : "/am-camion-liber"} className={s.btn}>
+                <Link href={wantsTrucks ? "/camioane" : "/marfuri"} className={s.btn}>
                   {wantsTrucks ? "Vezi camioanele" : "Vezi marfa"}
                 </Link>
               </>
@@ -172,7 +172,7 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
                   if (d.from.city || d.to.city) q.set("raza", "1");
                   const m = market[i];
                   return (
-                    <Link key={i} href={`/am-camion-liber?${q}`} className={s.line}>
+                    <Link key={i} href={`/marfuri?${q}`} className={s.line}>
                       <span className={s.what}>
                         <Ruta from={endName(d.from)} fromCountry={endCode(d.from)} to={endName(d.to)} toCountry={endCode(d.to)} />
                         <small>{m.open ? `${loadsOf(m.open)} acum` : "nicio marfă acum"}</small>

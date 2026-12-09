@@ -261,7 +261,7 @@ function DatePicker({
 /**
  * Căutarea din hero: comutator „caut camion / caut marfă”, rută, perioadă, camion, greutate.
  * Fiecare câmp deschide o fereastră proprie (varianta A), cu săgeată spre câmp.
- * Formular GET spre /camioane sau /marfa; valorile alese pleacă în câmpuri ascunse.
+ * Formular GET spre /camioane sau /marfuri; valorile alese pleacă în câmpuri ascunse.
  */
 export function HeroSearch({
   loads,
@@ -304,7 +304,7 @@ export function HeroSearch({
     w8: useRef<HTMLDivElement>(null),
   };
 
-  const action = role === "camion" ? "/camioane" : "/marfa";
+  const action = role === "camion" ? "/camioane" : "/marfuri";
 
   // Clic în afară sau Esc închid fereastra.
   useEffect(() => {

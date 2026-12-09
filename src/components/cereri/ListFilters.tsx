@@ -24,7 +24,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
       <input type="checkbox" id="arata-filtre" className="peer sr-only" />
       <label
         htmlFor="arata-filtre"
-        className="flex cursor-pointer items-center justify-between rounded-xl border border-[#E4E4E7] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:rounded-b-none peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
+        className="flex cursor-pointer items-center justify-between border border-[#E4E4E7] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
       >
         <span>Filtrează{n > 0 && <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 font-sans text-xs font-bold text-white">{n}</span>}</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -33,7 +33,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
       </label>
       <form
         action={action}
-        className="hidden flex-col rounded-xl border border-[#E4E4E7] bg-white [--win-w:290px] peer-checked:flex peer-checked:rounded-t-none peer-checked:border-t-0 lg:flex"
+        className="hidden flex-col border border-[#E4E4E7] bg-white [--win-w:290px] peer-checked:flex peer-checked:border-t-0 lg:flex"
       >
         <div className="flex flex-col gap-3 px-4 pt-4 pb-3">
           <div className="hidden items-baseline justify-between lg:flex">
@@ -57,7 +57,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
           />
           <label className="inline-flex cursor-pointer items-center gap-[9px] text-[14.5px] font-semibold">
             <input type="checkbox" name="verificat" value="1" defaultChecked={p.verified} className="peer sr-only" />
-            <span className="flex size-5 items-center justify-center rounded-md border-[1.5px] border-[#B4B4BB] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white">
+            <span className="flex size-5 items-center justify-center border-[1.5px] border-[#B4B4BB] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="m5 12.5 4.5 4.5L19 7.5" />
               </svg>

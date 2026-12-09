@@ -15,7 +15,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       band={<Band img="camion" crumbs={<>Acasă / Creează cont</>} title="Creează cont de firmă" sub="Scrie CUI-ul firmei: numele vine automat de la ANAF, iar firma apare în bursă cu „Verificată ANAF”." />}
     >
       <div className="mx-auto max-w-[620px] py-10">
-        <div className="overflow-hidden rounded-2xl border-t-[3px] border-brand-600 bg-white shadow-[0_20px_44px_-28px_rgb(20_22_26/0.5)]">
+        <div className="overflow-hidden border-t-[3px] border-brand-600 bg-white shadow-[0_20px_44px_-28px_rgb(20_22_26/0.5)]">
           <div className="px-6 pt-6 pb-7 sm:px-8">
             <RegisterForm next={next} />
           </div>

@@ -82,7 +82,7 @@ export default async function RoutePage({ params }: Props) {
       <section className="mt-12">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-bold">Marfă de transportat {domestic ? `în ${a.name}` : `${a.name} → ${b.name}`}</h2>
-          <Link href={`/marfa${query}`} className="btn btn-ghost text-brand-700">Filtrează toate <ArrowRight /></Link>
+          <Link href={`/marfuri${query}`} className="btn btn-ghost text-brand-700">Filtrează toate <ArrowRight /></Link>
         </div>
         <LoadList items={loadsRes.items} empty={<>Fii primul care publică o ofertă pe această rută. <Link className="text-brand-700 underline" href="/cont/inregistrare">Publică</Link></>} />
       </section>
@@ -136,7 +136,7 @@ function LinkBox({ title, links }: { title: string; links: { href: string; label
       <ul className="mt-3 flex flex-wrap gap-2">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="inline-block rounded-lg bg-slate-100 px-2.5 py-1 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700">{l.label}</Link>
+            <Link href={l.href} className="inline-block bg-slate-100 px-2.5 py-1 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700">{l.label}</Link>
           </li>
         ))}
       </ul>

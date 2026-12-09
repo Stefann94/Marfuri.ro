@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { and, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
-import { companies, loads, trucks } from "@/db/schema";
+import { companies, loads, savedTrucks, trucks } from "@/db/schema";
 import { getCurrentUser } from "./auth";
 import { getRef } from "./ref";
 import { findCityByName } from "./places";
@@ -34,7 +34,7 @@ async function place(fd: FormData, cityKey: string, countryKey: string) {
 
 export async function publishLoad(_: PublishState, fd: FormData): Promise<PublishState> {
   const user = await getCurrentUser();
-  if (!user) redirect("/cont/autentificare?next=/cauta-camion");
+  if (!user) redirect("/cont/autentificare?next=/publica/marfa");
 
   const from = await place(fd, "din_oras", "din_tara");
   const to = await place(fd, "spre_oras", "spre_tara");
@@ -100,17 +100,17 @@ export async function publishLoad(_: PublishState, fd: FormData): Promise<Publis
       contactPhone,
     })
     .returning({ id: loads.id });
-  revalidatePath("/am-camion-liber");
+  revalidatePath("/marfuri");
   revalidatePath("/cont");
   if (fd.get("telefon")) redirect(`/publicat?tip=marfa&id=${row.id}`);
-  redirect(`/am-camion-liber?nou=${row.id}#c${row.id}`);
+  redirect(`/marfuri?nou=${row.id}`);
 }
 
 /* ------------------------------------------------------------ Caută marfă (camion liber) */
 
 export async function publishTruck(_: PublishState, fd: FormData): Promise<PublishState> {
   const user = await getCurrentUser();
-  if (!user) redirect("/cont/autentificare?next=/cauta-marfa");
+  if (!user) redirect("/cont/autentificare?next=/publica/camion");
 
   const from = await place(fd, "din_oras", "din_tara");
   if (!from) return { error: "Scrie orașul în care e camionul." };
@@ -161,10 +161,32 @@ export async function publishTruck(_: PublishState, fd: FormData): Promise<Publi
       contactPhone: str(fd, "contact_tel", 40) || user.phone,
     })
     .returning({ id: trucks.id });
-  revalidatePath("/am-marfa");
+
+  // „Păstrează camionul în cont”: același nume îl actualizează pe cel salvat
+  if (fd.get("salveaza")) {
+    const plate = str(fd, "nr", 20) || null;
+    const name =
+      str(fd, "nume_camion", 60) || `${ref.vehicleShort(vehicle)} ${plate ?? `${String(capacityT).replace(".", ",")} t`}`.slice(0, 60);
+    const spec = {
+      vehicle,
+      capacityT,
+      ldm: num(fd, "lungime"),
+      volumeM3: num(fd, "volum"),
+      plate,
+      equipment: fd.getAll("echipament").map(String).join("|").slice(0, 500) || null,
+      updatedAt: new Date(),
+    };
+    await db
+      .insert(savedTrucks)
+      .values({ companyId: user.company.id, name, ...spec })
+      .onConflictDoUpdate({ target: [savedTrucks.companyId, savedTrucks.name], set: spec });
+  }
+
+  revalidatePath("/camioane");
   revalidatePath("/cont");
+  revalidatePath("/publica/camion");
   if (fd.get("telefon")) redirect(`/publicat?tip=camion&id=${row.id}`);
-  redirect(`/am-marfa?nou=${row.id}#c${row.id}`);
+  redirect(`/camioane?nou=${row.id}`);
 }
 
 /* ------------------------------------------------------------ acceptare */
@@ -237,6 +259,6 @@ export async function closeOwn(kind: "load" | "truck", id: number) {
   const t = kind === "load" ? loads : trucks;
   await db.update(t).set({ status: "closed", updatedAt: new Date() }).where(and(eq(t.id, id), eq(t.companyId, user.company.id), eq(t.status, "active")));
   revalidatePath("/cont");
-  revalidatePath(kind === "load" ? "/am-camion-liber" : "/am-marfa");
+  revalidatePath(kind === "load" ? "/marfuri" : "/camioane");
 }
 

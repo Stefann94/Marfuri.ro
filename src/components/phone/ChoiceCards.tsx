@@ -31,13 +31,13 @@ export function ChoiceCards({ loads, trucks, camion, marfa }: { loads: string; t
       <Sheet open={side !== null} title={side === "marfa" ? "Am marfă" : "Am camion"} onClose={close}>
         {side === "marfa" ? (
           <>
-            <TOption href="/am-marfa" icon="truck" title="Vezi camioanele" text={`${trucks} caută marfă`} onClick={close} />
-            <TOption href="/cauta-camion" icon="plus" title="Publică marfa" text="Transportatorii te sună" dark onClick={close} />
+            <TOption href="/camioane" icon="truck" title="Vezi camioanele" text={`${trucks} caută marfă`} onClick={close} />
+            <TOption href="/publica/marfa" icon="plus" title="Publică marfa" text="Transportatorii te sună" dark onClick={close} />
           </>
         ) : (
           <>
-            <TOption href="/am-camion-liber" icon="box" title="Vezi marfa" text={`${loads} caută camion`} onClick={close} />
-            <TOption href="/cauta-marfa" icon="plus" title="Anunță camionul liber" text="Firmele cu marfă te sună" dark onClick={close} />
+            <TOption href="/marfuri" icon="box" title="Vezi marfa" text={`${loads} caută camion`} onClick={close} />
+            <TOption href="/publica/camion" icon="plus" title="Anunță camionul liber" text="Firmele cu marfă te sună" dark onClick={close} />
           </>
         )}
       </Sheet>

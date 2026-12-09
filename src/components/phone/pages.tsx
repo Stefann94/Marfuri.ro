@@ -169,7 +169,7 @@ function NeedAccountPhone({ next, title }: { next: string; title: string }) {
 /** Formularul de publicare, pas cu pas (doar cu cont). */
 export async function PublishPhone({ kind }: { kind: "camion" | "marfa" }) {
   const user = await getCurrentUser();
-  if (!user) return <NeedAccountPhone next={kind === "camion" ? "/cauta-marfa" : "/cauta-camion"} title={kind === "camion" ? "Ca să anunți camionul" : "Ca să publici marfa"} />;
+  if (!user) return <NeedAccountPhone next={kind === "camion" ? "/publica/camion" : "/publica/marfa"} title={kind === "camion" ? "Ca să anunți camionul" : "Ca să publici marfa"} />;
   const [ref, data, cities] = await Promise.all([getRef(), formData(), featuredCities()]);
   return (
     <Wizard

@@ -56,7 +56,7 @@ function Item({ l, hidden }: { l: LiveItem; hidden?: boolean }) {
   const price = fmtPrice(l.price, l.currency);
   return (
     <Link
-      href={`/marfa/${l.id}`}
+      href={`/marfuri/${l.id}`}
       tabIndex={hidden ? -1 : undefined}
       aria-hidden={hidden || undefined}
       className="inline-flex items-center gap-2 border-r border-[#2F343C] px-4 transition-colors hover:bg-white/5 md:px-[22px]"
@@ -85,7 +85,7 @@ export function LiveTicker() {
   return (
     <div className="flex h-[30px] items-stretch overflow-hidden bg-[#14161A] text-[11.5px] font-semibold text-[#C9CDD2] md:h-9 md:text-[12.5px]">
       <Link
-        href="/marfa"
+        href="/marfuri"
         className="relative z-10 flex shrink-0 items-center gap-2 bg-brand-600 pr-[22px] pl-3 text-[10px] font-extrabold tracking-[0.14em] text-white [clip-path:polygon(0_0,100%_0,calc(100%-11px)_100%,0_100%)] md:pr-[26px] md:pl-[18px] md:text-[11px]"
       >
         <span className="size-[7px] rounded-full bg-white motion-safe:animate-[mf-pulse_1.6s_ease-out_infinite]" />
@@ -108,7 +108,7 @@ export function LiveTicker() {
       </div>
       {stats && (
         <div className="hidden shrink-0 items-center gap-3.5 border-l border-[#2F343C] px-[18px] whitespace-nowrap lg:flex">
-          <Link href="/marfa" className="hover:text-white"><b className="text-white">{fmtInt(stats.loads)}</b> mărfuri</Link>
+          <Link href="/marfuri" className="hover:text-white"><b className="text-white">{fmtInt(stats.loads)}</b> mărfuri</Link>
           <Link href="/camioane" className="hover:text-white"><b className="text-white">{fmtInt(stats.trucks)}</b> camioane libere</Link>
         </div>
       )}

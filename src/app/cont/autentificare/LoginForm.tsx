@@ -13,7 +13,7 @@ function Submit() {
   return (
     <button type="submit" disabled={pending} className={`group ${s.btn}`}>
       {/* strălucirea la hover, aceeași ca pe „Publică” din navbar */}
-      <span aria-hidden className="absolute inset-0 -z-1 -skew-x-[10deg] overflow-hidden rounded-[6px]">
+      <span aria-hidden className="absolute inset-0 -z-1 -skew-x-[10deg] overflow-hidden">
         <span className="absolute inset-y-0 -left-[70px] w-11 bg-gradient-to-r from-white/0 via-white/50 to-white/0 motion-safe:group-hover:animate-[mf-shine_1.1s_ease-in-out_infinite]" />
       </span>
       {pending ? "Se verifică…" : "Intră în cont"}

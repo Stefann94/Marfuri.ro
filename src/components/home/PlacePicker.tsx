@@ -7,7 +7,8 @@ import type { CityItem, CountryItem } from "@/lib/places";
 import { CountryBadge, PickRow, SectionLabel } from "./HeroPopover";
 
 /** Un loc ales în căutare: oraș (cu țara) sau țară întreagă. */
-export type Place = { text: string; country?: string; whole?: boolean };
+/** `lat`/`lng`: doar când s-a ales un oraș din listă (pentru distanța aproximativă). */
+export type Place = { text: string; country?: string; whole?: boolean; lat?: number; lng?: number };
 
 const cache = new Map<string, CityItem[]>();
 
@@ -196,7 +197,7 @@ export function PlacePicker({
       setActive(0);
     });
   };
-  const pickCity = (c: CityItem) => onPick({ text: c.name, country: c.country });
+  const pickCity = (c: CityItem) => onPick({ text: c.name, country: c.country, lat: c.lat, lng: c.lng });
   const pickWhole = (c: CountryItem) => onPick({ text: c.name, country: c.code, whole: true });
 
   // opțiunile navigabile cu săgețile, în ordinea în care apar

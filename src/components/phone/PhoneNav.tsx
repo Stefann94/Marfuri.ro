@@ -9,10 +9,10 @@ import { Sheet } from "./Sheet";
 import { TIc, TOption, type TIcon } from "./ui";
 
 /* Pe paginile de publicare bara de sus și cea de jos le pune chiar formularul (Înapoi, pasul, Mai departe). */
-const WIZARD = ["/cauta-marfa", "/cauta-camion"];
+const WIZARD = ["/publica/camion", "/publica/marfa"];
 /* Pagini „din interior”: sus apare Înapoi în locul logo-ului. */
 const INNER: [RegExp, string][] = [
-  [/^\/marfa\/\d+$/, "Marfă"],
+  [/^\/marfuri\/\d+$/, "Marfă"],
   [/^\/camioane\/\d+$/, "Camion liber"],
   [/^\/firme\/.+/, "Firmă"],
   [/^\/meniu$/, "Meniu"],
@@ -69,7 +69,7 @@ export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: num
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   // paginile cu un buton propriu jos (publicare, ofertă) nu au bara
-  if (WIZARD.includes(path) || /^\/(marfa|camioane)\/\d+$/.test(path)) return null;
+  if (WIZARD.includes(path) || /^\/(marfuri|camioane)\/\d+$/.test(path)) return null;
   const tab = (href: string, icon: TIcon, label: string, on: boolean, badge = 0) => (
     <Link href={href} className="t-tab" aria-current={on ? "page" : undefined}>
       <TIc n={icon} size={28} />
@@ -81,17 +81,17 @@ export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: num
     <>
       <nav className="t-tabs t-tel" aria-label="Navigare principală">
         {tab("/", "home", "Acasă", path === "/")}
-        {tab("/am-camion-liber", "box", "Marfă", path === "/am-camion-liber" || path === "/marfa")}
+        {tab("/marfuri", "box", "Marfă", path === "/marfuri")}
         <button type="button" className="t-tab t-tab-pub" onClick={() => setOpen(true)}>
           <TIc n="plus" size={28} w={2.6} />
           Publică
         </button>
-        {tab("/am-marfa", "truck", "Camioane", path === "/am-marfa" || path === "/camioane")}
+        {tab("/camioane", "truck", "Camioane", path === "/camioane")}
         {tab(loggedIn ? "/cont" : "/cont/autentificare", "user", "Cont", path === "/cont" || path.startsWith("/cont/"), unread)}
       </nav>
       <Sheet open={open} title="Ce publici?" onClose={() => setOpen(false)}>
-        <TOption href="/cauta-marfa" icon="truck" title="Un camion liber" text="Firmele cu marfă te sună" onClick={() => setOpen(false)} />
-        <TOption href="/cauta-camion" icon="box" title="O marfă" text="Transportatorii te sună" dark onClick={() => setOpen(false)} />
+        <TOption href="/publica/camion" icon="truck" title="Un camion liber" text="Firmele cu marfă te sună" onClick={() => setOpen(false)} />
+        <TOption href="/publica/marfa" icon="box" title="O marfă" text="Transportatorii te sună" dark onClick={() => setOpen(false)} />
       </Sheet>
     </>
   );

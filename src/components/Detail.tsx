@@ -23,7 +23,7 @@ export function RouteHero(props: {
 async function Stop({ city, country, date, dateLabel }: { city: string | null; country: string | null; date?: string; dateLabel: string }) {
   const { countryName } = await getRef();
   return (
-    <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 ring-inset">
+    <div className=" bg-slate-50 p-4 ring-1 ring-slate-200 ring-inset">
       <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
         <Pin /> {dateLabel}
       </p>
@@ -42,7 +42,7 @@ async function Stop({ city, country, date, dateLabel }: { city: string | null; c
 
 export function Specs({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-200 ring-1 ring-slate-200 sm:grid-cols-3">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden bg-slate-200 ring-1 ring-slate-200 sm:grid-cols-3">
       {rows.map(([k, v]) => (
         <div key={k} className="bg-white px-4 py-3.5">
           <dt className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{k}</dt>
@@ -69,7 +69,7 @@ export async function CompanyCard(props: { name: string; slug: string; city: str
         {props.fleetSize ? <li>🚛 Flotă: {props.fleetSize} vehicule</li> : null}
         <li>🗓️ Membru din {fmtMonthYear(props.createdAt)}</li>
       </ul>
-      <div className="mt-6 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200 ring-inset">
+      <div className="mt-6 bg-slate-50 p-4 ring-1 ring-slate-200 ring-inset">
         <p className="flex items-center gap-2 font-semibold text-slate-900">
           <Lock className="text-slate-500" /> Date de contact
         </p>

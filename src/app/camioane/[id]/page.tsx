@@ -64,7 +64,7 @@ export default async function TruckDetailPage({ params }: Props) {
     />
     <div className="container-page pt-2">
       {!isActive && (
-        <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">Acest anunț a expirat.</p>
+        <p className="mt-4 bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">Acest anunț a expirat.</p>
       )}
       <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <article className="min-w-0">

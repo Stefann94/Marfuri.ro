@@ -25,16 +25,16 @@ const HALVES = [
     img: camionImg,
     title: "Am camion",
     sub: "Găsește marfă sau lasă clienții să te găsească",
-    see: { href: "/am-camion-liber", label: "Vezi mărfuri", Icon: Box },
-    publish: { href: "/cauta-marfa", label: "Anunță camionul liber" },
+    see: { href: "/marfuri", label: "Vezi mărfuri", Icon: Box },
+    publish: { href: "/publica/camion", label: "Anunță camionul liber" },
   },
   {
     cls: s.marfa,
     img: marfaImg,
     title: "Am marfă",
     sub: "Găsește un camion sau lasă transportatorii să te găsească",
-    see: { href: "/am-marfa", label: "Vezi camioanele", Icon: Truck },
-    publish: { href: "/cauta-camion", label: "Publică marfa" },
+    see: { href: "/camioane", label: "Vezi camioanele", Icon: Truck },
+    publish: { href: "/publica/marfa", label: "Publică marfa" },
   },
 ];
 

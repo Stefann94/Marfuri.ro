@@ -44,7 +44,7 @@ export function Band({
         <img src={EMPTY} alt="" width={props.width} height={props.height} decoding="async" fetchPriority="high" className={`${s.img} ${s[img]}`} />
       </picture>
       <div aria-hidden className={s.shade} />
-      <div className={wide ? "container-page" : "mx-auto max-w-[1240px] px-3.5 sm:px-6"}>
+      <div className={wide ? "container-page" : "px-(--margine)"}>
         {crumbs && <div className={s.crumbs}>{crumbs}</div>}
         {eyebrow && <p className={s.eyebrow}>{eyebrow}</p>}
         <h1 className={s.title}>{title}</h1>

@@ -121,17 +121,17 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
     >
       {loggedIn ? (
         <>
-          <MenuRow href="/cauta-camion" icon={<Box />} title="Publică marfă" text="În 3 pași, cu previzualizare" highlight />
-          <MenuRow href="/cauta-marfa" icon={<Truck />} title="Anunță camion liber" text="Din flota ta, se republică automat" />
+          <MenuRow href="/publica/marfa" icon={<Box />} title="Publică marfă" text="În 3 pași, cu previzualizare" highlight />
+          <MenuRow href="/publica/camion" icon={<Truck />} title="Anunță camion liber" text="Din flota ta, se republică automat" />
           <MenuRow href="/publica/whatsapp" icon={<Paste />} title="Lipește din WhatsApp" text="Lipești textul, formularul se completează singur" />
         </>
       ) : (
         <div className="flex flex-col gap-2">
-          <Link href="/cauta-camion" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-brand-600 bg-[#FFF8F7] p-3.5 hover:bg-brand-50">
+          <Link href="/publica/marfa" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-brand-600 bg-[#FFF8F7] p-3.5 hover:bg-brand-50">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#DC2A21] to-[#B8190F] text-white"><Box width={24} height={24} /></span>
             <span><span className="block text-[15px] font-bold text-ink">Am marfă de transportat</span><span className="text-[13px] text-muted">Transportatorii o văd și o pot accepta</span></span>
           </Link>
-          <Link href="/cauta-marfa" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#D4D4D8] hover:bg-[#FAFAFA]">
+          <Link href="/publica/camion" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#D4D4D8] hover:bg-[#FAFAFA]">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-graphite text-white"><Truck width={24} height={24} /></span>
             <span><span className="block text-[15px] font-bold text-ink">Am camion liber</span><span className="text-[13px] text-muted">Firmele cu marfă îl văd și îl pot accepta</span></span>
           </Link>
@@ -308,8 +308,8 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
             <Logo className="h-[32px] w-auto wide:h-[37px]" />
           </Link>
           <nav aria-label="Principal" className={`mx-auto hidden translate-y-[4px] items-center xl:flex ${user ? "gap-[clamp(2px,calc(3.6vw-47px),22px)]" : "gap-[clamp(4px,1.1vw,22px)]"}`}>
-            <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
-            <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
+            <NavLink href="/marfuri" icon={<Box {...ic} />}>Caută marfă</NavLink>
+            <NavLink href="/camioane" icon={<Truck {...ic} />}>Caută camion</NavLink>
             <NavLink href="/firme">Firme</NavLink>
             <ToolsMenu />
             {!user && <NavLink href="/preturi">Prețuri</NavLink>}
@@ -340,8 +340,8 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
         </div>
         {/* Pe tabletă: opțiunile pe un rând care se derulează */}
         <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E4E4E7] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] xl:hidden">
-          <NavLink href="/cauta-marfa" icon={<Box {...ic} />}>Caută marfă</NavLink>
-          <NavLink href="/cauta-camion" icon={<Truck {...ic} />}>Caută camion</NavLink>
+          <NavLink href="/marfuri" icon={<Box {...ic} />}>Caută marfă</NavLink>
+          <NavLink href="/camioane" icon={<Truck {...ic} />}>Caută camion</NavLink>
           <NavLink href="/firme">Firme</NavLink>
           <NavLink href="/instrumente">Instrumente</NavLink>
           <NavLink href="/preturi">Prețuri</NavLink>

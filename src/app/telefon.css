@@ -151,7 +151,7 @@
   position: absolute;
   inset: 7px 4px;
   z-index: -1;
-  border-radius: 8px;
+  border-radius: 0;
   transform: skewX(-8deg);
   background: linear-gradient(#dc2a21, #b8190f);
 }
@@ -186,7 +186,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 7px;
+  border-radius: 0;
   transform: skewX(-8deg);
   background: linear-gradient(#dc2a21, #b8190f);
 }
@@ -243,7 +243,7 @@
   padding: 18px 16px;
   background: #fff;
   border: 1.5px solid var(--t-line);
-  border-radius: 16px;
+  border-radius: 0;
 }
 .t-sec > .t-h2 + .t-box {
   margin-top: 0;
@@ -259,7 +259,7 @@
   padding: 8px 12px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 8px;
+  border-radius: 0;
   color: var(--color-ink);
   font-size: 18px;
   font-weight: 700;
@@ -335,7 +335,7 @@
   width: 54px;
   height: 54px;
   margin-left: auto;
-  border-radius: 10px;
+  border-radius: 0;
   transform: skewX(-8deg);
   background: linear-gradient(#dc2a21, #b8190f);
 }
@@ -357,7 +357,7 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: 0;
   transform: skewX(-8deg);
   background: var(--color-graphite);
   color: #fff;
@@ -372,7 +372,7 @@
   padding: 8px 16px;
   background: #fff;
   border: 1.5px solid var(--t-line);
-  border-radius: 14px;
+  border-radius: 0;
   color: var(--color-ink);
   font-size: 19px;
   font-weight: 700;
@@ -390,7 +390,7 @@
 .t-faq {
   background: #fff;
   border: 1.5px solid var(--t-line);
-  border-radius: 14px;
+  border-radius: 0;
 }
 .t-faq + .t-faq {
   margin-top: 10px;
@@ -430,7 +430,7 @@
   padding: 16px;
   background: #fff;
   border: 1.5px solid var(--t-line);
-  border-radius: 16px;
+  border-radius: 0;
   color: var(--color-ink);
   font-size: 18px;
   font-weight: 500;
@@ -532,13 +532,13 @@ li + li > .t-of {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 6px;
+  border-radius: 0;
   transform: skewX(-8deg);
   background: linear-gradient(#dc2a21, #b8190f);
 }
 .t-mine {
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 0;
   background: #eeeef0;
   font-size: 17px;
   font-weight: 700;
@@ -555,7 +555,7 @@ li + li > .t-of {
   padding: 11px 16px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 8px;
+  border-radius: 0;
   text-align: left;
 }
 .t-flt svg {
@@ -590,7 +590,7 @@ li + li > .t-of {
   padding: 0 16px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 8px;
+  border-radius: 0;
   color: var(--color-ink);
   font-size: 20px;
   font-weight: 500;
@@ -614,7 +614,7 @@ li + li > .t-of {
   padding: 16px;
   background: #fff;
   border: 2px solid var(--t-line);
-  border-radius: 16px;
+  border-radius: 0;
   color: var(--color-ink);
   text-align: left;
 }
@@ -628,7 +628,7 @@ li + li > .t-of {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
-  border-radius: 12px;
+  border-radius: 0;
   background: linear-gradient(#dc2a21, #b8190f);
   color: #fff;
 }
@@ -666,7 +666,7 @@ li + li > .t-of {
   background: #fff;
   border: 0;
   border-top: 3px solid var(--color-brand-600);
-  border-radius: 14px 14px 0 0;
+  border-radius: 0;
   color: var(--color-ink);
   font-size: 18px;
   line-height: 1.4;
@@ -705,7 +705,7 @@ li + li > .t-of {
   padding: 0 12px;
   background: #f4f4f5;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   color: var(--color-ink);
   font-size: 17px;
   font-weight: 700;
@@ -765,7 +765,7 @@ li + li > .t-of {
   flex-shrink: 0;
   width: 58px;
   height: 58px;
-  border-radius: 9px;
+  border-radius: 0;
   transform: skewX(-8deg);
   background: linear-gradient(#3a3f47, #1b1e23);
   color: #fff;
@@ -836,7 +836,7 @@ li + li > .t-of {
   padding: 10px 16px;
   background: #fff;
   border: 2px solid var(--t-field);
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
@@ -883,7 +883,7 @@ li + li > .t-of {
   margin-top: 14px;
   padding: 14px 16px;
   border: 2px solid #e2a39e;
-  border-radius: 14px;
+  border-radius: 0;
   background: #fdf2f1;
   color: #9f1a12;
   font-size: 18px;

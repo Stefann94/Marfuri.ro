@@ -10,13 +10,13 @@ import { Box, Search, Truck } from "./icons";
 
 /**
  * Formular GET simplu, funcționează fără JavaScript.
- * Cele două butoane trimit același formular spre /marfa sau /camioane (formAction).
+ * Cele două butoane trimit același formular spre /marfuri sau /camioane (formAction).
  */
 export async function SearchForm({ defaults, mode = "both", countries }: { defaults?: Partial<Filters>; mode?: "both" | "loads" | "trucks"; countries: CountryItem[] }) {
   const d = defaults ?? {};
   const { vehicles: VEHICLES } = await getRef();
   return (
-    <form method="get" action={mode === "trucks" ? "/camioane" : "/marfa"} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_11.5rem_11.5rem_auto] lg:items-end">
+    <form method="get" action={mode === "trucks" ? "/camioane" : "/marfuri"} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_11.5rem_11.5rem_auto] lg:items-end">
       <div className="min-w-0">
         <span className="field-label">De la</span>
         <PlaceField bare compact label="De la" cityName="oras_din" countryName="din" countries={countries} defaultPlace={startPlace(d.from, d.fromCity, countries)} placeholder="Oricare" />
@@ -35,7 +35,7 @@ export async function SearchForm({ defaults, mode = "both", countries }: { defau
       </div>
       <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
         {mode !== "trucks" && (
-          <button type="submit" formAction="/marfa" className="btn btn-primary h-11 flex-1 lg:flex-none">
+          <button type="submit" formAction="/marfuri" className="btn btn-primary h-11 flex-1 lg:flex-none">
             {mode === "both" ? <Box width={18} height={18} /> : <Search />}
             {mode === "both" ? "Caută marfă" : "Caută"}
           </button>

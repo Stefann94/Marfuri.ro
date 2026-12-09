@@ -7,14 +7,14 @@ import { normalize, slugify } from "./text";
 /* Țările și localitățile vin din baza de date (tabelele countries și cities, încărcate din GeoNames). */
 
 export type CountryItem = { code: string; name: string };
-export type CityItem = { id: number; name: string; country: string; region: string | null };
+export type CityItem = { id: number; name: string; country: string; region: string | null; lat: number; lng: number };
 
 /** Țările, în ordinea din bursă (România, apoi destinațiile populare, apoi restul). */
 export function listCountries(): Promise<CountryItem[]> {
   return memo("countries", 3_600_000, () => db.select({ code: countries.code, name: countries.name }).from(countries).orderBy(asc(countries.sort), asc(countries.name)));
 }
 
-const cityCols = { id: cities.id, name: cities.name, country: cities.country, region: cities.region };
+const cityCols = { id: cities.id, name: cities.name, country: cities.country, region: cities.region, lat: cities.lat, lng: cities.lng };
 
 /**
  * Localitățile unei țări (sau din toate țările, dacă `country` lipsește).

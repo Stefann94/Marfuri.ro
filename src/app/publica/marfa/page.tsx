@@ -8,7 +8,7 @@ import { PublishLoadForm } from "@/components/cereri/PublishForms";
 export const metadata: Metadata = {
   title: "Caută camion pentru marfa ta",
   description: "Completezi cererea o singură dată, iar transportatorii cu camion liber o văd și o pot accepta. Doar firme cu CUI.",
-  alternates: { canonical: "/cauta-camion" },
+  alternates: { canonical: "/publica/marfa" },
 };
 
 export default async function CautaCamionPage() {
@@ -21,7 +21,7 @@ export default async function CautaCamionPage() {
       {user ? (
         <PublishLoadForm who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }} {...(await formData())} />
       ) : (
-        <NeedAccountCard next="/cauta-camion" what="publici cererea" />
+        <NeedAccountCard next="/publica/marfa" what="publici cererea" />
       )}
     </CereriShell>
     </div>
