@@ -47,13 +47,12 @@ function Badge({ n }: { n: number }) {
   );
 }
 
-/** Rând de meniu cu linie roșie la hover: niciun rând nu e marcat dinainte; sub mouse apar linia din stânga, titlul roșu și săgeata.
-    `pad`: spațierea (în meniul Instrumente, pe două coloane, rândurile sunt puțin mai strânse). */
-function LineRow({ href, icon, title, text, pad = "gap-3.5 px-5" }: { href: string; icon: ReactNode; title: string; text?: string; pad?: string }) {
+/** Rând de meniu cu linie roșie la hover: niciun rând nu e marcat dinainte; sub mouse apar linia din stânga, titlul roșu și săgeata. */
+function LineRow({ href, icon, title, text }: { href: string; icon: ReactNode; title: string; text?: string }) {
   return (
     <Link
       href={href}
-      className={`group/row flex items-center ${pad} border-t border-[#EFEFF1] py-3.5 transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
+      className={`group/row flex items-center gap-3.5 border-t border-[#EFEFF1] px-5 py-3.5 transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
     >
       <span className="flex size-[42px] shrink-0 items-center justify-center bg-[#F4F4F5] text-graphite">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -93,8 +92,7 @@ function ToolsMenu() {
       }
       title="Instrumente"
       meta={`${TOOLS.length} unelte`}
-      width={560}
-      panelClass="grid grid-cols-2 [&>a:nth-child(odd)]:border-r"
+      width={420}
       footer={
         <Link href="/ghiduri" className={`${footLink} w-full justify-between`}>
           <span className="flex items-center gap-2">
@@ -106,7 +104,7 @@ function ToolsMenu() {
       }
     >
       {TOOLS.map((t) => (
-        <LineRow key={t.href} href={t.href} icon={<t.icon />} title={t.title} text={t.text} pad="gap-3 pr-3.5 pl-[18px]" />
+        <LineRow key={t.href} href={t.href} icon={<t.icon />} title={t.title} text={t.text} />
       ))}
     </Dropdown>
   );
