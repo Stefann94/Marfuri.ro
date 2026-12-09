@@ -86,7 +86,14 @@ export async function listOpenLoads(f: ListFilters & { sort?: LoadSort }) {
   return { items: withKm, total };
 }
 
-export async function listOpenTrucks(f: ListFilters) {
+/** Ordinea listei de camioane: cele mai noi sau cele libere cel mai curând. */
+export const TRUCK_SORTS = [
+  { value: "noi", label: "Cele mai noi" },
+  { value: "liber", label: "Liber cel mai curând" },
+] as const;
+export type TruckSort = (typeof TRUCK_SORTS)[number]["value"];
+
+export async function listOpenTrucks(f: ListFilters & { sort?: TruckSort }) {
   const w: (SQL | undefined)[] = [openTruck()];
   if (f.from) w.push(eq(trucks.fromCountry, f.from));
   if (f.to) w.push(or(eq(trucks.toCountry, f.to), sql`${trucks.toCountry} is null`));
@@ -118,7 +125,7 @@ export async function listOpenTrucks(f: ListFilters) {
       .from(trucks)
       .innerJoin(companies, eq(companies.id, trucks.companyId))
       .where(where)
-      .orderBy(desc(trucks.createdAt))
+      .orderBy(...(f.sort === "liber" ? [asc(trucks.availableFrom), desc(trucks.createdAt)] : [desc(trucks.createdAt)]))
       .limit(LIST_SIZE)
       .offset((f.page - 1) * LIST_SIZE),
     db.select({ total: count() }).from(trucks).innerJoin(companies, eq(companies.id, trucks.companyId)).where(where),

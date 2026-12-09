@@ -91,7 +91,7 @@ function FirmLogo({ name }: { name: string }) {
 export type Route = { from: string; to: string };
 
 /** După acceptare: bifa roșie mare, titlul și ruta; dedesubt cartonașul firmei (logo, „Verificată ANAF”, apel). */
-function Done({ state, onClose, what, title, route, note = "Firma a fost anunțată în contul ei. Găsești datele oricând în „Contul meu”." }: { state: AcceptState; onClose: () => void; what: string; title: string; route?: Route; note?: string }) {
+function Done({ state, onClose, what, title, route, note = "Firma a fost anunțată în contul ei. Găsești datele oricând în „Contul meu”." }: { state: AcceptState; onClose: () => void; what: string; title: string; route?: Route; note?: ReactNode }) {
   const c = state.contact;
   return (
     <div className="flex flex-col px-6 pb-6">
@@ -147,7 +147,7 @@ function Done({ state, onClose, what, title, route, note = "Firma a fost anunța
           )}
         </div>
       )}
-      <p className="mt-3.5 text-[13.5px] font-medium text-[#6B717A]">{note}</p>
+      {typeof note === "string" ? <p className="mt-3.5 text-[13.5px] font-medium text-[#6B717A]">{note}</p> : note}
       <div className="mt-3.5 flex justify-end gap-3">
         <Link href="/cont" className={btnCls("md", "light")}>
           <Skew tone="light" />
@@ -158,6 +158,28 @@ function Done({ state, onClose, what, title, route, note = "Firma a fost anunța
           Gata
         </button>
       </div>
+    </div>
+  );
+}
+
+/** Ce urmează după cererea de rezervare (camionul nu e al tău până nu confirmă transportatorul). */
+function NextSteps() {
+  const steps = [
+    "Transportatorul primește cererea ta pe e-mail și în contul lui.",
+    "Te poate suna ca să stabiliți detaliile.",
+    "Când confirmă, vezi asta în „Contul meu” și primești un e-mail.",
+  ];
+  return (
+    <div className="mt-[18px]">
+      <span className="block text-[12px] font-extrabold tracking-[0.06em] text-[#6B717A] uppercase">Ce urmează</span>
+      <ol className="mt-2 flex flex-col gap-1.5">
+        {steps.map((t, i) => (
+          <li key={i} className="flex items-baseline gap-2.5 text-[14px] leading-[1.45] font-medium text-[#3A404A]">
+            <span className="flex size-5 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-[#F1F1F3] text-[11.5px] font-extrabold text-ink">{i + 1}</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -257,18 +279,18 @@ export function AcceptTruck({
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState(myLoads[0] ? String(myLoads[0].id) : "nou");
   const [state, action] = useActionState(acceptTruck.bind(null, id), {} as AcceptState);
-  if (state.ok && !open) return <AcceptedPill />;
+  if (state.ok && !open) return <AcceptedPill label="Cerere trimisă" />;
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={btnCls("sm")}>
         <Skew />
         Acceptă camionul
       </button>
-      {open && <Modal open={open} onClose={() => setOpen(false)} title={state.ok ? "Camionul e rezervat pentru tine" : "Accepți acest camion?"} bare={!!state.ok}>
+      {open && <Modal open={open} onClose={() => setOpen(false)} title={state.ok ? "Cererea de rezervare a fost trimisă" : "Accepți acest camion?"} bare={!!state.ok}>
         {!loggedIn || state.login ? (
           <NeedAccount next={next} onClose={() => setOpen(false)} />
         ) : state.ok ? (
-          <Done state={state} what="camionul" title="Camionul e rezervat pentru tine" route={route} onClose={() => setOpen(false)} />
+          <Done state={state} what="camionul" title="Cererea de rezervare a fost trimisă" route={route} note={<NextSteps />} onClose={() => setOpen(false)} />
         ) : (
           <form action={action} className="flex flex-col gap-3.5 px-6 pt-2 pb-6">
             <Summary>{summary}</Summary>
@@ -303,7 +325,7 @@ export function AcceptTruck({
               </div>
             </Field>
             <p className="text-[13.5px] leading-[1.45] font-medium text-[#6B717A]">
-              Transportatorul primește numele firmei tale, telefonul și detaliile mărfii. Camionul dispare din listă pentru ceilalți.
+              Transportatorul primește cererea ta: numele firmei, telefonul și detaliile mărfii. Camionul e rezervat pentru tine abia după ce confirmă el.
             </p>
             <ErrorBox>{state.error}</ErrorBox>
             <div className="flex justify-end gap-3.5 pt-1">
@@ -312,7 +334,7 @@ export function AcceptTruck({
                 Renunță
               </button>
               <SubmitButton size="md" full={false}>
-                Confirmă acceptarea
+                Trimite cererea
               </SubmitButton>
             </div>
           </form>
@@ -322,13 +344,13 @@ export function AcceptTruck({
   );
 }
 
-function AcceptedPill() {
+function AcceptedPill({ label = "Acceptată de tine" }: { label?: string }) {
   return (
     <span className="inline-flex h-[30px] items-center gap-1.5 bg-[#E6F4EA] px-3 text-[13px] font-bold text-[#157F3B]">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="m5 12.5 4.5 4.5L19 7.5" />
       </svg>
-      Acceptată de tine
+      {label}
     </span>
   );
 }

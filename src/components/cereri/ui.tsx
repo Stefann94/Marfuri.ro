@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { fmtInt } from "@/lib/format";
+import { PhotoCount } from "./Poze";
+import { VehicleIcon } from "@/components/VehicleIcon";
 
 /* Componentele paginilor de cereri (Caută camion / Caută marfă / Am camion liber / Am marfă),
    în stilul machetelor alese: alb + grafit + roșu, Russo One la titluri, butoane înclinate. */
@@ -284,6 +286,112 @@ export function TripCard({
         )}
         <span className="ml-auto text-[13px] text-[#6B717A]">publicată {posted}</span>
       </div>
+    </article>
+  );
+}
+
+/**
+ * Cardul unui camion liber („Caută camion”), pe coloane aliniate de la un card la altul:
+ * traseul și când e liber · tipul de camion desenat · firma · butonul.
+ */
+export function TruckCard({
+  id,
+  from,
+  fromCc,
+  to,
+  toCc,
+  when,
+  whenSub,
+  vehicle,
+  vehicleName,
+  size,
+  logo,
+  company,
+  verified,
+  posted,
+  action,
+  mine,
+  highlight,
+  photos = 0,
+}: {
+  id?: string;
+  from: string;
+  fromCc: string;
+  /** null = orice destinație */
+  to: string | null;
+  toCc: string | null;
+  /** „Liber 9–11 dec.” */
+  when: string;
+  /** „miercuri – vineri” */
+  whenSub: string;
+  vehicle: string;
+  vehicleName: string;
+  size: string;
+  logo: ReactNode;
+  company: string;
+  verified: boolean;
+  posted: string;
+  action: ReactNode;
+  mine?: boolean;
+  highlight?: boolean;
+  /** câte poze are camionul (0 = nu arată nimic) */
+  photos?: number;
+}) {
+  return (
+    <article
+      id={id}
+      className={`grid scroll-mt-24 grid-cols-1 items-center gap-4 border bg-white px-4 py-4 transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] md:grid-cols-[minmax(0,1.5fr)_200px_minmax(0,1fr)_194px] md:gap-6 md:px-[22px] md:py-[18px] ${
+        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
+      }`}
+    >
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-[7px] gap-y-1 text-[17.5px] leading-tight font-extrabold text-ink">
+          {from}
+          <CC code={fromCc} />
+          <Ico d={ICONS.right} size={17} className="mx-0.5 text-brand-600" />
+          {to ? (
+            <>
+              {to}
+              <CC code={toCc} />
+            </>
+          ) : (
+            <span className="font-bold text-[#6B717A]">Orice destinație</span>
+          )}
+        </div>
+        <div className="mt-[7px] flex flex-wrap items-center gap-x-1.5 text-[14px] font-bold text-[#3A404A]">
+          <Ico d={ICONS.cal} className="text-[#6B717A]" />
+          {when}
+          <span className="font-semibold text-[#6B717A]">· {whenSub}</span>
+        </div>
+      </div>
+      <div className="flex min-w-0 items-center gap-[11px]">
+        <span className="grid h-[34px] w-[46px] shrink-0 place-items-center bg-[#F4F4F5] text-graphite">
+          <VehicleIcon slug={vehicle} width={36} height={23} />
+        </span>
+        <div className="min-w-0">
+          <b className="block text-[14.5px] font-extrabold text-ink">{vehicleName}</b>
+          {size && <small className="block text-[13px] font-semibold text-[#6B717A]">{size}</small>}
+          <PhotoCount n={photos} />
+        </div>
+      </div>
+      <div className="flex min-w-0 items-center gap-2.5">
+        {logo}
+        <div className="min-w-0">
+          <b className="block truncate text-[14px] font-bold text-ink">{company}</b>
+          {verified ? (
+            <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#157F3B]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+              Verificată ANAF
+            </span>
+          ) : (
+            <span className="text-[12.5px] font-semibold text-[#6B717A]">Neverificată încă</span>
+          )}
+          <span className="block text-[12.5px] text-[#6B717A]">publicat {posted}</span>
+        </div>
+      </div>
+      <div className="flex md:justify-end">{action}</div>
     </article>
   );
 }

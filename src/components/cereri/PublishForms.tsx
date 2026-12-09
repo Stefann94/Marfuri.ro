@@ -6,6 +6,7 @@ import { ErrorBox, SubmitButton, type CountryOpt } from "./client";
 import { DateField } from "./DateField";
 import { SelectField, TimeField, TruckField, WeightField } from "./PickFields";
 import { PlaceField } from "./PlaceField";
+import { PhotoCount, PhotoPicker } from "./Poze";
 import { winPanel } from "./Win";
 import type { Place } from "@/components/home/PlacePicker";
 import { VehicleIcon } from "@/components/VehicleIcon";
@@ -452,6 +453,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
     else if (pick !== null) fresh(slug);
     else setSpec({ ...spec, vehicul: slug });
   };
+  const [nPoze, setNPoze] = useState(0);
   const suggested = `${short(spec.vehicul)} ${spec.nr || `${spec.capacitate || "—"} t`}`;
   // previzualizarea citește formularul la „input”
   const first = useRef(true);
@@ -596,6 +598,10 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
           </div>
         </Row>
 
+        <Row label="Poze cu camionul" sub={nPoze ? `${nPoze} din 6 · rămân în cont` : "opțional"}>
+          <PhotoPicker onCount={setNPoze} />
+        </Row>
+
         <Group title="Preț și contact" />
         <Row label="Preț dorit" sub="gol = primești oferte">
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5">
@@ -641,6 +647,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [] }
                 <MetaItem icon="cal">Liber {fmtD(v.liber_de ?? "")}{v.liber_pana ? ` – ${fmtD(v.liber_pana)}` : ""}</MetaItem>
                 <MetaItem icon="truck">{short(v.vehicul ?? "")}</MetaItem>
                 <MetaItem icon="weight">{v.capacitate ? `${v.capacitate} t` : "— t"}</MetaItem>
+                <PhotoCount n={nPoze} className="" />
               </>
             }
             company={who.company}
