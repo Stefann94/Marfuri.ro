@@ -1,11 +1,13 @@
 /**
  * Date demo pentru dezvoltare: firme, oferte de marfă și camioane libere.
  * Rulare: npm run db:seed   (ATENȚIE: șterge datele existente)
+ *         npm run db:seed -- --adauga   (nu șterge nimic: adaugă încă un set de mărfuri și camioane, cu date de azi încolo,
+ *                                        pe firmele demo existente — cele fără conturi de utilizator)
  */
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
-import { sql } from "drizzle-orm";
-import { companies, loads, trucks } from "../src/db/schema.ts";
+import { and, eq, ne, notExists, sql } from "drizzle-orm";
+import { companies, loads, trucks, users } from "../src/db/schema.ts";
 import { haversineKm } from "../src/lib/geo.ts";
 import { slugify } from "../src/lib/text.ts";
 import { CITIES_RAW, COUNTRIES, VEHICLE_TYPES } from "./data/nomenclatoare.ts";
@@ -19,8 +21,10 @@ if (process.env.NODE_ENV === "production") throw new Error("Seed-ul nu rulează 
 const client = postgres(process.env.DATABASE_URL!, { max: 1, prepare: false });
 const db = drizzle(client);
 
-// Generator determinist, ca datele să fie aceleași la fiecare rulare.
-let s = 20261124;
+const ADAUGA = process.argv.includes("--adauga");
+
+// Generator determinist, ca datele să fie aceleași la fiecare rulare (la --adauga, alt set la fiecare rulare).
+let s = ADAUGA ? Date.now() % 4294967296 : 20261124;
 const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
 const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
 const between = (a: number, b: number) => a + rnd() * (b - a);
@@ -35,7 +39,12 @@ const isoIn = (days: number) => {
 const ro = CITIES.filter((c) => c.country === "RO");
 const westWeights: Record<string, number> = { DE: 10, IT: 7, FR: 5, HU: 4, AT: 4, NL: 4, BE: 3, ES: 3, PL: 3, BG: 3, MD: 2, CZ: 2, GB: 1, SK: 1, SI: 1, HR: 1, RS: 1, GR: 1, TR: 1, CH: 1, DK: 1, SE: 1, PT: 1, UA: 1, LT: 1, LV: 1, EE: 1 };
 const weighted: string[] = Object.entries(westWeights).flatMap(([c, w]) => Array(w).fill(c));
-const foreignCity = () => pick(CITIES.filter((c) => c.country === pick(weighted)));
+const foreignCity = () => {
+  let c: City | undefined;
+  do c = pick(CITIES.filter((x) => x.country === pick(weighted))); // unele țări n-au orașe în nomenclator: alege din nou
+  while (!c);
+  return c;
+};
 
 const prefixes = ["Trans", "Euro", "Cargo", "Rapid", "Delta", "Carpat", "Dacia", "Nord", "Vest", "Atlas", "Orion", "Mega", "Danubius", "Alpin", "Terra", "Unic", "Prima", "Auto", "Logis", "Stel"];
 const suffixes = ["Logistic", "Trans", "Expres", "Freight", "Cargo", "Line", "Speed", "Rute", "Mobil", "Spedition"];
@@ -43,45 +52,53 @@ const goodsList = ["Paleți cu mobilă", "Materiale de construcții", "Produse a
 const vehicleWeights: Record<string, number> = { prelata: 12, mega: 4, frigorific: 5, izoterm: 1, box: 2, jumbo: 1, platforma: 2, "trailer-jos": 1, basculanta: 2, cisterna: 1, container: 1, "auto-transportor": 1, duba: 4 };
 const vehiclePool = Object.entries(vehicleWeights).flatMap(([v, w]) => Array(w).fill(v));
 
-console.log("Șterg datele existente…");
-await db.execute(sql`TRUNCATE loads, trucks, companies RESTART IDENTITY CASCADE`);
-
 // --- Firme
-const usedSlugs = new Set<string>();
-const companyRows = [];
-for (let i = 0; i < 70; i++) {
-  let name = "";
-  let slug = "";
-  do {
-    name = `${pick(prefixes)} ${pick(suffixes)} ${pick(["SRL", "SRL", "SRL", "SA"])}`;
-    slug = slugify(name);
-  } while (usedSlugs.has(slug));
-  usedSlugs.add(slug);
-  const city = rnd() < 0.85 ? pick(ro) : pick(CITIES.filter((c) => c.country === "MD"));
-  const kind = rnd() < 0.6 ? "carrier" : rnd() < 0.6 ? "forwarder" : "shipper";
-  companyRows.push({
-    slug,
-    name,
-    vatCode: `RO${int(10000000, 49999999)}`,
-    regNumber: `J${int(1, 52)}/${int(100, 9999)}/${int(2005, 2025)}`,
-    kind,
-    country: city.country,
-    city: city.name,
-    phone: `+40 7${int(20, 99)} ${int(100, 999)} ${int(100, 999)}`,
-    email: `office@${slug.replace(/-/g, "")}.ro`,
-    website: rnd() < 0.5 ? `https://www.${slug.replace(/-(srl|sa)$/, "")}.ro` : null,
-    description:
-      kind === "carrier"
-        ? `Transportator cu experiență pe rutele ${city.name} – Europa de Vest. Flotă proprie, șoferi cu atestat, asigurare CMR.`
-        : kind === "forwarder"
-          ? `Casă de expediții cu sediul în ${city.name}. Organizăm transporturi complete și grupaje în toată Europa.`
-          : `Producător și distribuitor din ${city.name}. Căutăm parteneri de transport pentru livrări regulate.`,
-    fleetSize: kind === "carrier" ? int(1, 60) : null,
-    verifiedAt: rnd() < 0.7 ? new Date(Date.now() - int(1, 400) * 86400000) : null,
-    createdAt: new Date(Date.now() - int(10, 900) * 86400000),
-  });
+let inserted: { id: number; kind: string }[];
+if (ADAUGA) {
+  inserted = await db
+    .select({ id: companies.id, kind: companies.kind })
+    .from(companies)
+    .where(and(ne(companies.slug, "vizitator-fara-cont"), notExists(db.select({ x: sql`1` }).from(users).where(eq(users.companyId, companies.id)))));
+  console.log(`Adaug pe ${inserted.length} firme demo existente`);
+} else {
+  console.log("Șterg datele existente…");
+  await db.execute(sql`TRUNCATE loads, trucks, companies RESTART IDENTITY CASCADE`);
+  const usedSlugs = new Set<string>();
+  const companyRows = [];
+  for (let i = 0; i < 70; i++) {
+    let name = "";
+    let slug = "";
+    do {
+      name = `${pick(prefixes)} ${pick(suffixes)} ${pick(["SRL", "SRL", "SRL", "SA"])}`;
+      slug = slugify(name);
+    } while (usedSlugs.has(slug));
+    usedSlugs.add(slug);
+    const city = rnd() < 0.85 ? pick(ro) : pick(CITIES.filter((c) => c.country === "MD"));
+    const kind = rnd() < 0.6 ? "carrier" : rnd() < 0.6 ? "forwarder" : "shipper";
+    companyRows.push({
+      slug,
+      name,
+      vatCode: `RO${int(10000000, 49999999)}`,
+      regNumber: `J${int(1, 52)}/${int(100, 9999)}/${int(2005, 2025)}`,
+      kind,
+      country: city.country,
+      city: city.name,
+      phone: `+40 7${int(20, 99)} ${int(100, 999)} ${int(100, 999)}`,
+      email: `office@${slug.replace(/-/g, "")}.ro`,
+      website: rnd() < 0.5 ? `https://www.${slug.replace(/-(srl|sa)$/, "")}.ro` : null,
+      description:
+        kind === "carrier"
+          ? `Transportator cu experiență pe rutele ${city.name} – Europa de Vest. Flotă proprie, șoferi cu atestat, asigurare CMR.`
+          : kind === "forwarder"
+            ? `Casă de expediții cu sediul în ${city.name}. Organizăm transporturi complete și grupaje în toată Europa.`
+            : `Producător și distribuitor din ${city.name}. Căutăm parteneri de transport pentru livrări regulate.`,
+      fleetSize: kind === "carrier" ? int(1, 60) : null,
+      verifiedAt: rnd() < 0.7 ? new Date(Date.now() - int(1, 400) * 86400000) : null,
+      createdAt: new Date(Date.now() - int(10, 900) * 86400000),
+    });
+  }
+  inserted = await db.insert(companies).values(companyRows).returning({ id: companies.id, kind: companies.kind });
 }
-const inserted = await db.insert(companies).values(companyRows).returning({ id: companies.id, kind: companies.kind });
 const shippers = inserted.filter((c) => c.kind !== "carrier").map((c) => c.id);
 const carriers = inserted.filter((c) => c.kind !== "shipper").map((c) => c.id);
 console.log(`✓ ${inserted.length} firme`);
@@ -109,7 +126,7 @@ for (let i = 0; i < 1100; i++) {
   }
   const vehicle = pick(vehiclePool);
   const weight = vehicle === "duba" ? Math.round(between(0.3, 1.2) * 10) / 10 : Math.round(between(2, 24));
-  const loadIn = int(-1, 14);
+  const loadIn = ADAUGA ? int(0, 14) : int(-1, 14);
   const km = haversineKm(from.lat, from.lng, to.lat, to.lng);
   loadRows.push({
     companyId: pick(shippers),
@@ -139,7 +156,7 @@ for (let i = 0; i < 450; i++) {
   const anyDest = rnd() < 0.3;
   const to = anyDest ? null : from.country === "RO" ? (rnd() < 0.7 ? foreignCity() : pick(ro)) : rnd() < 0.85 ? pick(ro) : foreignCity();
   const vehicle = pick(vehiclePool);
-  const availIn = int(-1, 10);
+  const availIn = ADAUGA ? int(0, 10) : int(-1, 10);
   truckRows.push({
     companyId: pick(carriers),
     fromCountry: from.country, fromCity: from.name, fromCitySlug: from.slug, fromLat: from.lat, fromLng: from.lng,

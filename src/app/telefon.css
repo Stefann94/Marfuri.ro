@@ -274,70 +274,115 @@
   font-weight: 700;
 }
 
-/* ——— prima pagină: două poze mari ——— */
-.t-choose .t-h1 {
-  padding: 16px 16px 12px;
+/* ——— prima pagină: cele două poze de pe PC, una lângă alta, tăiate pe diagonală ———
+   Plăcile ocupă ~42% din ecran, de la o margine la alta. Placa din stânga se termină jos la 50% − 14px,
+   cea din dreapta începe jos la 50% − 8px; rândul cu linkurile de publicare folosește aceleași margini. */
+.t-hero {
+  background: #fff;
 }
-.t-choice {
+.t-hero-tiles {
+  display: flex;
+  height: clamp(250px, 42svh, 340px);
+}
+.t-tile {
   position: relative;
-  display: block;
-  width: calc(100% - 32px);
-  margin: 0 16px;
+  isolation: isolate;
+  flex: 0 0 calc(50% + 8px);
   overflow: hidden;
-  background: var(--color-graphite);
+  background: #0c0e12;
   color: #fff;
-  text-align: left;
 }
-.t-choice + .t-choice {
-  margin-top: 14px;
+.t-tile-camion {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
 }
-.t-choice img {
-  display: block;
+.t-tile-marfa {
+  margin-left: -16px;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+}
+.t-tile img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   max-width: none;
-  height: calc((100svh - 100px - var(--t-bar) - 62px - 40px) / 2 - 92px);
-  min-height: 120px;
-  max-height: 270px;
+  height: 100%;
   object-fit: cover;
-  object-position: 60% 22%;
+  object-position: 50% 40%;
+  filter: saturate(1.1) contrast(1.06);
 }
-/* mai lată decât cardul: taie din dreapta camionul de lângă rampă */
-.t-choice-marfa img {
-  width: 128%;
-  object-position: 0 42%;
+.t-tile-marfa img {
+  object-position: 60% 60%;
 }
-.t-choice-l {
+.t-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(12 14 18 / 0) 60%, rgb(12 14 18 / 0.55) 78%, rgb(12 14 18 / 0.9) 100%);
+}
+.t-tile-t {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 28px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.t-tile-marfa .t-tile-t {
+  left: 14px;
+  right: 10px;
+}
+.t-tile-h {
+  font: 700 24px/1 var(--font-logo);
+  white-space: nowrap;
+}
+.t-tile-go {
   position: relative;
+  isolation: isolate;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.t-tile-go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--color-brand-600);
+  transform: skewX(-6deg);
+}
+.t-hero-pub {
+  display: grid;
+  grid-template-columns: calc(50% - 14px) 1fr;
+  column-gap: 6px;
+}
+.t-hero-pub a {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 92px;
-  padding: 0 16px 0 18px;
-  background: var(--color-graphite);
-  border-top: 5px solid var(--color-brand-600);
+  gap: 4px;
+  min-width: 0;
+  height: 42px;
+  padding-left: 12px;
+  color: var(--color-ink);
+  font-size: clamp(11.5px, 3.3vw, 13px);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
 }
-.t-choice-t {
-  display: block;
-  font: 400 29px/1.1 var(--font-logo);
+.t-hero-pub a + a {
+  padding-left: 14px;
 }
-.t-choice-s {
-  display: block;
-  margin-top: 2px;
-  color: #e6e9ec;
-  font-size: 18px;
-  font-weight: 500;
-}
-.t-choice-ar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 54px;
-  height: 54px;
-  margin-left: auto;
-  border-radius: 0;
-  transform: skewX(-8deg);
-  background: linear-gradient(#dc2a21, #b8190f);
+.t-hero-pub svg {
+  color: var(--color-brand-600);
 }
 .t-steps {
   display: grid;

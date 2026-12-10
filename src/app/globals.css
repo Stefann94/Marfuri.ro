@@ -272,3 +272,9 @@ html[data-pp="back"]::view-transition-new(pp-pane) {
     --font-logo: var(--font-titlu), "Barlow Semi Condensed", sans-serif;
   }
 }
+/* Telefon: aceleași titluri ca pe PC, peste tot (sigla e o imagine, nu depinde de font). */
+@media (max-width: 767px) {
+  :root {
+    --font-logo: var(--font-titlu), "Barlow Semi Condensed", sans-serif;
+  }
+}
