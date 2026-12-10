@@ -634,3 +634,153 @@
     font-size: 28px;
   }
 }
+
+/* telefon: aceleași fonturi și casete ca în bara de sus și în meniu.
+   Titluri în două mărimi, text de 15,5 px, casete cu colțuri de 12 px, câmpuri de 50 px, butoane drepte. */
+@media (max-width: 767px) {
+  .all {
+    --margine: 12px;
+    gap: 12px;
+    padding-top: 18px;
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .all h2 {
+    font: 700 25px/1.08 var(--font-logo);
+  }
+  .all h3 {
+    font: 700 21px/1.1 var(--font-logo);
+  }
+  .sub {
+    margin-top: 6px;
+    color: #4a4f57;
+    font-size: 15px;
+  }
+  .tile,
+  .pic:not(li),
+  .steps {
+    border-radius: 12px;
+  }
+  .tile {
+    padding: 20px 16px;
+    border-color: #e4e4e7;
+  }
+  .pic:not(li) {
+    min-height: 200px;
+    padding: 18px 16px;
+  }
+  .trust {
+    min-height: 240px;
+  }
+  .help {
+    min-height: 260px;
+    margin-top: 0;
+  }
+  .steps {
+    overflow: hidden;
+    border-color: #e4e4e7;
+  }
+  .dark i {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .dark p,
+  .pic p {
+    font-size: 15px;
+  }
+  .input,
+  .calc [aria-haspopup="dialog"] {
+    height: 50px;
+    border-radius: 8px;
+  }
+  .input input {
+    font-size: 16px;
+  }
+  .input small {
+    font-size: 13.5px;
+  }
+  .calc {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .calc label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .calc [aria-haspopup="dialog"] > span {
+    font-size: 16px;
+  }
+  .calc [aria-haspopup="dialog"] > svg:first-child {
+    width: 20px;
+    height: 20px;
+  }
+  .totals {
+    margin-top: 16px;
+    border-radius: 10px;
+  }
+  .totals p {
+    padding: 10px 14px;
+  }
+  .totals span {
+    font-size: 15px;
+  }
+  .totals b {
+    font: 700 22px/1.2 var(--font-logo);
+  }
+  .note {
+    font-size: 14px;
+  }
+  .btn {
+    min-height: 50px;
+    margin: 0;
+    padding: 0 22px;
+    font-size: 16px;
+  }
+  .btn::before {
+    border-radius: 8px;
+    transform: none;
+  }
+  .check {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .steps li {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+  .steps .photo {
+    height: 84px;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .steps i {
+    top: calc(50% - 42px);
+    left: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px 0 8px 0;
+    font: 700 18px var(--font-logo);
+  }
+  .steps p {
+    font-size: 14.5px;
+  }
+  .number {
+    font: 700 26px/1.2 var(--font-logo);
+  }
+  .faq summary {
+    min-height: 54px;
+    font-size: 16px;
+  }
+  .faq summary::after {
+    width: 30px;
+    height: 30px;
+    font: 800 21px/29px sans-serif;
+  }
+  .faq details p {
+    padding-right: 40px;
+    font-size: 15px;
+  }
+}

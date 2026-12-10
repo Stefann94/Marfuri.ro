@@ -743,3 +743,61 @@ a.line:hover .route {
     object-position: 66% 50%;
   }
 }
+
+/* telefon: aceleași fonturi, câmpuri și butoane ca în restul primei pagini */
+@media (max-width: 767px) {
+  .sec {
+    font-size: 15.5px;
+  }
+  .sub {
+    margin-top: 6px;
+    color: #4a4f57;
+    font-size: 15px;
+  }
+  .top {
+    margin-bottom: 12px;
+  }
+  .card {
+    border-radius: 12px;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .field [aria-haspopup="dialog"] {
+    height: 50px;
+  }
+  .field [aria-haspopup="dialog"] > span {
+    font-size: 16px;
+  }
+  .field [aria-haspopup="dialog"] > svg:first-child {
+    width: 20px;
+    height: 20px;
+  }
+  .locate,
+  .joined .locate {
+    min-height: 50px;
+    height: 50px;
+    font-size: 14px;
+  }
+  .tabs {
+    gap: 18px;
+  }
+  .tabs button {
+    min-height: 44px;
+    border-bottom-width: 3px;
+    font-size: 16px;
+  }
+  .arrows {
+    margin-right: 0;
+  }
+  .arrows button {
+    width: 44px;
+    height: 44px;
+  }
+  .arrows button::before {
+    border-radius: 8px;
+    transform: none;
+  }
+}

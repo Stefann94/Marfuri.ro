@@ -182,9 +182,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   color: #4a4f57;
-  font-size: 15.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -196,14 +196,14 @@
   isolation: isolate;
   color: #fff;
 }
+/* „Publică”: drept, cu colțuri rotunjite, ca butoanele din bara de sus și din meniu */
 .t-tab-pub::before {
   content: "";
   position: absolute;
-  inset: 7px 4px;
+  inset: 8px 6px;
   z-index: -1;
-  border-radius: 0;
-  transform: skewX(-8deg);
-  background: linear-gradient(#dc2a21, #b8190f);
+  border-radius: 10px;
+  background: var(--color-brand-600);
 }
 .t-tab .t-dot {
   position: absolute;
@@ -324,114 +324,125 @@
   font-weight: 700;
 }
 
-/* ——— prima pagină: cele două poze de pe PC, una lângă alta, tăiate pe diagonală ———
-   Plăcile ocupă ~42% din ecran, de la o margine la alta. Placa din stânga se termină jos la 50% − 14px,
-   cea din dreapta începe jos la 50% − 8px; rândul cu linkurile de publicare folosește aceleași margini. */
+/* ——— prima pagină: o poză cu titlul pe cer, peste ea o casetă cu „Am camion” / „Am marfă” ———
+   Lumina albă vine din colțul din stânga sus, unde stă textul, și se stinge spre camioane. */
 .t-hero {
   background: #fff;
 }
-.t-hero-tiles {
-  display: flex;
-  height: clamp(250px, 42svh, 340px);
-}
-.t-tile {
+.t-hero-ph {
   position: relative;
-  isolation: isolate;
-  flex: 0 0 calc(50% + 8px);
+  height: clamp(250px, 38svh, 300px);
   overflow: hidden;
-  background: #0c0e12;
-  color: #fff;
+  background: #a9c7e8;
 }
-.t-tile-camion {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
-}
-.t-tile-marfa {
-  margin-left: -16px;
-  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
-}
-.t-tile img {
-  position: absolute;
-  inset: 0;
+.t-hero-ph img {
   width: 100%;
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
-  filter: saturate(1.1) contrast(1.06);
+  object-position: 50% 0;
 }
-.t-tile-marfa img {
-  object-position: 60% 60%;
-}
-.t-tile::after {
-  content: "";
+.t-hero-t {
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgb(12 14 18 / 0) 60%, rgb(12 14 18 / 0.55) 78%, rgb(12 14 18 / 0.9) 100%);
+  padding: 14px 16px 0;
+  background: radial-gradient(130% 80% at 0% 0%, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.7) 38%, rgb(255 255 255 / 0) 68%);
 }
-.t-tile-t {
-  position: absolute;
-  z-index: 1;
-  left: 12px;
-  right: 28px;
-  bottom: 12px;
+.t-hero-t h1 {
+  max-width: 300px;
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 29px/1.02 var(--font-logo);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.t-hero-t p {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.t-tile-marfa .t-tile-t {
-  left: 14px;
-  right: 10px;
-}
-.t-tile-h {
-  font: 700 24px/1 var(--font-logo);
-  white-space: nowrap;
-}
-.t-tile-go {
-  position: relative;
-  isolation: isolate;
-  align-self: flex-start;
-  display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 30px;
-  padding: 0 9px;
-  font-size: 12.5px;
-  font-weight: 800;
-  white-space: nowrap;
+  margin-top: 6px;
+  color: #157f3b;
+  font-size: 13px;
+  font-weight: 700;
 }
-.t-tile-go::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 4px;
+.t-hero-card {
+  position: relative;
+  margin: -38px 12px 0;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 30px -18px rgb(10 12 16 / 0.45);
+}
+.t-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 0 10px 0 12px;
+  color: var(--color-ink);
+}
+.t-hero-row + .t-hero-row {
+  border-top: 1px solid #efeff1;
+}
+.t-hero-ri {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
   background: var(--color-brand-600);
-  transform: skewX(-6deg);
+  color: #fff;
+}
+.t-hero-marfa .t-hero-ri {
+  background: #23272e;
+}
+.t-hero-rt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.t-hero-rt b {
+  font: 700 21px/1.05 var(--font-logo);
+}
+.t-hero-rt small {
+  margin-top: 2px;
+  color: #5e636b;
+  font-size: 13px;
+  font-weight: 600;
+}
+.t-hero-row em {
+  color: #3a404a;
+  font: 700 17px/1 var(--font-logo);
+}
+.t-hero-row > .t-ic:last-child {
+  flex: none;
+  color: #9aa0a8;
 }
 .t-hero-pub {
   display: grid;
-  grid-template-columns: calc(50% - 14px) 1fr;
-  column-gap: 6px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 12px 0;
 }
 .t-hero-pub a {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
   min-width: 0;
   height: 42px;
-  padding-left: 12px;
+  border: 1.5px solid #cfcfd4;
+  border-radius: 8px;
+  background: #fff;
   color: var(--color-ink);
-  font-size: clamp(11.5px, 3.3vw, 13px);
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
 }
-.t-hero-pub a + a {
-  padding-left: 14px;
-}
-.t-hero-pub svg {
+.t-hero-pub .t-ic {
+  flex: none;
   color: var(--color-brand-600);
 }
 .t-steps {
