@@ -1,40 +1,33 @@
 import type { Metadata } from "next";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, initials } from "@/lib/auth";
 import { navInbox } from "@/lib/inbox";
-import { TIc, TOption } from "@/components/phone/ui";
+import { siteStats } from "@/lib/queries";
+import { MenuContent } from "@/components/phone/PhoneMenu";
 
 export const metadata: Metadata = { title: "Meniu", robots: { index: false, follow: true } };
 
-/** Meniul de pe telefon: tot site-ul, în câteva rânduri mari. */
+/** Meniul de pe telefon ca pagină (fără JavaScript); de obicei se deschide ca panou din dreapta, din antet. */
 export default async function MenuPage() {
-  const user = await getCurrentUser();
+  const [user, stats] = await Promise.all([getCurrentUser(), siteStats().catch(() => null)]);
   const inbox = user ? await navInbox(user.company.id) : null;
-  const unreadNotif = inbox?.notifications.filter((n) => n.unread).length ?? 0;
-  const dot = (n: number) => (n > 0 ? <span className="t-dot">{n}</span> : undefined);
   return (
-    <div className="t-pg mx-auto max-w-[620px]" data-fara-subsol>
+    <div className="t-pg t-m-page mx-auto max-w-[620px]" data-fara-subsol>
       <h1 className="sr-only">Meniu</h1>
-      <TOption href="/marfuri" icon="truck" title="Am camion" text="Vezi marfa care caută camion" />
-      <TOption href="/camioane" icon="box" title="Am marfă" text="Vezi camioanele libere" />
-      <TOption href="/firme" icon="shield" title="Firme verificate" text="Vezi cu cine lucrezi" dark />
-      <TOption href="/instrumente" icon="calc" title="Instrumente" text="Calculatoare și restricții" dark />
-      <TOption href="/preturi" icon="help" title="Prețuri" text="Abonamente, în lei" dark />
-      {user && inbox ? (
-        <>
-          <TOption href="/cont" icon="user" title="Contul meu" text={user.company.name} dark />
-          <TOption href="/cont/zona" icon="pin" title="Zona și rutele mele" text="Ce oferte vezi întâi" dark />
-          <TOption href="/cont/alerte" icon="bell" title="Notificări" dark end={dot(unreadNotif)} />
-          <TOption href="/cont/mesaje" icon="chat" title="Mesaje" dark end={dot(inbox.unreadMessages)} />
-          <form action="/cont/iesire" method="post" className="mt-4">
-            <button type="submit" className="t-more">
-              <TIc n="out" size={24} />
-              Ieși din cont
-            </button>
-          </form>
-        </>
-      ) : (
-        <TOption href="/cont/autentificare" icon="user" title="Contul meu" text="Intră sau fă cont" dark />
-      )}
+      <MenuContent
+        user={
+          user && inbox
+            ? {
+                company: user.company.name,
+                initials: initials(user.company.name),
+                verified: user.company.verified,
+                messages: inbox.unreadMessages,
+                notifications: inbox.notifications.filter((n) => n.unread).length,
+              }
+            : null
+        }
+        loads={stats?.loads}
+        trucks={stats?.trucks}
+      />
     </div>
   );
 }

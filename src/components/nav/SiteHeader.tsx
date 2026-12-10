@@ -311,7 +311,14 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
   return (
     <>
       <TrustStrip loads={loads} trucks={trucks} />
-      {sticky && <PhoneHeader unread={user ? unreadNotif + user.unreadMessages : 0} logo={<Logo className="t-logo" />} />}
+      {sticky && (
+        <PhoneHeader
+          user={user ? { company: user.company, initials: user.initials, verified: user.verified, messages: user.unreadMessages, notifications: unreadNotif } : null}
+          loads={loads}
+          trucks={trucks}
+          logo={<Logo className="t-logo" />}
+        />
+      )}
       <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DCDCE0,0_8px_18px_rgb(20_22_26/0.18)]`}>
         <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) wide:gap-5 min-[100rem]:gap-7">
           <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">

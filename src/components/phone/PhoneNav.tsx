@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { SITE } from "@/lib/site";
+import { MenuButton, type PhoneUser } from "./PhoneMenu";
 import { Sheet } from "./Sheet";
 import { TIc, TOption, type TIcon } from "./ui";
 
@@ -19,7 +20,7 @@ const INNER: [RegExp, string][] = [
 ];
 
 /** `logo` vine gata desenat de la server, ca SVG-ul logoului să nu intre în JavaScript. */
-export function PhoneHeader({ unread, logo }: { unread: number; logo: ReactNode }) {
+export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | null; loads?: number; trucks?: number; logo: ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   if (WIZARD.includes(path)) return null;
@@ -53,11 +54,26 @@ export function PhoneHeader({ unread, logo }: { unread: number; logo: ReactNode 
       <Link href="/" aria-label="Mărfuri.ro, pagina principală">
         {logo}
       </Link>
-      <Link href="/meniu" className="t-top-menu">
-        <TIc n="menu" size={26} w={2.6} />
-        Meniu
-        {unread > 0 && <span className="t-dot" aria-label={`${unread} noi`}>{unread}</span>}
-      </Link>
+      <div className="t-top-r">
+        {user ? (
+          <>
+            <Link href="/cont/mesaje" className="t-top-ic" aria-label={`Mesaje${user.messages ? `, ${user.messages} necitite` : ""}`}>
+              <TIc n="chat" size={22} w={2} />
+              {user.messages > 0 && <span className="t-top-b">{user.messages}</span>}
+            </Link>
+            <Link href="/cont/alerte" className="t-top-ic" aria-label={`Notificări${user.notifications ? `, ${user.notifications} noi` : ""}`}>
+              <TIc n="bell" size={22} w={2} />
+              {user.notifications > 0 && <span className="t-top-b">{user.notifications}</span>}
+            </Link>
+          </>
+        ) : (
+          <Link href="/cont/autentificare" className="t-top-in">
+            <TIc n="user" size={18} w={2.2} />
+            Intră
+          </Link>
+        )}
+        <MenuButton user={user} loads={loads} trucks={trucks} />
+      </div>
     </header>
     </>
   );
