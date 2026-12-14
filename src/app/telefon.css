@@ -1185,7 +1185,8 @@ li + li > .t-of {
   margin: 0;
   padding: 0;
   border: 0;
-  overflow: hidden;
+  overflow: hidden; /* pentru browserele fără „clip” */
+  overflow: clip; /* nu se poate derula: altfel focusul pe „Închide” aduce panoul dintr-odată pe ecran, fără alunecare */
   background: transparent;
   color: var(--color-ink);
 }

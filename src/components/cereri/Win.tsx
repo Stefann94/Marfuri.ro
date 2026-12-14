@@ -175,6 +175,14 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
     const measure = () => {
       const b = btn.current!.getBoundingClientRect();
       const need = el.offsetHeight + 16;
+      // pe telefon pagina nu se mișcă: dacă fereastra ar intra sub bara de jos, urcă peste câmp cât lipsește,
+      // cu 12 px liberi deasupra barei și sub antet (56 px)
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const bar = [...document.querySelectorAll<HTMLElement>(".t-bar, .t-tabs")].filter((n) => n.offsetHeight > 0).map((n) => n.getBoundingClientRect().top);
+        const over = b.bottom + 8 + el.offsetHeight + 12 - Math.min(window.innerHeight, ...bar);
+        setPlace({ up: false, right: false, shift: over > 0 ? Math.max(0, Math.min(over + 2, b.bottom + 10 - 68)) : 0 });
+        return;
+      }
       // 140 px = bara de sus, care rămâne lipită
       const up = b.bottom + need > window.innerHeight && b.top - need > 140;
       const over = up ? 0 : b.bottom + need - window.innerHeight;
@@ -205,7 +213,7 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
         onClick={() => setOpen(!open)}
         className={`flex w-full items-center gap-2.5 border-[1.5px] bg-white transition-colors ${flip ? "flex-row-reverse text-right" : "text-left"} ${
           big ? "h-14 px-3.5" : compact ? "h-11 px-3" : "h-[50px] px-3.5"
-        } ${open ? "border-ink shadow-[0_0_0_3px_rgb(42_46_53/0.1)]" : "border-[#D4D4D8] hover:border-[#A1A1AA]"}`}
+        } ${open ? "border-ink shadow-[0_0_0_3px_rgb(42_46_53/0.1)]" : "border-[#D4D4D8] hover:border-[#A1A1AA]"} ${open && place.shift ? "max-md:opacity-0" : ""}`}
       >
         <Ico d={ICONS[icon]} size={big ? 19 : 18} className={big ? "text-[#3A404A]" : "text-[#6B717A]"} />
         <span

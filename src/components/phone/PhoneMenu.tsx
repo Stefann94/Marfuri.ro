@@ -205,7 +205,10 @@ export function MenuButton({ user, loads, trucks }: { user: PhoneUser | null; lo
   useEffect(() => {
     if (!mounted) return;
     const d = ref.current;
-    if (d && !d.open) d.showModal();
+    if (d && !d.open) {
+      d.showModal();
+      d.scrollLeft = 0; // browserele fără overflow: clip derulează spre butonul care primește focusul
+    }
     document.documentElement.style.overflow = "hidden";
     let r2 = 0;
     const r1 = requestAnimationFrame(() => {

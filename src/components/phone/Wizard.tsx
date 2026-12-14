@@ -248,7 +248,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
             Alt oraș
           </Pick>
         </div>
-        {dest?.mode === "oras" && <CityField value={dest.city} onPick={(c) => set({ dest: { mode: "oras", city: c } })} quick={[]} countries={countries} label="Alt oraș" />}
+        {dest?.mode === "oras" && <CityField value={dest.city} onPick={(c) => set({ dest: { mode: "oras", city: c } })} quick={[]} countries={countries} label="Alege orașul" />}
       </>
     ),
   };
