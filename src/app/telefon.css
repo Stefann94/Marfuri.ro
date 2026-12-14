@@ -331,7 +331,8 @@
 }
 .t-hero-ph {
   position: relative;
-  height: clamp(250px, 38svh, 300px);
+  /* roțile camioanelor sunt la 70vw de sus; sub ele, pe asfalt, încape toată caseta (134 px + spații) */
+  height: calc(70vw + 158px);
   overflow: hidden;
   background: #a9c7e8;
 }
@@ -346,7 +347,7 @@
   position: absolute;
   inset: 0;
   padding: 14px 16px 0;
-  background: radial-gradient(130% 80% at 0% 0%, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.7) 38%, rgb(255 255 255 / 0) 68%);
+  background: radial-gradient(130% 225px at 0% 0%, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.7) 38%, rgb(255 255 255 / 0) 68%);
 }
 .t-hero-t h1 {
   max-width: 300px;
@@ -367,7 +368,7 @@
 }
 .t-hero-card {
   position: relative;
-  margin: -38px 12px 0;
+  margin: -146px 12px 0;
   border: 1px solid #e4e4e7;
   border-radius: 12px;
   background: #fff;
@@ -424,7 +425,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 10px 12px 0;
+  padding: 22px 12px 0;
 }
 .t-hero-pub a {
   display: flex;
@@ -1099,27 +1100,63 @@ li + li > .t-of {
 }
 
 /* ——— meniul: panoul din dreapta (și pagina /meniu) ——— */
+/* fereastra acoperă tot ecranul; în ea, fundalul întunecat și panoul din dreapta, care alunecă */
 .t-drawer {
   position: fixed;
-  inset: 0 0 0 auto;
-  width: min(88%, 420px);
+  inset: 0;
+  width: 100%;
   max-width: none;
   height: 100dvh;
   max-height: none;
   margin: 0;
   padding: 0;
   border: 0;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
+  overflow: hidden;
+  background: transparent;
   color: var(--color-ink);
-  box-shadow: -18px 0 40px -18px rgb(0 0 0 / 0.5);
 }
 .t-drawer:not([open]) {
   display: none;
 }
 .t-drawer::backdrop {
+  background: transparent;
+}
+.t-drawer-dim {
+  position: absolute;
+  inset: 0;
   background: rgb(12 14 18 / 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.t-drawer-p {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(88%, 420px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -18px 0 40px -18px rgb(0 0 0 / 0.5);
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  touch-action: pan-y;
+  will-change: transform;
+}
+.t-drawer.is-in .t-drawer-dim {
+  opacity: 1;
+}
+.t-drawer.is-in .t-drawer-p {
+  transform: none;
+}
+/* cât timp degetul trage panoul, el îl urmează fără întârziere */
+.t-drawer[data-drag] .t-drawer-p,
+.t-drawer[data-drag] .t-drawer-dim {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-drawer-p,
+  .t-drawer-dim {
+    transition: none;
+  }
 }
 .t-drawer-h {
   flex: none;
