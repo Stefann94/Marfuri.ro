@@ -1,4 +1,4 @@
-import { pgTable, serial, integer, varchar, char, text, real, date, timestamp, boolean, index, uniqueIndex } from "drizzle-orm/pg-core";
+import { customType, uuid, pgTable, serial, integer, varchar, char, text, real, date, timestamp, boolean, index, uniqueIndex } from "drizzle-orm/pg-core";
 
 /** Firme: transportatori, expeditori (proprietari de marfă) și case de expediții. */
 export const companies = pgTable(
@@ -128,6 +128,22 @@ export const userRoutes = pgTable(
   (t) => [index("user_routes_user_idx").on(t.userId)],
 ).enableRLS();
 
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+
+/** Pozele urcate de firme, gata micșorate (JPEG). Anunțurile și camioanele salvate țin lista lor în `photoIds`. */
+export const photos = pgTable(
+  "photos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    companyId: integer("company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+    data: bytea("data").notNull(),
+    /** false = aleasă în formular, dar nepublicată încă (se șterge după două zile) */
+    used: boolean("used").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("photos_company_idx").on(t.companyId, t.createdAt), index("photos_used_idx").on(t.used, t.createdAt)],
+).enableRLS();
+
 /** Oferte de marfă: cineva are marfă și caută camion. */
 export const loads = pgTable(
   "loads",
@@ -154,6 +170,8 @@ export const loads = pgTable(
     price: integer("price"),
     currency: char("currency", { length: 3 }).notNull().default("EUR"),
     notes: text("notes"),
+    /** pozele anunțului (photos.id), în ordine; prima e cea principală */
+    photoIds: uuid("photo_ids").array().notNull().default([]),
     /** cine a publicat (cont) și pe cine să sune cel care acceptă */
     createdBy: integer("created_by").references(() => users.id, { onDelete: "set null" }),
     contactName: varchar("contact_name", { length: 120 }),
@@ -198,6 +216,8 @@ export const trucks = pgTable(
     capacityT: real("capacity_t"),
     ldm: real("ldm"),
     notes: text("notes"),
+    /** pozele anunțului (photos.id), în ordine; prima e cea principală */
+    photoIds: uuid("photo_ids").array().notNull().default([]),
     /** cine a publicat (cont) și pe cine să sune cel care acceptă */
     createdBy: integer("created_by").references(() => users.id, { onDelete: "set null" }),
     contactName: varchar("contact_name", { length: 120 }),
@@ -235,6 +255,8 @@ export const savedTrucks = pgTable(
     plate: varchar("plate", { length: 20 }),
     /** dotările bifate, despărțite prin „|” */
     equipment: text("equipment"),
+    /** pozele camionului (photos.id), în ordine; prima e cea principală */
+    photoIds: uuid("photo_ids").array().notNull().default([]),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

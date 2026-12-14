@@ -1,3 +1,4 @@
+import { PhotoGallery } from "@/components/cereri/Poze";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getCurrentUser } from "@/lib/auth";
@@ -61,12 +62,13 @@ export async function ListPhone(
 
 type Firm = { name: string; slug: string; verifiedAt: Date | null };
 
-function OfferShell({ title, route, rows, notes, firm, note, bar }: { route: ReactNode; rows: [string, string | null | undefined][]; notes?: string | null; firm: Firm; note?: string; bar: ReactNode; title: string }) {
+function OfferShell({ title, route, photos, rows, notes, firm, note, bar }: { photos: string[]; route: ReactNode; rows: [string, string | null | undefined][]; notes?: string | null; firm: Firm; note?: string; bar: ReactNode; title: string }) {
   return (
     <div className="t-pg t-tel" data-bara-jos={bar ? "" : undefined}>
       <h1 className="sr-only">{title}</h1>
       {note && <p className="t-err !mt-0 mb-3.5">{note}</p>}
       <div className="t-box !mt-0">{route}</div>
+      <PhotoGallery phone photos={photos} label={title} />
       <div className="t-box">
         {rows
           .filter(([, v]) => v)
@@ -97,11 +99,12 @@ function OfferShell({ title, route, rows, notes, firm, note, bar }: { route: Rea
 
 type LoadRow = { id: number; companyId: number; fromCity: string; fromCountry: string; toCity: string; toCountry: string; loadDate: string; unloadDate: string | null; vehicle: string; weightT: number | null; ldm: number | null; goods: string | null; price: number | null; currency: string; notes: string | null };
 
-export async function LoadPhone({ l, company, isActive }: { l: LoadRow; company: Firm; isActive: boolean }) {
+export async function LoadPhone({ l, company, isActive, photos }: { photos: string[]; l: LoadRow; company: Firm; isActive: boolean }) {
   const [ref, user] = await Promise.all([getRef(), getCurrentUser()]);
   const mine = user?.company.id === l.companyId;
   return (
     <OfferShell
+      photos={photos}
       title={`Marfă ${l.fromCity} → ${l.toCity}`}
       route={<TRoute big from={l.fromCity} fromCountry={ref.countryName(l.fromCountry)} to={l.toCity} toCountry={ref.countryName(l.toCountry)} />}
       rows={[
@@ -125,13 +128,14 @@ export async function LoadPhone({ l, company, isActive }: { l: LoadRow; company:
 
 type TruckRow = { id: number; companyId: number; fromCity: string; fromCountry: string; toCity: string | null; toCountry: string | null; availableFrom: string; availableTo: string | null; vehicle: string; capacityT: number | null; ldm: number | null; notes: string | null };
 
-export async function TruckPhone({ t, company, isActive }: { t: TruckRow; company: Firm; isActive: boolean }) {
+export async function TruckPhone({ t, company, isActive, photos }: { photos: string[]; t: TruckRow; company: Firm; isActive: boolean }) {
   const [ref, user] = await Promise.all([getRef(), getCurrentUser()]);
   const mine = user?.company.id === t.companyId;
   const myLoads = user && isActive && !mine ? await myOpenLoads(user.company.id) : [];
   const d = truckDest(t, ref.countryName);
   return (
     <OfferShell
+      photos={photos}
       title={`Camion liber ${t.fromCity} → ${d.to}`}
       route={<TRoute big from={t.fromCity} fromCountry={ref.countryName(t.fromCountry)} to={d.to} toCountry={d.toCountry} />}
       rows={[
@@ -174,6 +178,9 @@ function NeedAccountPhone({ next, title }: { next: string; title: string }) {
   );
 }
 
+/** Țările propuse la „Unde vrei să mergi?”: primele șase după exporturile României (INS, ian.–iul. 2026), apoi Austria și Olanda. */
+const DESTINATIONS = ["DE", "IT", "FR", "HU", "BG", "PL", "AT", "NL"];
+
 /** Formularul de publicare, pas cu pas (doar cu cont). */
 export async function PublishPhone({ kind }: { kind: "camion" | "marfa" }) {
   const user = await getCurrentUser();
@@ -186,7 +193,7 @@ export async function PublishPhone({ kind }: { kind: "camion" | "marfa" }) {
       vehicles={ref.vehicles.map((v) => ({ slug: v.slug, short: v.short, common: v.common }))}
       countries={data.countries}
       quick={cities.filter((c) => c.country === "RO").slice(0, 6).map((c) => ({ name: c.name, country: c.country }))}
-      popular={ref.popular.filter((c) => c !== "RO").slice(0, 3)}
+      popular={DESTINATIONS}
       who={{ name: user.name, phone: user.phone }}
     />
   );

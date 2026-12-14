@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
+import { useRouter } from "next/navigation";
 import { acceptLoad, acceptTruck, type AcceptState } from "@/lib/cereri-actions";
 import { WinHead, WinRow } from "./Win";
 import { Check, Field, Ico, ICONS, Skew, btnCls, inputBox, inputCls } from "./ui";
@@ -206,22 +207,32 @@ function NeedAccount({ next, onClose }: { next: string; onClose: () => void }) {
   );
 }
 
+/** Închide fereastra; pe pagina anunțului, după acceptare, caseta se reîncarcă și arată telefonul firmei. */
+function useClose(setOpen: (o: boolean) => void, refresh: boolean) {
+  const router = useRouter();
+  return () => {
+    setOpen(false);
+    if (refresh) router.refresh();
+  };
+}
+
 /** „Acceptă cursa” (lista Am camion liber). */
-export function AcceptLoad({ id, summary, route, hasPrice, loggedIn, next }: { id: number; summary: ReactNode; route?: Route; hasPrice: boolean; loggedIn: boolean; next: string }) {
+export function AcceptLoad({ id, summary, route, hasPrice, loggedIn, next, wide }: { wide?: boolean; id: number; summary: ReactNode; route?: Route; hasPrice: boolean; loggedIn: boolean; next: string }) {
   const [open, setOpen] = useState(false);
   const [state, action] = useActionState(acceptLoad.bind(null, id), {} as AcceptState);
+  const close = useClose(setOpen, !!wide && !!state.ok);
   if (state.ok && !open) return <AcceptedPill />;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={btnCls("sm")}>
-        <Skew />
+      <button type="button" onClick={() => setOpen(true)} className={wide ? `${btnCls("lg")} w-full` : btnCls("sm")}>
+        <Skew className={wide ? "mx-1.5 -skew-x-6!" : ""} />
         Acceptă cursa
       </button>
-      {open && <Modal open={open} onClose={() => setOpen(false)} title={state.ok ? "Ai acceptat cursa!" : "Accepți această cursă?"} bare={!!state.ok}>
+      {open && <Modal open={open} onClose={close} title={state.ok ? "Ai acceptat cursa!" : "Accepți această cursă?"} bare={!!state.ok}>
         {!loggedIn || state.login ? (
-          <NeedAccount next={next} onClose={() => setOpen(false)} />
+          <NeedAccount next={next} onClose={close} />
         ) : state.ok ? (
-          <Done state={state} what="cursa" title="Ai acceptat cursa!" route={route} note="Firma a primit datele tale. Sună-i ca să stabiliți detaliile." onClose={() => setOpen(false)} />
+          <Done state={state} what="cursa" title="Ai acceptat cursa!" route={route} note="Firma a primit datele tale. Sună-i ca să stabiliți detaliile." onClose={close} />
         ) : (
           <form action={action} className="flex flex-col gap-3.5 px-6 pt-2 pb-6">
             <Summary>{summary}</Summary>
@@ -268,7 +279,10 @@ export function AcceptTruck({
   loggedIn,
   next,
   myLoads,
+  wide,
 }: {
+  /** butonul mare, pe toată lățimea casetei (pagina anunțului) */
+  wide?: boolean;
   id: number;
   summary: ReactNode;
   route?: Route;
@@ -279,18 +293,19 @@ export function AcceptTruck({
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState(myLoads[0] ? String(myLoads[0].id) : "nou");
   const [state, action] = useActionState(acceptTruck.bind(null, id), {} as AcceptState);
+  const close = useClose(setOpen, !!wide && !!state.ok);
   if (state.ok && !open) return <AcceptedPill label="Cerere trimisă" />;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={btnCls("sm")}>
-        <Skew />
+      <button type="button" onClick={() => setOpen(true)} className={wide ? `${btnCls("lg")} w-full` : btnCls("sm")}>
+        <Skew className={wide ? "mx-1.5 -skew-x-6!" : ""} />
         Acceptă camionul
       </button>
-      {open && <Modal open={open} onClose={() => setOpen(false)} title={state.ok ? "Cererea de rezervare a fost trimisă" : "Accepți acest camion?"} bare={!!state.ok}>
+      {open && <Modal open={open} onClose={close} title={state.ok ? "Cererea de rezervare a fost trimisă" : "Accepți acest camion?"} bare={!!state.ok}>
         {!loggedIn || state.login ? (
-          <NeedAccount next={next} onClose={() => setOpen(false)} />
+          <NeedAccount next={next} onClose={close} />
         ) : state.ok ? (
-          <Done state={state} what="camionul" title="Cererea de rezervare a fost trimisă" route={route} note={<NextSteps />} onClose={() => setOpen(false)} />
+          <Done state={state} what="camionul" title="Cererea de rezervare a fost trimisă" route={route} note={<NextSteps />} onClose={close} />
         ) : (
           <form action={action} className="flex flex-col gap-3.5 px-6 pt-2 pb-6">
             <Summary>{summary}</Summary>

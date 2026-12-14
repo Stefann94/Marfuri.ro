@@ -6,6 +6,7 @@ import { and, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { companies, loads, savedTrucks, trucks } from "@/db/schema";
 import { getCurrentUser } from "./auth";
+import { claimPhotos } from "./poze";
 import { getRef } from "./ref";
 import { findCityByName } from "./places";
 import { slugify } from "./text";
@@ -19,6 +20,7 @@ const num = (fd: FormData, k: string) => {
   return Number.isFinite(n) && n > 0 ? n : null;
 };
 const isoDate = (v: string) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+const PHOTOS_GONE = "O poză nu mai e disponibilă. Scoate pozele și adaugă-le din nou.";
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
 /** Orașul din formular → nume, slug și coordonate (dacă e în nomenclatorul din baza de date). */
@@ -74,6 +76,9 @@ export async function publishLoad(_: PublishState, fd: FormData): Promise<Publis
     str(fd, "detalii", 1000),
   ].filter(Boolean);
 
+  const photoIds = await claimPhotos(fd, user.company.id);
+  if (!photoIds) return { error: PHOTOS_GONE };
+
   const [row] = await db
     .insert(loads)
     .values({
@@ -97,6 +102,7 @@ export async function publishLoad(_: PublishState, fd: FormData): Promise<Publis
       goods,
       price: price ? Math.round(price) : null,
       notes: extra.join("\n") || null,
+      photoIds,
       contactName,
       contactPhone,
     })
@@ -139,6 +145,9 @@ export async function publishTruck(_: PublishState, fd: FormData): Promise<Publi
     str(fd, "detalii", 1000),
   ].filter(Boolean);
 
+  const photoIds = await claimPhotos(fd, user.company.id);
+  if (!photoIds) return { error: PHOTOS_GONE };
+
   const [row] = await db
     .insert(trucks)
     .values({
@@ -158,6 +167,7 @@ export async function publishTruck(_: PublishState, fd: FormData): Promise<Publi
       capacityT,
       ldm: num(fd, "lungime"),
       notes: extra.join("\n") || null,
+      photoIds,
       contactName: str(fd, "contact_nume", 120) || user.name,
       contactPhone: str(fd, "contact_tel", 40) || user.phone,
     })
@@ -174,6 +184,7 @@ export async function publishTruck(_: PublishState, fd: FormData): Promise<Publi
       ldm: num(fd, "lungime"),
       volumeM3: num(fd, "volum"),
       plate,
+      photoIds,
       equipment: fd.getAll("echipament").map(String).join("|").slice(0, 500) || null,
       updatedAt: new Date(),
     };

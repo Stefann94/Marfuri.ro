@@ -47,12 +47,7 @@
   position: relative;
   z-index: 2;
 }
-/* pe telefon verificarea vine imediat după calculator; restul rămâne în ordine */
-.direct {
-  order: 2;
-}
 .dark {
-  order: 3;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -75,7 +70,6 @@
   color: #d6dadf;
 }
 .red {
-  order: 1;
   border: 0;
   background: linear-gradient(#d6261e, #a9160d);
   color: #fff;
@@ -94,13 +88,6 @@
 }
 .red .btn:disabled::before {
   background: #5e636b;
-}
-.trust,
-.title,
-.steps,
-.help,
-.faq {
-  order: 4;
 }
 
 /* caseta cu poză: textul stă jos, peste partea întunecată */
@@ -456,9 +443,6 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 20px;
     padding-block: 48px 64px;
-  }
-  .all > * {
-    order: 0;
   }
   .all h2 {
     font-size: 28px;

@@ -37,7 +37,7 @@ const FAQ = [
   { q: "În ce țări pot căuta?", a: "În România și în cea mai mare parte a Europei: Germania, Italia, Franța, Ungaria, Austria și altele." },
 ];
 
-/** Tot ce e sub hero: ofertele din apropiere, contul (pentru cine e în cont), apoi un mozaic de casete: calculator, verificarea firmei, pașii, ajutor și întrebări. */
+/** Tot ce e sub hero: ofertele din apropiere, contul (pentru cine e în cont), apoi un mozaic de casete: verificarea firmei, calculatorul, pașii, ajutor și întrebări. */
 export async function Sectiuni() {
   const [countries, user] = await Promise.all([listCountries(), getCurrentUser()]);
   return (
@@ -45,13 +45,25 @@ export async function Sectiuni() {
       <Aproape />
       {user && <ContulTau user={user} />}
 
-      <section className={`${s.tile} ${s.calculator} ${s.after}`}>
+      <section className={`${s.tile} ${s.red} ${s.after}`}>
+        <h2>Verifică firma</h2>
+        <p className={s.sub}>Scrii CUI-ul și vezi pe loc dacă e activă la ANAF. Nu ai nevoie de cont.</p>
+        <VerificaFirma />
+      </section>
+
+      <section className={`${s.pic} ${s.trust} ${s.after}`}>
+        <Photo src={incredereImg} sizes="(max-width: 767px) 125vw, 860px" />
+        <h3>Semnul „Verificată ANAF”</h3>
+        <p>Îl primesc firmele cu CUI activ.</p>
+      </section>
+
+      <section className={`${s.tile} ${s.calculator}`}>
         <h2>Cât te costă cursa?</h2>
         <p className={s.sub}>Alege orașele și scrie cât consumă camionul.</p>
         <CalculatorCursa countries={countries} />
       </section>
 
-      <section className={`${s.pic} ${s.direct} ${s.after}`}>
+      <section className={`${s.pic} ${s.direct}`}>
         <Photo src={camioaneImg} sizes="(max-width: 767px) 220vw, 960px" className={s.trucks} />
         <h3>Vorbești direct</h3>
         <p>După ce accepți oferta, vezi telefonul firmei.</p>
@@ -65,18 +77,6 @@ export async function Sectiuni() {
           <h3>Camioane și oferte</h3>
           <p>Vezi câte camioane are o firmă, ce oferte are acum și de când e pe site.</p>
         </div>
-      </section>
-
-      <section className={`${s.tile} ${s.red}`}>
-        <h2>Verifică firma</h2>
-        <p className={s.sub}>Scrii CUI-ul și vezi pe loc dacă e activă la ANAF. Nu ai nevoie de cont.</p>
-        <VerificaFirma />
-      </section>
-
-      <section className={`${s.pic} ${s.trust}`}>
-        <Photo src={incredereImg} sizes="(max-width: 767px) 125vw, 860px" />
-        <h3>Semnul „Verificată ANAF”</h3>
-        <p>Îl primesc firmele cu CUI activ.</p>
       </section>
 
       <h2 className={s.title}>Cum găsești marfă sau camion</h2>

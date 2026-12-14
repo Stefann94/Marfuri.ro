@@ -7,6 +7,7 @@ import { DateRangeFields } from "./DateField";
 import { SelectField } from "./PickFields";
 import { PlaceField } from "./PlaceField";
 import { PhotoCount, PhotoPicker } from "./Poze";
+import { usePhotos } from "./useUpload";
 import { WinVeil, winPanel } from "./Win";
 import type { Place } from "@/components/home/PlacePicker";
 import { VehicleIcon } from "@/components/VehicleIcon";
@@ -92,6 +93,8 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
   const askOffers = v.pret_mod === "oferte";
   const [types, setTypes] = useState<string[]>([prefill?.vehicle ?? "prelata"]);
   const [ora, setOra] = useState({ a: "", b: "" });
+  const poze = usePhotos();
+  const nPoze = poze.list.length;
   const [from, setFrom] = useState<Place>(prefill?.from ?? { text: "" });
   const [to, setTo] = useState<Place>(prefill?.to ?? { text: "" });
   // formularul vine completat: previzualizarea citește din prima valorile lui
@@ -203,6 +206,9 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
             <Chip name="temp" value="1" label="Temperatură controlată" />
           </div>
         </Row>
+        <Row label="Poze cu marfa" sub={nPoze ? `${nPoze} din 6` : "opțional"}>
+          <PhotoPicker kind="marfa" photos={poze} />
+        </Row>
 
         <Group title="Camionul" />
         <Row label="Tipul camionului" sub="poți alege mai multe" req>
@@ -272,6 +278,7 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
                 <MetaItem icon="cal">Încărcare {fmtD(v.data ?? "")}</MetaItem>
                 <MetaItem icon="box">{v.tone ? `${v.tone} t` : "— t"}</MetaItem>
                 <MetaItem icon="truck">Camion: {veh}</MetaItem>
+                <PhotoCount n={nPoze} className="" />
               </>
             }
             company={who.company}
@@ -624,6 +631,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
   const [spec, setSpec] = useState<Spec>(start ? specOf(start) : { ...emptySpec(prefill?.vehicle ?? "prelata"), capacitate: prefill?.tons ?? "" });
   const [keep, setKeep] = useState(true);
   const [nume, setNume] = useState(start?.name ?? "");
+  const poze = usePhotos(start?.photoIds);
   const { ref, v, read } = useLive({ din_oras: "", liber_de: today, dest_mod: "tara", spre_tara: "RO", vehicul: spec.vehicul, capacitate: spec.capacitate });
   const anywhere = v.dest_mod === "oriunde";
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
@@ -632,11 +640,13 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
     setPick(t.id);
     setSpec(specOf(t));
     setNume(t.name);
+    poze.reset(t.photoIds);
   };
   const fresh = (vehicul: string) => {
     setPick(null);
     setSpec(emptySpec(vehicul));
     setNume("");
+    poze.reset([]);
   };
   // tip ales: dacă firma are deja un camion de tipul ăsta, îl completăm cu datele lui
   const pickType = (slug: string) => {
@@ -646,7 +656,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
     else if (pick !== null) fresh(slug);
     else setSpec({ ...spec, vehicul: slug });
   };
-  const [nPoze, setNPoze] = useState(0);
+  const nPoze = poze.list.length;
   const suggested = `${short(spec.vehicul)} ${spec.nr || `${spec.capacitate || "—"} t`}`;
   // previzualizarea citește formularul la „input”
   const first = useRef(true);
@@ -803,8 +813,8 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
           </div>
         </Row>
 
-        <Row label="Poze cu camionul" sub={nPoze ? `${nPoze} din 6 · rămân în cont` : "opțional"}>
-          <PhotoPicker onCount={setNPoze} />
+        <Row label="Poze cu camionul" sub={nPoze ? keep ? `${nPoze} din 6 · rămân în cont` : `${nPoze} din 6` : "opțional"}>
+          <PhotoPicker kind="camion" photos={poze} />
         </Row>
 
         <Group title="Preț și contact" />

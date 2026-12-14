@@ -126,7 +126,7 @@ export async function getLoad(id: number) {
   const [row] = await db
     .select({
       load: loads,
-      company: { name: companies.name, slug: companies.slug, city: companies.city, country: companies.country, kind: companies.kind, verifiedAt: companies.verifiedAt, createdAt: companies.createdAt },
+      company: { name: companies.name, slug: companies.slug, city: companies.city, country: companies.country, kind: companies.kind, verifiedAt: companies.verifiedAt, createdAt: companies.createdAt, phone: companies.phone },
       isActive: sql<boolean>`${loads.status} = 'active' and ${loads.loadDate} >= current_date - 1`,
     })
     .from(loads)
@@ -210,7 +210,7 @@ export async function getTruck(id: number) {
   const [row] = await db
     .select({
       truck: trucks,
-      company: { name: companies.name, slug: companies.slug, city: companies.city, country: companies.country, kind: companies.kind, verifiedAt: companies.verifiedAt, fleetSize: companies.fleetSize, createdAt: companies.createdAt },
+      company: { name: companies.name, slug: companies.slug, city: companies.city, country: companies.country, kind: companies.kind, verifiedAt: companies.verifiedAt, fleetSize: companies.fleetSize, createdAt: companies.createdAt, phone: companies.phone },
       isActive: sql<boolean>`${trucks.status} = 'active' and (${trucks.availableFrom} >= current_date - 1 or ${trucks.availableTo} >= current_date)`,
     })
     .from(trucks)

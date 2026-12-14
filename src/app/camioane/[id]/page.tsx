@@ -1,14 +1,16 @@
-import { Band } from "@/components/Band";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTruck, searchLoads, searchTrucks } from "@/lib/queries";
-import { fmtDate, fmtNum } from "@/lib/format";
-import { LoadList, TruckList } from "@/components/Listings";
+import { fmtDate, fmtDay, fmtNum } from "@/lib/format";
+import { AcceptTruck } from "@/components/cereri/client";
+import { myOpenLoads } from "@/lib/cereri";
 import { TruckPhone } from "@/components/phone/pages";
-import { CompanyCard, RouteHero, Specs } from "@/components/Detail";
+import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferSheet } from "@/components/Detail";
 import { Breadcrumbs } from "@/components/ui";
+import { getCurrentUser } from "@/lib/auth";
+import { findCityByName } from "@/lib/places";
 import { getRef } from "@/lib/ref";
+import { truckPhotos } from "@/lib/poze";
 
 
 type Props = { params: Promise<{ id: string }> };
@@ -36,77 +38,99 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TruckDetailPage({ params }: Props) {
   const { countryName, countryPath, vehicleLabel } = await getRef();
   const { truck: t, company, isActive } = await load(params);
-  const [matchingLoads, otherTrucks] = await Promise.all([
+  const [matchingLoads, otherTrucks, toCity] = await Promise.all([
     searchLoads({ from: t.fromCountry, to: t.toCountry ?? undefined, page: 1 }, 5),
     searchTrucks({ from: t.fromCountry, page: 1 }, 6),
+    t.toCountry && t.toCity ? findCityByName(t.toCountry, t.toCity) : undefined,
   ]);
   const dest = t.toCity ?? (t.toCountry ? countryName(t.toCountry) : "orice destinație");
+  const range = !!t.availableTo && t.availableTo !== t.availableFrom;
+  const poze = truckPhotos(t);
+  const user = await getCurrentUser();
+  const mine = user?.company.id === t.companyId;
+  const accepted = !!user && t.acceptedByCompanyId === user.company.id;
+  const myLoads = user && isActive && !mine ? await myOpenLoads(user.company.id) : [];
 
   return (
     <>
-    <TruckPhone t={t} company={company} isActive={isActive} />
-    <div className="t-pc">
-    <Band
-      img="camion"
-      wide
+    <TruckPhone t={t} company={company} isActive={isActive} photos={poze} />
+    <OfferPage
       crumbs={
-      <Breadcrumbs
-        items={[
-          { name: "Camioane libere", href: "/camioane" },
-          { name: countryName(t.fromCountry), href: countryPath(t.fromCountry) },
-          { name: `${t.fromCity} → ${dest}`, href: `/camioane/${t.id}` },
-        ]}
-      />
+        <Breadcrumbs
+          items={[
+            { name: "Camioane libere", href: "/camioane" },
+            { name: countryName(t.fromCountry), href: countryPath(t.fromCountry) },
+            { name: `${t.fromCity} → ${dest}`, href: `/camioane/${t.id}` },
+          ]}
+        />
       }
-      eyebrow={<>Camion liber #{t.id}</>}
-      title={<>Camion liber în {t.fromCity}, direcția {dest}</>}
-      sub={<>{vehicleLabel(t.vehicle)}</>}
-    />
-    <div className="container-page pt-2">
-      {!isActive && (
-        <p className="mt-4 bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">Acest anunț a expirat.</p>
-      )}
-      <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
-        <article className="min-w-0">
-          <div className="mt-6">
-            <RouteHero
-              from={{ city: t.fromCity, country: t.fromCountry, date: t.availableFrom, dateLabel: "Liber din" }}
-              to={{ city: t.toCity, country: t.toCountry, date: t.availableTo, dateLabel: t.availableTo ? "Disponibil până la" : "Direcția" }}
-            />
-          </div>
-          <h2 className="mt-8 mb-3 text-lg font-bold">Detalii vehicul</h2>
-          <Specs
-            rows={[
-              ["Vehicul", vehicleLabel(t.vehicle)],
-              ["Capacitate", t.capacityT != null ? `${fmtNum(t.capacityT)} t` : null],
-              ["Metri liniari (LDM)", t.ldm != null ? `${fmtNum(t.ldm)} m` : null],
-            ]}
+      sheet={
+        <OfferSheet
+          title={`Camion liber în ${t.fromCity}, direcția ${dest}`}
+          label={`Camion liber nr. ${t.id}`}
+          createdAt={t.createdAt}
+          from={{ city: t.fromCity, country: countryName(t.fromCountry), when: `E liber ${range ? "din " : ""}${fmtDay(t.availableFrom)}` }}
+          to={{
+            city: t.toCity ?? (t.toCountry ? countryName(t.toCountry) : "Oriunde"),
+            country: t.toCity && t.toCountry ? countryName(t.toCountry) : t.toCountry ? "orice oraș" : "orice destinație",
+            when: range && t.availableTo ? `Liber până ${fmtDay(t.availableTo)}` : undefined,
+          }}
+          coords={{ fromLat: t.fromLat, fromLng: t.fromLng, toLat: toCity?.lat ?? null, toLng: toCity?.lng ?? null }}
+          rows={[
+            ["Camion", vehicleLabel(t.vehicle)],
+            ["Duce până la", t.capacityT != null ? `${fmtNum(t.capacityT)} t` : null],
+            ["Lungime", t.ldm != null ? `${fmtNum(t.ldm)} m` : null],
+          ]}
+          notes={t.notes}
+          photos={poze}
+          photosTitle="Poze cu camionul"
+        />
+      }
+      side={
+        <>
+          <OfferAction
+            kind="camion"
+            path={`/camioane/${t.id}`}
+            loggedIn={!!user}
+            mine={mine}
+            isActive={isActive}
+            accepted={accepted}
+            price={t.capacityT != null ? `${fmtNum(t.capacityT)} t loc liber` : "Camion liber"}
+            say="Îi trimiți marfa ta, iar firma confirmă."
+            contact={{ name: t.contactName, phone: t.contactPhone ?? company.phone }}
+          >
+          <AcceptTruck
+            wide
+            id={t.id}
+            route={{ from: t.fromCity, to: dest }}
+            loggedIn={!!user}
+            next={`/camioane/${t.id}`}
+            myLoads={myLoads.map((l) => ({ id: l.id, label: `${l.fromCity} → ${l.toCity}, ${fmtDate(l.loadDate)}${l.weightT ? `, ${fmtNum(l.weightT)} t` : ""}` }))}
+            summary={
+              <>
+                <span className="block text-[16px] font-extrabold">
+                  {t.fromCity} ({t.fromCountry}) → {dest}
+                </span>
+                <span className="mt-1 block font-medium text-[#3A404A]">
+                  {[`Liber ${fmtDate(t.availableFrom)}${t.availableTo && t.availableTo !== t.availableFrom ? ` – ${fmtDate(t.availableTo)}` : ""}`, vehicleLabel(t.vehicle), t.capacityT != null && `${fmtNum(t.capacityT)} t`].filter(Boolean).join(" · ")}
+                </span>
+                <span className="mt-1 block">{company.name}</span>
+              </>
+            }
           />
-          {t.notes && (
-            <>
-              <h2 className="mt-8 mb-3 text-lg font-bold">Observații</h2>
-              <p className="card p-5 leading-relaxed whitespace-pre-line text-slate-700">{t.notes}</p>
-            </>
-          )}
-        </article>
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <CompanyCard {...company} />
-        </div>
-      </div>
-
-      <section className="mt-14">
-        <h2 className="mb-4 text-xl font-bold">Marfă potrivită pentru acest camion</h2>
-        <LoadList items={matchingLoads.items} />
-      </section>
-      <section className="mt-12">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-xl font-bold">Alte camioane libere în {countryName(t.fromCountry)}</h2>
-          <Link href={`/camioane?din=${t.fromCountry}`} className="text-sm font-medium text-brand-700 hover:underline">Vezi toate →</Link>
-        </div>
-        <TruckList items={otherTrucks.items.filter((x) => x.id !== t.id).slice(0, 5)} />
-      </section>
-    </div>
-    </div>
+          </OfferAction>
+          <FirmBox c={company} />
+        </>
+      }
+    >
+      <MoreOffers
+        kind="marfa"
+        title="Marfă potrivită pentru camionul ăsta"
+        href={`/marfuri?din=${t.fromCountry}${t.toCountry ? `&spre=${t.toCountry}` : ""}`}
+        items={matchingLoads.items}
+      />
+      <MoreOffers kind="camion" title={`Alte camioane libere în ${countryName(t.fromCountry)}`} href={`/camioane?din=${t.fromCountry}`} items={otherTrucks.items.filter((x) => x.id !== t.id).slice(0, 5)} />
+    </OfferPage>
     </>
   );
 }

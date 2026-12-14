@@ -8,9 +8,9 @@ import { MenuButton, type PhoneUser } from "./PhoneMenu";
 import { Sheet } from "./Sheet";
 import { TIc, TOption, type TIcon } from "./ui";
 
-/* Pe paginile de publicare bara de sus și cea de jos le pune chiar formularul (Înapoi, pasul, Mai departe). */
+/* Pe paginile de publicare, rândul „Înapoi / Pasul” și bara de jos le pune chiar formularul. */
 const WIZARD = ["/publica/camion", "/publica/marfa"];
-/* Pagini „din interior”: sus apare Înapoi în locul logo-ului. */
+/* Pagini „din interior”: sub bara cu logoul apare un rând cu Înapoi. */
 const INNER: [RegExp, string][] = [
   [/^\/marfuri\/\d+$/, "Marfă"],
   [/^\/camioane\/\d+$/, "Camion liber"],
@@ -23,20 +23,11 @@ const INNER: [RegExp, string][] = [
 export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | null; loads?: number; trucks?: number; logo: ReactNode }) {
   const path = usePathname();
   const router = useRouter();
-  if (WIZARD.includes(path)) return null;
   const inner = INNER.find(([re]) => re.test(path));
-  if (inner)
-    return (
-      <header className="t-sub t-tel">
-        <button type="button" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}>
-          <TIc n="back" size={20} w={2.5} />
-          Înapoi
-        </button>
-        <span>{inner[1]}</span>
-      </header>
-    );
   return (
     <>
+    {/* pe formulare și pe paginile din interior, banda cu telefonul lipsește, ca să rămână loc pentru conținut */}
+    {!inner && !WIZARD.includes(path) && (
     <div className="t-trust t-tel">
       {SITE.phone ? (
         <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="flex h-full items-center gap-2 font-bold text-white">
@@ -50,6 +41,7 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
         </>
       )}
     </div>
+    )}
     <header className="t-top t-tel">
       <Link href="/" aria-label="Mărfuri.ro, pagina principală">
         {logo}
@@ -75,6 +67,15 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
         <MenuButton user={user} loads={loads} trucks={trucks} />
       </div>
     </header>
+    {inner && (
+      <div className="t-sub t-tel">
+        <button type="button" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}>
+          <TIc n="back" size={20} w={2.5} />
+          Înapoi
+        </button>
+        <span>{inner[1]}</span>
+      </div>
+    )}
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { PhotoStrip } from "@/components/cereri/Poze";
-import { pozeProba } from "@/lib/pozeProba";
+import { truckPhotos } from "@/lib/poze";
 import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -95,7 +95,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                 const when = !to ? `Liber din ${fmtDate(t.availableFrom)}` : to.slice(0, 7) === t.availableFrom.slice(0, 7) ? `Liber ${day(t.availableFrom)}–${fmtDate(to)}` : `Liber ${fmtDate(t.availableFrom)} – ${fmtDate(to)}`;
                 const whenSub = to ? `${fmtWeekday(t.availableFrom)} – ${fmtWeekday(to)}` : "oricând după";
                 const logo = logoProba(t.companyName);
-                const poze = pozeProba(t.id);
+                const poze = truckPhotos(t);
                 return (
                   <TruckCard
                     key={t.id}

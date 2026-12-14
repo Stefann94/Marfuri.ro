@@ -744,6 +744,61 @@ a.line:hover .route {
   }
 }
 
+/* PC: cinci oferte pe rând, cu cardul mai mic */
+@media (min-width: 1340px) {
+  .row {
+    gap: 18px;
+  }
+  .card {
+    flex-basis: calc((100% - 72px) / 5);
+  }
+  .photo {
+    aspect-ratio: 2 / 1;
+  }
+  .over {
+    padding: 28px 12px 7px;
+  }
+  .price {
+    gap: 0 8px;
+    font-size: 14px;
+  }
+  .price b {
+    font-size: 22px;
+  }
+  .ago {
+    font-size: 13px;
+  }
+  .noPhoto svg {
+    width: 52px;
+    height: 52px;
+  }
+  .body {
+    padding: 11px 13px 12px;
+  }
+  .card .route {
+    font-size: 17.5px;
+  }
+  .card .cc {
+    margin-left: 4px;
+    font-size: 13px;
+  }
+  .card .meta {
+    margin: 3px 0 10px;
+    font-size: 15px;
+  }
+  .firm {
+    padding-top: 10px;
+  }
+  .logo,
+  .av {
+    width: 34px;
+    height: 34px;
+  }
+  .fn b {
+    font-size: 14px;
+  }
+}
+
 /* telefon: aceleași fonturi, câmpuri și butoane ca în restul primei pagini */
 @media (max-width: 767px) {
   .sec {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { CountryItem } from "@/lib/places";
 import { PlaceField } from "@/components/cereri/PlaceField";
 import type { City } from "./CityPick";
@@ -7,9 +8,13 @@ import type { City } from "./CityPick";
 const same = (a: City | undefined, b: City) => a?.name === b.name && a.country === b.country;
 
 /** Orașul, la publicarea pe telefon: câmpul cu listă și căutare (același ca pe prima pagină), iar sub el câteva orașe mari, la o apăsare. */
-export function CityField({ value, onPick, quick, countries, label }: { value?: City; onPick: (c: City) => void; quick: City[]; countries: CountryItem[]; label: string }) {
+export function CityField({ value, onPick, quick, countries, label, reveal }: { value?: City; onPick: (c: City) => void; quick: City[]; countries: CountryItem[]; label: string; /** când apare, pagina se derulează până se vede (altfel rămâne sub bara de jos pe ecranele mici) */ reveal?: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (reveal) box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [reveal]);
   return (
-    <div className="t-city">
+    <div ref={box} className="t-city">
       <PlaceField
         key={value ? `${value.country}|${value.name}` : ""}
         bare

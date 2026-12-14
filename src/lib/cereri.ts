@@ -118,6 +118,8 @@ export async function listOpenTrucks(f: ListFilters & { sort?: TruckSort }) {
         vehicle: trucks.vehicle,
         capacityT: trucks.capacityT,
         ldm: trucks.ldm,
+        photoIds: trucks.photoIds,
+        createdBy: trucks.createdBy,
         createdAt: trucks.createdAt,
         companyName: companies.name,
         verified: sql<boolean>`${companies.verifiedAt} is not null`,

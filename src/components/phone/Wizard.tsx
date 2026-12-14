@@ -5,7 +5,9 @@ import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { publishLoad, publishTruck, type PublishState } from "@/lib/cereri-actions";
 import { VehicleIcon } from "@/components/VehicleIcon";
+import { usePhotos } from "@/components/cereri/useUpload";
 import { CityField } from "./CityField";
+import { PozePas } from "./PozePas";
 import type { City } from "./CityPick";
 import { TIc, cap, dayOf, tonsOf } from "./ui";
 
@@ -74,6 +76,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
   const truck = kind === "camion";
   const [state, action] = useActionState(truck ? publishTruck : publishLoad, {} as PublishState);
   const [a, setA] = useState<Ans>({ name: who.name, phone: who.phone });
+  const photos = usePhotos();
   const [i, setI] = useState(0);
   const [editing, setEditing] = useState(false);
   const set = (p: Partial<Ans>) => setA((o) => ({ ...o, ...p }));
@@ -235,7 +238,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
     value: !dest ? "" : dest.mode === "oriunde" ? "Oriunde" : dest.mode === "tara" ? countryName(dest.code) : (dest.city?.name ?? ""),
     body: (
       <>
-        <div className="t-ch">
+        <div className="t-ch t-ch-2">
           <Pick on={dest?.mode === "oriunde"} onClick={() => set({ dest: { mode: "oriunde" } })}>
             Oriunde
           </Pick>
@@ -244,11 +247,13 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
               {c === "RO" ? `Doar în ${countryName(c)}` : countryName(c)}
             </Pick>
           ))}
+        </div>
+        <div className="t-ch">
           <Pick on={dest?.mode === "oras"} onClick={() => set({ dest: { mode: "oras", city: dest?.mode === "oras" ? dest.city : undefined } })}>
             Alt oraș
           </Pick>
         </div>
-        {dest?.mode === "oras" && <CityField value={dest.city} onPick={(c) => set({ dest: { mode: "oras", city: c } })} quick={[]} countries={countries} label="Alege orașul" />}
+        {dest?.mode === "oras" && <CityField value={dest.city} onPick={(c) => set({ dest: { mode: "oras", city: c } })} quick={[]} countries={countries} label="Alege orașul" reveal />}
       </>
     ),
   };
@@ -293,14 +298,26 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
     ),
   };
 
+  const nPhotos = photos.list.length;
+  const photoStep: Step = {
+    key: "photos",
+    title: truck ? "Ai poze cu camionul?" : "Ai poze cu marfa?",
+    hint: truck ? "Nu e obligatoriu. Ajută una din lateral și una cu remorca deschisă." : "Nu e obligatoriu. Ajută una cu toată marfa și una de aproape.",
+    label: "Poze",
+    ok: !photos.busy && !photos.failed,
+    value: nPhotos ? `${nPhotos} ${nPhotos === 1 ? "poză" : "poze"}` : "Fără poze",
+    body: <PozePas photos={photos} />,
+  };
+
   const steps: Step[] = truck
-    ? [cityStep("from", "Unde e camionul?", "Orașul unde e acum", "Unde e"), dateStep("Când e liber?", "Liber"), destStep, vehStep("Ce camion ai?", "Camion"), tonsStep("Câte tone duce?", "Tone", TONS_TRUCK), contact]
+    ? [cityStep("from", "Unde e camionul?", "Orașul unde e acum", "Unde e"), dateStep("Când e liber?", "Liber"), destStep, vehStep("Ce camion ai?", "Camion"), tonsStep("Câte tone duce?", "Tone", TONS_TRUCK), photoStep, contact]
     : [
         cityStep("from", "De unde luăm marfa?", "Orașul de încărcare", "Din"),
         cityStep("to", "Unde o ducem?", "Orașul de descărcare", "Până la"),
         dateStep("Când se încarcă?", "Când"),
         goodsStep,
         tonsStep("Cât cântărește?", "Greutate", TONS_LOAD),
+        photoStep,
         vehStep("Ce camion îți trebuie?", "Camion"),
         priceStep,
         contact,
@@ -320,6 +337,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
     ["din_tara", a.from?.country ?? ""],
     ["contact_nume", a.name.trim()],
     ["contact_tel", a.phone.trim()],
+    ...photos.ids.map((id): [string, string] => ["poze", id]),
     ...(a.vehicle && a.vehicle !== "orice" ? ([["vehicul", a.vehicle]] as [string, string][]) : []),
     ...(truck
       ? ([
@@ -372,7 +390,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
                 setEditing(false);
               }}
             >
-              {editing ? "Gata" : "Mai departe"}
+              {step.key === "photos" && photos.busy ? "Se încarcă…" : editing ? "Gata" : step.key === "photos" && !nPhotos ? "Continuă fără poze" : "Mai departe"}
               <TIc n={editing ? "check" : "next"} size={20} w={2.6} />
             </button>
           </div>
@@ -380,7 +398,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
       ) : (
         <form action={action}>
           {hidden.map(([k, v]) => (
-            <input key={k} type="hidden" name={k} value={v} />
+            <input key={k + v} type="hidden" name={k} value={v} />
           ))}
           <div className="t-pg">
             <h1 className="t-h1">E bine așa?</h1>

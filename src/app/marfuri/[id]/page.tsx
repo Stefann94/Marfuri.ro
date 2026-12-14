@@ -1,14 +1,14 @@
-import { Band } from "@/components/Band";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLoad, searchLoads } from "@/lib/queries";
-import { fmtDate, fmtNum, fmtPrice } from "@/lib/format";
-import { LoadList } from "@/components/Listings";
+import { fmtDate, fmtDay, fmtNum, fmtPrice } from "@/lib/format";
+import { AcceptLoad } from "@/components/cereri/client";
 import { LoadPhone } from "@/components/phone/pages";
-import { CompanyCard, RouteHero, Specs } from "@/components/Detail";
+import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferSheet } from "@/components/Detail";
 import { Breadcrumbs } from "@/components/ui";
+import { getCurrentUser } from "@/lib/auth";
 import { getRef } from "@/lib/ref";
+import { loadPhotos } from "@/lib/poze";
 
 // ISR: pagina se generează la prima vizită și se reîmprospătează la 5 minute.
 
@@ -39,77 +39,83 @@ export default async function LoadDetailPage({ params }: Props) {
   const { load: l, company, isActive } = await load(params);
   const similar = (await searchLoads({ from: l.fromCountry, to: l.toCountry, page: 1 }, 6)).items.filter((x) => x.id !== l.id).slice(0, 5);
   const route = routePath(l.fromCountry, l.toCountry);
+  const poze = loadPhotos(l);
+  const user = await getCurrentUser();
+  const mine = user?.company.id === l.companyId;
+  const accepted = !!user && l.acceptedByCompanyId === user.company.id;
 
   return (
     <>
-    <LoadPhone l={l} company={company} isActive={isActive} />
-    <div className="t-pc">
-    <Band
-      img="marfa"
-      wide
+    <LoadPhone l={l} company={company} isActive={isActive} photos={poze} />
+    <OfferPage
       crumbs={
-      <Breadcrumbs
-        items={[
-          { name: "Marfă", href: "/marfuri" },
-          { name: `${countryName(l.fromCountry)} – ${countryName(l.toCountry)}`, href: route },
-          { name: `${l.fromCity} → ${l.toCity}`, href: `/marfuri/${l.id}` },
-        ]}
-      />
+        <Breadcrumbs
+          items={[
+            { name: "Marfă", href: "/marfuri" },
+            { name: `${countryName(l.fromCountry)} – ${countryName(l.toCountry)}`, href: route },
+            { name: `${l.fromCity} → ${l.toCity}`, href: `/marfuri/${l.id}` },
+          ]}
+        />
       }
-      eyebrow={<>Ofertă de marfă #{l.id}</>}
-      title={<>Transport marfă {l.fromCity} → {l.toCity}</>}
-      sub={<>{l.goods ?? "Marfă generală"} · {vehicleLabel(l.vehicle)}</>}
-    />
-    <div className="container-page pt-2">
-      {!isActive && (
-        <p className="mt-4 bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
-          Această ofertă a expirat. Vezi mai jos oferte active pe aceeași rută.
-        </p>
-      )}
-      <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
-        <article className="min-w-0">
-
-          <div className="mt-6">
-            <RouteHero
-              from={{ city: l.fromCity, country: l.fromCountry, date: l.loadDate, dateLabel: "Încărcare" }}
-              to={{ city: l.toCity, country: l.toCountry, date: l.unloadDate, dateLabel: "Descărcare" }}
-            />
-          </div>
-
-          <h2 className="mt-8 mb-3 text-lg font-bold">Detalii marfă</h2>
-          <Specs
-            rows={[
-              ["Preț oferit", fmtPrice(l.price, l.currency) ?? "La cerere"],
-              ["Vehicul", vehicleLabel(l.vehicle)],
-              ["Greutate", l.weightT != null ? `${fmtNum(l.weightT)} t` : null],
-              ["Metri liniari (LDM)", l.ldm != null ? `${fmtNum(l.ldm)} m` : null],
-              ["Volum", l.volumeM3 != null ? `${fmtNum(l.volumeM3)} m³` : null],
-              ["Tip marfă", l.goods],
-            ]}
+      sheet={
+        <OfferSheet
+          title={`Transport marfă ${l.fromCity} → ${l.toCity}`}
+          label={`Marfă nr. ${l.id}`}
+          createdAt={l.createdAt}
+          from={{ city: l.fromCity, country: countryName(l.fromCountry), when: `Se încarcă ${fmtDay(l.loadDate)}` }}
+          to={{ city: l.toCity, country: countryName(l.toCountry), when: l.unloadDate ? `Se descarcă ${fmtDay(l.unloadDate)}` : undefined }}
+          coords={l}
+          rows={[
+            ["Marfă", l.goods],
+            ["Greutate", l.weightT != null ? `${fmtNum(l.weightT)} t` : null],
+            ["Lungime ocupată", l.ldm != null ? `${fmtNum(l.ldm)} m` : null],
+            ["Volum", l.volumeM3 != null ? `${fmtNum(l.volumeM3)} m³` : null],
+            ["Camion cerut", vehicleLabel(l.vehicle)],
+          ]}
+          notes={l.notes}
+          photos={poze}
+          photosTitle="Poze cu marfa"
+        />
+      }
+      side={
+        <>
+          <OfferAction
+            kind="marfa"
+            path={`/marfuri/${l.id}`}
+            loggedIn={!!user}
+            mine={mine}
+            isActive={isActive}
+            accepted={accepted}
+            price={fmtPrice(l.price, l.currency) ?? "Preț de stabilit"}
+            say={l.price != null ? "Prețul firmei, pentru toată cursa." : "Spui tu prețul când accepți."}
+            contact={{ name: l.contactName, phone: l.contactPhone ?? company.phone }}
+          >
+          <AcceptLoad
+            wide
+            id={l.id}
+            route={{ from: l.fromCity, to: l.toCity }}
+            hasPrice={l.price != null}
+            loggedIn={!!user}
+            next={`/marfuri/${l.id}`}
+            summary={
+              <>
+                <span className="block text-[16px] font-extrabold">
+                  {l.fromCity} ({l.fromCountry}) → {l.toCity} ({l.toCountry})
+                </span>
+                <span className="mt-1 block font-medium text-[#3A404A]">
+                  {[`Încărcare ${fmtDate(l.loadDate)}`, l.weightT != null && `${fmtNum(l.weightT)} t`, vehicleLabel(l.vehicle), fmtPrice(l.price, l.currency)].filter(Boolean).join(" · ")}
+                </span>
+                <span className="mt-1 block">{company.name}</span>
+              </>
+            }
           />
-          {l.notes && (
-            <>
-              <h2 className="mt-8 mb-3 text-lg font-bold">Observații</h2>
-              <p className="card p-5 leading-relaxed whitespace-pre-line text-slate-700">{l.notes}</p>
-            </>
-          )}
-        </article>
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <CompanyCard {...company} />
-        </div>
-      </div>
-
-      <section className="mt-14">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-xl font-bold">
-            Alte oferte {countryName(l.fromCountry)} → {countryName(l.toCountry)}
-          </h2>
-          <Link href={route} className="text-sm font-medium text-brand-700 hover:underline">Vezi toată ruta →</Link>
-        </div>
-        <LoadList items={similar} />
-      </section>
-    </div>
-    </div>
+          </OfferAction>
+          <FirmBox c={company} />
+        </>
+      }
+    >
+      <MoreOffers kind="marfa" title={l.fromCountry === l.toCountry ? `Alte mărfuri în ${countryName(l.fromCountry)}` : `Alte mărfuri din ${countryName(l.fromCountry)} în ${countryName(l.toCountry)}`} href={route} items={similar} />
+    </OfferPage>
     </>
   );
 }
