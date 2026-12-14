@@ -189,3 +189,61 @@ form + .part {
     min-width: 0;
   }
 }
+
+/* pe telefon: scara comună din telefon.css */
+@media (max-width: 767px) {
+  .page {
+    gap: 20px;
+    padding: 18px 0 32px;
+    font-size: var(--t-fp);
+    line-height: 1.45;
+  }
+  .page h2 {
+    font: 700 var(--t-fh2)/1.1 var(--font-logo);
+  }
+  .page h3 {
+    margin-top: 16px;
+    font-size: var(--t-fp);
+    font-weight: 800;
+  }
+  .part + .part,
+  form + .part {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-color: var(--t-line);
+  }
+  .row {
+    margin-top: 12px;
+  }
+  .choices {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .choices span {
+    min-height: var(--t-hb);
+    padding: 6px 14px;
+    border-color: var(--t-field);
+    border-radius: var(--t-rb);
+  }
+  .choices svg {
+    width: 18px;
+    height: 18px;
+  }
+  .route {
+    min-height: 58px;
+    border-color: var(--t-line);
+  }
+  .route button {
+    min-height: var(--t-hs);
+  }
+  .side {
+    padding: 16px;
+    border-radius: var(--t-r);
+  }
+  .side p {
+    margin-top: 8px;
+  }
+  .side b {
+    font: 700 var(--t-fh2)/1.1 var(--font-logo);
+  }
+}

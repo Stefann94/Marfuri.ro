@@ -22,7 +22,7 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
       <div className="t-sheet-h">
         <h2 className="t-h2">{title}</h2>
         <button type="button" className="t-x" onClick={onClose}>
-          <TIc n="x" size={24} w={2.6} />
+          <TIc n="x" size={18} w={2.6} />
           Închide
         </button>
       </div>

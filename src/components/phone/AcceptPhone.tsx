@@ -12,7 +12,7 @@ function Confirm() {
   const { pending } = useFormStatus();
   return (
     <button type="submit" className="t-b mt-5" disabled={pending}>
-      <TIc n="check" size={28} w={2.8} />
+      <TIc n="check" size={20} w={2.8} />
       {pending ? "Se trimite…" : "Confirmă"}
     </button>
   );
@@ -45,7 +45,7 @@ export function AcceptPhone({
       <>
         <div className="t-bar">
           <p className="t-ok mb-2.5">
-            <TIc n="check" size={24} w={3} />
+            <TIc n="check" size={18} w={3} />
             Ai acceptat
           </p>
           {c?.phone ? (
@@ -62,7 +62,7 @@ export function AcceptPhone({
         <Sheet open={open} title="" onClose={() => setOpen(false)}>
           <div className="t-done !pt-0">
             <div className="t-done-c">
-              <TIc n="check" size={56} w={3} />
+              <TIc n="check" size={40} w={3} />
             </div>
             <h2 className="t-h1">Ai acceptat!</h2>
             <p>
@@ -97,7 +97,7 @@ export function AcceptPhone({
           </p>
         )}
         <button type="button" className="t-b" onClick={() => setOpen(true)}>
-          <TIc n="check" size={28} w={2.8} />
+          <TIc n="check" size={20} w={2.8} />
           {label}
         </button>
       </div>

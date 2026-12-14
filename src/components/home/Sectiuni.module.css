@@ -639,35 +639,35 @@
    Titluri în două mărimi, text de 15,5 px, casete cu colțuri de 12 px, câmpuri de 50 px, butoane drepte. */
 @media (max-width: 767px) {
   .all {
-    --margine: 12px;
+    --margine: var(--t-m);
     gap: 12px;
     padding-top: 18px;
-    font-size: 15.5px;
+    font-size: var(--t-fp);
     line-height: 1.45;
   }
   .all h2 {
-    font: 700 25px/1.08 var(--font-logo);
+    font: 700 var(--t-fh2)/1.1 var(--font-logo);
   }
   .all h3 {
-    font: 700 21px/1.1 var(--font-logo);
+    font: 800 var(--t-fh3)/1.2 var(--font-sans);
   }
   .sub {
     margin-top: 6px;
     color: #4a4f57;
-    font-size: 15px;
+    font-size: var(--t-fp);
   }
   .tile,
   .pic:not(li),
   .steps {
-    border-radius: 12px;
+    border-radius: var(--t-r);
   }
   .tile {
-    padding: 20px 16px;
+    padding: 16px;
     border-color: #e4e4e7;
   }
   .pic:not(li) {
     min-height: 200px;
-    padding: 18px 16px;
+    padding: 16px;
   }
   .trust {
     min-height: 240px;
@@ -681,36 +681,36 @@
     border-color: #e4e4e7;
   }
   .dark i {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
+    width: var(--t-hs);
+    height: var(--t-hs);
+    border-radius: var(--t-rb);
   }
   .dark p,
   .pic p {
-    font-size: 15px;
+    font-size: var(--t-fp);
   }
   .input,
   .calc [aria-haspopup="dialog"] {
-    height: 50px;
-    border-radius: 8px;
+    height: var(--t-hb);
+    border-radius: var(--t-rb);
   }
   .input input {
-    font-size: 16px;
+    font-size: var(--t-fi);
   }
   .input small {
-    font-size: 13.5px;
+    font-size: var(--t-fs);
   }
   .calc {
     gap: 10px;
     margin-top: 16px;
   }
   .calc label {
-    font-size: 13px;
+    font-size: var(--t-fs);
     font-weight: 800;
     letter-spacing: 0.02em;
   }
   .calc [aria-haspopup="dialog"] > span {
-    font-size: 16px;
+    font-size: var(--t-fi);
   }
   .calc [aria-haspopup="dialog"] > svg:first-child {
     width: 20px;
@@ -718,28 +718,28 @@
   }
   .totals {
     margin-top: 16px;
-    border-radius: 10px;
+    border-radius: var(--t-rb);
   }
   .totals p {
     padding: 10px 14px;
   }
   .totals span {
-    font-size: 15px;
+    font-size: var(--t-fp);
   }
   .totals b {
-    font: 700 22px/1.2 var(--font-logo);
+    font: 700 var(--t-fh2)/1.2 var(--font-logo);
   }
   .note {
-    font-size: 14px;
+    font-size: var(--t-fs);
   }
   .btn {
-    min-height: 50px;
+    min-height: var(--t-hb);
     margin: 0;
-    padding: 0 22px;
-    font-size: 16px;
+    padding: 0 16px;
+    font-size: var(--t-fp);
   }
   .btn::before {
-    border-radius: 8px;
+    border-radius: var(--t-rb);
     transform: none;
   }
   .check {
@@ -754,7 +754,7 @@
   .steps .photo {
     height: 84px;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--t-rb);
   }
   .steps i {
     top: calc(50% - 42px);
@@ -762,17 +762,17 @@
     width: 30px;
     height: 30px;
     border-radius: 8px 0 8px 0;
-    font: 700 18px var(--font-logo);
+    font: 800 var(--t-fp) var(--font-sans);
   }
   .steps p {
-    font-size: 14.5px;
+    font-size: var(--t-fp);
   }
   .number {
-    font: 700 26px/1.2 var(--font-logo);
+    font: 700 var(--t-fh2)/1.2 var(--font-logo);
   }
   .faq summary {
-    min-height: 54px;
-    font-size: 16px;
+    min-height: 52px;
+    font-size: var(--t-fp);
   }
   .faq summary::after {
     width: 30px;
@@ -781,6 +781,6 @@
   }
   .faq details p {
     padding-right: 40px;
-    font-size: 15px;
+    font-size: var(--t-fp);
   }
 }

@@ -343,7 +343,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
     <div className="t-tel" data-fara-subsol data-bara-jos>
       <div className="t-sub">
         <button type="button" onClick={back}>
-          <TIc n="back" size={28} w={2.5} />
+          <TIc n="back" size={20} w={2.5} />
           Înapoi
         </button>
         <span>{review ? "Verifică" : `Pasul ${cur + 1} din ${steps.length}`}</span>
@@ -372,7 +372,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
               }}
             >
               {editing ? "Gata" : "Mai departe"}
-              <TIc n={editing ? "check" : "next"} size={28} w={2.6} />
+              <TIc n={editing ? "check" : "next"} size={20} w={2.6} />
             </button>
           </div>
         </>
@@ -409,7 +409,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
           </div>
           <div className="t-bar">
             <Send>
-              <TIc n="check" size={28} w={2.8} />
+              <TIc n="check" size={20} w={2.8} />
               Publică
             </Send>
           </div>

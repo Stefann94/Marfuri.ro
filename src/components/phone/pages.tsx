@@ -150,7 +150,7 @@ function NeedAccountPhone({ next, title }: { next: string; title: string }) {
     <div className="t-tel" data-fara-subsol>
       <div className="t-sub">
         <Link href="/">
-          <TIc n="back" size={28} w={2.5} />
+          <TIc n="back" size={20} w={2.5} />
           Înapoi
         </Link>
         <span>Cont</span>
@@ -195,13 +195,13 @@ export async function FirmsPhone({ q, items, total, page, pages, href }: { q?: s
         <label htmlFor="t-firma" className="sr-only">Numele sau CUI-ul firmei</label>
         <input key={q ?? ""} id="t-firma" name="q" defaultValue={q ?? ""} className="t-in !mt-0" placeholder="Numele sau CUI-ul firmei" autoComplete="off" enterKeyHint="search" />
         <button type="submit" className="t-b mt-3">
-          <TIc n="search" size={27} w={2.4} />
+          <TIc n="search" size={20} w={2.4} />
           Caută firma
         </button>
       </form>
       {q && (
         <Link href="/firme" className="t-more">
-          <TIc n="x" size={24} w={2.6} />
+          <TIc n="x" size={18} w={2.6} />
           Arată toate firmele
         </Link>
       )}

@@ -90,7 +90,7 @@ const PATHS = {
 };
 export type TIcon = keyof typeof PATHS;
 
-export function TIc({ n, size = 28, w = 2.1 }: { n: TIcon; size?: number; w?: number }) {
+export function TIc({ n, size = 20, w = 2.1 }: { n: TIcon; size?: number; w?: number }) {
   return (
     <svg className="t-ic" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       {PATHS[n]}
@@ -115,7 +115,7 @@ export function TRoute({ from, fromCountry, to, toCountry, big }: { from: string
 export function TOk({ children = "Verificată" }: { children?: ReactNode }) {
   return (
     <span className="t-ok">
-      <TIc n="shield" size={22} />
+      <TIc n="shield" size={18} />
       {children}
     </span>
   );
@@ -126,13 +126,13 @@ export function TOption({ href, icon, title, text, dark, end, onClick }: { href:
   return (
     <Link href={href} className="t-opt" onClick={onClick}>
       <i className={dark ? "t-k" : undefined}>
-        <TIc n={icon} size={31} />
+        <TIc n={icon} size={22} />
       </i>
       <span>
         <b>{title}</b>
         {text && <small>{text}</small>}
       </span>
-      <span className="t-end">{end ?? <TIc n="chev" />}</span>
+      <span className="t-end">{end ?? <TIc n="chev" size={18} />}</span>
     </Link>
   );
 }
@@ -231,12 +231,12 @@ export function TPages({ page, total, href }: { page: number; total: number; hre
       {page < total && (
         <Link href={href(page + 1)} rel="next" className="t-more">
           Arată mai multe
-          <TIc n="chev" size={24} />
+          <TIc n="chev" size={18} />
         </Link>
       )}
       {page > 1 && (
         <Link href={href(page - 1)} rel="prev" className="t-more">
-          <TIc n="back" size={24} />
+          <TIc n="back" size={18} />
           Pagina dinainte
         </Link>
       )}

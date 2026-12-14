@@ -157,3 +157,26 @@
     background: linear-gradient(90deg, rgb(21 23 27 / 0.85) 0%, rgb(21 23 27 / 0.7) 55%, rgb(21 23 27 / 0.3) 100%);
   }
 }
+
+/* pe telefon: scara comună din telefon.css */
+@media (max-width: 767px) {
+  .band {
+    padding-top: 16px;
+  }
+  .crumbs,
+  .eyebrow {
+    font-size: var(--t-fs);
+  }
+  .title {
+    font: 700 var(--t-fh1)/1.1 var(--font-logo);
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: var(--t-fp);
+    line-height: 1.45;
+  }
+  .acts {
+    gap: 8px;
+    margin-top: 14px;
+  }
+}

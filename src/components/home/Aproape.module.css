@@ -747,29 +747,29 @@ a.line:hover .route {
 /* telefon: aceleași fonturi, câmpuri și butoane ca în restul primei pagini */
 @media (max-width: 767px) {
   .sec {
-    font-size: 15.5px;
+    font-size: var(--t-fp);
   }
   .sub {
     margin-top: 6px;
     color: #4a4f57;
-    font-size: 15px;
+    font-size: var(--t-fp);
   }
   .top {
     margin-bottom: 12px;
   }
   .card {
-    border-radius: 12px;
+    border-radius: var(--t-r);
   }
   .field label {
-    font-size: 13px;
+    font-size: var(--t-fs);
     font-weight: 800;
     letter-spacing: 0.02em;
   }
   .field [aria-haspopup="dialog"] {
-    height: 50px;
+    height: var(--t-hb);
   }
   .field [aria-haspopup="dialog"] > span {
-    font-size: 16px;
+    font-size: var(--t-fi);
   }
   .field [aria-haspopup="dialog"] > svg:first-child {
     width: 20px;
@@ -777,8 +777,8 @@ a.line:hover .route {
   }
   .locate,
   .joined .locate {
-    min-height: 50px;
-    height: 50px;
+    min-height: var(--t-hb);
+    height: var(--t-hb);
     font-size: 14px;
   }
   .tabs {
@@ -787,17 +787,101 @@ a.line:hover .route {
   .tabs button {
     min-height: 44px;
     border-bottom-width: 3px;
-    font-size: 16px;
+    font-size: var(--t-fp);
   }
   .arrows {
     margin-right: 0;
   }
   .arrows button {
-    width: 44px;
-    height: 44px;
+    width: var(--t-hs);
+    height: var(--t-hs);
   }
   .arrows button::before {
-    border-radius: 8px;
+    border-radius: var(--t-rb);
     transform: none;
+  }
+  .top h2 {
+    font-size: var(--t-fh2) !important;
+  }
+  .card .route {
+    font-size: var(--t-fh3);
+  }
+  .cc,
+  .ago,
+  .price {
+    font-size: var(--t-fs);
+  }
+  .price b {
+    font: 700 var(--t-fh2)/1.2 var(--font-logo);
+  }
+  .body {
+    padding: 12px 14px 14px;
+  }
+  .meta {
+    margin-top: 3px;
+    margin-bottom: 12px;
+    font-size: var(--t-fp);
+  }
+  .foot,
+  .all {
+    font-size: var(--t-fp);
+  }
+  .all {
+    min-height: var(--t-hb);
+  }
+  .tiles {
+    gap: 12px;
+  }
+  .box {
+    overflow: hidden;
+    border-color: var(--t-line);
+    border-radius: var(--t-r);
+  }
+  .pad {
+    padding: 16px 16px 8px;
+  }
+  .next .pad {
+    padding-bottom: 16px;
+  }
+  .tiles .box h3 {
+    margin-bottom: 6px;
+    font-size: var(--t-fh3);
+  }
+  .date {
+    font: 700 var(--t-fh2)/1.15 var(--font-logo);
+  }
+  .next .route {
+    margin-top: 8px;
+    font-size: var(--t-fh3);
+  }
+  .btn {
+    min-height: var(--t-hb);
+    margin: 16px 0 8px;
+    padding: 6px 16px;
+    font-size: var(--t-fp);
+  }
+  .btn::before {
+    border-radius: var(--t-rb);
+    transform: none;
+  }
+  .hint,
+  .what small {
+    font-size: var(--t-fs);
+  }
+  .line {
+    min-height: 58px;
+    padding: 10px 0;
+  }
+  .val {
+    font: 700 var(--t-fh2)/1.2 var(--font-logo);
+  }
+  .icon {
+    width: var(--t-hs);
+    height: var(--t-hs);
+    border-radius: var(--t-rb);
+  }
+  .icon svg {
+    width: 20px;
+    height: 20px;
   }
 }

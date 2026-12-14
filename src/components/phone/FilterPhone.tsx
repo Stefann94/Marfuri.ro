@@ -15,7 +15,7 @@ export function FilterPhone({ action, summary, total, countries, from, to, submi
   return (
     <>
       <button type="button" className="t-flt" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <TIc n="search" size={30} w={2.4} />
+        <TIc n="search" size={22} w={2.4} />
         <span>
           <b>{summary ?? "Alege de unde și până unde"}</b>
           <small>{summary ? `${total} · apasă ca să schimbi` : `Acum vezi tot: ${total}`}</small>
@@ -23,7 +23,7 @@ export function FilterPhone({ action, summary, total, countries, from, to, submi
       </button>
       {summary && (
         <Link href={action} className="t-more !mt-0 mb-4">
-          <TIc n="x" size={24} w={2.6} />
+          <TIc n="x" size={18} w={2.6} />
           Arată tot
         </Link>
       )}
@@ -46,7 +46,7 @@ export function FilterPhone({ action, summary, total, countries, from, to, submi
             </>
           )}
           <button type="submit" className="t-b mt-5">
-            <TIc n="search" size={27} w={2.4} />
+            <TIc n="search" size={20} w={2.4} />
             {submit}
           </button>
         </form>

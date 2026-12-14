@@ -29,7 +29,7 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
     return (
       <header className="t-sub t-tel">
         <button type="button" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}>
-          <TIc n="back" size={28} w={2.5} />
+          <TIc n="back" size={20} w={2.5} />
           Înapoi
         </button>
         <span>{inner[1]}</span>

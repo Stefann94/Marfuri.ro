@@ -328,3 +328,74 @@
     }
   }
 }
+
+/* pe telefon: scara comună din telefon.css */
+@media (max-width: 767px) {
+  .photo {
+    height: 120px;
+    border-bottom-width: 3px;
+  }
+  .phoneTitle {
+    bottom: 12px;
+    left: var(--t-m);
+    font: 700 var(--t-fh1)/1.1 var(--font-logo);
+  }
+  .side {
+    padding: 16px var(--t-m) 24px;
+  }
+  .label {
+    font-size: var(--t-fs);
+    font-weight: 800;
+  }
+  .label + .label {
+    margin-top: 14px;
+  }
+  .box {
+    margin-top: 6px;
+  }
+  .input {
+    height: var(--t-hb);
+    padding-left: 44px;
+    border: 1.5px solid var(--t-field);
+    border-radius: var(--t-rb);
+    font-size: var(--t-fi);
+  }
+  .password {
+    padding-right: 92px;
+  }
+  .eye {
+    right: 5px;
+    height: 38px;
+    border-radius: 6px;
+    font-size: var(--t-fs);
+  }
+  .error {
+    padding: 10px 14px;
+    border-width: 1.5px;
+    border-radius: var(--t-rb);
+    font-size: var(--t-fp);
+  }
+  .btn {
+    width: 100%;
+    min-height: var(--t-hb);
+    margin: 18px 0 0;
+    font-size: var(--t-fp);
+  }
+  .btn::before {
+    border-radius: var(--t-rb);
+    transform: none;
+    background: var(--color-brand-600);
+    box-shadow: none;
+  }
+  .light {
+    margin-top: 10px;
+  }
+  .light::before {
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--t-field);
+  }
+  .or {
+    margin-top: 18px;
+    font-size: var(--t-fs);
+  }
+}
