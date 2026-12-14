@@ -658,6 +658,19 @@ li + li > .t-of {
   font-weight: 700;
 }
 
+/* căutarea fără rezultate */
+.t-gol {
+  padding-top: 24px;
+  text-align: center;
+}
+.t-gol .t-h2 {
+  margin: 12px 0 4px;
+}
+.t-gol p {
+  margin-bottom: 16px;
+  color: var(--t-txt);
+}
+
 /* ——— filtru, câmpuri ——— */
 .t-flt {
   display: flex;
@@ -932,6 +945,16 @@ li + li > .t-of {
   display: grid;
   gap: 8px;
   margin-top: 14px;
+}
+/* câmpul orașului la publicare: înalt cât celelalte câmpuri */
+.t-city {
+  margin-top: 14px;
+}
+.t-city .t-f {
+  margin-top: 18px;
+}
+.t-city .t-ch {
+  margin-top: 8px;
 }
 .t-ch + .t-ch {
   margin-top: 8px;

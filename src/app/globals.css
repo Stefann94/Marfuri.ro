@@ -278,3 +278,11 @@ html[data-pp="back"]::view-transition-new(pp-pane) {
     --font-logo: var(--font-titlu), "Barlow Semi Condensed", sans-serif;
   }
 }
+
+/* semnul exclamării de la „Nicio marfă” / „Niciun camion”: apare o dată */
+@keyframes exclam {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}

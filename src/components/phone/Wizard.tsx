@@ -5,7 +5,8 @@ import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { publishLoad, publishTruck, type PublishState } from "@/lib/cereri-actions";
 import { VehicleIcon } from "@/components/VehicleIcon";
-import { CityPick, type City } from "./CityPick";
+import { CityField } from "./CityField";
+import type { City } from "./CityPick";
 import { TIc, cap, dayOf, tonsOf } from "./ui";
 
 type Vehicle = { slug: string; short: string; common: boolean };
@@ -108,7 +109,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
     label,
     ok: !!a[key],
     value: a[key] ? a[key].name : "",
-    body: <CityPick key={key} value={a[key]} onPick={(c) => set({ [key]: c })} quick={quick} countryName={countryName} label={title} />,
+    body: <CityField key={key} value={a[key]} onPick={(c) => set({ [key]: c })} quick={quick} countries={countries} label={title} />,
   });
 
   const days: [string, string][] = [
@@ -247,7 +248,7 @@ export function Wizard({ kind, today, vehicles, countries, quick, popular, who }
             Alt oraș
           </Pick>
         </div>
-        {dest?.mode === "oras" && <CityPick value={dest.city} onPick={(c) => set({ dest: { mode: "oras", city: c } })} quick={[]} countryName={countryName} label="Alt oraș" />}
+        {dest?.mode === "oras" && <CityField value={dest.city} onPick={(c) => set({ dest: { mode: "oras", city: c } })} quick={[]} countries={countries} label="Alt oraș" />}
       </>
     ),
   };

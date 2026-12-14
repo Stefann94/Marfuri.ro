@@ -884,4 +884,32 @@ a.line:hover .route {
     width: 20px;
     height: 20px;
   }
+  /* orașul pe toată lățimea, ca să încapă numele întreg; „Locația mea” stă sus, în dreptul etichetei */
+  .joined {
+    position: relative;
+  }
+  .joined [aria-haspopup="dialog"] {
+    border-radius: var(--t-rb);
+  }
+  .joined .locate {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    gap: 5px;
+    min-height: var(--t-hs);
+    height: var(--t-hs);
+    padding: 0 0 0 12px;
+    border: 0;
+    background: none;
+    color: #b8190f;
+    font-size: var(--t-fp);
+  }
+  .cityRow.joined .locate {
+    top: -10px;
+    bottom: auto;
+  }
+  .joined .locate svg {
+    width: 18px;
+    height: 18px;
+  }
 }

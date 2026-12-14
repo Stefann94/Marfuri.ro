@@ -11,6 +11,7 @@ import { AccountButtons } from "./AccountButtons";
 import { AcceptPhone } from "./AcceptPhone";
 import { FilterPhone } from "./FilterPhone";
 import { Wizard } from "./Wizard";
+import { Exclam } from "@/components/cereri/NoResults";
 import { TIc, TLoadCard, TOk, TPages, TRoute, TTruckCard, dayOf, initialsOf, loadsOf, tonsOf, truckDest, trucksOf, type PhoneLoad, type PhoneTruck } from "./ui";
 
 /* Paginile versiunii de telefon (componente de server). */
@@ -40,7 +41,14 @@ export async function ListPhone(
         submit={kind === "marfa" ? "Arată marfa" : "Arată camioanele"}
       />
       {props.items.length === 0 ? (
-        <p className="t-box">Nu e nimic acum pe ruta asta. Încearcă altă rută sau apasă „Arată tot”.</p>
+        <div className="t-box t-gol">
+          <Exclam size={44} />
+          <h2 className="t-h2">{kind === "marfa" ? "Nicio marfă" : "Niciun camion"} pe ruta asta, acum</h2>
+          <p>{kind === "marfa" ? "Anunță camionul liber și te găsesc clienții." : "Publică cererea și te găsesc ei."}</p>
+          <Link href={kind === "marfa" ? "/publica/camion" : "/publica/marfa"} className="t-b">
+            {kind === "marfa" ? "Anunță camionul liber" : "Publică cererea"}
+          </Link>
+        </div>
       ) : props.kind === "marfa" ? (
         props.items.map((l) => <TLoadCard key={l.id} l={l} n={ref} mine={props.myCompany != null && l.companyId === props.myCompany} fresh={l.id === props.newId} />)
       ) : (
@@ -177,7 +185,7 @@ export async function PublishPhone({ kind }: { kind: "camion" | "marfa" }) {
       today={data.today}
       vehicles={ref.vehicles.map((v) => ({ slug: v.slug, short: v.short, common: v.common }))}
       countries={data.countries}
-      quick={cities.filter((c) => c.country === "RO").slice(0, 4).map((c) => ({ name: c.name, country: c.country }))}
+      quick={cities.filter((c) => c.country === "RO").slice(0, 6).map((c) => ({ name: c.name, country: c.country }))}
       popular={ref.popular.filter((c) => c !== "RO").slice(0, 3)}
       who={{ name: user.name, phone: user.phone }}
     />
