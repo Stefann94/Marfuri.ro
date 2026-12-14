@@ -88,7 +88,7 @@ export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: num
   if (WIZARD.includes(path) || /^\/(marfuri|camioane)\/\d+$/.test(path)) return null;
   const tab = (href: string, icon: TIcon, label: string, on: boolean, badge = 0) => (
     <Link href={href} className="t-tab" aria-current={on ? "page" : undefined}>
-      <TIc n={icon} size={28} />
+      <TIc n={icon} size={22} />
       {label}
       {badge > 0 && <span className="t-dot">{badge}</span>}
     </Link>
@@ -99,7 +99,7 @@ export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: num
         {tab("/", "home", "Acasă", path === "/")}
         {tab("/marfuri", "box", "Marfă", path === "/marfuri")}
         <button type="button" className="t-tab t-tab-pub" onClick={() => setOpen(true)}>
-          <TIc n="plus" size={28} w={2.6} />
+          <TIc n="plus" size={22} w={2.6} />
           Publică
         </button>
         {tab("/camioane", "truck", "Camioane", path === "/camioane")}
