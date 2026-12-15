@@ -159,6 +159,77 @@
   border-color: var(--color-brand-600);
   color: var(--color-ink);
 }
+.tabs button {
+  transition: color 0.25s;
+}
+.tabs button:hover {
+  color: var(--color-ink);
+}
+/* cu JavaScript: o singură linie roșie, care alunecă și se întinde spre fila aleasă */
+.slide {
+  position: relative;
+}
+.slide button[aria-pressed] {
+  border-color: transparent;
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  height: 4px;
+  background: var(--color-brand-600);
+  transform-origin: 0 0;
+  /* doar transform: animația rulează pe placa video, fără recalcularea paginii */
+  transform: translateX(var(--x)) scaleX(var(--w));
+  transition: transform 0.42s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.slide:has(button:active)::after {
+  height: 6px;
+}
+/* cardurile filei noi intră din partea ei, unul după altul */
+.in-r > *,
+.in-l > * {
+  animation: card-in 0.46s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.in-r > * {
+  --from: 46px;
+}
+.in-l > * {
+  --from: -46px;
+}
+.in-r > :nth-child(2),
+.in-l > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.in-r > :nth-child(3),
+.in-l > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.in-r > :nth-child(4),
+.in-l > :nth-child(4) {
+  animation-delay: 0.15s;
+}
+.in-r > :nth-child(n + 5),
+.in-l > :nth-child(n + 5) {
+  animation-delay: 0.2s;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide::after {
+    transition: none;
+  }
+  .in-r > *,
+  .in-l > * {
+    animation: none;
+  }
+}
 .arrows {
   display: flex;
   gap: 8px;
@@ -842,6 +913,9 @@ a.line:hover .route {
   .tabs button {
     min-height: 44px;
     border-bottom-width: 3px;
+  }
+  .slide::after {
+    height: 3px;
     font-size: var(--t-fp);
   }
   .arrows {
@@ -966,5 +1040,14 @@ a.line:hover .route {
   .joined .locate svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+/* PC: butoane drepte (forma „cabină + remorcă”); telefonul rămâne cum era */
+@media (min-width: 768px) {
+  .arrows button::before,
+  .btn::before {
+    border-radius: 4px;
+    transform: none;
   }
 }

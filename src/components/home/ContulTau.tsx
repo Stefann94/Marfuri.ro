@@ -11,6 +11,7 @@ import { directions, routeMarket } from "@/lib/recomandari";
 import { getRoutes, myZone, type End } from "@/lib/zona";
 import cursaImg from "../../../public/brand/cursa-urmatoare.webp";
 import { Ruta } from "./Ruta";
+import { Tail } from "@/components/cereri/ui";
 import s from "./Aproape.module.css";
 
 const Clock = () => (
@@ -107,16 +108,18 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
                     Sună firma
                   </a>
                 ) : (
-                  <Link href="/cont" className={s.btn}>
+                  <Link href="/cont" className={`${s.btn} has-tail`}>
                     Vezi în cont
+                    <Tail />
                   </Link>
                 )}
               </>
             ) : (
               <>
                 <p className={s.empty}>Nu ai nicio cursă. Când accepți o ofertă, o vezi aici, cu telefonul firmei.</p>
-                <Link href={wantsTrucks ? "/camioane" : "/marfuri"} className={s.btn}>
+                <Link href={wantsTrucks ? "/camioane" : "/marfuri"} className={`${s.btn} has-tail`}>
                   {wantsTrucks ? "Vezi camioanele" : "Vezi marfa"}
+                  <Tail />
                 </Link>
               </>
             )}
@@ -190,8 +193,9 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
             ) : (
               <>
                 <p className={s.empty}>Adaugă rutele pe care le faci des. Aici vezi câte mărfuri sunt pe ele și cât se plătește.</p>
-                <Link href="/cont/zona#rute" className={s.btn}>
+                <Link href="/cont/zona#rute" className={`${s.btn} has-tail`}>
                   Adaugă rutele tale
+                  <Tail />
                 </Link>
               </>
             )}

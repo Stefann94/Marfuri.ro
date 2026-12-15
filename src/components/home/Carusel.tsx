@@ -1,15 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight } from "@/components/icons";
 import s from "./Aproape.module.css";
 
 export type Fila = { key: "marfa" | "camioane"; label: string; all: string; href: string; count: number; cards: ReactNode };
 
 /** Titlul cu file (Marfă / Camioane), săgețile și rândul de oferte care se derulează. */
-export function Carusel({ head, tabs }: { head: ReactNode; tabs: Fila[] }) {
-  const [tab, setTab] = useState(0);
+export function Carusel({ head, tabs, first = 0 }: { head: ReactNode; tabs: Fila[]; first?: number }) {
+  const [tab, setTab] = useState(first);
+  // la schimbarea filei: linia roșie alunecă sub fila nouă, iar cardurile intră din partea ei
+  const [dir, setDir] = useState<"" | "l" | "r">("");
+  const bar = useRef<HTMLDivElement>(null);
+  const [line, setLine] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const box = bar.current;
+    if (!box) return;
+    const put = () => {
+      const b = box.children[tab] as HTMLElement | undefined;
+      if (b) setLine({ x: b.offsetLeft, w: b.offsetWidth });
+    };
+    put();
+    const ro = new ResizeObserver(put);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [tab]);
+  const pick = (i: number) => {
+    if (i === tab) return;
+    setDir(i > tab ? "r" : "l");
+    setTab(i);
+  };
   const row = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ from: 1, to: 1, start: true, end: true });
   const t = tabs[tab] ?? tabs[0];
@@ -54,9 +75,9 @@ export function Carusel({ head, tabs }: { head: ReactNode; tabs: Fila[] }) {
         {(tabs.length > 1 || arrows) && (
           <div className={s.ctl}>
             {tabs.length > 1 && (
-              <div className={s.tabs}>
+              <div ref={bar} className={`${s.tabs} ${line ? s.slide : ""}`} style={line ? ({ "--x": `${line.x}px`, "--w": line.w / 100 } as CSSProperties) : undefined}>
                 {tabs.map((x, i) => (
-                  <button key={x.key} type="button" aria-pressed={i === tab} onClick={() => setTab(i)}>
+                  <button key={x.key} type="button" aria-pressed={i === tab} onClick={() => pick(i)}>
                     {x.label}
                   </button>
                 ))}
@@ -76,7 +97,7 @@ export function Carusel({ head, tabs }: { head: ReactNode; tabs: Fila[] }) {
         )}
       </div>
       {t.count > 0 ? (
-        <div className={s.row} ref={row} onScroll={measure} key={t.key}>
+        <div className={`${s.row} ${dir ? s[`in-${dir}`] : ""}`} ref={row} onScroll={measure} key={t.key}>
           {t.cards}
         </div>
       ) : (
@@ -90,7 +111,6 @@ export function Carusel({ head, tabs }: { head: ReactNode; tabs: Fila[] }) {
         )}
         <Link href={t.href} className={s.all}>
           {t.all}
-          <ArrowRight width={24} height={24} />
         </Link>
       </div>
     </>

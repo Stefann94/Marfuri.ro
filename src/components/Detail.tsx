@@ -6,7 +6,7 @@ import type { LoadListItem, TruckListItem } from "@/lib/queries";
 import { fmtDate, fmtInt, fmtMonthYear, fmtNum, fmtPrice } from "@/lib/format";
 import { ROAD, haversineKm } from "@/lib/geo";
 import { PhotoGallery } from "@/components/cereri/Poze";
-import { Skew, ago, btnCls } from "@/components/cereri/ui";
+import { Skew, Tail, ago, btnCls } from "@/components/cereri/ui";
 import { logoProba } from "@/components/home/LogouriProba";
 import { initialsOf } from "@/components/phone/ui";
 import { PHOTO } from "@/lib/pozeExemplu";
@@ -244,14 +244,16 @@ export function OfferAction({
 }
 
 function Wide({ href, light, children }: { href: string; light?: boolean; children: ReactNode }) {
-  const cls = `${btnCls("lg", light ? "light" : "red")} w-full`;
+  const tel = href.startsWith("tel:");
+  const cls = `${btnCls("lg", light ? "light" : "red")} w-full ${tel ? "" : "has-tail"}`;
   const inner = (
     <>
-      <Skew tone={light ? "light" : "red"} className="mx-1.5 -skew-x-6!" />
+      <Skew tone={light ? "light" : "red"} />
       {children}
+      {!tel && <Tail light={light} />}
     </>
   );
-  return href.startsWith("tel:") ? (
+  return tel ? (
     <a href={href} className={cls}>
       {inner}
     </a>

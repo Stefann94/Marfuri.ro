@@ -115,12 +115,12 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
   return (
     <Dropdown
       align="right"
-      buttonClass="group relative flex min-h-[50px] cursor-pointer items-center px-6 text-[17px] font-extrabold whitespace-nowrap text-white xl:max-wide:px-5 wide:text-[18px]"
+      buttonClass="group relative flex min-h-[42px] cursor-pointer items-center px-4 text-[15.5px] font-bold whitespace-nowrap text-white"
       trigger={
         <>
-          <span aria-hidden className="absolute inset-0 -skew-x-[6deg] rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F] group-aria-expanded:bg-[#A8180F]" />
+          <span aria-hidden className="absolute inset-0 rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F] group-aria-expanded:bg-[#A8180F]" />
           <span className="relative flex items-center gap-2">
-            <Plus width={21} height={21} strokeWidth={2.8} />
+            <Plus width={17} height={17} strokeWidth={2.6} />
             Publică
             {loggedIn && <ChevronDown className="xl:max-wide:hidden" />}
           </span>
@@ -218,16 +218,16 @@ function AccountMenu({ user }: { user: NavUser }) {
     <Dropdown
       align="right"
       label="Contul meu"
-      buttonClass="mr-1.5 ml-1.5 flex items-center gap-1 rounded-full border-2 border-[#8A8F97] p-[3px] pr-3 text-graphite transition-colors hover:border-brand-600 hover:bg-[#FFF8F7]"
+      buttonClass="mr-1.5 ml-1.5 flex min-h-[42px] items-center gap-1 rounded-[4px] p-1 pr-3 text-graphite shadow-[inset_0_0_0_1.5px_#C9C9CE] transition hover:bg-[#FFF8F7] hover:shadow-[inset_0_0_0_1.5px_var(--color-brand-600)]"
       openClass="border-brand-600 bg-[#FFF8F7]"
-      trigger={<><span className="flex size-[38px] items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[110px] truncate text-[16px] font-bold text-ink lg:max-xl:max-w-[190px] wide:max-w-[130px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
+      trigger={<><span className="flex size-[34px] items-center justify-center rounded-[3px] bg-graphite text-[13px] font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[110px] truncate text-[16px] font-bold text-ink lg:max-xl:max-w-[190px] wide:max-w-[130px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
       title="Contul meu"
       meta={user.company}
       width={540}
       panelClass="p-2"
     >
       <div className="mb-1.5 flex items-center gap-3 border-b border-line px-3 pt-2 pb-3.5">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-graphite font-extrabold text-white">{user.initials}</span>
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-[4px] bg-graphite font-extrabold text-white">{user.initials}</span>
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate font-bold">{user.company}</span>
           {user.verified ? (
@@ -347,7 +347,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
               ) : (
                 <AuthLink
                   to="autentificare"
-                  className="relative isolate mx-2 flex min-h-[50px] shrink-0 items-center px-6 text-[16px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:-skew-x-[6deg] before:rounded-[4px] before:border-2 before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7] wide:text-[17px]"
+                  className="relative isolate mx-2 flex min-h-[42px] shrink-0 items-center px-4 text-[15.5px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:rounded-[4px] before:border-[1.5px] before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7]"
                 >
                   Intră în cont
                 </AuthLink>

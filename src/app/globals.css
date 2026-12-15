@@ -286,3 +286,41 @@ html[data-pp="back"]::view-transition-new(pp-pane) {
     transform: scale(0.7);
   }
 }
+
+/* Butoanele (forma „cabină + remorcă”): drepte, colțuri de 4 px. Cele care duc pe altă pagină
+   au săgeata într-un bloc mai închis, în dreapta, care împinge săgeata la hover. Doar pe PC. */
+.btn-tail {
+  display: none;
+}
+@media (min-width: 768px) {
+  .has-tail {
+    padding-right: 68px !important;
+  }
+  .btn-tail {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    border-radius: 0 4px 4px 0;
+    background: rgb(0 0 0 / 0.18);
+    pointer-events: none;
+  }
+  .btn-tail.light {
+    inset: 1.5px 1.5px 1.5px auto;
+    border-left: 1.5px solid #c9c9ce;
+    border-radius: 0 3px 3px 0;
+    background: #f0f0f2;
+  }
+  .btn-tail svg {
+    transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .has-tail:hover .btn-tail svg {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-tail svg {
+    transition: none;
+  }
+}

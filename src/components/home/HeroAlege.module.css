@@ -346,3 +346,25 @@
     }
   }
 }
+
+/* PC: butoane drepte (forma „cabină + remorcă”); telefonul rămâne cum era */
+@media (min-width: 768px) {
+  .red::before {
+    border-radius: 4px;
+    transform: none;
+  }
+  /* butonul roșu: 50 px, iconiță + text, fără blocul cu săgeată */
+  .red {
+    gap: 10px;
+    min-height: 50px;
+    padding-inline: 22px;
+    font-size: 17px;
+  }
+  .red svg {
+    width: 20px;
+    height: 20px;
+  }
+  .jos {
+    min-height: 50px;
+  }
+}

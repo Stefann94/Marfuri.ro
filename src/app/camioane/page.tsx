@@ -9,7 +9,7 @@ import { parseFilters } from "@/lib/queries";
 import { listCountries } from "@/lib/places";
 import { getRef } from "@/lib/ref";
 import { fmtDate, fmtInt, fmtNum, fmtWeekday } from "@/lib/format";
-import { Skew, TruckCard, ago, btnCls } from "@/components/cereri/ui";
+import { Skew, Tail, TruckCard, ago, btnCls } from "@/components/cereri/ui";
 import { SortMenu } from "@/components/cereri/SortMenu";
 import { logoProba } from "@/components/home/LogouriProba";
 import { AcceptTruck } from "@/components/cereri/client";
@@ -76,9 +76,10 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                 current={TRUCK_SORTS.find((s) => s.value === sort)?.label ?? ""}
                 items={TRUCK_SORTS.map((s) => ({ href: sortHref(s.value), label: s.label, on: s.value === sort }))}
               />
-              <Link href="/publica/camion" className={btnCls("sm", "light")}>
+              <Link href="/publica/camion" className={`${btnCls("sm", "light")} has-tail`}>
                 <Skew tone="light" />
                 Ai camion? Anunță-l
+                <Tail light />
               </Link>
             </div>
           </div>

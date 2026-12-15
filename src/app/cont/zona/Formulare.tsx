@@ -87,7 +87,7 @@ export function ZonaForm({ countries, zone }: { countries: CountryItem[]; zone: 
         <Choices name="km" options={KM} value={zone ? String(zone.radiusKm ?? "tara") : "100"} />
       </section>
       <section className={s.part}>
-        <h2>Ce vrei să vezi?</h2>
+        <h2>Ce vezi întâi?</h2>
         <Choices name="vreau" options={WANT} value={zone?.want ?? "ambele"} />
       </section>
       <div className={s.save}>

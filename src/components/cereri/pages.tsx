@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { todayISO } from "@/lib/format";
 import { getRef } from "@/lib/ref";
-import { Skew, btnCls } from "./ui";
+import { Skew, Tail, btnCls } from "./ui";
 
 /** Fundalul și lățimea paginilor de cereri (ca în machete). */
 export function CereriShell({ children, band }: { children: ReactNode; band?: ReactNode }) {
@@ -37,13 +37,15 @@ export function NeedAccountCard({ next, what }: { next: string; what: string }) 
         ))}
       </ul>
       <div className="flex flex-wrap gap-3.5 border-t border-[#E4E4E7] px-6 py-5 sm:px-8">
-        <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={btnCls("lg")}>
+        <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={`${btnCls("lg")} has-tail`}>
           <Skew />
           Creează cont de firmă
+          <Tail />
         </Link>
-        <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className={btnCls("lg", "light")}>
+        <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className={`${btnCls("lg", "light")} has-tail`}>
           <Skew tone="light" />
           Am deja cont
+          <Tail light />
         </Link>
       </div>
     </div>

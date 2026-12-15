@@ -43,11 +43,11 @@ export function WinHead({ title, onClose, count, small }: { title: string; onClo
   );
 }
 
-/** Butonul roșu plat „Gata”: înclinat ușor, colțuri de 6 px. */
+/** Butonul roșu plat „Gata”: drept, colțuri de 4 px. */
 export function WinDone({ onDone, children = "Gata", className = "" }: { onDone: () => void; children?: ReactNode; className?: string }) {
   return (
     <button type="button" onClick={onDone} className={`group relative isolate flex h-11 shrink-0 items-center px-[26px] text-[16px] font-extrabold text-white ${className}`}>
-      <span aria-hidden className="absolute inset-0 -z-10 -skew-x-[6deg] bg-brand-600 transition-colors group-hover:bg-[#A8180F]" />
+      <span aria-hidden className="btn-bg absolute inset-0 -z-10 rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F]" />
       {children}
     </button>
   );

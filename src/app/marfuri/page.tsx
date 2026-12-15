@@ -7,7 +7,7 @@ import { parseFilters } from "@/lib/queries";
 import { listCountries } from "@/lib/places";
 import { getRef } from "@/lib/ref";
 import { fmtDate, fmtInt, fmtNum, fmtWeekday } from "@/lib/format";
-import { Skew, TripCard, ago, btnCls, isFresh } from "@/components/cereri/ui";
+import { Skew, Tail, TripCard, ago, btnCls, isFresh } from "@/components/cereri/ui";
 import { logoProba } from "@/components/home/LogouriProba";
 import { AcceptLoad } from "@/components/cereri/client";
 import { CereriShell } from "@/components/cereri/pages";
@@ -72,9 +72,10 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                 current={LOAD_SORTS.find((s) => s.value === sort)?.label ?? ""}
                 items={LOAD_SORTS.map((s) => ({ href: sortHref(s.value), label: s.label, on: s.value === sort }))}
               />
-              <Link href="/publica/marfa" className={btnCls("sm", "light")}>
+              <Link href="/publica/marfa" className={`${btnCls("sm", "light")} has-tail`}>
                 <Skew tone="light" />
                 Ai marfă? Publică o cerere
+                <Tail light />
               </Link>
             </div>
           </div>

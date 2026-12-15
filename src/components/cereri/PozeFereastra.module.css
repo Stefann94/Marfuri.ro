@@ -293,3 +293,16 @@
     transition: none;
   }
 }
+
+/* PC: butoane drepte (forma „cabină + remorcă”); telefonul rămâne cum era */
+@media (min-width: 768px) {
+  .pick::before {
+    border-radius: 4px;
+    background: var(--color-brand-600);
+    transform: none;
+  }
+  .zone:hover .pick::before {
+    filter: none;
+    background: #a8180f;
+  }
+}

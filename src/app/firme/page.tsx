@@ -12,7 +12,7 @@ import { Building, Truck } from "@/components/icons";
 import { CereriShell } from "@/components/cereri/pages";
 import { FirmsPhone } from "@/components/phone/pages";
 import { PlaceField } from "@/components/cereri/PlaceField";
-import { CC, Check, Field, Ico, ICONS, Skew, VerifiedPill, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
+import { CC, Check, Field, Ico, ICONS, Skew, Tail, VerifiedPill, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
 import { Pagination } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -71,9 +71,10 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
             <b className="text-[15px] font-bold">
               <span className="font-logo text-lg font-normal">{fmtInt(total)}</span> {total === 1 ? "firmă" : total % 100 >= 20 || total === 0 ? "de firme" : "firme"}
             </b>
-            <AuthLink to="inregistrare" className={btnCls("sm", "light")}>
+            <AuthLink to="inregistrare" className={`${btnCls("sm", "light")} has-tail`}>
               <Skew tone="light" />
               Înscrie-ți firma
+              <Tail light />
             </AuthLink>
           </div>
           {items.length === 0 ? (
@@ -147,9 +148,10 @@ function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"]
           </span>
         ))}
       </span>
-      <span className={`${btnCls("sm")} col-span-2 md:col-span-1`}>
+      <span className={`${btnCls("sm")} has-tail col-span-2 md:col-span-1`}>
         <Skew />
         Vezi fișa
+        <Tail />
       </span>
     </Link>
   );

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Filters } from "@/lib/queries";
 import { fmtDate, fmtNum } from "@/lib/format";
+import { Tail } from "./ui";
 
 const chip = "inline-flex h-9 items-center gap-[7px] bg-[#F4F4F5] px-3 text-sm font-semibold text-ink";
 const chipIco = (d: string, extra?: ReactNode) => (
@@ -108,14 +109,15 @@ export function NoResults({
         {what} {from || to ? "pe ruta asta, acum" : "pentru căutarea ta, acum"}
       </h3>
       <p className="mt-1.5 text-[16px] leading-[1.45] text-[#3A404A]">{sub}</p>
-      <Link href={link} className="group relative mt-5 inline-flex shrink-0 items-center px-[26px] py-3.5 text-base font-extrabold whitespace-nowrap text-white">
-        <span aria-hidden className="absolute inset-0 -skew-x-[6deg] rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F]" />
+      <Link href={link} className="group has-tail relative mt-5 inline-flex shrink-0 items-center px-[26px] py-3.5 text-base font-extrabold whitespace-nowrap text-white">
+        <span aria-hidden className="btn-bg absolute inset-0 rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F]" />
         <span className="relative flex items-center gap-[9px]">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden>
             <path d="M12 5v14M5 12h14" />
           </svg>
           {button}
         </span>
+        <Tail />
       </Link>
       {chips.length > 0 && (
         <>

@@ -1257,9 +1257,12 @@ li + li > .t-of {
     border-radius: var(--t-r);
   }
   /* butoanele oblice de pe PC, drepte pe telefon */
-  main span[class*="-skew-x-"] {
+  main span:is([class*="-skew-x-"], .btn-bg) {
     border-radius: var(--t-rb);
     transform: none;
+  }
+  main .btn-bg.bg-graphite {
+    background: linear-gradient(#3a3f47, #1b1e23);
   }
   main span[class*="-skew-x-"][class*="from-[#DC2A21]"] {
     background: var(--color-brand-600);

@@ -6,7 +6,7 @@ import { myAccepted, myPublished } from "@/lib/cereri";
 import { closeOwn } from "@/lib/cereri-actions";
 import { getRef } from "@/lib/ref";
 import { fmtDate, fmtInt, fmtNum } from "@/lib/format";
-import { CC, Ico, ICONS, Skew, VerifiedPill, ago, btnCls } from "@/components/cereri/ui";
+import { CC, Ico, ICONS, Skew, Tail, VerifiedPill, ago, btnCls } from "@/components/cereri/ui";
 import { CereriShell } from "@/components/cereri/pages";
 
 export const metadata: Metadata = { title: "Contul meu", robots: { index: false, follow: false } };
@@ -104,17 +104,20 @@ export default async function AccountPage() {
             </span>
           }
         >
-          <Link href="/publica/marfa" className={btnCls("md")}>
+          <Link href="/publica/marfa" className={`${btnCls("md")} has-tail`}>
             <Skew />
             Caută camion
+            <Tail />
           </Link>
-          <Link href="/publica/camion" className={btnCls("md", "light")}>
+          <Link href="/publica/camion" className={`${btnCls("md", "light")} has-tail`}>
             <Skew tone="light" />
             Caută marfă
+            <Tail light />
           </Link>
-          <Link href="/cont/zona" className={btnCls("md", "light")}>
+          <Link href="/cont/zona" className={`${btnCls("md", "light")} has-tail`}>
             <Skew tone="light" />
             Zona și rutele mele
+            <Tail light />
           </Link>
         </Band>
       }

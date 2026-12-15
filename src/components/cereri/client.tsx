@@ -6,7 +6,7 @@ import { useFormStatus } from "react-dom";
 import { useRouter } from "next/navigation";
 import { acceptLoad, acceptTruck, type AcceptState } from "@/lib/cereri-actions";
 import { WinHead, WinRow } from "./Win";
-import { Check, Field, Ico, ICONS, Skew, btnCls, inputBox, inputCls } from "./ui";
+import { Check, Field, Ico, ICONS, Skew, Tail, btnCls, inputBox, inputCls } from "./ui";
 import { logoProba } from "@/components/home/LogouriProba";
 
 export type CountryOpt = { code: string; name: string };
@@ -138,7 +138,7 @@ function Done({ state, onClose, what, title, route, note = "Firma a fost anunța
             >
               <span
                 aria-hidden
-                className="absolute inset-0 -z-10 -skew-x-[6deg] bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),0_10px_22px_-12px_rgb(184_25_15/0.7)] transition group-hover:brightness-110"
+                className="btn-bg absolute inset-0 -z-10 rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F]"
               />
               <Ico d={ICONS.phone} size={20} />
               <span>
@@ -150,9 +150,10 @@ function Done({ state, onClose, what, title, route, note = "Firma a fost anunța
       )}
       {typeof note === "string" ? <p className="mt-3.5 text-[13.5px] font-medium text-[#6B717A]">{note}</p> : note}
       <div className="mt-3.5 flex justify-end gap-3">
-        <Link href="/cont" className={btnCls("md", "light")}>
+        <Link href="/cont" className={`${btnCls("md", "light")} has-tail`}>
           <Skew tone="light" />
           Contul meu
+          <Tail light />
         </Link>
         <button type="button" onClick={onClose} className={btnCls("md")}>
           <Skew />
@@ -194,13 +195,15 @@ function NeedAccount({ next, onClose }: { next: string; onClose: () => void }) {
           <Skew tone="light" />
           Nu acum
         </button>
-        <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className={btnCls("md", "dark")}>
+        <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className={`${btnCls("md", "dark")} has-tail`}>
           <Skew tone="dark" />
           Intră în cont
+          <Tail />
         </Link>
-        <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={btnCls("md")}>
+        <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={`${btnCls("md")} has-tail`}>
           <Skew />
           Creează cont
+          <Tail />
         </Link>
       </div>
     </div>
@@ -225,7 +228,7 @@ export function AcceptLoad({ id, summary, route, hasPrice, loggedIn, next, wide 
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={wide ? `${btnCls("lg")} w-full` : btnCls("sm")}>
-        <Skew className={wide ? "mx-1.5 -skew-x-6!" : ""} />
+        <Skew />
         Acceptă cursa
       </button>
       {open && <Modal open={open} onClose={close} title={state.ok ? "Ai acceptat cursa!" : "Accepți această cursă?"} bare={!!state.ok}>
@@ -298,7 +301,7 @@ export function AcceptTruck({
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={wide ? `${btnCls("lg")} w-full` : btnCls("sm")}>
-        <Skew className={wide ? "mx-1.5 -skew-x-6!" : ""} />
+        <Skew />
         Acceptă camionul
       </button>
       {open && <Modal open={open} onClose={close} title={state.ok ? "Cererea de rezervare a fost trimisă" : "Accepți acest camion?"} bare={!!state.ok}>

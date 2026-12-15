@@ -20,7 +20,7 @@ export default async function ZonaPage() {
   const n = await zoneCounts(zone, routes, user.company.id);
   const name = (e: End) => e.city ?? countryName(e.country);
   const some = (n: number) => (n ? loadsOf(n) : "Nicio marfă");
-  const near = (x: { loads: number; trucks: number }) => (zone?.want === "camioane" ? (x.trucks ? trucksOf(x.trucks) : "Niciun camion") : zone?.want === "marfa" ? some(x.loads) : `${some(x.loads)} și ${x.trucks ? trucksOf(x.trucks) : "niciun camion"}`);
+  const near = (x: { loads: number; trucks: number }) => `${some(x.loads)} și ${x.trucks ? trucksOf(x.trucks) : "niciun camion"}`;
 
   return (
     <CereriShell band={<Band img="drona" crumbs={<>Acasă / Contul meu / Zona și rutele mele</>} title="Zona și rutele mele" sub="După ele alegem ofertele de pe prima pagină." />}>

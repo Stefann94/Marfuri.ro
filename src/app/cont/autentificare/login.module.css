@@ -399,3 +399,25 @@
     font-size: var(--t-fs);
   }
 }
+
+/* PC: butoane drepte (forma „cabină + remorcă”); telefonul rămâne cum era */
+@media (min-width: 768px) {
+  .btn::before {
+    border-radius: 4px;
+    background: var(--color-brand-600);
+    box-shadow: none;
+    transform: none;
+  }
+  .btn:hover::before {
+    filter: none;
+    background: #a8180f;
+  }
+  .light::before {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px #a1a1aa;
+  }
+  .light:hover::before {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--color-graphite);
+  }
+}

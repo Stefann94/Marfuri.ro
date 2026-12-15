@@ -135,22 +135,22 @@ export async function Aproape() {
   const want = saved?.want ?? "ambele";
   const co = user?.company.id;
   const [loads, trucks] = await Promise.all([
-    want === "camioane" ? null : recommendLoads(zone, routes, co),
-    want === "marfa" ? null : recommendTrucks(zone, routes, co),
+    recommendLoads(zone, routes, co),
+    recommendTrucks(zone, routes, co),
   ]);
 
   const cards = (items: Offer[]) => items.map((o) => <Card key={o.id} o={o} zone={zone} mine={!!user} nom={nom} />);
-  const tabs: Fila[] = [];
-  if (loads) tabs.push({ key: "marfa", label: "Marfă", all: "Vezi toate mărfurile", href: "/marfuri", count: loads.length, cards: cards(loads) });
-  if (trucks) tabs.push({ key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/camioane", count: trucks.length, cards: cards(trucks) });
-
-  const only = tabs.length > 1 ? "" : loads ? "Marfă " : "Camioane ";
-  const all = [...(loads ?? []), ...(trucks ?? [])];
+  // ambele file apar mereu; din cont se alege doar care e deschisă întâi
+  const tabs: Fila[] = [
+    { key: "marfa", label: "Marfă", all: "Vezi toate mărfurile", href: "/marfuri", count: loads.length, cards: cards(loads) },
+    { key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/camioane", count: trucks.length, cards: cards(trucks) },
+  ];
+  const all = [...loads, ...trucks];
   // rândul se completează cu oferte de mai departe când în zonă sunt prea puține: o spunem
   const near = all.some((o) => o.inZone || o.onRoute);
   const far = all.some((o) => !o.inZone && !o.onRoute);
   const onlyRoutes = all.length > 0 && all.every((o) => o.onRoute);
-  const title = zone ? `${only ? `${only}aproape` : "Aproape"} de ${zone.city}` : routes.length && onlyRoutes ? `${only}${only ? "pe" : "Pe"} rutele tale` : "Oferte noi";
+  const title = zone ? `Aproape de ${zone.city}` : routes.length && onlyRoutes ? "Pe rutele tale" : "Oferte noi";
   const area = !zone ? "" : zone.radiusKm == null ? nom.countryName(zone.country) : `${zone.radiusKm} km${user ? " de tine" : ""}`;
   const radius = !zone ? "" : zone.radiusKm == null ? `Din toată țara: ${area}` : `Până la ${area}`;
   const text = zone
@@ -167,6 +167,7 @@ export async function Aproape() {
       <Carusel
         key={`${zone?.country}|${zone?.city}|${zone?.radiusKm}|${want}|${routes.map((r) => r.id).join()}`}
         tabs={tabs}
+        first={want === "camioane" ? 1 : 0}
         head={
           <div>
             <h2>{title}</h2>

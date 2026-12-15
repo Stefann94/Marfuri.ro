@@ -10,15 +10,26 @@ export const inputBox =
   "flex h-[50px] items-center gap-2.5 border-[1.5px] border-[#D4D4D8] bg-white px-3.5 focus-within:border-graphite focus-within:shadow-[0_0_0_3px_rgb(42_46_53/0.1)] has-[input:user-invalid]:border-brand-600 has-[input:user-invalid]:bg-[#FFF7F6]";
 export const inputCls = "min-w-0 flex-1 bg-transparent text-[15.5px] text-ink outline-none placeholder:text-[#8A9099]";
 
-/** Butoane înclinate, ca pe site: roșu (principal), grafit, alb cu contur. */
+/** Fundalul butoanelor: roșu (principal), grafit, alb cu contur. Drepte, colțuri de 4 px. */
 export function Skew({ tone = "red", className = "" }: { tone?: "red" | "dark" | "light"; className?: string }) {
   const bg =
     tone === "red"
-      ? "bg-gradient-to-b from-[#DC2A21] to-[#B8190F] shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] group-hover:brightness-110"
+      ? "bg-brand-600 group-hover:bg-[#A8180F]"
       : tone === "dark"
-        ? "bg-gradient-to-b from-[#3A3F47] to-[#1B1E23] group-hover:brightness-125"
+        ? "bg-graphite group-hover:bg-[#121418]"
         : "bg-white shadow-[inset_0_0_0_1.5px_#D4D4D8] group-hover:shadow-[inset_0_0_0_1.5px_#2A2E35]";
-  return <span aria-hidden className={`absolute inset-0 -z-10 -skew-x-[14deg] transition ${bg} ${className}`} />;
+  return <span aria-hidden className={`btn-bg absolute inset-0 -z-10 rounded-[4px] transition ${bg} ${className}`} />;
+}
+
+/** Blocul cu săgeată din dreapta, pentru butoanele care duc pe altă pagină (butonul primește și „has-tail”). */
+export function Tail({ light = false }: { light?: boolean }) {
+  return (
+    <i aria-hidden className={`btn-tail not-italic ${light ? "light" : ""}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </i>
+  );
 }
 
 export const btnCls = (size: "sm" | "md" | "lg" = "md", tone: "red" | "dark" | "light" = "red") =>
