@@ -1259,3 +1259,89 @@ a.line:hover .route {
     transform: none;
   }
 }
+
+/* „Rutele tale” fără rute: textul cu ce primești în stânga, o poză în dreapta (pe telefon doar textul și butonul) */
+.rtPhoto,
+.rtList {
+  display: none;
+}
+/* pe telefon învelișurile nu contează: textul și butonul stau direct în cutie, ca înainte */
+.rtEmpty,
+.rtText {
+  display: contents;
+}
+@media (min-width: 768px) {
+  .rtEmpty {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+    padding-bottom: 10px;
+  }
+  .rtText {
+    display: flex;
+    flex-direction: column;
+  }
+  .rtList {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0 22px;
+  }
+  .rtList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .rtList b {
+    display: block;
+    font-size: 16px;
+  }
+  .rtList small {
+    color: #5e636b;
+    font-size: 14.5px;
+  }
+  .rtIc {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: #fdf0ef;
+    color: var(--color-brand-600);
+  }
+  .rtBtn {
+    align-self: flex-start;
+    min-height: 50px;
+    margin: auto 0 0;
+    padding-left: 22px;
+    font-size: 17px;
+  }
+  .rtPhoto {
+    position: relative;
+    display: block;
+    min-height: 230px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #434a54;
+  }
+  .rtPhoto img {
+    object-fit: cover;
+  }
+  .rtTag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.95);
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .rtTag i {
+    color: var(--color-brand-600);
+    font-style: normal;
+  }
+}

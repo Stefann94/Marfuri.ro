@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CurrentUser } from "@/lib/auth";
-import { Bell, Check, ChevronRight, Phone, Plus, RouteIcon } from "@/components/icons";
+import { Bell, Calc, Check, ChevronRight, Phone, Plus, RouteIcon, Truck } from "@/components/icons";
 import { countOf, loadsOf } from "@/components/phone/ui";
 import { lastMonth, nextTrip, todos } from "@/lib/cont-stats";
 import { addDaysISO, fmtDate, fmtInt, fmtNum, fmtPrice, fmtWeekday, todayISO } from "@/lib/format";
@@ -10,6 +10,7 @@ import { getRef } from "@/lib/ref";
 import { directions, routeMarket } from "@/lib/recomandari";
 import { getRoutes, myZone, type End } from "@/lib/zona";
 import cursaImg from "../../../public/brand/cursa-urmatoare.webp";
+import ruteImg from "../../../public/brand/rute-autostrada.webp";
 import { Ruta } from "./Ruta";
 import { Tail } from "@/components/cereri/ui";
 import s from "./Aproape.module.css";
@@ -47,7 +48,15 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
   const co = user.company.id;
   const [nom, zone, routes] = await Promise.all([getRef(), myZone(user.id), getRoutes(user.id)]);
   const dirs = directions(routes).slice(0, 4);
-  const [trip, todo, month, market] = await Promise.all([nextTrip(co), todos(co, routes), lastMonth(co), Promise.all(dirs.map((d) => routeMarket(d)))]);
+  // fără rute: arătăm pe poză o rută-exemplu, cu mărfurile reale de pe ea
+  const EX = { from: { country: "RO", city: null, lat: null, lng: null }, to: { country: "DE", city: null, lat: null, lng: null } };
+  const [trip, todo, month, market, ex] = await Promise.all([
+    nextTrip(co),
+    todos(co, routes),
+    lastMonth(co),
+    Promise.all(dirs.map((d) => routeMarket(d))),
+    dirs.length ? null : routeMarket(EX),
+  ]);
 
   const endName = (e: End) => e.city ?? nom.countryName(e.country);
   const endCode = (e: End) => (e.city ? e.country : null);
@@ -192,11 +201,43 @@ export async function ContulTau({ user }: { user: CurrentUser }) {
               </>
             ) : (
               <>
-                <p className={s.empty}>Adaugă rutele pe care le faci des. Aici vezi câte mărfuri sunt pe ele și cât se plătește.</p>
-                <Link href="/cont/zona#rute" className={`${s.btn} has-tail`}>
-                  Adaugă rutele tale
-                  <Tail />
-                </Link>
+                <div className={s.rtEmpty}>
+                  <div className={s.rtText}>
+                    <p className={s.empty}>Adaugă rutele pe care le faci des. Aici vezi câte mărfuri sunt pe ele și cât se plătește.</p>
+                    <ul className={s.rtList}>
+                      <li>
+                        <span className={s.rtIc}>
+                          <Truck width={20} height={20} />
+                        </span>
+                        <span>
+                          <b>Mărfurile noi de pe rută</b>
+                          <small>Le vezi primele, aici pe prima pagină</small>
+                        </span>
+                      </li>
+                      <li>
+                        <span className={s.rtIc}>
+                          <Calc width={20} height={20} />
+                        </span>
+                        <span>
+                          <b>Prețul obișnuit</b>
+                          <small>Cât se plătește acum pe km</small>
+                        </span>
+                      </li>
+                    </ul>
+                    <Link href="/cont/zona#rute" className={`${s.btn} ${s.rtBtn} has-tail`}>
+                      Adaugă rutele tale
+                      <Tail />
+                    </Link>
+                  </div>
+                  <div className={s.rtPhoto}>
+                    <Image src={ruteImg} alt="" fill sizes="(max-width: 1339px) 30vw, 420px" placeholder="blur" />
+                    {ex && ex.open > 0 && (
+                      <span className={s.rtTag}>
+                        {nom.countryName("RO")} <i>→</i> {nom.countryName("DE")} · {loadsOf(ex.open)} acum
+                      </span>
+                    )}
+                  </div>
+                </div>
               </>
             )}
           </div>
