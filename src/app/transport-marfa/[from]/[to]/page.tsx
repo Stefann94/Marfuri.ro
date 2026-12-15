@@ -84,7 +84,7 @@ export default async function RoutePage({ params }: Props) {
           <h2 className="text-2xl font-bold">Marfă de transportat {domestic ? `în ${a.name}` : `${a.name} → ${b.name}`}</h2>
           <Link href={`/marfuri${query}`} className="btn btn-ghost text-brand-700">Filtrează toate <ArrowRight /></Link>
         </div>
-        <LoadList items={loadsRes.items} empty={<>Fii primul care publică o ofertă pe această rută. <Link className="text-brand-700 underline" href="/cont/inregistrare">Publică</Link></>} />
+        <LoadList items={loadsRes.items} empty={<>Fii primul care publică o ofertă pe această rută. <Link className="text-brand-700 underline" href="/cont/inregistrare?next=/publica/marfa">Publică</Link></>} />
       </section>
 
       <section className="mt-12">

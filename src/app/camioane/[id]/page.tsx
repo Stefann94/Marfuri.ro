@@ -5,7 +5,7 @@ import { fmtDate, fmtDay, fmtNum } from "@/lib/format";
 import { AcceptTruck } from "@/components/cereri/client";
 import { myOpenLoads } from "@/lib/cereri";
 import { TruckPhone } from "@/components/phone/pages";
-import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferSheet } from "@/components/Detail";
+import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferPhoto, OfferSheet } from "@/components/Detail";
 import { Breadcrumbs } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { findCityByName } from "@/lib/places";
@@ -64,6 +64,7 @@ export default async function TruckDetailPage({ params }: Props) {
           ]}
         />
       }
+      photo={<OfferPhoto photos={poze} label={`${company.name} · ${vehicleLabel(t.vehicle)}`} vehicle={t.vehicle} />}
       sheet={
         <OfferSheet
           title={`Camion liber în ${t.fromCity}, direcția ${dest}`}
@@ -82,8 +83,6 @@ export default async function TruckDetailPage({ params }: Props) {
             ["Lungime", t.ldm != null ? `${fmtNum(t.ldm)} m` : null],
           ]}
           notes={t.notes}
-          photos={poze}
-          photosTitle="Poze cu camionul"
         />
       }
       side={

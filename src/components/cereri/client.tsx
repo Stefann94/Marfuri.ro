@@ -258,7 +258,7 @@ export function AcceptLoad({ id, summary, route, hasPrice, loggedIn, next, wide 
             <div className="flex justify-end gap-3.5 pt-1">
               <button type="button" onClick={() => setOpen(false)} className={btnCls("md", "light")}>
                 <Skew tone="light" />
-                Renunță
+                Anulează
               </button>
               <SubmitButton size="md" full={false}>
                 Confirmă acceptarea
@@ -313,7 +313,7 @@ export function AcceptTruck({
             {myLoads.length > 0 && (
               <Field label="Pentru ce marfă">
                 <div role="listbox" aria-label="Pentru ce marfă" className="pp-scroll max-h-[190px] overflow-y-auto border-[1.5px] border-[#D4D4D8] py-1">
-                  {[...myLoads.map((l) => ({ v: String(l.id), t: l.label })), { v: "nou", t: "+ Descriu o marfă nouă" }].map((o) => (
+                  {[...myLoads.map((l) => ({ v: String(l.id), t: l.label })), { v: "nou", t: "+ Adaugă o marfă nouă" }].map((o) => (
                     <WinRow key={o.v} on={choice === o.v} onPick={() => setChoice(o.v)}>
                       {o.t}
                     </WinRow>
@@ -346,7 +346,7 @@ export function AcceptTruck({
             <div className="flex justify-end gap-3.5 pt-1">
               <button type="button" onClick={() => setOpen(false)} className={btnCls("md", "light")}>
                 <Skew tone="light" />
-                Renunță
+                Anulează
               </button>
               <SubmitButton size="md" full={false}>
                 Trimite cererea

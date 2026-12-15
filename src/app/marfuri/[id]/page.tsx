@@ -4,7 +4,7 @@ import { getLoad, searchLoads } from "@/lib/queries";
 import { fmtDate, fmtDay, fmtNum, fmtPrice } from "@/lib/format";
 import { AcceptLoad } from "@/components/cereri/client";
 import { LoadPhone } from "@/components/phone/pages";
-import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferSheet } from "@/components/Detail";
+import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferPhoto, OfferSheet } from "@/components/Detail";
 import { Breadcrumbs } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { getRef } from "@/lib/ref";
@@ -57,6 +57,7 @@ export default async function LoadDetailPage({ params }: Props) {
           ]}
         />
       }
+      photo={<OfferPhoto photos={poze} label={`${l.fromCity} → ${l.toCity}${l.goods ? ` · ${l.goods}` : ""}`} vehicle={l.vehicle} />}
       sheet={
         <OfferSheet
           title={`Transport marfă ${l.fromCity} → ${l.toCity}`}
@@ -73,8 +74,6 @@ export default async function LoadDetailPage({ params }: Props) {
             ["Camion cerut", vehicleLabel(l.vehicle)],
           ]}
           notes={l.notes}
-          photos={poze}
-          photosTitle="Poze cu marfa"
         />
       }
       side={

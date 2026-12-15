@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getRef } from "@/lib/ref";
@@ -8,20 +9,41 @@ import { PhotoGallery } from "@/components/cereri/Poze";
 import { Skew, ago, btnCls } from "@/components/cereri/ui";
 import { logoProba } from "@/components/home/LogouriProba";
 import { initialsOf } from "@/components/phone/ui";
+import { PHOTO } from "@/lib/pozeExemplu";
 import { Phone } from "./icons";
+import { VehicleIcon } from "./VehicleIcon";
 import s from "./Anunt.module.css";
 
 /* Pagina unui anunț, pe PC: aceleași bucăți pentru marfă și pentru camion. */
 
-export function OfferPage({ crumbs, sheet, side, children }: { crumbs: ReactNode; sheet: ReactNode; side: ReactNode; children: ReactNode }) {
+/** Un singur card: poza, cursa, prețul cu firma; dedesubt, alte anunțuri. */
+export function OfferPage({ crumbs, photo, sheet, side, children }: { crumbs: ReactNode; photo: ReactNode; sheet: ReactNode; side: ReactNode; children: ReactNode }) {
   return (
     <div className={`t-pc ${s.page}`}>
       <div className={s.crumbs}>{crumbs}</div>
-      <div className={s.two}>
+      <div className={`${s.sheet} ${s.card}`}>
+        {photo}
         {sheet}
         <div className={s.side}>{side}</div>
       </div>
       {children}
+    </div>
+  );
+}
+
+/** Pozele firmei; fără ele, o poză exemplu cu tipul de camion (spunem că e exemplu) sau desenul lui. */
+export function OfferPhoto({ photos, label, vehicle }: { photos: string[]; label: string; vehicle: string }) {
+  if (photos.length)
+    return (
+      <div className={s.photo}>
+        <PhotoGallery photos={photos} label={label} />
+      </div>
+    );
+  const example = PHOTO[vehicle];
+  return (
+    <div className={s.photo}>
+      {example ? <Image src={example} alt="" fill sizes="(max-width: 1099px) 40vw, 400px" placeholder="blur" className="object-cover" /> : <VehicleIcon slug={vehicle} width={150} height={94} strokeWidth={0.9} />}
+      <span className={s.tag}>Fără poze de la firmă{example && " · poză exemplu"}</span>
     </div>
   );
 }
@@ -41,7 +63,7 @@ function noteRows(notes: string | null): [string, string][] {
   return free.length ? [...rows, ["Detalii", free.join("\n")]] : rows;
 }
 
-/** Foaia: traseul, datele pe rânduri și pozele. */
+/** Mijlocul cardului: traseul și datele. */
 export function OfferSheet({
   title,
   label,
@@ -51,8 +73,6 @@ export function OfferSheet({
   coords: c,
   rows,
   notes,
-  photos,
-  photosTitle,
 }: {
   title: string;
   label: string;
@@ -62,18 +82,26 @@ export function OfferSheet({
   coords: Coords;
   rows: [string, string | null | undefined][];
   notes: string | null;
-  photos: string[];
-  photosTitle: string;
 }) {
   const km = c.fromLat == null || c.fromLng == null || c.toLat == null || c.toLng == null ? null : Math.round((haversineKm(c.fromLat, c.fromLng, c.toLat, c.toLng) * ROAD) / 10) * 10;
+  const all = [...rows, ...noteRows(notes)].filter((r): r is [string, string] => !!r[1]);
+  // textele lungi stau pe tot rândul; ultima dată dinaintea lor (sau a sfârșitului) umple rândul
+  const long = all.map(([, v]) => v.length > 34 || v.includes("\n"));
+  let col = 0;
+  const spans = all.map((_, i) => {
+    if (long[i]) return 3;
+    const span = i + 1 === all.length || long[i + 1] ? 3 - col : 1;
+    col = (col + span) % 3;
+    return span;
+  });
   return (
-    <article className={s.sheet}>
-      <div className={s.head}>
-        <h1 className="sr-only">{title}</h1>
-        <p className={s.meta}>
-          <b>{label}</b>
-          <span>publicat {ago(createdAt)}</span>
-        </p>
+    <article className={s.mid}>
+      <h1 className="sr-only">{title}</h1>
+      <p className={s.meta}>
+        <b>{label}</b>
+        <span>publicat {ago(createdAt)}</span>
+      </p>
+      <div className={s.trip}>
         <div className={s.route}>
           <span className={s.city}>{from.city}</span>
           <span className={s.line}>{km ? <span>≈ {fmtInt(km)} km</span> : null}</span>
@@ -88,36 +116,25 @@ export function OfferSheet({
           ))}
         </div>
       </div>
-      <dl>
-        {[...rows, ...noteRows(notes)]
-          .filter(([, v]) => v)
-          .map(([k, v], i) => (
-            <div key={i} className={s.row}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
+      {/* câte trei pe rând */}
+      <dl className={s.specs}>
+        {all.map(([k, v], i) => (
+          <div key={i} style={{ gridColumn: `span ${spans[i]}` }}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
       </dl>
-      {photos.length > 0 && (
-        <div className={s.photos}>
-          <p>{photosTitle}</p>
-          <PhotoGallery photos={photos} label={title} />
-        </div>
-      )}
     </article>
   );
 }
 
 export async function FirmBox({ c }: { c: { name: string; slug: string; city: string; country: string; kind: string; verifiedAt: Date | null; createdAt: Date; fleetSize?: number | null } }) {
   const { countryName, kindLabel } = await getRef();
-  const rows: [string, string | null][] = [
-    ["Tip", kindLabel(c.kind)],
-    ["Sediu", `${c.city}, ${countryName(c.country)}`],
-    ["Flotă", c.fleetSize ? (c.fleetSize === 1 ? "1 vehicul" : `${c.fleetSize} ${c.fleetSize % 100 > 0 && c.fleetSize % 100 < 20 ? "" : "de "}vehicule`) : null],
-    ["Pe site din", fmtMonthYear(c.createdAt)],
-  ];
+  const n = c.fleetSize;
+  const fleet = n ? (n === 1 ? "1 vehicul" : `${n} ${n % 100 > 0 && n % 100 < 20 ? "" : "de "}vehicule`) : null;
   return (
-    <aside className={s.sheet}>
+    <aside className={s.firmBox}>
       <div className={s.firm}>
         <span className={s.logo} aria-hidden>
           {logoProba(c.name) ?? initialsOf(c.name)}
@@ -127,17 +144,13 @@ export async function FirmBox({ c }: { c: { name: string; slug: string; city: st
           {c.verifiedAt ? <span className={s.ok}>✓ Verificată ANAF</span> : <span className={s.no}>Neverificată încă</span>}
         </div>
       </div>
-      <dl className={s.kv}>
-        {rows
-          .filter(([, v]) => v)
-          .map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-      </dl>
-      <Link href={`/firme/${c.slug}`} className={`${s.link} text-sm`}>
+      <p>
+        {kindLabel(c.kind)}, {c.city}
+        {c.country !== "RO" && ` (${countryName(c.country)})`}
+        <br />
+        {[fleet, `pe site din ${fmtMonthYear(c.createdAt)}`].filter(Boolean).join(" · ")}
+      </p>
+      <Link href={`/firme/${c.slug}`} className={s.link}>
         Vezi firma și ofertele ei
       </Link>
     </aside>
@@ -173,7 +186,7 @@ export function OfferAction({
 }) {
   const load = kind === "marfa";
   const box = (title: string, text: string, rest: ReactNode) => (
-    <section className={`${s.sheet} ${s.act}`}>
+    <section className={s.act}>
       <p className={s.price}>{title}</p>
       <p className={s.say}>{text}</p>
       {rest}
@@ -221,7 +234,7 @@ export function OfferAction({
   return box(
     price,
     `Intră în cont ca să accepți ${load ? "cursa" : "camionul"} și să vezi telefonul firmei.`,
-    <div className="grid gap-3">
+    <div className="grid gap-2.5">
       <Wide href={`/cont/inregistrare${next}`}>Creează cont</Wide>
       <Wide href={`/cont/autentificare${next}`} light>
         Am cont

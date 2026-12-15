@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { fmtDate, fmtNum, fmtPrice } from "@/lib/format";
@@ -6,26 +6,12 @@ import { listCountries } from "@/lib/places";
 import { getRef, type Ref } from "@/lib/ref";
 import { recommendLoads, recommendTrucks, type Offer } from "@/lib/recomandari";
 import { getRoutes, getZone, visitorZone, type Zone } from "@/lib/zona";
-import dubaImg from "../../../public/brand/oferta-duba.webp";
-import frigorificImg from "../../../public/brand/oferta-frigorific.webp";
-import platformaImg from "../../../public/brand/oferta-platforma.webp";
-import prelataImg from "../../../public/brand/oferta-prelata.webp";
+import { PHOTO } from "@/lib/pozeExemplu";
 import { CampOras, SchimbaOras } from "./CampOras";
 import { Carusel, type Fila } from "./Carusel";
 import { logoProba } from "./LogouriProba";
 import { Ruta } from "./Ruta";
 import s from "./Aproape.module.css";
-
-const PHOTO: Record<string, StaticImageData> = {
-  prelata: prelataImg,
-  mega: prelataImg,
-  jumbo: prelataImg,
-  frigorific: frigorificImg,
-  izoterm: frigorificImg,
-  duba: dubaImg,
-  platforma: platformaImg,
-  "trailer-jos": platformaImg,
-};
 
 /** „3 – 5 dec.” */
 function days(o: Offer) {

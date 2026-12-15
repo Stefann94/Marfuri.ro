@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { fmtInt } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { AuthLink } from "@/components/nav/AuthLink";
 import { TIc, type TIcon } from "./ui";
 
 export type PhoneUser = { company: string; initials: string; verified: boolean; messages: number; notifications: number };
@@ -67,12 +68,12 @@ export function MenuContent({ user, loads, trucks }: { user: PhoneUser | null; l
           <b>Intră în cont</b>
           <span>Vezi telefoanele firmelor și publici oferte.</span>
           <div className="t-m-two">
-            <Link href="/cont/autentificare" className="t-m-btn t-m-red">
+            <AuthLink to="autentificare" className="t-m-btn t-m-red">
               Intră în cont
-            </Link>
-            <Link href="/cont/inregistrare" className="t-m-btn">
+            </AuthLink>
+            <AuthLink to="inregistrare" className="t-m-btn">
               Fă cont nou
-            </Link>
+            </AuthLink>
           </div>
         </div>
       )}

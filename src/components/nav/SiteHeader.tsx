@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import {
   ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, Users,
 } from "@/components/icons";
+import { AuthLink } from "./AuthLink";
 import { Dropdown, NavLink } from "./NavClient";
 import { navItem, navItemIdle } from "./styles";
 import { PhoneHeader, PhoneTabs } from "@/components/phone/PhoneNav";
@@ -344,12 +345,12 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
                   <AccountMenu user={user} />
                 </>
               ) : (
-                <Link
-                  href="/cont/autentificare"
+                <AuthLink
+                  to="autentificare"
                   className="relative isolate mx-2 flex min-h-[50px] shrink-0 items-center px-6 text-[16px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:-skew-x-[6deg] before:rounded-[4px] before:border-2 before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7] wide:text-[17px]"
                 >
                   Intră în cont
-                </Link>
+                </AuthLink>
               )}
             </div>
             <PublishMenu loggedIn={!!user} />

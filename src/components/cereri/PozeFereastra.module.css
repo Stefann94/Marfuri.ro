@@ -1,0 +1,295 @@
+/* Fereastra „Adaugă poze” (PC): zona în care tragi pozele și cele șase locuri de sub ea. */
+.win {
+  width: min(660px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden auto;
+  border: 0;
+  border-top: 3px solid var(--color-brand-600);
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow:
+    0 0 0 1px rgb(16 18 22 / 0.08),
+    0 40px 80px -30px rgb(0 0 0 / 0.6);
+  text-align: left;
+}
+.win[open] {
+  animation: up 0.24s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.win::backdrop {
+  background: rgb(20 22 26 / 0.6);
+  backdrop-filter: blur(3px);
+}
+.body {
+  padding: 6px 20px 20px;
+}
+
+/* zona */
+.zone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 26px 20px 24px;
+  overflow: hidden;
+  background: #f6f6f7;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.zone:hover {
+  background: #f1f1f3;
+}
+/* conturul întrerupt e desenat, ca liniuțele să poată merge când poza e deasupra */
+.edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.edge rect {
+  fill: none;
+  stroke: #a9aab1;
+  stroke-width: 3;
+  stroke-dasharray: 9 7;
+  transition: stroke 0.2s;
+}
+.zone:has(input:focus-visible) {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+.over,
+.over:hover {
+  background: #fdeeed;
+}
+.over .edge rect {
+  stroke: var(--color-brand-600);
+  stroke-width: 5;
+  animation: march 0.5s linear infinite;
+}
+.full {
+  cursor: default;
+}
+.full .stack {
+  opacity: 0.45;
+}
+
+/* teancul de poze: stă strâns, se deschide ca un evantai */
+.stack {
+  position: relative;
+  width: 108px;
+  height: 84px;
+  margin: 6px 0 22px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+/* cu poza deasupra, rândul și butonul se ascund: teancul și textul coboară în locul lor */
+.over .stack {
+  transform: translateY(16px);
+}
+.stack span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 5px solid #fff;
+  background: linear-gradient(#3a3f47, #1b1e23);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(16 18 22 / 0.1),
+    0 10px 18px -10px rgb(16 18 22 / 0.5);
+  transition: transform 0.32s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.stack span:nth-child(1) {
+  background: linear-gradient(#8b929c, #636a74);
+  transform: rotate(-8deg) translate(-12px, 2px);
+}
+.stack span:nth-child(2) {
+  background: linear-gradient(#666d77, #454b54);
+  transform: rotate(7deg) translate(12px, 1px);
+}
+.stack span:nth-child(3) {
+  background: linear-gradient(#dc2a21, #b8190f);
+}
+.zone:not(.full):hover .stack span:nth-child(1) {
+  transform: rotate(-12deg) translate(-30px, 3px);
+}
+.zone:not(.full):hover .stack span:nth-child(2) {
+  transform: rotate(12deg) translate(30px, 3px);
+}
+.over .stack span:nth-child(1),
+.zone.over:hover .stack span:nth-child(1) {
+  transform: rotate(-17deg) translate(-66px, 4px);
+}
+.over .stack span:nth-child(2),
+.zone.over:hover .stack span:nth-child(2) {
+  transform: rotate(17deg) translate(66px, 4px);
+}
+.over .stack span:nth-child(3) {
+  transform: translateY(-7px) scale(1.1);
+}
+.title {
+  font: 700 26px/1.15 var(--font-titlu), sans-serif;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.over .title {
+  color: #b8190f;
+  transform: translateY(46px);
+}
+.or {
+  margin: 5px 0 14px;
+  color: #5e636b;
+  font-size: 15px;
+  font-weight: 500;
+}
+.pick {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 800;
+}
+.pick::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#dc2a21, #b8190f);
+  transform: skewX(-6deg);
+}
+.zone:hover .pick::before {
+  filter: brightness(1.1);
+}
+.over .or,
+.over .pick {
+  visibility: hidden;
+}
+.say {
+  margin-top: 10px;
+  padding: 9px 14px;
+  background: #fdf2f1;
+  color: #9f1a12;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* cele șase locuri */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.slot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.none {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #cfcfd5;
+  color: #777d86;
+  font-size: 14px;
+  font-weight: 700;
+}
+.shot {
+  background: #eeeef0;
+  animation: land 0.38s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.main {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2px 4px;
+  background: rgb(16 18 22 / 0.78);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.x {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: rgb(16 18 22 / 0.72);
+  color: #fff;
+}
+.x:hover {
+  background: var(--color-brand-600);
+}
+.wait {
+  position: absolute;
+  inset: 0;
+  background: rgb(16 18 22 / 0.5);
+}
+.wait::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  height: 4px;
+  background: #fff;
+  animation: run 1s ease-in-out infinite alternate;
+}
+.bad {
+  position: absolute;
+  inset: 0;
+  padding: 0 4px;
+  background: rgb(159 26 18 / 0.86);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.18) rotate(-4deg);
+  }
+}
+@keyframes run {
+  to {
+    left: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .win[open],
+  .shot,
+  .over .edge rect {
+    animation: none;
+  }
+  .stack,
+  .title,
+  .stack span {
+    transition: none;
+  }
+}

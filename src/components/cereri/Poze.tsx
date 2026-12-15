@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { PozeFereastra } from "./PozeFereastra";
 import { MAX, type Photos } from "./useUpload";
 
 const CAM = "M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 1 0 .01 0";
@@ -50,7 +51,7 @@ export function PhotoStrip({ photos, label }: { photos: string[]; label: string 
   );
 }
 
-/** Pozele de pe pagina unui anunț. PC: trei egale, cu „+N” pe ultima; telefon: se trag cu degetul. Click = poza mărită. */
+/** Pozele de pe pagina unui anunț. PC: prima umple caseta, celelalte stau mici peste ea; telefon: se trag cu degetul. Click = poza mărită. */
 export function PhotoGallery({ photos, label, phone }: { photos: string[]; label: string; phone?: boolean }) {
   const [at, setAt] = useState<number | null>(null);
   const n = photos.length;
@@ -74,23 +75,29 @@ export function PhotoGallery({ photos, label, phone }: { photos: string[]; label
         {box}
       </>
     );
-  const shown = photos.slice(0, 3);
+  // prima poză umple caseta părintelui (relative); celelalte, mici, peste ea
+  const small = photos.slice(1, 4);
   return (
     <>
-      <div className={`grid gap-1.5 ${n === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
-        {shown.map((p, i) => (
-          <button
-            key={p + i}
-            type="button"
-            onClick={() => setAt(i)}
-            aria-label={i === 2 && n > 3 ? `Vezi toate cele ${n} poze` : `Mărește poza ${i + 1} din ${n}`}
-            className={`group relative cursor-zoom-in overflow-hidden bg-[#EEEEF0] ${n === 1 ? "col-span-2 aspect-[16/9]" : n === 2 ? "aspect-[3/2]" : "aspect-[4/3]"}`}
-          >
-            <Image src={p} alt="" fill sizes={n === 1 ? "680px" : n === 2 ? "520px" : "350px"} className="object-cover transition duration-200 group-hover:brightness-110" />
-            {i === 2 && n > 3 && <span className="absolute inset-0 grid place-items-center bg-[rgb(16_18_22/0.55)] text-[24px] font-extrabold text-white">+{n - 3}</span>}
-          </button>
-        ))}
-      </div>
+      <button type="button" onClick={() => setAt(0)} aria-label={`Mărește poza 1 din ${n}`} className="group absolute inset-0 cursor-zoom-in overflow-hidden focus-visible:-outline-offset-4">
+        <Image src={photos[0]} alt="" fill loading="eager" sizes="(max-width: 1099px) 40vw, 400px" className="object-cover transition duration-200 group-hover:brightness-110" />
+      </button>
+      {n > 1 && (
+        <div className="absolute bottom-2.5 left-2.5 flex gap-1.5">
+          {small.map((p, i) => (
+            <button
+              key={p + i}
+              type="button"
+              onClick={() => setAt(i + 1)}
+              aria-label={i === 2 && n > 4 ? `Vezi toate cele ${n} poze` : `Mărește poza ${i + 2} din ${n}`}
+              className="relative h-[56px] w-[76px] cursor-zoom-in overflow-hidden shadow-[0_0_0_2px_#fff] transition hover:brightness-110"
+            >
+              <Image src={p} alt="" fill sizes="76px" className="object-cover" />
+              {i === 2 && n > 4 && <span className="absolute inset-0 grid place-items-center bg-[rgb(16_18_22/0.6)] text-[17px] font-extrabold text-white">+{n - 4}</span>}
+            </button>
+          ))}
+        </div>
+      )}
       {box}
     </>
   );
@@ -178,7 +185,8 @@ function Lightbox({ photos, at, setAt, label }: { photos: string[]; at: number; 
 
 /** „Poze cu camionul” / „Poze cu marfa” din formularele de publicare. Pozele se urcă pe loc; formularul trimite doar id-urile lor. */
 export function PhotoPicker({ photos, kind }: { photos: Photos; kind: "camion" | "marfa" }) {
-  const { list, ids, busy, failed, add, remove, retry } = photos;
+  const { list, ids, busy, failed, remove, retry } = photos;
+  const [open, setOpen] = useState(false);
   const block = useRef<HTMLInputElement>(null);
   // cât se urcă o poză sau una nu s-a salvat, formularul nu pleacă (mesajul îl arată browserul)
   const wait = busy ? "Așteaptă să se încarce pozele." : failed ? "O poză nu s-a încărcat. Încearcă din nou sau scoate-o." : "";
@@ -214,21 +222,11 @@ export function PhotoPicker({ photos, kind }: { photos: Photos; kind: "camion" |
         </span>
       ))}
       {list.length < MAX && (
-        <label className={`${tile} flex cursor-pointer flex-col items-center justify-center gap-0.5 border-[1.5px] border-dashed border-[#B4B4BB] bg-white px-2 text-center text-graphite transition-colors hover:border-graphite has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-brand-500`}>
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={(e) => {
-              add(e.target.files);
-              e.target.value = "";
-            }}
-            className="sr-only"
-          />
+        <button type="button" onClick={() => setOpen(true)} className={`${tile} flex flex-col items-center justify-center gap-0.5 border-[1.5px] border-dashed border-[#B4B4BB] bg-white px-2 text-center text-graphite transition-colors hover:border-brand-600 hover:text-brand-600`}>
           <CameraIcon size={20} />
           <b className="mt-1 text-[13.5px] font-extrabold">{list.length ? "Mai adaugă" : "Adaugă poze"}</b>
-          <small className="text-[11.5px] leading-[1.2] font-semibold text-[#6B717A]">din telefon sau calculator</small>
-        </label>
+          <small className="text-[11.5px] leading-[1.2] font-semibold text-[#6B717A]">trage-le sau alege-le</small>
+        </button>
       )}
       {list.length === 0 && (
         <p className="ml-2 self-center text-[13px] leading-[1.5] font-medium text-[#6B717A]">
@@ -237,6 +235,7 @@ export function PhotoPicker({ photos, kind }: { photos: Photos; kind: "camion" |
           {kind === "camion" ? "O poză din lateral și una cu remorca deschisă ajută cel mai mult." : "O poză cu toată marfa și una de aproape ajută cel mai mult."}
         </p>
       )}
+      <PozeFereastra photos={photos} kind={kind} open={open} setOpen={setOpen} />
     </div>
   );
 }

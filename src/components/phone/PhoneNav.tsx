@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { SITE } from "@/lib/site";
+import { AuthLink, useAuthHref } from "@/components/nav/AuthLink";
 import { MenuButton, type PhoneUser } from "./PhoneMenu";
 import { Sheet } from "./Sheet";
 import { TIc, TOption, type TIcon } from "./ui";
@@ -59,10 +60,10 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
             </Link>
           </>
         ) : (
-          <Link href="/cont/autentificare" className="t-top-in">
+          <AuthLink to="autentificare" className="t-top-in">
             <TIc n="user" size={18} w={2.2} />
             Intră
-          </Link>
+          </AuthLink>
         )}
         <MenuButton user={user} loads={loads} trucks={trucks} />
       </div>
@@ -83,6 +84,7 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
 /** Bara de jos: Acasă, Marfă, Publică, Camioane, Cont. */
 export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: number }) {
   const path = usePathname();
+  const login = useAuthHref("autentificare");
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   // paginile cu un buton propriu jos (publicare, ofertă) nu au bara
@@ -104,7 +106,7 @@ export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: num
           Publică
         </button>
         {tab("/camioane", "truck", "Camioane", path === "/camioane")}
-        {tab(loggedIn ? "/cont" : "/cont/autentificare", "user", "Cont", path === "/cont" || path.startsWith("/cont/"), unread)}
+        {tab(loggedIn ? "/cont" : login, "user", "Cont", path === "/cont" || path.startsWith("/cont/"), unread)}
       </nav>
       <Sheet open={open} title="Ce publici?" onClose={() => setOpen(false)}>
         <TOption href="/publica/camion" icon="truck" title="Un camion liber" text="Firmele cu marfă te sună" onClick={() => setOpen(false)} />

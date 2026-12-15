@@ -1,3 +1,4 @@
+import { AuthLink } from "@/components/nav/AuthLink";
 import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,10 +71,10 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
             <b className="text-[15px] font-bold">
               <span className="font-logo text-lg font-normal">{fmtInt(total)}</span> {total === 1 ? "firmă" : total % 100 >= 20 || total === 0 ? "de firme" : "firme"}
             </b>
-            <Link href="/cont/inregistrare" className={btnCls("sm", "light")}>
+            <AuthLink to="inregistrare" className={btnCls("sm", "light")}>
               <Skew tone="light" />
               Înscrie-ți firma
-            </Link>
+            </AuthLink>
           </div>
           {items.length === 0 ? (
             <div className=" border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#4A4F57]">
