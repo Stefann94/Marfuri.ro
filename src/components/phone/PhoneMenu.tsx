@@ -20,12 +20,14 @@ const ACCOUNT: [string, TIcon, string][] = [
   ["/cont/setari", "gear", "Setări"],
 ];
 const TOOLS: [string, string][] = [
-  ["/instrumente/calculator-cursa", "Calculator de cursă"],
-  ["/instrumente/preturi-rute", "Prețuri medii pe rute"],
-  ["/instrumente/restrictii", "Restricții de circulație"],
-  ["/instrumente/motorina-curs", "Motorină și curs BNR"],
-  ["/instrumente/formulare", "Formulare"],
-  ["/instrumente/calculator-ldm", "Calculator LDM și paleți"],
+  ["/instrumente", "Toate instrumentele"],
+  ["/instrumente#ldm", "Calculator LDM și paleți"],
+  ["/instrumente#cursa", "Calculator de cursă"],
+  ["/instrumente#preturi", "Prețuri medii pe rute"],
+  ["/instrumente#restrictii", "Restricții de circulație"],
+  ["/instrumente#curs", "Motorină și curs BNR"],
+  ["/instrumente#vama", "Cozi la vamă"],
+  ["/instrumente#formulare", "Formulare"],
 ];
 
 const badge = (n: number) => (n > 0 ? <span className="t-m-b">{n}</span> : null);

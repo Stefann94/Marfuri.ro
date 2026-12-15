@@ -28,8 +28,21 @@ export async function prefillFrom(sp: SP, toWhole = false): Promise<FormPrefill 
     date: f.date,
     tons: f.weight ? fmtNum(f.weight) : undefined,
     vehicle: f.vehicle,
+    // de la calculatorul LDM: metrii de podea, câți paleți, dacă se pot stivui
+    ...ldmPrefill(sp),
   };
   return Object.values(p).some(Boolean) ? p : undefined;
+}
+
+function ldmPrefill(sp: SP) {
+  const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
+  const ldm = Number.parseFloat(one("lungime").replace(",", "."));
+  const pallets = Number.parseInt(one("paleti"), 10);
+  return {
+    ldm: ldm > 0 && ldm <= 40 ? fmtNum(Math.round(ldm * 10) / 10) : undefined,
+    pallets: pallets > 0 && pallets <= 200 ? String(pallets) : undefined,
+    stack: one("stivuibil") === "1" || undefined,
+  };
 }
 
 /** Aceiași parametri, pentru „next” de la „Intră în cont”. */

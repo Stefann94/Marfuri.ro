@@ -83,7 +83,7 @@ function useLive(initial: Record<string, string>) {
 /* ------------------------------------------------------------ Caută camion */
 
 /** Datele cu care vine completat formularul (din căutarea fără rezultate de pe /camioane sau /marfuri). */
-export type FormPrefill = { from?: Place; to?: Place; date?: string; tons?: string; vehicle?: string };
+export type FormPrefill = { from?: Place; to?: Place; date?: string; tons?: string; vehicle?: string; ldm?: string; pallets?: string; stack?: boolean };
 
 export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Common & { prefill?: FormPrefill }) {
   const [state, action] = useActionState(publishLoad, {} as PublishState);
@@ -194,14 +194,14 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
         <Row label="Cât e" sub="greutate și mărime" req>
           <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
             <Box name="tone" required inputMode="decimal" placeholder="Greutate" unit="t" aria-label="Greutate, în tone" defaultValue={prefill?.tons} />
-            <Box name="lungime" inputMode="decimal" placeholder="Lungime" unit="m" aria-label="Lungime ocupată, în metri (opțional)" />
-            <Box name="paleti" inputMode="numeric" placeholder="Paleți" unit="buc." aria-label="Număr de paleți (opțional)" />
+            <Box name="lungime" inputMode="decimal" placeholder="Lungime" unit="m" aria-label="Lungime ocupată, în metri (opțional)" defaultValue={prefill?.ldm} />
+            <Box name="paleti" inputMode="numeric" placeholder="Paleți" unit="buc." aria-label="Număr de paleți (opțional)" defaultValue={prefill?.pallets} />
             <Box name="volum" inputMode="decimal" placeholder="Volum" unit="m³" aria-label="Volum, în metri cubi (opțional)" />
           </div>
         </Row>
         <Row label="Are nevoie de" sub="bifează ce se potrivește">
           <div className="flex flex-wrap gap-2 md:pt-1">
-            <Chip name="stivuibil" value="1" label="Se poate stivui" />
+            <Chip name="stivuibil" value="1" label="Se poate stivui" defaultChecked={prefill?.stack} />
             <Chip name="adr" value="1" label="Marfă periculoasă (ADR)" />
             <Chip name="temp" value="1" label="Temperatură controlată" />
           </div>

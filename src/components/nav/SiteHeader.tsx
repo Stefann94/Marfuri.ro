@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, User, Users,
+  ArrowRight, Ban, Clock, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, User, Users,
 } from "@/components/icons";
 import { AuthLink } from "./AuthLink";
 import { Dropdown, NavLink } from "./NavClient";
@@ -16,12 +16,13 @@ export type NavNotification = { id: string; title: string; text: string; href: s
 export type NavUser = { name: string; company: string; initials: string; verified: boolean; unreadMessages: number; notifications: NavNotification[] };
 
 const TOOLS = [
-  { href: "/instrumente/calculator-cursa", title: "Calculator de cursă", text: "Km, taxe de drum, motorină, cost pe km", icon: Calc },
-  { href: "/instrumente/preturi-rute", title: "Prețuri medii pe rute", text: "Cât se plătește acum pe o rută", icon: RouteIcon },
-  { href: "/instrumente/restrictii", title: "Restricții de circulație", text: "Europa, zile libere, acces București", icon: Ban },
-  { href: "/instrumente/motorina-curs", title: "Motorină și curs BNR", text: "Prețuri pe țări, conversie valutară", icon: Fuel },
-  { href: "/instrumente/formulare", title: "Formulare", text: "Adeverință șofer, comandă, CMR", icon: Doc },
-  { href: "/instrumente/calculator-ldm", title: "Calculator LDM și paleți", text: "Câți metri de podea ocupă marfa", icon: Box },
+  { href: "/instrumente#ldm", title: "Calculator LDM și paleți", text: "Câți metri de podea ocupă marfa", icon: Box },
+  { href: "/instrumente#cursa", title: "Calculator de cursă", text: "Km, motorină, cât ceri pe cursă", icon: Calc },
+  { href: "/instrumente#preturi", title: "Prețuri medii pe rute", text: "Cât se plătește acum pe o rută", icon: RouteIcon },
+  { href: "/instrumente#restrictii", title: "Restricții de circulație", text: "Weekendul și sărbătorile din Europa", icon: Ban },
+  { href: "/instrumente#curs", title: "Motorină și curs BNR", text: "Prețuri pe țări, lei ↔ euro", icon: Fuel },
+  { href: "/instrumente#vama", title: "Cozi la vamă", text: "Cât stai la ieșirea din țară", icon: Clock },
+  { href: "/instrumente#formulare", title: "Formulare", text: "CMR, comandă, adeverință șofer", icon: Doc },
 ];
 
 const ACCOUNT = [
