@@ -85,6 +85,7 @@ const footLink = "inline-flex items-center gap-1.5 font-bold text-brand-600 hove
 function ToolsMenu() {
   return (
     <Dropdown
+      href="/instrumente"
       buttonClass={`group ${navItem} ${navItemIdle} cursor-pointer aria-expanded:text-brand-600`}
       trigger={
         <>

@@ -32,7 +32,10 @@ export function Dropdown({
   meta,
   footer,
   width,
+  href,
 }: {
+  /** dacă e dat, clicul pe buton duce la pagină, iar meniul se deschide la trecerea mouse-ului */
+  href?: string;
   trigger: ReactNode;
   children: ReactNode;
   label?: string;
@@ -58,15 +61,21 @@ export function Dropdown({
   // poziția meniului: începe chiar sub linia barei de sus
   const [place, setPlace] = useState<{ top: number } | null>(null);
   const path = usePathname();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hover = (on: boolean) => {
+    if (!href) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(on), on ? 120 : 220);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   useLayoutEffect(() => {
     if (!open) return setPlace(null);
     const measure = () => {
       const box = ref.current?.getBoundingClientRect();
       const header = ref.current?.closest("[data-rand], header")?.getBoundingClientRect();
-      const b = btn.current?.getBoundingClientRect();
       const p = pop.current?.getBoundingClientRect();
-      if (!box || !header || !b || !p) return;
+      if (!box || !header || !p) return;
       setPlace({ top: header.bottom - box.top + 8 });
     };
     measure();
@@ -93,7 +102,20 @@ export function Dropdown({
   }, [open]);
 
   return (
-    <div ref={ref} className={`relative ${className}`}>
+    <div ref={ref} className={`relative ${className}`} onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
+      {href ? (
+        <Link
+          href={href}
+          aria-expanded={open}
+          aria-haspopup="true"
+          aria-label={label}
+          onClick={() => setOpen(false)}
+          onFocus={() => setOpen(true)}
+          className={`${buttonClass} ${open ? openClass : ""}`}
+        >
+          {trigger}
+        </Link>
+      ) : (
       <button
         type="button"
         aria-expanded={open}
@@ -105,6 +127,7 @@ export function Dropdown({
       >
         {trigger}
       </button>
+      )}
       {/* Fundal închis, foarte ușor estompat, sub meniu (pagina din spate trece în plan secund).
           Stă în body, sub bara de sus (z-40): un element fixed din bară ar fi limitat de backdrop-blur-ul ei. */}
       {open &&
