@@ -313,6 +313,18 @@ export type CompanyFilters = { q?: string; kind?: string; country?: string; city
 export const COMPANIES_PAGE = 20;
 
 /** Catalogul de firme, cu filtre; firmele verificate întâi. Cu numărul cererilor active ale fiecărei firme. */
+/** Pentru banda de pe „Firme verificate”: câte firme, câte verificate la ANAF, câte camioane au în flote. */
+export async function companyStats() {
+  const [row] = await db
+    .select({
+      total: count(),
+      verified: sql<number>`count(${companies.verifiedAt})::int`,
+      fleet: sql<number>`coalesce(sum(${companies.fleetSize}), 0)::int`,
+    })
+    .from(companies);
+  return row;
+}
+
 export async function searchCompanies(f: CompanyFilters) {
   const w: (SQL | undefined)[] = [];
   const clean = (t: string) => t.replace(/[%_\\]/g, "");

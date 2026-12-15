@@ -105,6 +105,11 @@
     width: 100%;
     object-position: 50% 58%;
   }
+  /* „Firme verificate”: poza unei firme (oamenii în dreapta); de probă până vine poza generată */
+  .firma {
+    width: 60%;
+    object-position: 60% 30%;
+  }
   .drona {
     object-position: 50% 50%;
     transform: scaleX(-1);

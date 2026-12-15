@@ -1,18 +1,19 @@
 import { AuthLink } from "@/components/nav/AuthLink";
 import { Band } from "@/components/Band";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
-import { COMPANIES_PAGE, searchCompanies } from "@/lib/queries";
+import { COMPANIES_PAGE, companyStats, searchCompanies } from "@/lib/queries";
 import { listCountries, type CountryItem } from "@/lib/places";
 import { getRef, type Ref } from "@/lib/ref";
 import { fmtInt } from "@/lib/format";
 import { startPlace } from "@/lib/start-place";
-import { Building, Truck } from "@/components/icons";
+import { firmCover, firmPhoto } from "@/lib/pozeFirme";
 import { CereriShell } from "@/components/cereri/pages";
 import { FirmsPhone } from "@/components/phone/pages";
 import { PlaceField } from "@/components/cereri/PlaceField";
-import { CC, Check, Field, Ico, ICONS, Skew, Tail, VerifiedPill, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
+import { CC, Check, Skew, Tail, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
 import { Pagination } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -23,17 +24,6 @@ export const metadata: Metadata = {
 
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
-
-/** Inițialele firmei, fără SRL / SA: „Atlas Line SRL” → „AL”. */
-const initials = (name: string) =>
-  name
-    .replace(/\b(S\.?R\.?L\.?|S\.?A\.?|SRL-D|PFA|II|IF)\b/gi, "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0] ?? "")
-    .join("")
-    .toUpperCase() || "?";
 
 export default async function CompaniesPage({ searchParams }: { searchParams: Promise<SP> }) {
   await connection();
@@ -49,7 +39,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
     verified: one(sp.verificat) === "1",
     page: Math.min(200, Math.max(1, Number.parseInt(one(sp.pagina) ?? "1", 10) || 1)),
   };
-  const [{ items, total }, countries] = await Promise.all([searchCompanies(f), listCountries()]);
+  const [{ items, total }, countries, stats] = await Promise.all([searchCompanies(f), listCountries(), companyStats()]);
   const pages = Math.max(1, Math.ceil(total / COMPANIES_PAGE));
   const qs = (p: number) => {
     const q = new URLSearchParams();
@@ -59,42 +49,57 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
     return `/firme${s ? `?${s}` : ""}`;
   };
 
+  const stat = (n: number, label: string) => (
+    <span className="flex flex-col">
+      <b className="font-logo text-[28px] leading-none font-normal">{fmtInt(n)}</b>
+      <span className="mt-1 text-[13.5px] text-[#C9CDD2]">{label}</span>
+    </span>
+  );
+
   return (
     <>
     <FirmsPhone q={f.q} items={items} total={total} page={f.page} pages={pages} href={qs} />
     <div className="t-pc">
-    <CereriShell band={<Band img="drona" crumbs={<>Acasă / Firme verificate</>} title="Firme verificate" sub="Transportatori, expeditori și case de expediții. Vezi flota, de când sunt pe site și dacă au codul fiscal validat la ANAF." />}>
-      <div className="grid grid-cols-1 items-start gap-[26px] pt-[26px] pb-[70px] lg:grid-cols-[280px_minmax(0,1fr)]">
-        <Filters f={f} countries={countries} kinds={ref.kinds} />
-        <div className="min-w-0">
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-            <b className="text-[15px] font-bold">
-              <span className="font-logo text-lg font-normal">{fmtInt(total)}</span> {total === 1 ? "firmă" : total % 100 >= 20 || total === 0 ? "de firme" : "firme"}
-            </b>
-            <AuthLink to="inregistrare" className={`${btnCls("sm", "light")} has-tail`}>
-              <Skew tone="light" />
-              Înscrie-ți firma
-              <Tail light />
-            </AuthLink>
-          </div>
-          {items.length === 0 ? (
-            <div className=" border border-[#E4E4E7] bg-white px-6 py-10 text-center text-[15px] text-[#4A4F57]">
-              Nicio firmă nu se potrivește filtrelor.{" "}
-              <Link href="/firme" className="font-bold text-brand-600 underline underline-offset-[3px]">
-                Arată toate firmele
-              </Link>
-            </div>
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {items.map((c) => (
-                <li key={c.slug}>
-                  <CompanyCard c={c} kindLabel={ref.kindLabel} />
-                </li>
-              ))}
-            </ul>
-          )}
-          <Pagination page={f.page} totalPages={pages} href={qs} />
+    <CereriShell
+      band={
+        <Band img="firma" crumbs={<>Acasă / Firme verificate</>} title="Firme verificate" sub="Transportatori, expeditori și case de expediții. Vezi flota, de când sunt pe site și dacă au codul fiscal validat la ANAF.">
+          <span className="mt-1 flex gap-7">
+            {stat(stats.total, stats.total === 1 ? "firmă" : "de firme")}
+            {stat(stats.verified, "verificate la ANAF")}
+            {stats.fleet > 0 && stat(stats.fleet, "de camioane în flote")}
+          </span>
+        </Band>
+      }
+    >
+      <div className="pt-6 pb-[70px]">
+        <FilterBar f={f} countries={countries} kinds={ref.kinds} />
+        <div className="mt-[22px] mb-3.5 flex flex-wrap items-center justify-between gap-3">
+          <b className="text-[15.5px] font-bold">
+            <span className="font-logo text-lg font-normal">{fmtInt(total)}</span> {total === 1 ? "firmă" : total % 100 >= 20 || total === 0 ? "de firme" : "firme"}
+          </b>
+          <AuthLink to="inregistrare" className={`${btnCls("sm", "light")} has-tail`}>
+            <Skew tone="light" />
+            Înscrie-ți firma
+            <Tail light />
+          </AuthLink>
         </div>
+        {items.length === 0 ? (
+          <div className={`${SOFT} px-6 py-10 text-center text-[15px] text-[#4A4F57]`}>
+            Nicio firmă nu se potrivește filtrelor.{" "}
+            <Link href="/firme" className="font-bold text-brand-600 underline underline-offset-[3px]">
+              Arată toate firmele
+            </Link>
+          </div>
+        ) : (
+          <ul className="grid grid-cols-2 gap-[18px] lg:grid-cols-3 xl:grid-cols-4">
+            {items.map((c) => (
+              <li key={c.slug} className="flex">
+                <CompanyCard c={c} kindLabel={ref.kindLabel} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <Pagination page={f.page} totalPages={pages} href={qs} />
       </div>
     </CereriShell>
     </div>
@@ -102,123 +107,112 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
   );
 }
 
+/** Cardurile „moi”, ca ofertele de pe prima pagină: fără contur, ușor ridicate de pe fundal. */
+const SOFT = "rounded-[6px] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.06),0_6px_16px_-8px_rgb(16_18_22/0.14)]";
+
 type Company = Awaited<ReturnType<typeof searchCompanies>>["items"][number];
 
+/* Cardul firmei: coperta sus (de probă până își pun firmele pozele lor), poza rotundă peste ea,
+   numele, tipul și orașul, verificarea, apoi flota, cererile active și anul de când e pe site. */
 function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"] }) {
-  const KindIcon = c.kind === "carrier" ? Truck : Building;
   const nums: [string, string][] = [
-    [c.fleetSize ? fmtInt(c.fleetSize) : "—", "camioane"],
+    [c.fleetSize ? fmtInt(c.fleetSize) : "–", "camioane"],
     [fmtInt(c.active), "cereri active"],
     [String(c.since), "pe site din"],
   ];
   return (
     <Link
       href={`/firme/${c.slug}`}
-      className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3.5 border border-[#E4E4E7] bg-white p-4 transition-[border-color,box-shadow] hover:border-[#D4D4D8] hover:shadow-[0_14px_30px_-18px_rgb(0_0_0/0.3)] sm:px-[22px] sm:py-[18px] md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:gap-x-[22px]"
+      className={`${SOFT} flex w-full flex-col overflow-hidden transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgb(16_18_22/0.06),0_14px_28px_-12px_rgb(16_18_22/0.22)] motion-reduce:hover:translate-y-0`}
     >
-      {/* monograma: plăcuță grafit înclinată, ca butoanele site-ului */}
-      <span
-        aria-hidden
-        className="relative isolate flex h-[52px] w-[58px] items-center justify-center font-logo text-[19px] text-white before:absolute before:inset-0 before:-z-10 before:-skew-x-[10deg] before:bg-gradient-to-b before:from-[#3A3F47] before:to-[#1B1E23]"
-      >
-        {initials(c.name)}
-      </span>
-      <span className="min-w-0">
-        <h2 className="truncate text-[18px] leading-[1.4] font-extrabold tracking-normal text-ink">{c.name}</h2>
-        <span className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm text-[#3A404A]">
-          <span className="inline-flex items-center gap-1.5">
-            <KindIcon width={16} height={16} className="text-[#6B717A]" />
-            {kindLabel(c.kind)}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Ico d={ICONS.pin} size={16} className="text-[#6B717A]" />
-            {c.city} <CC code={c.country} />
-          </span>
-          {c.vatCode && <span className="text-[#6B717A]">CUI {c.vatCode}</span>}
-        </span>
-        <span className="mt-2 block">
-          <VerifiedPill ok={c.verified} />
+      <span className="relative block aspect-[16/7] bg-[#434A54]">
+        <Image src={firmCover(c.name)} alt="" fill sizes="(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" className="object-cover" />
+        <span className="absolute -bottom-6 left-3.5 size-14 overflow-hidden rounded-full border-[3px] border-white bg-[#DDD] shadow-[0_2px_6px_rgb(0_0_0/0.15)]">
+          <Image src={firmPhoto(c.name)} alt="" width={56} height={56} className="size-full object-cover" />
         </span>
       </span>
-      <span className="col-span-2 flex border-t border-[#EEEEF0] pt-3 md:col-span-1 md:border-t-0 md:pt-0">
-        {nums.map(([n, label], i) => (
-          <span key={label} className={`flex flex-1 flex-col items-center px-3 md:min-w-[88px] md:flex-none ${i > 0 ? "border-l border-[#E4E4E7]" : ""}`}>
-            <b className="font-logo text-[22px] leading-tight font-normal">{n}</b>
-            <span className="text-xs font-semibold whitespace-nowrap text-[#6B717A]">{label}</span>
-          </span>
-        ))}
-      </span>
-      <span className={`${btnCls("sm")} has-tail col-span-2 md:col-span-1`}>
-        <Skew />
-        Vezi fișa
-        <Tail />
+      <span className="flex flex-1 flex-col px-3.5 pt-8 pb-3.5">
+        <h2 className="truncate font-sans text-[16.5px] leading-[1.35] font-bold tracking-normal text-ink">{c.name}</h2>
+        <span className="mt-0.5 text-[14px] text-[#5E636B]">
+          {kindLabel(c.kind)} · {c.city} <CC code={c.country} />
+        </span>
+        <span className="mt-1.5">
+          {c.verified ? (
+            <span className="inline-flex items-center gap-1 text-[13px] font-bold text-[#157F3B]">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+              Verificată ANAF
+            </span>
+          ) : (
+            <span className="text-[13px] font-semibold text-[#5E636B]">Neverificată încă</span>
+          )}
+        </span>
+        {/* linia dintre firmă și cifre, la mijlocul spațiului liber */}
+        <span aria-hidden className="flex min-h-[22px] flex-1 items-center before:h-px before:flex-1 before:bg-[#ECECEE]" />
+        <span className="flex justify-between gap-2">
+          {nums.map(([n, label]) => (
+            <span key={label} className="flex flex-col text-[12.5px] text-[#5E636B]">
+              <b className="font-logo text-[18px] leading-tight font-normal text-ink">{n}</b>
+              {label}
+            </span>
+          ))}
+        </span>
       </span>
     </Link>
   );
 }
 
-function Filters({ f, countries, kinds }: { f: { q?: string; kind?: string; country?: string; city?: string; minFleet?: number; verified: boolean }; countries: CountryItem[]; kinds: Ref["kinds"] }) {
+/** Filtrele, pe o bară deasupra firmelor: nume sau CUI, tipul, sediul, flota, doar verificate. */
+function FilterBar({ f, countries, kinds }: { f: { q?: string; kind?: string; country?: string; city?: string; minFleet?: number; verified: boolean }; countries: CountryItem[]; kinds: Ref["kinds"] }) {
   const n = [f.q, f.kind, f.country || f.city, f.minFleet, f.verified].filter(Boolean).length;
   const chip = (value: string, label: string) => (
     <label key={value || "toate"} className="cursor-pointer">
       <input type="radio" name="tip" value={value} defaultChecked={(f.kind ?? "") === value} className="peer sr-only" />
-      <span className="inline-flex h-[38px] items-center border-[1.5px] border-[#D4D4D8] bg-white px-3.5 text-sm font-bold peer-checked:border-graphite peer-checked:bg-graphite peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
+      <span className="inline-flex h-11 items-center rounded-[4px] px-3 text-[14.5px] font-semibold whitespace-nowrap shadow-[inset_0_0_0_1.5px_#D4D4D8] peer-checked:bg-graphite peer-checked:text-white peer-checked:shadow-none peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
         {label}
       </span>
     </label>
   );
   return (
-    <div className="lg:sticky lg:top-[165px] xl:top-[112px]">
-      {/* pe telefon filtrele stau ascunse sub un buton (merge și fără JavaScript) */}
-      <input type="checkbox" id="arata-filtre-firme" className="peer sr-only" />
-      <label
-        htmlFor="arata-filtre-firme"
-        className="flex cursor-pointer items-center justify-between border border-[#E4E4E7] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
-      >
-        <span>Filtrează{n > 0 && <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 font-sans text-xs font-bold text-white">{n}</span>}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+    <form action="/firme" className={`${SOFT} flex flex-wrap items-center gap-2.5 p-3`}>
+      <label htmlFor="fir-q" className="sr-only">
+        Nume sau CUI
       </label>
-      <form action="/firme" className="hidden flex-col gap-3.5 border border-[#E4E4E7] bg-white p-[18px] peer-checked:flex peer-checked:border-t-0 lg:flex">
-        <h2 className="hidden font-logo text-base font-normal tracking-normal lg:block">Filtrează</h2>
-        <Field label="Nume sau CUI" htmlFor="fir-q">
-          <div className={inputBox}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden className="shrink-0 text-[#6B717A]">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input id="fir-q" name="q" defaultValue={f.q ?? ""} placeholder="ex. Atlas sau RO123" className={inputCls} />
-          </div>
-        </Field>
-        <Field label="Tipul firmei">
-          <div className="flex flex-wrap gap-2">
-            {chip("", "Toate")}
-            {kinds.map((k) => chip(k.code, k.label))}
-          </div>
-        </Field>
-        <PlaceField label="Sediul" cityName="oras" countryName="tara" countries={countries} defaultPlace={startPlace(f.country, f.city, countries)} placeholder="Oriunde" />
-        <Field label="Flota de cel puțin" htmlFor="fir-flota">
-          <div className={inputBox}>
-            <input id="fir-flota" name="flota" inputMode="numeric" defaultValue={f.minFleet ?? ""} placeholder="oricât" className={inputCls} />
-            <span className="text-sm font-bold text-[#6B717A]">camioane</span>
-          </div>
-        </Field>
-        <Check name="verificat" label="Doar firme verificate ANAF" defaultChecked={f.verified} />
-        <button type="submit" className={`${btnCls("md", "dark")} w-full`}>
-          <Skew tone="dark" />
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden>
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          Arată firmele
-        </button>
-        {n > 0 && (
-          <Link href="/firme" className="text-center text-sm font-bold text-brand-600 underline underline-offset-[3px]">
-            Șterge filtrele
-          </Link>
-        )}
-      </form>
-    </div>
+      <div className={`${inputBox} h-11 min-w-[220px] flex-1 rounded-[4px]`}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden className="shrink-0 text-[#6B717A]">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="fir-q" name="q" defaultValue={f.q ?? ""} placeholder="Caută după nume sau CUI" className={inputCls} />
+      </div>
+      <fieldset className="flex flex-wrap gap-1.5">
+        <legend className="sr-only">Tipul firmei</legend>
+        {chip("", "Toate")}
+        {kinds.map((k) => chip(k.code, k.label))}
+      </fieldset>
+      <div className="w-[210px]">
+        <PlaceField label="Sediul" bare compact cityName="oras" countryName="tara" countries={countries} defaultPlace={startPlace(f.country, f.city, countries)} placeholder="Sediul: oriunde" />
+      </div>
+      <label htmlFor="fir-flota" className="sr-only">
+        Flota de cel puțin
+      </label>
+      <div className={`${inputBox} h-11 w-[150px] rounded-[4px]`}>
+        <input id="fir-flota" name="flota" inputMode="numeric" defaultValue={f.minFleet ?? ""} placeholder="Flotă min." className={inputCls} />
+        <span className="text-sm font-bold text-[#6B717A]">cam.</span>
+      </div>
+      <span className="px-1">
+        <Check name="verificat" label="Doar verificate" defaultChecked={f.verified} />
+      </span>
+      <button type="submit" className={`${btnCls("md", "dark")} h-11`}>
+        <Skew tone="dark" />
+        Caută
+      </button>
+      {n > 0 && (
+        <Link href="/firme" className="px-1 text-sm font-bold text-brand-600 underline underline-offset-[3px]">
+          Șterge filtrele
+        </Link>
+      )}
+    </form>
   );
 }

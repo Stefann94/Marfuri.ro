@@ -7,6 +7,7 @@ import { getRef, type Ref } from "@/lib/ref";
 import { recommendLoads, recommendTrucks, type Offer } from "@/lib/recomandari";
 import { getRoutes, getZone, visitorZone, type Zone } from "@/lib/zona";
 import { PHOTO } from "@/lib/pozeExemplu";
+import { firmPhoto } from "@/lib/pozeFirme";
 import { CampOras, SchimbaOras } from "./CampOras";
 import { Carusel, type Fila } from "./Carusel";
 import { logoProba } from "./LogouriProba";
@@ -39,13 +40,6 @@ const initials = (name: string) =>
     .map((w) => w[0])
     .join("")
     .toUpperCase();
-
-/** Poza de probă a firmei (pe PC), aceeași pentru aceeași firmă, până când firmele își pun poza lor. */
-function firmPhoto(name: string) {
-  let h = 0;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return `/brand/firme/f${h % 9}.webp`;
-}
 
 /* Cardul: poza firmei sus, cu prețul și vechimea pe ea; fără poză, o bandă grafit cu un camion.
    Jos: firma și dacă e verificată la ANAF. */
