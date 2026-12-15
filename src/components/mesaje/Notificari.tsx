@@ -28,7 +28,7 @@ function bucket(d: Date) {
 const fullDate = (d: Date) => d.toLocaleString("ro-RO", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: tz });
 
 /* iconițele (contur, 24×24) */
-const P = {
+export const P = {
   bell: "M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
   route: "M6 17a2 2 0 1 0 .01 0M18 3a2 2 0 1 0 .01 0M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8",
   check: "m5 12 5 5L20 7",
@@ -42,8 +42,9 @@ const P = {
   wrench: "M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z",
   back: "M19 12H5M11 6l-6 6 6 6",
   dot: "M12 10a2 2 0 1 0 .01 0",
+  gear: "M12 9a3 3 0 1 0 .01 0M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
 };
-const I = ({ d, size = 19 }: { d: string; size?: number }) => (
+export const I = ({ d, size = 19 }: { d: string; size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
@@ -83,7 +84,7 @@ function Badge({ kind, big }: { kind: string; big?: boolean }) {
 
 const q = (f: NotifFilter) => (f === "toate" ? "" : `?f=${f}`);
 
-function Menu({ filter, counts, totalUnread, totalAll }: { filter: NotifFilter } & Pick<Awaited<ReturnType<typeof listNotifications>>, "counts" | "totalUnread" | "totalAll">) {
+export function Menu({ filter, counts, totalUnread, totalAll }: { filter: NotifFilter | "setari" } & Pick<Awaited<ReturnType<typeof listNotifications>>, "counts" | "totalUnread" | "totalAll">) {
   const item = (key: NotifFilter, label: string, icon: string, unread: number, all: number) => (
     <Link key={key} href={`/cont/notificari${q(key)}`} className={`${s.mi} ${filter === key ? s.on : ""}`} aria-current={filter === key ? "page" : undefined}>
       <I d={icon} />
@@ -104,6 +105,10 @@ function Menu({ filter, counts, totalUnread, totalAll }: { filter: NotifFilter }
             {CATEGORIES.filter((c) => c.group === g).map((c) => item(c.key, c.label, CAT_ICON[c.key], counts[c.key].unread, counts[c.key].all))}
           </div>
         ))}
+        <Link href="/cont/notificari/setari" className={`${s.mi} ${s.setLink} ${filter === "setari" ? s.on : ""}`} aria-current={filter === "setari" ? "page" : undefined}>
+          <I d={P.gear} />
+          <span>Ce primesc și unde</span>
+        </Link>
       </div>
     </nav>
   );

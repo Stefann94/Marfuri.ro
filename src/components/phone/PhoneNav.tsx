@@ -19,6 +19,7 @@ const INNER: [RegExp, string][] = [
   [/^\/meniu$/, "Meniu"],
   [/^\/cont\/mesaje$/, "Mesaje"],
   [/^\/cont\/notificari(\/\d+)?$/, "Notificări"],
+  [/^\/cont\/notificari\/setari$/, "Setări notificări"],
   [/^\/cont\/(?!mesaje\/\d+$).+/, "Cont"],
 ];
 

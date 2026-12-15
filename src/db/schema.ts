@@ -1,4 +1,4 @@
-import { customType, uuid, pgTable, serial, integer, varchar, char, text, real, date, timestamp, boolean, index, uniqueIndex } from "drizzle-orm/pg-core";
+import { customType, uuid, pgTable, serial, integer, varchar, char, text, real, date, timestamp, boolean, index, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
 
 /** Firme: transportatori, expeditori (proprietari de marfă) și case de expediții. */
 export const companies = pgTable(
@@ -334,6 +334,23 @@ export const notifications = pgTable(
   },
   (t) => [index("notifications_company_idx").on(t.companyId, t.createdAt)],
 );
+
+/**
+ * „Ce primesc și unde”: setările de notificări ale unui utilizator.
+ * `level` e nivelul ales (tot | important | minim) sau „custom” după ce a potrivit ceva de mână;
+ * `prefs` ține, pe fiecare categorie, dacă vine pe e-mail / pe telefon și (la rute) cât de des.
+ */
+export const notificationPrefs = pgTable("notification_prefs", {
+  userId: integer("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  level: varchar("level", { length: 10 }).notNull().default("important"),
+  prefs: jsonb("prefs").$type<Record<string, { email?: boolean; push?: boolean; freq?: "imediat" | "zilnic" }>>().notNull().default({}),
+  quiet: boolean("quiet").notNull().default(true),
+  quietFrom: varchar("quiet_from", { length: 5 }).notNull().default("22:00"),
+  quietTo: varchar("quiet_to", { length: 5 }).notNull().default("06:00"),
+  digest: boolean("digest").notNull().default(true),
+  digestAt: varchar("digest_at", { length: 5 }).notNull().default("07:00"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
 
 /**
  * O conversație între două firme despre un anunț (o marfă sau un camion).

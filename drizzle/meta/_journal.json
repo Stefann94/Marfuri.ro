@@ -71,6 +71,13 @@
       "when": 1797343350851,
       "tag": "0009_mesaje_conversatii",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797345345745,
+      "tag": "0010_setari_notificari",
+      "breakpoints": true
     }
   ]
 }
