@@ -191,7 +191,7 @@
 /* cardurile filei noi intră din partea ei, unul după altul */
 .in-r > *,
 .in-l > * {
-  animation: card-in 0.46s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: card-in 0.46s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
 }
 .in-r > * {
   --from: 46px;
@@ -457,6 +457,11 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+/* poza firmei și linia de deasupra firmei: doar pe PC */
+.pic,
+.sep {
+  display: none;
 }
 .fn {
   display: flex;
@@ -1048,6 +1053,209 @@ a.line:hover .route {
   .arrows button::before,
   .btn::before {
     border-radius: 4px;
+    transform: none;
+  }
+}
+
+/* PC, varianta „moale”: carduri ridicate fără contur, prețul pe o etichetă albă, text mai puțin gros,
+   „Marfă / Camioane” ca un comutator, săgeți mici albe, firmele cu poză rotundă */
+@media (min-width: 768px) {
+  .tabs {
+    gap: 2px;
+    padding: 3px;
+    border-radius: 7px;
+    background: #e6e6e9;
+    isolation: isolate;
+  }
+  .tabs button {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 5px;
+    color: #5e636b;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .tabs button[aria-pressed="true"] {
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(16 18 22 / 0.12),
+      0 2px 6px -2px rgb(16 18 22 / 0.1);
+  }
+  /* cu JavaScript, fundalul alb alunecă de la o filă la alta */
+  .slide button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+  .slide::after {
+    top: 3px;
+    bottom: 0;
+    z-index: -1;
+    height: auto;
+    margin-bottom: 3px;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(16 18 22 / 0.12),
+      0 2px 6px -2px rgb(16 18 22 / 0.1);
+  }
+  .slide:has(button:active)::after {
+    height: auto;
+  }
+  .arrows {
+    gap: 6px;
+  }
+  .arrows button {
+    width: 40px;
+    height: 40px;
+    color: var(--color-ink);
+  }
+  .arrows button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .arrows button::before {
+    border-radius: 6px;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(16 18 22 / 0.1),
+      0 3px 8px -3px rgb(16 18 22 / 0.14);
+  }
+  .arrows button:hover::before {
+    background: #f7f7f8;
+  }
+  .arrows button:disabled {
+    color: #b4b8be;
+  }
+  .arrows button:disabled::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px #dcdce0;
+  }
+  .card {
+    border: 0;
+    border-radius: 6px;
+    box-shadow:
+      0 1px 2px rgb(16 18 22 / 0.06),
+      0 6px 16px -8px rgb(16 18 22 / 0.14);
+    transition:
+      box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1),
+      transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .card:hover {
+    box-shadow:
+      0 2px 4px rgb(16 18 22 / 0.06),
+      0 14px 28px -12px rgb(16 18 22 / 0.22);
+    transform: translateY(-2px);
+  }
+  .card:hover .route {
+    color: inherit;
+  }
+  .photo {
+    aspect-ratio: 2 / 1;
+  }
+  /* loc pentru umbra cardurilor și pentru ridicarea la hover, altfel rândul le taie */
+  .row {
+    margin: -6px -8px -16px;
+    padding: 6px 8px 16px;
+    scroll-padding-inline: 8px;
+  }
+  .talk {
+    line-height: 1.5;
+  }
+  .over {
+    align-items: flex-end;
+    padding: 8px;
+    background: none;
+  }
+  .price {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.95);
+    color: var(--color-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .price b {
+    color: var(--color-ink);
+    font-size: 16px;
+  }
+  .ago {
+    padding: 0 7px;
+    border-radius: 4px;
+    background: rgb(16 18 22 / 0.55);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 22px;
+  }
+  .tag {
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .card .route {
+    color: #23272e;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .card .meta {
+    margin-bottom: 0;
+    color: #5e636b;
+    font-size: 14px;
+  }
+  .near {
+    color: #23272e;
+    font-weight: 600;
+  }
+  .sep {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 21px;
+  }
+  .sep::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ececee;
+  }
+  .firm {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .firm .logo,
+  .firm .av {
+    display: none;
+  }
+  .pic {
+    display: block;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fn b {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .ver,
+  .nover {
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
     transform: none;
   }
 }

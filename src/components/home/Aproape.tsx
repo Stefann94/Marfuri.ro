@@ -40,6 +40,13 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
+/** Poza de probă a firmei (pe PC), aceeași pentru aceeași firmă, până când firmele își pun poza lor. */
+function firmPhoto(name: string) {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `/brand/firme/f${h % 9}.webp`;
+}
+
 /* Cardul: poza firmei sus, cu prețul și vechimea pe ea; fără poză, o bandă grafit cu un camion.
    Jos: firma și dacă e verificată la ANAF. */
 function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boolean; nom: Ref }) {
@@ -96,7 +103,12 @@ function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boole
           {days(o)} · {nom.vehicleShort(o.vehicle)}
           {load && tons && `, ${tons}`}
         </span>
+        {/* PC: linia dintre text și firmă, la mijlocul spațiului dintre ele */}
+        <span className={s.sep} aria-hidden />
         <span className={s.firm}>
+          <span className={s.pic} aria-hidden>
+            <Image src={firmPhoto(o.firm)} alt="" width={30} height={30} />
+          </span>
           {logo ? (
             <span className={s.logo} aria-hidden>
               {logo}

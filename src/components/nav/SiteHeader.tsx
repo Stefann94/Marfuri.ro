@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, Users,
+  ArrowRight, Ban, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, User, Users,
 } from "@/components/icons";
 import { AuthLink } from "./AuthLink";
 import { Dropdown, NavLink } from "./NavClient";
@@ -347,8 +347,9 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
               ) : (
                 <AuthLink
                   to="autentificare"
-                  className="relative isolate mx-2 flex min-h-[42px] shrink-0 items-center px-4 text-[15.5px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:rounded-[4px] before:border-[1.5px] before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7]"
+                  className="relative isolate mx-2 flex min-h-[42px] shrink-0 items-center gap-2 px-4 text-[15.5px] font-bold whitespace-nowrap text-ink transition-colors before:absolute before:inset-0 before:-z-10 before:rounded-[4px] before:border-[1.5px] before:border-[#23272E] before:transition-colors hover:text-brand-600 hover:before:border-brand-600 hover:before:bg-[#FFF8F7]"
                 >
+                  <User width={18} height={18} strokeWidth={2.2} />
                   Intră în cont
                 </AuthLink>
               )}
