@@ -5,6 +5,7 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteChrome";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { FereastraHost } from "@/components/fereastra/Fereastra";
 import { SiteHeader, type NavUser } from "@/components/nav/SiteHeader";
 import { getCurrentUser, initials } from "@/lib/auth";
 import { navInbox } from "@/lib/inbox";
@@ -54,18 +55,25 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         }
       : null;
   return (
-    <html lang="ro" className={`${inter.variable} ${russo.variable} ${titlu.variable}`}>
+    <html lang="ro" suppressHydrationWarning className={`${inter.variable} ${russo.variable} ${titlu.variable}`}>
       {/* pe telefon lăsăm loc pentru bara de jos */}
       <body className="flex min-h-dvh flex-col pb-[calc(80px+env(safe-area-inset-bottom))] md:pb-0">
-        <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2">
-          Sari la conținut
-        </a>
+        {/* pagina deschisă într-o fereastră (vezi Fereastra.tsx): fără antet, subsol și bara de jos, înainte să apară */}
+        <script dangerouslySetInnerHTML={{ __html: "if(window.top!==window.self)document.documentElement.setAttribute('data-fereastra','')" }} />
+        <div className="contents" data-cadru>
+          <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2">
+            Sari la conținut
+          </a>
+          <SiteHeader user={navUser} loads={stats?.loads} trucks={stats?.trucks} />
+        </div>
         <ScrollToTop />
-        <SiteHeader user={navUser} loads={stats?.loads} trucks={stats?.trucks} />
         <main id="continut" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <div className="contents" data-cadru>
+          <SiteFooter />
+        </div>
+        <FereastraHost />
       </body>
     </html>
   );

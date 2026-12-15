@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
 import { CATEGORIES, SOURCE, isPlatform, listNotifications, openNotification, type CategoryKey, type Notification } from "@/lib/inbox";
+import { LinkFereastra } from "@/components/fereastra/Fereastra";
 import s from "./Notificari.module.css";
 
 export type NotifFilter = CategoryKey | "toate" | "necitite";
@@ -120,15 +121,16 @@ function Actions({ n }: { n: Notification }) {
   if (!first && !second) return null;
   return (
     <div className={s.acts}>
+      {/* se deschid într-o fereastră peste notificări; ctrl-clic le deschide ca pagini */}
       {first && (
-        <Link href={first.href} className={s.red}>
+        <LinkFereastra href={first.href} className={s.red}>
           {first.label}
-        </Link>
+        </LinkFereastra>
       )}
       {second && (
-        <Link href={second.href} className={s.ghost}>
+        <LinkFereastra href={second.href} className={s.ghost}>
           {second.label}
-        </Link>
+        </LinkFereastra>
       )}
     </div>
   );

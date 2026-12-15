@@ -25,7 +25,7 @@ await sql.begin(async (tx) => {
   await tx`delete from notifications where company_id = ${T}`;
 
   const others = await tx`select id, name from companies where id <> ${T} order by verified_at nulls last, id limit 6`;
-  const otherLoads = await tx`select id, company_id, from_city, to_city from loads where status = 'active' and company_id <> ${T} order by id limit 6`;
+  const otherLoads = await tx`select id, company_id, from_city, to_city, from_country, to_country from loads where status = 'active' and company_id <> ${T} order by id limit 6`;
   const otherTrucks = await tx`select id, company_id, from_city from trucks where status = 'active' and company_id <> ${T} order by id limit 3`;
   const myLoads = await tx`select id, from_city, to_city from loads where company_id = ${T} and status = 'active' order by id desc limit 2`;
 
@@ -105,11 +105,15 @@ await sql.begin(async (tx) => {
     n++;
   }
 
-  const route = otherLoads[3] ? `${otherLoads[3].from_city} → ${otherLoads[3].to_city}` : "București → München";
+  // o rută cu mărfuri de azi încolo, ca lista din notificare să nu fie goală
+  const [r3] = await tx`select from_city, to_city, from_country, to_country from loads where status = 'active' and load_date >= current_date and company_id <> ${T} group by 1, 2, 3, 4 order by count(*) desc limit 1`;
+  const route = r3 ? `${r3.from_city} → ${r3.to_city}` : "București → München";
+  // „Vezi mărfurile” duce la lista filtrată pe rută (aceeași adresă ca pe prima pagină, la „Rutele tale”)
+  const routeHref = r3 ? `/marfuri?${new URLSearchParams({ din: r3.from_country, spre: r3.to_country, oras_din: r3.from_city, oras_spre: r3.to_city, raza: "1" })}` : "/marfuri";
   const notes: Record<string, unknown>[] = [
     { kind: "pay", title: "Plata abonamentului n-a trecut", body: "Cardul a fost refuzat de bancă. Mai încercăm pe 18 decembrie.\nDacă nici atunci nu trece, abonamentul se oprește pe 20 decembrie.", href: "/cont", action: "Schimbă cardul", urgent: true, created_at: ago(40) },
     { kind: "plan", title: "Abonamentul Profesional expiră în 5 zile", body: "Pe 20 decembrie revii la contul gratuit: 3 anunțuri active și fără alerte pe rute.\nReînnoiește ca să păstrezi tot ce ai acum.", href: "/cont", action: "Reînnoiește", href2: "/cont", action2: "Vezi facturile", created_at: ago(38) },
-    { kind: "load", title: `3 mărfuri noi pe ruta ta ${route}`, body: "Strânse într-o singură notificare. Cea mai bună: 24 t, încărcare vineri.", href: "/marfuri", action: "Vezi mărfurile", created_at: ago(70) },
+    { kind: "load", title: `3 mărfuri noi pe ruta ta ${route}`, body: "Strânse într-o singură notificare. Cea mai bună: 24 t, încărcare vineri.", href: routeHref, action: "Vezi mărfurile", created_at: ago(70) },
     { kind: "offer", title: "Ofertă nouă: 1.850 €", body: "O firmă ți-a trimis o ofertă pentru marfa ta. Răspunde din mesaje.", href: "/cont/mesaje", action: "Deschide mesajele", created_at: ago(22) },
     { kind: "security", title: "Cineva a intrat în cont de pe un telefon nou", body: "Android, Cluj-Napoca, azi dimineață.\nDacă n-ai fost tu, schimbă parola acum.", href: "/cont", action: "Nu am fost eu", created_at: ago(60 * 5) },
     { kind: "pay", title: "Factura MRF-2026-0412 e gata", body: "149 lei · abonament Profesional, decembrie.", href: "/cont", action: "Descarcă PDF", created_at: ago(60 * 22), read_at: ago(60 * 20) },

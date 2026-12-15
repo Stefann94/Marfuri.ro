@@ -1,0 +1,156 @@
+/* Fereastra peste pagină. Telefon: tot ecranul, ca o pagină care urcă de jos. PC: o fereastră mare, în mijloc. */
+.win {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #fff;
+  color: var(--color-ink);
+}
+.win[open] {
+  display: flex;
+  flex-direction: column;
+  animation: up 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.win::backdrop {
+  background: rgb(20 22 26 / 0.6);
+  backdrop-filter: blur(3px);
+}
+@keyframes up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* bara de sus: Înapoi · titlul · Pagina întreagă · × */
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 56px;
+  padding: 0 6px 0 8px;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid #e4e4e7;
+  background: #fff;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 8px 0 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-brand-600);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.back,
+.full,
+.x {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.back:hover,
+.full:hover,
+.x:hover {
+  background: #f4f4f5;
+}
+.back {
+  color: var(--color-brand-600);
+}
+.full span {
+  display: none;
+}
+.x {
+  background: #f4f4f5;
+}
+.x:hover {
+  background: #e4e4e7;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* banda roșie care curge cât se încarcă pagina */
+.load {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 40%;
+  height: 3px;
+  background: var(--color-brand-600);
+  animation: run 1s ease-in-out infinite;
+}
+@keyframes run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (min-width: 768px) {
+  .win {
+    width: min(1240px, calc(100vw - 64px));
+    height: min(920px, calc(100dvh - 64px));
+    margin: auto;
+    border-top: 3px solid var(--color-brand-600);
+    box-shadow:
+      0 0 0 1px rgb(16 18 22 / 0.08),
+      0 40px 80px -30px rgb(0 0 0 / 0.6);
+  }
+  .bar {
+    height: 58px;
+    padding: 0 10px 0 12px;
+  }
+  .title {
+    font-family: var(--font-titlu);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .full span {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win[open],
+  .load {
+    animation: none;
+  }
+}

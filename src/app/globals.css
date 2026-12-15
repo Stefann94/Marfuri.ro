@@ -324,3 +324,11 @@ html[data-pp="back"]::view-transition-new(pp-pane) {
     transition: none;
   }
 }
+
+/* Pagina deschisă într-o fereastră peste altă pagină (vezi components/fereastra): fără antet, subsol și bara de jos */
+html[data-fereastra] [data-cadru] {
+  display: none !important;
+}
+html[data-fereastra] body {
+  padding-bottom: 0 !important;
+}
