@@ -322,24 +322,62 @@ export const notifications = pgTable(
     title: varchar("title", { length: 160 }).notNull(),
     body: text("body").notNull().default(""),
     href: varchar("href", { length: 200 }),
+    /** textul butonului care duce la `href` (ex. „Deschide conversația”) */
+    action: varchar("action", { length: 40 }),
+    /** al doilea buton, opțional */
+    href2: varchar("href2", { length: 200 }),
+    action2: varchar("action2", { length: 40 }),
+    /** apare și în banda roșie de deasupra listei (plată eșuată, cont în pericol) */
+    urgent: boolean("urgent").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     readAt: timestamp("read_at", { withTimezone: true }),
   },
   (t) => [index("notifications_company_idx").on(t.companyId, t.createdAt)],
 );
 
+/**
+ * O conversație între două firme despre un anunț (o marfă sau un camion).
+ * `ownerCompanyId` e firma care a publicat anunțul, `otherCompanyId` cea care i-a scris.
+ */
+export const conversations = pgTable(
+  "conversations",
+  {
+    id: serial("id").primaryKey(),
+    loadId: integer("load_id").references(() => loads.id, { onDelete: "set null" }),
+    truckId: integer("truck_id").references(() => trucks.id, { onDelete: "set null" }),
+    ownerCompanyId: integer("owner_company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+    otherCompanyId: integer("other_company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastAt: timestamp("last_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("conversations_owner_idx").on(t.ownerCompanyId, t.lastAt),
+    index("conversations_other_idx").on(t.otherCompanyId, t.lastAt),
+    uniqueIndex("conversations_load_idx").on(t.loadId, t.otherCompanyId),
+    uniqueIndex("conversations_truck_idx").on(t.truckId, t.otherCompanyId),
+  ],
+).enableRLS();
+
 /** Mesaje între firme. */
 export const messages = pgTable(
   "messages",
   {
     id: serial("id").primaryKey(),
+    conversationId: integer("conversation_id").references(() => conversations.id, { onDelete: "cascade" }),
     fromCompanyId: integer("from_company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
     toCompanyId: integer("to_company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+    /** text | offer (ofertă de preț) | system (scris de site, ex. „cursa a fost acceptată”) */
+    kind: varchar("kind", { length: 8 }).notNull().default("text"),
     body: text("body").notNull(),
+    /** la oferte: suma și moneda */
+    amount: integer("amount"),
+    currency: char("currency", { length: 3 }),
+    /** la oferte: pending | accepted | declined | replaced */
+    offerStatus: varchar("offer_status", { length: 10 }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     readAt: timestamp("read_at", { withTimezone: true }),
   },
-  (t) => [index("messages_to_idx").on(t.toCompanyId, t.readAt)],
+  (t) => [index("messages_to_idx").on(t.toCompanyId, t.readAt), index("messages_conversation_idx").on(t.conversationId, t.createdAt)],
 );
 
 export type Company = typeof companies.$inferSelect;

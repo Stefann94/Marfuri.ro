@@ -30,7 +30,7 @@ const ACCOUNT = [
   { href: "/cont/zona", label: "Zona și rutele mele", icon: Pin },
   { href: "/cont/firma", label: "Firma mea (fișa de încredere)", icon: Building },
   { href: "/cont/flota", label: "Flota mea", icon: Truck },
-  { href: "/cont/alerte", label: "Alerte", icon: Bell },
+  { href: "/cont/notificari", label: "Notificări", icon: Bell },
   { href: "/cont/evaluari", label: "Evaluări și incidente", icon: Star },
   { href: "/cont/echipa", label: "Echipa", icon: Users },
   { href: "/cont/abonament", label: "Abonament și facturi", icon: Card },
@@ -171,7 +171,7 @@ function NotificationsMenu({ user }: { user: NavUser }) {
       width={400}
       footer={
         <>
-          <Link href="/cont/alerte" className={footLink}>
+          <Link href="/cont/notificari" className={footLink}>
             Vezi toate <ArrowRight width={16} height={16} />
           </Link>
           {unread > 0 && (

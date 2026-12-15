@@ -303,8 +303,37 @@
 /* BNR + motorină */
 .bnr {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 16px;
+}
+/* motorina: țara, euro, lei */
+.fuel > div {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 5px 0;
+}
+.fuel b {
+  margin-left: 0;
+  text-align: right;
+  min-width: 40px;
+}
+.fuel i {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9aa0a8;
+  text-align: right;
+  min-width: 40px;
+}
+.src {
+  margin-top: 4px;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: #9aa0a8;
+}
+.alt {
+  color: #b9bdc4;
 }
 .bnr > div + div {
   padding-left: 16px;

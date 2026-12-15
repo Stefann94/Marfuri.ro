@@ -10,6 +10,7 @@ import { Skew, Tail, ago, btnCls } from "@/components/cereri/ui";
 import { logoProba } from "@/components/home/LogouriProba";
 import { initialsOf } from "@/components/phone/ui";
 import { PHOTO } from "@/lib/pozeExemplu";
+import { ScrieFirmei } from "@/components/mesaje/ScrieFirmei";
 import { Phone } from "./icons";
 import { VehicleIcon } from "./VehicleIcon";
 import s from "./Anunt.module.css";
@@ -160,6 +161,7 @@ export async function FirmBox({ c }: { c: { name: string; slug: string; city: st
 /** Caseta cu ce poate face omul pe pagina unui anunț: fără cont, cu cont, anunțul lui, deja acceptat de el sau indisponibil. */
 export function OfferAction({
   kind,
+  id,
   path,
   loggedIn,
   mine,
@@ -171,6 +173,8 @@ export function OfferAction({
   children,
 }: {
   kind: "marfa" | "camion";
+  /** numărul anunțului, pentru „Scrie firmei” */
+  id: number;
   path: string;
   loggedIn: boolean;
   mine: boolean;
@@ -203,6 +207,9 @@ export function OfferAction({
             <Phone width={20} height={20} /> {contact.phone}
           </Wide>
         )}
+        <div className="mt-2.5">
+          <ScrieFirmei kind={kind} id={id} />
+        </div>
       </>,
     );
   if (mine)
@@ -227,7 +234,10 @@ export function OfferAction({
       say,
       <>
         {children}
-        <p className={s.small}>După ce accepți, vezi telefonul firmei.</p>
+        <div className="mt-2.5">
+          <ScrieFirmei kind={kind} id={id} />
+        </div>
+        <p className={s.small}>După ce accepți, vezi telefonul firmei. Ai o întrebare înainte? Scrie-i firmei.</p>
       </>,
     );
   const next = `?next=${encodeURIComponent(path)}`;

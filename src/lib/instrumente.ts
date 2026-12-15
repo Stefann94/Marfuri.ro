@@ -1,18 +1,9 @@
 /**
  * Datele paginii „Instrumente”.
- * DE PROBĂ: cursul, motorina, cozile la vamă, taxele de drum, prețurile pe rute și știrile sunt scrise de mână,
- * până legăm surse reale (BNR, Poliția de Frontieră, cursele de pe site, o sursă de știri).
+ * Cursul BNR și motorina sunt reale și vin din src/lib/piata.ts.
+ * DE PROBĂ: cozile la vamă, taxele de drum, prețurile pe rute și știrile sunt scrise de mână,
+ * până legăm surse reale (Poliția de Frontieră, cursele de pe site, o sursă de știri).
  */
-
-export const BNR = { eur: 4.9772, change: 0.0021, usd: 4.581, gbp: 5.9324 };
-
-export const DIESEL: [string, number][] = [
-  ["RO", 1.47],
-  ["HU", 1.52],
-  ["AT", 1.61],
-  ["DE", 1.68],
-];
-export const DIESEL_CHANGE = -0.02;
 
 export const ROUTE_PRICES: [string, number][] = [
   ["București → München", 1.42],

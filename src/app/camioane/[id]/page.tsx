@@ -89,6 +89,7 @@ export default async function TruckDetailPage({ params }: Props) {
         <>
           <OfferAction
             kind="camion"
+            id={t.id}
             path={`/camioane/${t.id}`}
             loggedIn={!!user}
             mine={mine}

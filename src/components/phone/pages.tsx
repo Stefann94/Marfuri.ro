@@ -10,6 +10,7 @@ import { getRef } from "@/lib/ref";
 import { formData } from "@/components/cereri/pages";
 import { AccountButtons } from "./AccountButtons";
 import { AcceptPhone } from "./AcceptPhone";
+import { ScrieFirmei } from "@/components/mesaje/ScrieFirmei";
 import { FilterPhone } from "./FilterPhone";
 import { Wizard } from "./Wizard";
 import { Exclam } from "@/components/cereri/NoResults";
@@ -62,7 +63,7 @@ export async function ListPhone(
 
 type Firm = { name: string; slug: string; verifiedAt: Date | null };
 
-function OfferShell({ title, route, photos, rows, notes, firm, note, bar }: { photos: string[]; route: ReactNode; rows: [string, string | null | undefined][]; notes?: string | null; firm: Firm; note?: string; bar: ReactNode; title: string }) {
+function OfferShell({ title, route, photos, rows, notes, firm, note, bar, write }: { write?: ReactNode; photos: string[]; route: ReactNode; rows: [string, string | null | undefined][]; notes?: string | null; firm: Firm; note?: string; bar: ReactNode; title: string }) {
   return (
     <div className="t-pg t-tel" data-bara-jos={bar ? "" : undefined}>
       <h1 className="sr-only">{title}</h1>
@@ -92,6 +93,7 @@ function OfferShell({ title, route, photos, rows, notes, firm, note, bar }: { ph
           {firm.verifiedAt ? <TOk>Verificată la ANAF</TOk> : <small>Neverificată încă</small>}
         </span>
       </Link>
+      {write}
       {bar}
     </div>
   );
@@ -119,6 +121,7 @@ export async function LoadPhone({ l, company, isActive, photos }: { photos: stri
       notes={l.notes}
       firm={company}
       note={mine ? "Asta e cererea ta." : isActive ? undefined : "Cursa asta nu mai e disponibilă."}
+      write={mine ? null : <ScrieFirmei kind="marfa" id={l.id} phone />}
       bar={
         !isActive || mine ? null : <AcceptPhone kind="marfa" id={l.id} price={fmtPrice(l.price, l.currency)} guest={!user} />
       }
@@ -147,6 +150,7 @@ export async function TruckPhone({ t, company, isActive, photos }: { photos: str
       notes={t.notes}
       firm={company}
       note={mine ? "Ăsta e camionul tău." : isActive ? undefined : "Camionul ăsta nu mai e disponibil."}
+      write={mine ? null : <ScrieFirmei kind="camion" id={t.id} phone />}
       bar={
         !isActive || mine ? null : (
           <AcceptPhone kind="camion" id={t.id} guest={!user} myLoads={myLoads.map((l) => ({ id: l.id, label: `${l.fromCity} → ${l.toCity}, ${fmtDate(l.loadDate)}` }))} />

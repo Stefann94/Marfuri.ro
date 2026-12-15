@@ -112,7 +112,7 @@ export function MenuContent({ user, loads, trucks }: { user: PhoneUser | null; l
           <Row href="/cont/mesaje" icon="chat" end={badge(user.messages) ?? undefined}>
             Mesaje
           </Row>
-          <Row href="/cont/alerte" icon="bell" end={badge(user.notifications) ?? undefined}>
+          <Row href="/cont/notificari" icon="bell" end={badge(user.notifications) ?? undefined}>
             Notificări
           </Row>
           {ACCOUNT.map(([href, icon, label]) => (

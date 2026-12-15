@@ -17,7 +17,9 @@ const INNER: [RegExp, string][] = [
   [/^\/camioane\/\d+$/, "Camion liber"],
   [/^\/firme\/.+/, "Firmă"],
   [/^\/meniu$/, "Meniu"],
-  [/^\/cont\/.+/, "Cont"],
+  [/^\/cont\/mesaje$/, "Mesaje"],
+  [/^\/cont\/notificari(\/\d+)?$/, "Notificări"],
+  [/^\/cont\/(?!mesaje\/\d+$).+/, "Cont"],
 ];
 
 /** `logo` vine gata desenat de la server, ca SVG-ul logoului să nu intre în JavaScript. */
@@ -28,7 +30,7 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
   return (
     <>
     {/* pe formulare și pe paginile din interior, banda cu telefonul lipsește, ca să rămână loc pentru conținut */}
-    {!inner && !WIZARD.includes(path) && (
+    {!inner && !WIZARD.includes(path) && !/^\/cont\/mesaje\/\d+$/.test(path) && (
     <div className="t-trust t-tel">
       {SITE.phone ? (
         <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="flex h-full items-center gap-2 font-bold text-white">
@@ -54,7 +56,7 @@ export function PhoneHeader({ user, loads, trucks, logo }: { user: PhoneUser | n
               <TIc n="chat" size={22} w={2} />
               {user.messages > 0 && <span className="t-top-b">{user.messages}</span>}
             </Link>
-            <Link href="/cont/alerte" className="t-top-ic" aria-label={`Notificări${user.notifications ? `, ${user.notifications} noi` : ""}`}>
+            <Link href="/cont/notificari" className="t-top-ic" aria-label={`Notificări${user.notifications ? `, ${user.notifications} noi` : ""}`}>
               <TIc n="bell" size={22} w={2} />
               {user.notifications > 0 && <span className="t-top-b">{user.notifications}</span>}
             </Link>
@@ -88,7 +90,8 @@ export function PhoneTabs({ loggedIn, unread }: { loggedIn: boolean; unread: num
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   // paginile cu un buton propriu jos (publicare, ofertă) nu au bara
-  if (WIZARD.includes(path) || /^\/(marfuri|camioane)\/\d+$/.test(path)) return null;
+  // conversația are câmpul de scris jos, ca o aplicație de mesaje
+  if (WIZARD.includes(path) || /^\/(marfuri|camioane)\/\d+$/.test(path) || /^\/cont\/mesaje\/\d+$/.test(path)) return null;
   const tab = (href: string, icon: TIcon, label: string, on: boolean, badge = 0) => (
     <Link href={href} className="t-tab" aria-current={on ? "page" : undefined}>
       <TIc n={icon} size={22} />

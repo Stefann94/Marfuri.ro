@@ -80,6 +80,7 @@ export default async function LoadDetailPage({ params }: Props) {
         <>
           <OfferAction
             kind="marfa"
+            id={l.id}
             path={`/marfuri/${l.id}`}
             loggedIn={!!user}
             mine={mine}
