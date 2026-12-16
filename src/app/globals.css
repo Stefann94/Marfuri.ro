@@ -349,6 +349,12 @@ html[data-fereastra] body {
 body:has([data-mesaje]) header.t-pc {
   box-shadow: 0 1px 0 #dcdce0;
 }
+/* Mesaje (PC): fără subsol, pagina e exact cât ecranul și nu se mai derulează; derulează doar lista și discuția */
+@media (min-width: 768px) {
+  body:has([data-mesaje]) footer {
+    display: none;
+  }
+}
 
 /* Instrumente: când o unealtă e aleasă din meniu, și subsolul se estompează (vezi Hub.module.css, data-spot) */
 body:has([data-spot]) footer {
