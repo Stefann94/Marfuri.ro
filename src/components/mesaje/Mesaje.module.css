@@ -736,14 +736,17 @@
 
 /* —— tabletă și PC —— */
 @media (min-width: 768px) {
+  /* lipită de navbar: pornește direct de sub el, lată cât conținutul lui, colțuri rotunjite doar jos */
   .page {
-    padding: 22px var(--margine) 30px;
+    --sus: 182px; /* până la 1280 px meniul stă pe un al doilea rând */
+    padding: 0 var(--cadru) 26px;
   }
   .wrap {
     grid-template-columns: 320px minmax(0, 1fr);
-    height: max(560px, calc(100dvh - 160px));
+    height: max(560px, calc(100dvh - var(--sus) - 26px));
     overflow: hidden;
-    border-radius: 6px;
+    border-top: 1px solid #e4e4e7;
+    border-radius: 0 0 8px 8px;
     box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
   }
   .list {
@@ -777,6 +780,9 @@
   }
 }
 @media (min-width: 1280px) {
+  .page {
+    --sus: 126px;
+  }
   .wrap {
     grid-template-columns: 340px minmax(0, 1fr) 320px;
   }

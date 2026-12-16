@@ -336,7 +336,7 @@ export async function Mesaje({ user, convId, filter }: { user: CurrentUser; conv
   const back = `/cont/mesaje${filter === "toate" ? "" : `?f=${filter}`}`;
 
   return (
-    <div className={`${s.page} ${thread ? s.hasThread : ""}`} data-fara-subsol>
+    <div className={`${s.page} ${thread ? s.hasThread : ""}`} data-fara-subsol data-mesaje>
       <div className={s.wrap}>
         <List items={items} active={thread?.id} filter={filter} counts={counts} />
         {thread ? (
