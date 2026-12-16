@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import type { CurrentUser } from "@/lib/auth";
 import { fmtDay, fmtPrice } from "@/lib/format";
 import { getRef } from "@/lib/ref";
-import { firmCover, firmPhoto } from "@/lib/pozeFirme";
+import { firmCover } from "@/lib/pozeFirme";
+import { FirmAvatar } from "@/components/FirmAvatar";
 import { photoUrl } from "@/lib/poze";
 import { PHOTO } from "@/lib/pozeExemplu";
 import { getThread, listConversations, markThreadRead, type Ad, type ConvItem, type Msg, type Thread } from "@/lib/mesaje";
@@ -13,11 +14,12 @@ import { Composer, LiveThread, OfferReply } from "./MesajeClient";
 import s from "./Mesaje.module.css";
 
 export type Filter = "toate" | "necitite" | "marfa" | "camion";
-const FILTERS: [Filter, string][] = [
-  ["toate", "Toate"],
-  ["necitite", "Necitite"],
-  ["marfa", "Mărfuri"],
-  ["camion", "Camioane"],
+/* iconițele filtrelor (contur, 24×24) */
+const FILTERS: [Filter, string, string][] = [
+  ["toate", "Toate", "M4 6h16M4 12h16M4 18h10"],
+  ["necitite", "Necitite", "M4 5h16v11H8l-4 4zM9 10.5h6"],
+  ["marfa", "Mărfuri", "M12 3 3 7.5v9L12 21l9-4.5v-9zM3 7.5 12 12l9-4.5M12 12v9"],
+  ["camion", "Camioane", "M3 6h11v10H3zM14 9h4l3 3v4h-7M7 17.5a1.8 1.8 0 1 0 .01 0M17 17.5a1.8 1.8 0 1 0 .01 0"],
 ];
 
 const tz = "Europe/Bucharest";
@@ -78,17 +80,19 @@ function preview(c: ConvItem) {
 }
 
 /** Coloana cu conversațiile. */
-function List({ items, active, filter, unread }: { items: ConvItem[]; active?: number; filter: Filter; unread: number }) {
+function List({ items, active, filter, counts }: { items: ConvItem[]; active?: number; filter: Filter; counts: Record<Filter, number> }) {
   const q = (f: Filter) => (f === "toate" ? "" : `?f=${f}`);
   return (
     <div className={s.list}>
       <div className={s.lh}>
         <h1>Mesaje</h1>
         <nav className={s.chips} aria-label="Filtre">
-          {FILTERS.map(([f, label]) => (
+          {FILTERS.map(([f, label, icon]) => (
             <Link key={f} href={`/cont/mesaje${q(f)}`} className={`${s.chip} ${f === filter ? s.on : ""}`} aria-current={f === filter ? "page" : undefined}>
-              {label}
-              {f === "necitite" && unread > 0 && <em>{unread}</em>}
+              <I d={icon} size={17} />
+              <span>{label}</span>
+              {/* necitite: cerc roșu; restul: câte conversații sunt, mic și gri */}
+              {f === "necitite" ? counts.necitite > 0 && <em>{counts.necitite}</em> : counts[f] > 0 && <small>{counts[f]}</small>}
             </Link>
           ))}
         </nav>
@@ -107,7 +111,7 @@ function List({ items, active, filter, unread }: { items: ConvItem[]; active?: n
         ) : (
           items.map((c) => (
             <Link key={c.id} href={`/cont/mesaje/${c.id}${q(filter)}`} className={`${s.conv} ${c.id === active ? s.cur : ""} ${c.unread ? s.unread : ""}`}>
-              <Image src={firmPhoto(c.other.name)} alt="" width={44} height={44} className={s.av} />
+              <FirmAvatar name={c.other.name} size={48} />
               <span className={s.mid}>
                 <span className={s.l1}>
                   <b>{c.other.name}</b>
@@ -199,7 +203,7 @@ function ThreadView({ t, kindLabel, back }: { t: Thread; kindLabel: string; back
         <Link href={back} className={s.back} aria-label="Înapoi la conversații">
           <I d={BACK} />
         </Link>
-        <Image src={firmPhoto(t.other.name)} alt="" width={38} height={38} className={s.av} />
+        <FirmAvatar name={t.other.name} size={40} className="self-center" />
         <div className={s.thw}>
           <b>
             {t.other.name}
@@ -268,7 +272,7 @@ function Side({ t, kindLabel }: { t: Thread; kindLabel: string }) {
         <Image src={firmCover(f.name)} alt="" fill sizes="320px" className="object-cover" />
       </div>
       <div className={s.who}>
-        <Image src={firmPhoto(f.name)} alt="" width={64} height={64} className={s.bigAv} />
+        <FirmAvatar name={f.name} size={64} ring="white" />
         <h2>
           {f.name}
           {f.verified && <Check />}
@@ -319,7 +323,13 @@ export async function Mesaje({ user, convId, filter }: { user: CurrentUser; conv
     filter === "toate" ? null : listConversations(user.company.id),
     getRef(),
   ]);
-  const unread = (all ?? items).reduce((n, c) => n + (c.unread ? 1 : 0), 0);
+  const every = all ?? items;
+  const counts: Record<Filter, number> = {
+    toate: every.length,
+    necitite: every.filter((c) => c.unread > 0).length,
+    marfa: every.filter((c) => c.ad?.kind === "marfa").length,
+    camion: every.filter((c) => c.ad?.kind === "camion").length,
+  };
   const thread = convId ? await getThread(convId, user.company.id) : null;
   if (thread) await markThreadRead(thread.id, user.company.id);
   const kindLabel = thread ? ref.kindLabel(thread.other.kind) : "";
@@ -328,7 +338,7 @@ export async function Mesaje({ user, convId, filter }: { user: CurrentUser; conv
   return (
     <div className={`${s.page} ${thread ? s.hasThread : ""}`} data-fara-subsol>
       <div className={s.wrap}>
-        <List items={items} active={thread?.id} filter={filter} unread={unread} />
+        <List items={items} active={thread?.id} filter={filter} counts={counts} />
         {thread ? (
           <>
             <ThreadView t={thread} kindLabel={kindLabel} back={back} />
