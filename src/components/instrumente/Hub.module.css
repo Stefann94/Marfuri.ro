@@ -828,3 +828,16 @@
 .red .h {
   color: inherit;
 }
+
+/* LDM: când paleții nu mai încap într-un TIR, mesajul iese în roșu */
+.ldmOver {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 3px;
+  background: #fdeceb;
+  color: var(--color-brand-600);
+  font-weight: 800;
+  white-space: nowrap;
+}

@@ -98,7 +98,17 @@ export function MiniLdm() {
       <div>
         <MiniTrailer n={n} />
         <p className={s.p}>
-          {n} paleți EUR · {ldm > 13.6 ? "nu încap într-un TIR" : `${Math.round((ldm / 13.6) * 100)}% din remorcă`}
+          {n} paleți EUR{ldm > 13.6 ? " " : " · "}
+          {ldm > 13.6 ? (
+            <b className={s.ldmOver}>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
+              </svg>
+              nu încap într-un TIR
+            </b>
+          ) : (
+            `${Math.round((ldm / 13.6) * 100)}% din remorcă`
+          )}
         </p>
       </div>
     </div>
