@@ -10,20 +10,39 @@ const fmt = (n: number, d = 1) => n.toLocaleString("ro-RO", { maximumFractionDig
 const read = (v: string) => Number.parseFloat(v.replace(/\./g, "").replace(",", ".")) || 0;
 
 /**
- * Din meniul „Instrumente” ajungi la o bucată din pagină (/instrumente#ldm): coboară la ea și o face să clipească o dată.
+ * Din meniul „Instrumente” ajungi la o bucată din pagină (/instrumente#ldm): coboară la ea și îi înroșește chenarul.
+ * Restul paginii se estompează (blur) o secundă după ce ajungi la chenar, ca să sară în ochi.
+ * Chenarul roșu revine la normal când alegi altă unealtă din meniu, dai clic în altă parte a paginii sau apeși Esc.
  * Apoi #… dispare din adresă, ca la refresh pagina să se deschidă iar sus (regula site-ului).
  */
 export function JumpTo() {
   const path = usePathname();
   useEffect(() => {
+    let timer = 0;
     const go = (id: string, smooth: boolean) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
-      el.classList.remove(s.flash);
-      void el.offsetWidth;
-      el.classList.add(s.flash);
+      document.querySelectorAll(`.${s.on}`).forEach((x) => x !== el && x.classList.remove(s.on));
+      el.classList.add(s.on);
+      const page = el.closest(`.${s.page}`);
+      page?.setAttribute("data-spot", "");
+      // blurul ține o secundă din clipa în care ai ajuns (coborârea lină durează cam o jumătate de secundă)
+      clearTimeout(timer);
+      timer = window.setTimeout(() => page?.removeAttribute("data-spot"), smooth ? 1500 : 1000);
     };
+    const clear = () => {
+      document.querySelectorAll(`.${s.on}`).forEach((x) => x.classList.remove(s.on));
+      document.querySelector(`.${s.page}[data-spot]`)?.removeAttribute("data-spot");
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && clear();
+    document.addEventListener("keydown", esc);
+    // clic în afara chenarului ales: chenarul revine la normal
+    const off = (e: PointerEvent) => {
+      const on = document.querySelector(`.${s.on}`);
+      if (on && !on.contains(e.target as Node) && !(e.target as HTMLElement).closest?.('a[href^="/instrumente#"]')) clear();
+    };
+    document.addEventListener("pointerdown", off);
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (hash) {
       requestAnimationFrame(() => go(hash, false));
@@ -40,7 +59,13 @@ export function JumpTo() {
       go(id, true);
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("pointerdown", off);
+      document.removeEventListener("keydown", esc);
+      clearTimeout(timer);
+      clear();
+    };
   }, [path]);
   return null;
 }

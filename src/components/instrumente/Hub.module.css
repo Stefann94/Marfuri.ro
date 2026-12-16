@@ -100,21 +100,40 @@
   box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
   scroll-margin-top: 110px;
 }
-.flash {
-  animation: flash 1.6s ease-out;
+/* chenarul ales din meniul „Instrumente”: roșu, până alegi altceva sau dai clic în altă parte */
+.tile {
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.25s;
 }
-@keyframes flash {
-  0%,
-  30% {
-    box-shadow: 0 0 0 3px var(--color-brand-600), 0 6px 16px -8px rgb(16 18 22 / 0.14);
-  }
-  100% {
-    box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
-  }
+.tile.on {
+  outline-color: var(--color-brand-600);
+}
+/* pe chenarul roșu, linia stă puțin în afară, ca să se vadă */
+.red.on {
+  outline-offset: 3px;
+}
+/* restul paginii se estompează, ca să sară în ochi chenarul ales */
+.today,
+.side,
+.tile {
+  transition:
+    outline-color 0.25s,
+    filter 0.3s,
+    opacity 0.3s;
+}
+.page[data-spot] :is(.today, .side, .tile:not(.on)) {
+  filter: blur(3px) saturate(0.7);
+  opacity: 0.45;
+}
+.page[data-spot] .tile.on {
+  box-shadow: 0 24px 48px -20px rgb(16 18 22 / 0.45);
 }
 @media (prefers-reduced-motion: reduce) {
-  .flash {
-    animation: none;
+  .today,
+  .side,
+  .tile {
+    transition: none;
   }
 }
 .k {
