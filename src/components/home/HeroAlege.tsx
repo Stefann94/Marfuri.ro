@@ -46,7 +46,7 @@ const BAR: [string, number, number][] = [["#fff", 6, 0]];
 /** Hero-ul primei pagini: alegi „Am camion” sau „Am marfă”. */
 export function HeroAlege() {
   return (
-    <section aria-labelledby="hero-titlu" className={s.hero}>
+    <section data-banda aria-labelledby="hero-titlu" className={s.hero}>
       <h1 id="hero-titlu" className="sr-only">Găsește marfă pentru camionul tău sau camion pentru marfa ta</h1>
       {HALVES.map(({ cls, img, title, sub, see, publish }) => (
         <div key={title} className={`${s.half} ${cls}`}>

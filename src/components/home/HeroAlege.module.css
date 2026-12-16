@@ -368,3 +368,10 @@
     min-height: 50px;
   }
 }
+
+/* Hero-ul încadrat (vezi globals.css, [data-banda]) e mai scund, ca să se vadă deja ce urmează dedesubt */
+@media (min-width: 1024px) {
+  .hero[data-banda] {
+    --hh: max(460px, calc(100vh - var(--sus) - 230px));
+  }
+}

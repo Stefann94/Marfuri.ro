@@ -56,7 +56,7 @@ export function Hub({ loads, trucks, bnr, diesel }: { loads: number; trucks: num
   return (
     <div data-fundal-cald className={s.page}>
       <JumpTo />
-      <div className={s.today}>
+      <div data-banda className={s.today}>
         <div className={s.todayIn}>
           <div className={s.todayTitle}>
             <p className={s.crumbs}>Acasă / Instrumente</p>

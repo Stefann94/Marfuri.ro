@@ -41,7 +41,7 @@ export function Band({
 }) {
   const props = img ? getImageProps({ src: PHOTOS[img], alt: "", sizes: FIT[img]?.sizes ?? "70vw", quality: FIT[img]?.quality ?? 75 }).props : null;
   return (
-    <div className={`${s.band} ${img ? (s[`band-${img}`] ?? "") : ""}`}>
+    <div data-banda className={`${s.band} ${img ? (s[`band-${img}`] ?? "") : ""}`}>
       {img && props && (
         <picture>
           <source media="(min-width: 768px)" srcSet={props.srcSet} sizes={props.sizes} />

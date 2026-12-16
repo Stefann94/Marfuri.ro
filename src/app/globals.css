@@ -53,6 +53,8 @@
   @media (min-width: 768px) {
     :root {
       --margine: max(clamp(24px, 5vw, 72px), (100vw - 1480px) / 2);
+      /* aceeași margine, fixată aici: benzile de sus o folosesc pe dinafară, iar înăuntru își pun una mai mică */
+      --cadru: var(--margine);
     }
   }
   /* prima pagină: subsolul pe aceeași margine cu casetele */
@@ -331,4 +333,14 @@ html[data-fereastra] [data-cadru] {
 }
 html[data-fereastra] body {
   padding-bottom: 0 !important;
+}
+
+/* Banda de sus a paginilor (prima pagină, benzile cu poză, Instrumente) nu mai merge de la un capăt
+   la altul al ecranului, ci stă strict cât conținutul din navbar, de la logo până la „Publică”. Doar pe PC. */
+@media (min-width: 768px) {
+  [data-banda] {
+    /* lipită de navbar sus, cu loc liber dedesubt */
+    margin: 0 var(--cadru) 24px;
+    --margine: clamp(28px, 3vw, 44px);
+  }
 }

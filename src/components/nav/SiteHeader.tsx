@@ -50,16 +50,17 @@ function Badge({ n }: { n: number }) {
 }
 
 /** Rând de meniu cu linie roșie la hover: niciun rând nu e marcat dinainte; sub mouse apar linia din stânga, titlul roșu și săgeata. */
-function LineRow({ href, icon, title, text }: { href: string; icon: ReactNode; title: string; text?: string }) {
+/* compact: rânduri mai scunde (meniul „Instrumente”, cu multe unelte) */
+function LineRow({ href, icon, title, text, compact }: { href: string; icon: ReactNode; title: string; text?: string; compact?: boolean }) {
   return (
     <Link
       href={href}
-      className={`group/row flex items-center gap-3.5 border-t border-[#EFEFF1] px-5 py-3.5 transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
+      className={`group/row flex items-center border-t border-[#EFEFF1] px-5 ${compact ? "gap-3 py-2.5" : "gap-3.5 py-3.5"} transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
     >
-      <span className="flex size-[42px] shrink-0 items-center justify-center bg-[#F4F4F5] text-graphite">{icon}</span>
+      <span className={`flex shrink-0 items-center justify-center bg-[#F4F4F5] text-graphite ${compact ? "size-[34px] [&_svg]:size-[18px]" : "size-[42px]"}`}>{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[16px] leading-tight font-bold text-ink transition-colors group-hover/row:text-brand-600 group-focus-visible/row:text-brand-600">{title}</span>
-        {text && <span className="mt-0.5 text-[14px] leading-snug text-muted">{text}</span>}
+        <span className={`${compact ? "text-[15px]" : "text-[16px]"} leading-tight font-bold text-ink transition-colors group-hover/row:text-brand-600 group-focus-visible/row:text-brand-600`}>{title}</span>
+        {text && <span className={`mt-0.5 leading-snug text-muted ${compact ? "text-[13px]" : "text-[14px]"}`}>{text}</span>}
       </span>
       <svg
         viewBox="0 0 24 24"
@@ -95,9 +96,9 @@ function ToolsMenu() {
       }
       title="Instrumente"
       meta={`${TOOLS.length} unelte`}
-      width={420}
+      width={390}
       footer={
-        <Link href="/ghiduri" className={`${footLink} w-full justify-between`}>
+        <Link href="/ghiduri" className={`${footLink} w-full justify-between text-[15px] whitespace-nowrap`}>
           <span className="flex items-center gap-2">
             <Book width={19} height={19} />
             Ghiduri pentru transportatori și expeditori
@@ -107,7 +108,7 @@ function ToolsMenu() {
       }
     >
       {TOOLS.map((t) => (
-        <LineRow key={t.href} href={t.href} icon={<t.icon />} title={t.title} text={t.text} />
+        <LineRow key={t.href} href={t.href} icon={<t.icon />} title={t.title} text={t.text} compact />
       ))}
     </Dropdown>
   );
