@@ -1,0 +1,512 @@
+/* Pagina firmei (varianta A, „profil cu copertă”). Întâi telefonul, apoi PC-ul (≥768). */
+.page {
+  padding-bottom: 40px;
+  background: #f4f4f5;
+}
+
+/* —— coperta și capul —— */
+.cover {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+  background: #2a2e35;
+}
+.id {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -50px;
+  padding: 0 var(--margine);
+  text-align: center;
+}
+.id .av {
+  position: relative;
+  align-self: center !important;
+  width: 100px !important;
+  height: 100px !important;
+  box-shadow: 0 0 0 5px #f4f4f5 !important;
+}
+.nm h1 {
+  margin-top: 10px;
+  color: var(--color-ink);
+  font: 700 26px/1.1 var(--font-titlu);
+}
+.ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #1f8a4c;
+  color: #fff;
+  vertical-align: 3px;
+}
+.nm p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 14px;
+  margin-top: 6px;
+  color: #4a4f57;
+  font-size: 14.5px;
+}
+.nm p span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nm p svg {
+  color: #8a8f97;
+}
+.acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+}
+.acts form,
+.acts .pickWrap {
+  display: grid;
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid #d4d4d8;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  border-color: #b4b4bb;
+  background: #fafafa;
+}
+.red {
+  border-color: var(--color-brand-600);
+  background: var(--color-brand-600);
+  color: #fff;
+}
+.red:hover {
+  border-color: #a8180f;
+  background: #a8180f;
+}
+.icon {
+  width: 48px;
+  padding: 0;
+}
+.copied {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 12.5px;
+}
+
+/* alegerea anunțului pentru „Scrie firmei” */
+.pickWrap {
+  position: relative;
+}
+.pick {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 20;
+  width: min(330px, calc(100vw - 32px));
+  max-height: 340px;
+  overflow: auto;
+  border-top: 3px solid var(--color-brand-600);
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 0 0 1px rgb(16 18 22 / 0.08), 0 24px 44px -20px rgb(0 0 0 / 0.45);
+  transform: translateX(-50%);
+}
+.pick > p {
+  padding: 12px 16px 8px;
+  color: #5e636b;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.pick button {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-top: 1px solid #ececee;
+  text-align: left;
+  cursor: pointer;
+}
+.pick button:hover {
+  background: #fafafa;
+  box-shadow: inset 3px 0 0 var(--color-brand-600);
+}
+.pick b {
+  font-size: 14.5px;
+}
+.pick span {
+  color: #6b717a;
+  font-size: 13px;
+}
+
+/* —— telefon: cifrele și verificarea —— */
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px var(--margine) 0;
+  border-radius: 8px;
+  background: #fff;
+}
+.nums div {
+  padding: 10px 0;
+  border-right: 1px solid #ececee;
+  text-align: center;
+}
+.nums div:last-child {
+  border: 0;
+}
+.nums b {
+  display: block;
+  font: 700 24px/1.1 var(--font-titlu);
+}
+.nums span {
+  color: #5e636b;
+  font-size: 12.5px;
+}
+.verTel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px var(--margine) 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #effaf3;
+  color: #1f8a4c;
+  font-size: 14.5px;
+}
+.verTel.no {
+  background: #f1f1f3;
+  color: #5e636b;
+}
+
+/* —— anunțurile —— */
+.cols {
+  display: grid;
+  gap: 16px;
+  padding: 16px var(--margine) 0;
+}
+.main {
+  min-width: 0;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #dcdce0;
+}
+.tabs button {
+  margin-bottom: -1px;
+  padding: 10px 12px 11px;
+  border-bottom: 3px solid transparent;
+  color: #5e636b;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs button:hover {
+  color: var(--color-ink);
+}
+.tabs button.on {
+  border-color: var(--color-brand-600);
+  color: var(--color-ink);
+}
+.tabs button span {
+  margin-left: 3px;
+  color: #8a8f97;
+  font-size: 13px;
+}
+.list {
+  display: grid;
+  gap: 10px;
+}
+.card {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
+  transition: box-shadow 0.15s;
+}
+.card:hover {
+  box-shadow: 0 0 0 1.5px #d4d4d8, 0 10px 22px -10px rgb(16 18 22 / 0.25);
+}
+.ph {
+  position: relative;
+  height: 84px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e4e4e7;
+}
+.ci {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.rt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+}
+.rt i {
+  color: var(--color-brand-600);
+  font-style: normal;
+  font-weight: 700;
+}
+.pl b {
+  font-size: 15.5px;
+}
+.pl small {
+  margin-left: 4px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #f1f1f3;
+  color: #6b717a;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.any {
+  color: #6b717a;
+  font-weight: 600;
+}
+.when {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.what {
+  overflow: hidden;
+  color: #6b717a;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.go {
+  grid-column: 1 / -1;
+  height: 40px;
+  border-radius: 4px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-weight: 800;
+  line-height: 40px;
+  text-align: center;
+}
+.card:hover .go {
+  background: #a8180f;
+}
+.empty {
+  padding: 26px 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: #4a4f57;
+  text-align: center;
+}
+
+/* —— coloana cu datele —— */
+.side {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.box {
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
+}
+.box h2 {
+  margin-bottom: 6px;
+  color: var(--color-ink);
+  font: 700 22px/1.2 var(--font-titlu);
+}
+.box > p {
+  color: #3a404a;
+  font-size: 14.5px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ececee;
+}
+.facts.flat {
+  margin-top: 4px;
+  padding-top: 0;
+  border: 0;
+}
+.facts dt {
+  color: #5e636b;
+  font-size: 12.5px;
+}
+.facts dd {
+  font-size: 14.5px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ver h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #1f8a4c;
+  font: 700 22px/1.2 var(--font-titlu);
+}
+.ver p {
+  margin-top: 6px;
+  font-size: 14.5px;
+}
+.ver small {
+  display: block;
+  margin-top: 4px;
+  color: #6b717a;
+  font-size: 13px;
+}
+.ver.no h3 {
+  color: #5e636b;
+}
+/* pe telefon verificarea e deja sus, pe banda verde */
+.verBox {
+  display: none;
+}
+.box > .big {
+  margin-top: 2px;
+  color: var(--color-ink);
+  font: 700 24px/1.2 var(--font-titlu);
+}
+.line {
+  color: #3a404a;
+  font-size: 14.5px;
+}
+.web {
+  color: var(--color-brand-600);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.web:hover {
+  text-decoration: underline;
+}
+
+/* —— PC —— */
+@media (min-width: 768px) {
+  .page {
+    padding-bottom: 64px;
+  }
+  .cover {
+    height: 220px;
+    margin: 0 var(--margine);
+  }
+  .id {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 20px;
+    margin-top: -56px;
+    padding: 0 calc(var(--margine) + 32px);
+    text-align: left;
+  }
+  .id .av {
+    align-self: flex-end !important;
+    width: 128px !important;
+    height: 128px !important;
+  }
+  /* numele și butoanele stau mereu sub copertă (care intră 56 px peste rândul ăsta), oricât de lung ar fi textul */
+  .nm {
+    flex: 1;
+    min-width: 0;
+    margin-top: 66px;
+    padding-bottom: 8px;
+  }
+  .nm h1 {
+    font-size: 36px;
+  }
+  .nm p {
+    justify-content: flex-start;
+    font-size: 15px;
+  }
+  .acts {
+    display: flex;
+    width: auto;
+    margin: 66px 0 0;
+    padding-bottom: 12px;
+  }
+  .btn {
+    height: 44px;
+  }
+  .icon {
+    width: 44px;
+  }
+  .pick {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+  .nums,
+  .verTel {
+    display: none;
+  }
+  .cols {
+    padding-top: 26px;
+  }
+  .verBox {
+    display: block;
+  }
+  .card {
+    grid-template-columns: 120px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+  }
+  .ph {
+    height: 76px;
+  }
+  .pl b {
+    font-size: 16.5px;
+  }
+  .go {
+    grid-column: auto;
+    padding: 0 20px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .id {
+    flex-wrap: wrap;
+  }
+  .acts {
+    width: 100%;
+    margin-top: 4px;
+    padding-left: 148px;
+  }
+}
+@media (min-width: 1024px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 22px;
+    padding-inline: calc(var(--margine) + 0px);
+  }
+}

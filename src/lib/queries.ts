@@ -284,11 +284,14 @@ export async function countryRoutes(code: string, direction: "from" | "to") {
 export async function getCompany(slug: string) {
   const [c] = await db.select().from(companies).where(eq(companies.slug, slug)).limit(1);
   if (!c) return undefined;
-  const [companyLoads, companyTrucks] = await Promise.all([
-    db.select(loadListCols).from(loads).innerJoin(companies, eq(companies.id, loads.companyId)).where(and(activeLoad(), eq(loads.companyId, c.id))).orderBy(asc(loads.loadDate)).limit(20),
-    db.select(truckListCols).from(trucks).innerJoin(companies, eq(companies.id, trucks.companyId)).where(and(activeTruck(), eq(trucks.companyId, c.id))).orderBy(asc(trucks.availableFrom)).limit(20),
+  const [companyLoads, companyTrucks, [doneLoads], [doneTrucks]] = await Promise.all([
+    db.select({ ...loadListCols, photoIds: loads.photoIds }).from(loads).innerJoin(companies, eq(companies.id, loads.companyId)).where(and(activeLoad(), eq(loads.companyId, c.id))).orderBy(asc(loads.loadDate)).limit(20),
+    db.select({ ...truckListCols, photoIds: trucks.photoIds }).from(trucks).innerJoin(companies, eq(companies.id, trucks.companyId)).where(and(activeTruck(), eq(trucks.companyId, c.id))).orderBy(asc(trucks.availableFrom)).limit(20),
+    // curse încheiate prin site: anunțurile ei acceptate de alții și anunțurile altora acceptate de ea
+    db.select({ n: count() }).from(loads).where(and(eq(loads.status, "accepted"), or(eq(loads.companyId, c.id), eq(loads.acceptedByCompanyId, c.id)))),
+    db.select({ n: count() }).from(trucks).where(and(eq(trucks.status, "accepted"), or(eq(trucks.companyId, c.id), eq(trucks.acceptedByCompanyId, c.id)))),
   ]);
-  return { company: c, loads: companyLoads, trucks: companyTrucks };
+  return { company: c, loads: companyLoads, trucks: companyTrucks, trips: (doneLoads?.n ?? 0) + (doneTrucks?.n ?? 0) };
 }
 
 /* ------------------------------------------------------------------ sitemap */

@@ -1,16 +1,13 @@
-import { Band } from "@/components/Band";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCompany } from "@/lib/queries";
 import { getRef } from "@/lib/ref";
-import { fmtMonthYear } from "@/lib/format";
 import { absUrl } from "@/lib/site";
-import { LoadList, TruckList } from "@/components/Listings";
-import { Breadcrumbs, JsonLd, StatTile, VerifiedBadge } from "@/components/ui";
-
+import { getCurrentUser } from "@/lib/auth";
+import { JsonLd } from "@/components/ui";
+import { Firma } from "@/components/firma/Firma";
 
 type Props = { params: Promise<{ slug: string }> };
-
 
 async function resolve(params: Props["params"]) {
   const data = await getCompany((await params).slug);
@@ -29,27 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CompanyPage({ params }: Props) {
-  const { company: c, loads, trucks } = await resolve(params);
-  const { kindLabel, countryName } = await getRef();
+  const [data, ref, user] = await Promise.all([resolve(params), getRef(), getCurrentUser()]);
+  const c = data.company;
   return (
     <>
-    <Band
-      img="drona"
-      wide
-      crumbs={
-      <Breadcrumbs items={[{ name: "Firme", href: "/transport-marfa" }, { name: c.name, href: `/firme/${c.slug}` }]} />
-      }
-      title={c.name}
-      sub={
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          {c.verifiedAt && <VerifiedBadge />}
-          <span>
-            {kindLabel(c.kind)} - {c.city}, {countryName(c.country)} - membru din {fmtMonthYear(c.createdAt)}
-          </span>
-        </span>
-      }
-    />
-    <div className="container-page pt-2">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -61,49 +41,7 @@ export default async function CompanyPage({ params }: Props) {
           address: { "@type": "PostalAddress", addressLocality: c.city, addressCountry: c.country },
         }}
       />
-      <header className="card mt-6 p-6 sm:p-8">
-        {c.description && <p className="max-w-3xl leading-relaxed text-slate-700">{c.description}</p>}
-        <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-          {c.vatCode && (
-            <div>
-              <dt className="inline text-slate-500">CUI: </dt>
-              <dd className="inline font-medium">{c.vatCode}</dd>
-            </div>
-          )}
-          {c.regNumber && (
-            <div>
-              <dt className="inline text-slate-500">Nr. Reg. Com.: </dt>
-              <dd className="inline font-medium">{c.regNumber}</dd>
-            </div>
-          )}
-          {c.website && (
-            <div>
-              <dt className="inline text-slate-500">Website: </dt>
-              <dd className="inline">
-                <a href={c.website} rel="nofollow noopener" target="_blank" className="font-medium text-brand-700 hover:underline">{c.website.replace(/^https?:\/\//, "")}</a>
-              </dd>
-            </div>
-          )}
-        </dl>
-      </header>
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile label="Oferte de marfă active" value={String(loads.length)} />
-        <StatTile label="Camioane libere" value={String(trucks.length)} />
-        {c.fleetSize ? <StatTile label="Flotă" value={`${c.fleetSize} vehicule`} /> : null}
-      </div>
-      {loads.length > 0 && (
-        <section className="mt-10">
-          <h2 className="mb-4 text-xl font-bold">Oferte de marfă publicate</h2>
-          <LoadList items={loads} />
-        </section>
-      )}
-      {trucks.length > 0 && (
-        <section className="mt-10">
-          <h2 className="mb-4 text-xl font-bold">Camioane libere</h2>
-          <TruckList items={trucks} />
-        </section>
-      )}
-    </div>
+      <Firma data={data} nom={ref} mine={user?.company.id === c.id} />
     </>
   );
 }
