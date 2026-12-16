@@ -10,7 +10,7 @@ import { photoUrl } from "@/lib/poze";
 import { PHOTO } from "@/lib/pozeExemplu";
 import { getThread, listConversations, markThreadRead, type Ad, type ConvItem, type Msg, type Thread } from "@/lib/mesaje";
 import { answerOffer } from "@/lib/mesaje-actions";
-import { Composer, LiveThread, OfferReply } from "./MesajeClient";
+import { Composer, InapoiLista, LiveThread, OfferReply, UrmaLista } from "./MesajeClient";
 import s from "./Mesaje.module.css";
 
 export type Filter = "toate" | "necitite" | "marfa" | "camion";
@@ -97,7 +97,8 @@ function List({ items, active, filter, counts }: { items: ConvItem[]; active?: n
           ))}
         </nav>
       </div>
-      <div className={s.scroll}>
+      <div className={s.scroll} data-lista>
+        <UrmaLista />
         {items.length === 0 ? (
           <p className={s.empty}>
             {filter === "toate" ? (
@@ -200,9 +201,9 @@ function ThreadView({ t, kindLabel, back }: { t: Thread; kindLabel: string; back
   return (
     <div className={s.thread}>
       <div className={s.th}>
-        <Link href={back} className={s.back} aria-label="Înapoi la conversații">
+        <InapoiLista href={back} className={s.back}>
           <I d={BACK} />
-        </Link>
+        </InapoiLista>
         <FirmAvatar name={t.other.name} size={40} className="self-center" />
         <div className={s.thw}>
           <b>

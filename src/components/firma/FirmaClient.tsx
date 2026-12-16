@@ -11,6 +11,8 @@ const Ic = ({ d, size = 18 }: { d: string; size?: number }) => (
 );
 const CHAT = "M4 5h16v11H8l-4 4z";
 const SHARE = "M4 12v7h16v-7M12 3v12M7 8l5-5 5 5";
+/* pe telefon: iconița obișnuită de „share” (trei puncte legate) */
+const SHARE_TEL = "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4";
 
 export type AdPick = { kind: "marfa" | "camion"; id: number; label: string; when: string };
 
@@ -88,7 +90,9 @@ export function Distribuie({ name }: { name: string }) {
   const go = async () => {
     const url = window.location.href;
     try {
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: name, url });
+      // pe telefon: fereastra telefonului cu aplicațiile (WhatsApp, Facebook, SMS…); pe PC: adresa se copiază
+      const tel = matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+      if (tel && navigator.share) await navigator.share({ title: name, text: `${name} pe Mărfuri.ro`, url });
       else {
         await navigator.clipboard.writeText(url);
         setDone(true);
@@ -97,8 +101,19 @@ export function Distribuie({ name }: { name: string }) {
     } catch {}
   };
   return (
-    <button type="button" className={`${s.btn} ${s.icon}`} onClick={go} aria-label="Trimite pagina firmei" title={done ? "Adresa a fost copiată" : "Trimite pagina firmei"}>
-      <Ic d={done ? "m5 12 5 5L20 7" : SHARE} />
+    <button type="button" className={`${s.btn} ${s.icon}`} onClick={go} aria-label="Distribuie pagina firmei" title={done ? "Adresa a fost copiată" : "Distribuie pagina firmei"}>
+      {done ? (
+        <Ic d="m5 12 5 5L20 7" />
+      ) : (
+        <>
+          <span className="t-pc contents">
+            <Ic d={SHARE} />
+          </span>
+          <span className="t-tel contents">
+            <Ic d={SHARE_TEL} />
+          </span>
+        </>
+      )}
       {done && <span className={s.copied}>Copiat</span>}
     </button>
   );

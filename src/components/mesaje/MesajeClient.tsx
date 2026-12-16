@@ -39,6 +39,49 @@ export function LiveThread({ count, className, children }: { count: number; clas
   );
 }
 
+const DIN_LISTA = "mf-din-lista";
+
+/**
+ * Pe telefon: ține minte că o conversație a fost deschisă din listă (clic pe un rând din `[data-lista]`),
+ * ca săgeata „Înapoi” din conversație să se întoarcă în istoric, nu să deschidă lista încă o dată.
+ * Altfel „Înapoi” de sub navbar (din listă) ducea iar în conversație, și tot așa, în buclă.
+ */
+export function UrmaLista() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("[data-lista] a[href^='/cont/mesaje/']");
+      if (a) sessionStorage.setItem(DIN_LISTA, new URL((a as HTMLAnchorElement).href).pathname);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+  return null;
+}
+
+/** Săgeata „Înapoi” din conversație: dacă ai venit din listă, te întoarce acolo prin istoric; altfel deschide lista. */
+export function InapoiLista({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  const router = useRouter();
+  const fromList = useRef(false);
+  useEffect(() => {
+    if (sessionStorage.getItem(DIN_LISTA) === location.pathname) fromList.current = true;
+    sessionStorage.removeItem(DIN_LISTA);
+  }, []);
+  return (
+    <a
+      href={href}
+      className={className}
+      aria-label="Înapoi la conversații"
+      onClick={(e) => {
+        e.preventDefault();
+        if (fromList.current) router.back();
+        else router.push(href);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 /** „Contraofertă” pe o ofertă primită: deschide câmpul de preț de jos. */
 export function OfferReply() {
   return (
@@ -48,11 +91,12 @@ export function OfferReply() {
   );
 }
 
-const QUICK: Record<string, string[]> = {
-  "marfa-owner": ["Ce număr de înmatriculare are camionul?", "Când puteți încărca?", "Trimiteți-mi datele șoferului, vă rog."],
-  "marfa-other": ["Mai e disponibilă marfa?", "Se poate încărca mai devreme?", "Marfa se poate stivui?"],
-  "camion-owner": ["Când e gata marfa?", "Ce greutate are marfa?", "Unde se descarcă exact?"],
-  "camion-other": ["Mai e liber camionul?", "Are rampă sau lift?", "Ce preț ați cere pe cursa asta?"],
+/* întrebările rapide: [eticheta scurtă de pe telefon, textul întreg care intră în câmp] */
+const QUICK: Record<string, [string, string][]> = {
+  "marfa-owner": [["Nr. camion?", "Ce număr de înmatriculare are camionul?"], ["Când încărcați?", "Când puteți încărca?"], ["Date șofer", "Trimiteți-mi datele șoferului, vă rog."]],
+  "marfa-other": [["E disponibilă?", "Mai e disponibilă marfa?"], ["Mai devreme?", "Se poate încărca mai devreme?"], ["Se stivuiește?", "Marfa se poate stivui?"]],
+  "camion-owner": [["Când e gata?", "Când e gata marfa?"], ["Ce greutate?", "Ce greutate are marfa?"], ["Unde descărcăm?", "Unde se descarcă exact?"]],
+  "camion-other": [["Mai e liber?", "Mai e liber camionul?"], ["Rampă sau lift?", "Are rampă sau lift?"], ["Ce preț cereți?", "Ce preț ați cere pe cursa asta?"]],
 };
 
 const SEND = "m22 2-7 20-4-9-9-4zM22 2 11 13";
@@ -117,10 +161,11 @@ export function Composer({ convId, owner, kind }: { convId: number; owner: boole
   return (
     <div className={s.composeWrap}>
       <div className={s.quick}>
-        {QUICK[`${kind}-${owner ? "owner" : "other"}`].map((q) => (
+        {QUICK[`${kind}-${owner ? "owner" : "other"}`].map(([short, q]) => (
           <button
             key={q}
             type="button"
+            title={q}
             onClick={() => {
               if (!text.current) return;
               text.current.value = q;
@@ -128,7 +173,8 @@ export function Composer({ convId, owner, kind }: { convId: number; owner: boole
               text.current.focus();
             }}
           >
-            {q}
+            <span className={s.qLung}>{q}</span>
+            <span className={s.qScurt}>{short}</span>
           </button>
         ))}
       </div>
