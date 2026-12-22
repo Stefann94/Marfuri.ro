@@ -3,7 +3,8 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding: 28px 2px 56px;
+  /* stă în dreapta coloanei contului (ContShell), care are deja marginile */
+  padding: 0;
   color: var(--color-ink);
   font-size: 18px;
   font-weight: 500;
@@ -159,7 +160,7 @@ form + .part {
   .page {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    padding: 44px 0 72px;
+    padding: 0;
   }
   .side {
     align-self: start;
@@ -187,6 +188,83 @@ form + .part {
   .row > div {
     flex: 1 1 0;
     min-width: 0;
+  }
+}
+
+/* PC, în contul cu coloană: aceeași scară ca restul casetelor din cont */
+@media (min-width: 768px) {
+  .page {
+    font-size: 15px;
+  }
+  .page h2 {
+    font-size: 22px;
+  }
+  .page h3 {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .part + .part,
+  form + .part {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-color: #e4e4e7;
+  }
+  .choices {
+    gap: 8px;
+  }
+  .choices span {
+    min-height: 44px;
+    padding: 4px 16px;
+    border-width: 1px;
+    border-radius: 5px;
+  }
+  .choices svg {
+    width: 17px;
+    height: 17px;
+  }
+  .page label {
+    font-size: 14px;
+  }
+  .page [aria-haspopup="dialog"] {
+    height: 46px !important;
+  }
+  .page [aria-haspopup="dialog"] > span {
+    font-size: 15.5px !important;
+  }
+  .page [aria-haspopup="dialog"] > svg:first-child {
+    width: 19px;
+    height: 19px;
+  }
+  .page .row button {
+    height: 46px !important;
+  }
+  .page button {
+    min-height: 46px !important;
+    padding-right: 18px !important;
+    padding-left: 18px !important;
+    font-size: 15px !important;
+  }
+  .route {
+    min-height: 56px;
+    border-color: #e4e4e7;
+  }
+  .page .route button {
+    min-height: 36px !important;
+    padding: 0 !important;
+  }
+  .side {
+    padding: 22px;
+    border-radius: 8px;
+  }
+  .side h2 {
+    font-size: 20px !important;
+  }
+  .side b {
+    font-size: 24px;
+  }
+  .side p {
+    margin-top: 10px;
+    font-size: 14.5px;
   }
 }
 

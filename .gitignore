@@ -15,3 +15,6 @@ deploy/backups
 
 # Documente interne (analize, specificații, prețuri) — rămân doar local
 docs/
+
+# Pozele în toate mărimile: le face scripts/poze.mjs la construire
+/public/poze/

@@ -1,23 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
+import { fonturi } from "./fonturi";
 import { SITE } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteChrome";
+import { bannereMeniu } from "@/components/Band";
+import { PozeInainte } from "@/components/PozeInainte";
+import { PeBucati } from "@/components/PeBucati";
+import { TelefonPeLat } from "@/components/DoarPC";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { FereastraHost } from "@/components/fereastra/Fereastra";
 import { SiteHeader, type NavUser } from "@/components/nav/SiteHeader";
 import { getCurrentUser, initials } from "@/lib/auth";
 import { navInbox } from "@/lib/inbox";
+import { peTelefon } from "@/lib/telefon";
 import { siteStats } from "@/lib/queries";
 import { ago } from "@/components/cereri/ui";
-
-const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
-// Fontul titlurilor și al meniului: Russo One cu Ț/ț corecte (vezi src/app/fonts/MarfuriTitluri-OFL.txt)
-const russo = localFont({ src: "./fonts/MarfuriTitluri.woff2", weight: "400", display: "swap", variable: "--font-russo" });
-// Titlurile și cifrele din pagini, pe PC (logoul rămâne cu Russo One)
-// Barlow Semi Condensed Bold cu virgula de sub Ș/ș/Ț/ț vizibilă (vezi src/app/fonts/MarfuriTitluriPC-OFL.txt)
-const titlu = localFont({ src: "./fonts/MarfuriTitluriPC.woff2", weight: "700", display: "swap", variable: "--font-titlu" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -55,11 +52,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         }
       : null;
   return (
-    <html lang="ro" suppressHydrationWarning className={`${inter.variable} ${russo.variable} ${titlu.variable}`}>
+    <html lang="ro" suppressHydrationWarning data-telefon={(await peTelefon()) ? "" : undefined} className={fonturi}>
       {/* pe telefon lăsăm loc pentru bara de jos */}
       <body className="flex min-h-dvh flex-col pb-[calc(80px+env(safe-area-inset-bottom))] md:pb-0">
         {/* pagina deschisă într-o fereastră (vezi Fereastra.tsx): fără antet, subsol și bara de jos, înainte să apară */}
         <script dangerouslySetInnerHTML={{ __html: "if(window.top!==window.self)document.documentElement.setAttribute('data-fereastra','')" }} />
+        <TelefonPeLat />
         <div className="contents" data-cadru>
           <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2">
             Sari la conținut
@@ -67,6 +65,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteHeader user={navUser} loads={stats?.loads} trucks={stats?.trucks} />
         </div>
         <ScrollToTop />
+        <PeBucati />
+        <PozeInainte bannere={bannereMeniu()} />
         <main id="continut" className="flex-1">
           {children}
         </main>

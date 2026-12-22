@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { fmtInt } from "@/lib/format";
+import { fmtInt, laNevoie } from "@/lib/format";
 
 /* Piesele versiunii de telefon (stilurile sunt în app/telefon.css). Fără hooks: merg pe server și în client. */
 
@@ -155,9 +155,9 @@ export const initialsOf = (name: string) =>
 
 export const tonsOf = (n: number) => `${new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 1 }).format(n)} ${n === 1 ? "tonă" : n % 1 === 0 && n >= 20 ? "de tone" : "tone"}`;
 
-const dDay = new Intl.DateTimeFormat("ro-RO", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const dDay = laNevoie(() => new Intl.DateTimeFormat("ro-RO", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }));
 /** „vineri, 4 decembrie” */
-export const dayOf = (iso: string) => dDay.format(new Date(`${iso}T00:00:00Z`));
+export const dayOf = (iso: string) => dDay().format(new Date(`${iso}T00:00:00Z`));
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ——— carduri de ofertă ——— */

@@ -16,6 +16,7 @@ import { ListFilters } from "@/components/cereri/ListFilters";
 import { SortMenu } from "@/components/cereri/SortMenu";
 import { Pagination } from "@/components/ui";
 import { NoResults } from "@/components/cereri/NoResults";
+import { DoarPC } from "@/components/DoarPC";
 
 export const metadata: Metadata = {
   title: "Mărfuri",
@@ -58,6 +59,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
   return (
     <>
     <ListPhone kind="marfa" items={items} action="/marfuri" f={f} total={total} pages={pages} href={qs} myCompany={user?.company.id} newId={newId} />
+    <DoarPC>
     <div className="t-pc">
     <CereriShell band={<Band img="autostrada" crumbs={<>Acasă / Mărfuri</>} title="Marfă care caută camion" sub="Alege o cursă și sună direct firma." />}>
       <div className="grid grid-cols-1 items-start gap-[26px] pt-[26px] pb-[70px] lg:grid-cols-[280px_minmax(0,1fr)]">
@@ -182,6 +184,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
       </div>
     </CereriShell>
     </div>
+    </DoarPC>
     </>
   );
 }

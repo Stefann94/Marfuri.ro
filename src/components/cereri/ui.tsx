@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { fmtInt } from "@/lib/format";
+import { fmtInt, laNevoie } from "@/lib/format";
 import { PhotoCount } from "./Poze";
 import { VehicleIcon } from "@/components/VehicleIcon";
 
@@ -424,17 +424,17 @@ export function RouteLine({ from, fromCc, to, toCc, toName, anyDest, isNew }: { 
   );
 }
 
-const rtf = new Intl.RelativeTimeFormat("ro", { numeric: "auto" });
-const dShort = new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", timeZone: "Europe/Bucharest" });
+const rtf = laNevoie(() => new Intl.RelativeTimeFormat("ro", { numeric: "auto" }));
+const dShort = laNevoie(() => new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", timeZone: "Europe/Bucharest" }));
 
 /** „acum 12 minute”, „acum 3 ore”, „ieri”, „26 nov.” */
 export function ago(d: Date) {
   const s = (Date.now() - d.getTime()) / 1000;
   if (s < 60) return "chiar acum";
-  if (s < 3600) return rtf.format(-Math.round(s / 60), "minute");
-  if (s < 86_400) return rtf.format(-Math.round(s / 3600), "hour");
+  if (s < 3600) return rtf().format(-Math.round(s / 60), "minute");
+  if (s < 86_400) return rtf().format(-Math.round(s / 3600), "hour");
   if (s < 2 * 86_400) return "ieri";
-  return dShort.format(d);
+  return dShort().format(d);
 }
 
 export const isFresh = (d: Date) => Date.now() - d.getTime() < 3600_000;

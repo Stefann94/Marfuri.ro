@@ -6,6 +6,7 @@ import { PublishPhone } from "@/components/phone/pages";
 import { PublishTruckForm } from "@/components/cereri/PublishForms";
 import { listSavedTrucks } from "@/lib/camioane-salvate";
 import { prefillFrom, queryOf, type SP } from "@/components/cereri/prefill";
+import { DoarPC } from "@/components/DoarPC";
 
 export const metadata: Metadata = {
   title: "Anunță camionul liber",
@@ -21,6 +22,7 @@ export default async function AnuntaCamionPage({ searchParams }: { searchParams:
   return (
     <>
     <PublishPhone kind="camion" />
+    <DoarPC>
     <div className="t-pc">
     <CereriShell band={<Band img="camionLiber" crumbs={<>Acasă / Anunță camion liber</>} title="Anunță camionul liber" sub="Spune unde e și când e liber. Firmele cu marfă te sună." />}>
       {user ? (
@@ -35,6 +37,7 @@ export default async function AnuntaCamionPage({ searchParams }: { searchParams:
       )}
     </CereriShell>
     </div>
+    </DoarPC>
     </>
   );
 }

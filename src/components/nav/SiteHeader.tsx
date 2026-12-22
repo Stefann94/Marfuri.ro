@@ -1,3 +1,4 @@
+import { DoarPC } from "@/components/DoarPC";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
@@ -125,7 +126,7 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
           <span className="relative flex items-center gap-2">
             <Plus width={17} height={17} strokeWidth={2.6} />
             Publică
-            {loggedIn && <ChevronDown className="xl:max-wide:hidden" />}
+            {loggedIn && <ChevronDown className="@min-[1280px]:@max-[1440px]:hidden" />}
           </span>
         </>
       }
@@ -223,7 +224,7 @@ function AccountMenu({ user }: { user: NavUser }) {
       label="Contul meu"
       buttonClass="mr-1.5 ml-1.5 flex min-h-[42px] items-center gap-1 rounded-[4px] p-1 pr-3 text-graphite shadow-[inset_0_0_0_1.5px_#C9C9CE] transition hover:bg-[#FFF8F7] hover:shadow-[inset_0_0_0_1.5px_var(--color-brand-600)]"
       openClass="border-brand-600 bg-[#FFF8F7]"
-      trigger={<><span className="flex size-[34px] items-center justify-center rounded-[3px] bg-graphite text-[13px] font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[110px] truncate text-[16px] font-bold text-ink lg:max-xl:max-w-[190px] wide:max-w-[130px] min-[100rem]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
+      trigger={<><span className="flex size-[34px] items-center justify-center rounded-[3px] bg-graphite text-[13px] font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[110px] truncate text-[16px] font-bold text-ink @min-[1024px]:@max-[1280px]:max-w-[190px] @min-[1440px]:max-w-[130px] @min-[1600px]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
       title="Contul meu"
       meta={user.company}
       width={540}
@@ -271,7 +272,7 @@ function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
   const item = "flex items-center gap-2 whitespace-nowrap";
   const ic = { width: 18, height: 18, className: "text-[#7FD39A]" };
   return (
-    <div className="t-pc bg-[#23272E] text-[14.5px] font-medium text-[#E3E6EA]">
+    <div data-scalare className="@container t-pc bg-[#23272E] text-[14.5px] font-medium text-[#E3E6EA]">
       <div className="flex h-[38px] items-center gap-6 px-(--margine)">
         <span className={item}>
           <Shield {...ic} />
@@ -286,7 +287,7 @@ function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
           </span>
         ) : null}
         {trucks ? (
-          <span className={`${item} max-lg:hidden`}>
+          <span className={`${item} @max-[1024px]:hidden`}>
             <Truck {...ic} />
             <span>
               <b className="font-extrabold text-white">{trucksOf(trucks)}</b> {trucks === 1 ? "liber" : "libere"}
@@ -314,7 +315,9 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
 
   return (
     <>
-      <TrustStrip loads={loads} trucks={trucks} />
+      <DoarPC>
+        <TrustStrip loads={loads} trucks={trucks} />
+      </DoarPC>
       {sticky && (
         <PhoneHeader
           user={user ? { company: user.company, initials: user.initials, verified: user.verified, messages: user.unreadMessages, notifications: unreadNotif } : null}
@@ -323,12 +326,13 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           logo={<Logo className="t-logo" />}
         />
       )}
-      <header className={`t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DCDCE0,0_8px_18px_rgb(20_22_26/0.18)]`}>
-        <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) wide:gap-5 min-[100rem]:gap-7">
+      <DoarPC>
+      <header data-scalare className={`@container t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_#DCDCE0,0_8px_18px_rgb(20_22_26/0.18)]`}>
+        <div data-rand className="relative z-10 flex h-[88px] items-center gap-4 px-(--margine) @min-[1440px]:gap-5 @min-[1600px]:gap-7">
           <Link href="/" aria-label="Mărfuri.ro, pagina principală" className="shrink-0">
-            <Logo className="h-[32px] w-auto wide:h-[37px]" />
+            <Logo className="h-[32px] w-auto @min-[1440px]:h-[37px]" />
           </Link>
-          <nav aria-label="Principal" className={`mx-auto hidden translate-y-[4px] items-center xl:flex ${user ? "gap-[clamp(2px,calc(3.6vw-47px),22px)]" : "gap-[clamp(4px,1.1vw,22px)]"}`}>
+          <nav aria-label="Principal" className={`mx-auto hidden translate-y-[4px] items-center @min-[1280px]:flex ${user ? "gap-[clamp(2px,calc(3.6cqw-47px),22px)]" : "gap-[clamp(4px,1.1cqw,22px)]"}`}>
             <NavLink href="/marfuri" icon={<Box {...ic} />}>Caută marfă</NavLink>
             <NavLink href="/camioane" icon={<Truck {...ic} />}>Caută camion</NavLink>
             <NavLink href="/firme">Firme</NavLink>
@@ -336,7 +340,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
             {!user && <NavLink href="/preturi">Prețuri</NavLink>}
           </nav>
 
-          <div className="ml-auto flex shrink-0 translate-y-[4px] items-center gap-2 xl:ml-0">
+          <div className="ml-auto flex shrink-0 translate-y-[4px] items-center gap-2 @min-[1280px]:ml-0">
             <div className="flex items-center gap-1">
               {user ? (
                 <>
@@ -361,7 +365,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           </div>
         </div>
         {/* Pe tabletă: opțiunile pe un rând care se derulează */}
-        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E4E4E7] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] xl:hidden">
+        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E4E4E7] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] @min-[1280px]:hidden">
           <NavLink href="/marfuri" icon={<Box {...ic} />}>Caută marfă</NavLink>
           <NavLink href="/camioane" icon={<Truck {...ic} />}>Caută camion</NavLink>
           <NavLink href="/firme">Firme</NavLink>
@@ -369,6 +373,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           <NavLink href="/preturi">Prețuri</NavLink>
         </nav>
       </header>
+      </DoarPC>
       {sticky && <PhoneTabs loggedIn={!!user} unread={user?.unreadMessages ?? 0} />}
     </>
   );

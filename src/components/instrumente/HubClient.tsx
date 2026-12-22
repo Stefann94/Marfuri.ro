@@ -4,9 +4,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { News } from "@/lib/instrumente";
+import { nrRo } from "@/lib/numar";
 import s from "./Hub.module.css";
 
-const fmt = (n: number, d = 1) => n.toLocaleString("ro-RO", { maximumFractionDigits: d, minimumFractionDigits: n % 1 ? Math.min(1, d) : 0 });
+const fmt = (n: number, d = 1) => nrRo(n, n % 1 ? Math.min(1, d) : 0, d);
 const read = (v: string) => Number.parseFloat(v.replace(/\./g, "").replace(",", ".")) || 0;
 
 /**
@@ -165,11 +166,11 @@ export function MiniCursa({ diesel }: { diesel: number }) {
       <div className={s.cursaRes} aria-live="polite">
         <div>
           <span className={s.mini}>Prețul cursei</span>
-          <p className={s.big}>{total.toLocaleString("ro-RO")} €</p>
+          <p className={s.big}>{nrRo(total)} €</p>
         </div>
         <div>
           <span className={s.mini}>Motorina</span>
-          <p className={s.mid}>{fuel.toLocaleString("ro-RO")} €</p>
+          <p className={s.mid}>{nrRo(fuel)} €</p>
         </div>
       </div>
     </>
@@ -178,8 +179,8 @@ export function MiniCursa({ diesel }: { diesel: number }) {
 
 export function Convertor({ rate }: { rate: number }) {
   const [e, setE] = useState("1500");
-  const [l, setL] = useState(() => (1500 * rate).toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-  const money = (n: number) => n.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const [l, setL] = useState(() => nrRo(1500 * rate, 2));
+  const money = (n: number) => nrRo(n, 2);
   return (
     <div className={s.conv}>
       <label className={s.box}>

@@ -1,3 +1,4 @@
+import { DoarPC } from "./DoarPC";
 import Link from "next/link";
 import type { LoadListItem, TruckListItem } from "@/lib/queries";
 import { fmtDate, fmtNum, fmtPrice } from "@/lib/format";
@@ -30,6 +31,7 @@ export async function LoadList({ items, empty }: { items: LoadListItem[]; empty?
         <TLoadCard key={l.id} l={l} n={ref} />
       ))}
     </div>
+    <DoarPC>
     <div className="t-pc card overflow-hidden">
       <div className={`hidden border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${loadGrid}`}>
         <span>Încărcare</span>
@@ -67,6 +69,7 @@ export async function LoadList({ items, empty }: { items: LoadListItem[]; empty?
         ))}
       </ul>
     </div>
+    </DoarPC>
     </>
   );
 }
@@ -82,6 +85,7 @@ export async function TruckList({ items, empty }: { items: TruckListItem[]; empt
         <TTruckCard key={t.id} t={t} n={ref} verified={t.companyVerified} />
       ))}
     </div>
+    <DoarPC>
     <div className="t-pc card overflow-hidden">
       <div className={`hidden border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${truckGrid}`}>
         <span>Disponibil</span>
@@ -118,6 +122,7 @@ export async function TruckList({ items, empty }: { items: TruckListItem[]; empt
         ))}
       </ul>
     </div>
+    </DoarPC>
     </>
   );
 }

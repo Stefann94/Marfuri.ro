@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.ts",
     "dev:site": "next dev",
-    "build": "next build",
+    "build": "node scripts/poze.mjs && next build && node scripts/js-rapid.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:dev": "pglite-server --db=./data/pgdata --port=54322 --max-connections=4",
@@ -22,7 +22,8 @@
     "pg": "^8.23.1",
     "postgres": "^3.4.9",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.0",

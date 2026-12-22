@@ -11,6 +11,7 @@ import { logoProba } from "@/components/home/LogouriProba";
 import { initialsOf } from "@/components/phone/ui";
 import { PHOTO } from "@/lib/pozeExemplu";
 import { ScrieFirmei } from "@/components/mesaje/ScrieFirmei";
+import { DoarPC } from "./DoarPC";
 import { Phone } from "./icons";
 import { VehicleIcon } from "./VehicleIcon";
 import s from "./Anunt.module.css";
@@ -20,6 +21,7 @@ import s from "./Anunt.module.css";
 /** Un singur card: poza, cursa, prețul cu firma; dedesubt, alte anunțuri. */
 export function OfferPage({ crumbs, photo, sheet, side, children }: { crumbs: ReactNode; photo: ReactNode; sheet: ReactNode; side: ReactNode; children: ReactNode }) {
   return (
+    <DoarPC>
     <div className={`t-pc ${s.page}`}>
       <div className={s.crumbs}>{crumbs}</div>
       <div className={`${s.sheet} ${s.card}`}>
@@ -29,6 +31,7 @@ export function OfferPage({ crumbs, photo, sheet, side, children }: { crumbs: Re
       </div>
       {children}
     </div>
+    </DoarPC>
   );
 }
 
@@ -216,9 +219,12 @@ export function OfferAction({
     return box(
       load ? "Asta e cererea ta" : "Ăsta e camionul tău",
       isActive ? "Te anunțăm în cont când o firmă acceptă." : "Nu mai apare în listă.",
-      <Wide href="/cont" light>
-        Vezi în contul tău
-      </Wide>,
+      // în fereastra deschisă din cont nu-l arătăm: ar deschide contul în el însuși
+      <div data-fara-in-fereastra>
+        <Wide href="/cont" light>
+          Vezi în contul tău
+        </Wide>
+      </div>,
     );
   if (!isActive)
     return box(

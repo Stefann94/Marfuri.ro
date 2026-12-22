@@ -29,11 +29,15 @@ export function deschideFereastra(href: string, label?: string) {
 
 const local = (href: string) => href.startsWith("/") && !href.startsWith("//");
 
+/* Fereastra e doar pentru detalii (anunțuri, firme). Contul (mesaje, panou…) și publicarea nu se deschid în ea:
+   dacă din fereastră ajungi acolo (ex. „Scrie firmei” → Mesaje), fereastra se închide și pagina se deschide normal. */
+const PE_PAGINA = /^\/(cont|publica)(\/|$)/;
+
 export function LinkFereastra({ href, label, className, children }: { href: string; label?: string; className?: string; children: ReactNode }) {
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     // în fereastră nu deschidem altă fereastră: mergem pe pagină, tot în ea
-    if (!local(href) || inFereastra()) return;
+    if (!local(href) || inFereastra() || PE_PAGINA.test(href)) return;
     e.preventDefault();
     deschideFereastra(href, label);
   };
@@ -66,6 +70,7 @@ export function FereastraHost() {
   const loads = useRef(0);
   const pushed = useRef(false);
   const goTo = useRef<string | null>(null);
+  const leaving = useRef(false);
 
   // închiderea de tot: după ce istoria a revenit la pagina de sub fereastră
   const finish = useCallback(() => {
@@ -75,7 +80,8 @@ export function FereastraHost() {
     setOpen(null);
     const next = goTo.current;
     goTo.current = null;
-    if (next) router.push(next);
+    // după ce routerul a terminat cu „înapoi”-ul din istorie, altfel ne-ar readuce pe pagina de sub fereastră
+    if (next) setTimeout(() => router.push(next), 60);
     else router.refresh(); // ce ai făcut în fereastră (citit, acceptat) se vede și dedesubt
   }, [router]);
 
@@ -91,6 +97,7 @@ export function FereastraHost() {
       if (inFereastra() || !local(d.href)) return;
       depthRef.current = 0;
       loads.current = 0;
+      leaving.current = false;
       setDepth(0);
       setTitle(d.label ?? "");
       setUrl(d.href);
@@ -129,13 +136,22 @@ export function FereastraHost() {
         if (tt) setTitle((x) => (x === tt ? x : tt));
         const n = Number(w.history.state?.mfIdx ?? 0);
         depthRef.current = n;
+        // întâi adâncimea la zi (ca închiderea să scoată toate paginile din istorie), apoi ieșirea
+        if (PE_PAGINA.test(w.location.pathname) && w.history.state?.mfIdx != null) {
+          if (!leaving.current) {
+            leaving.current = true;
+            goTo.current = u;
+            close();
+          }
+          return;
+        }
         setDepth((x) => (x === n ? x : n));
       } catch {
         // o pagină din afara site-ului: n-o putem citi
       }
     }, 200);
     return () => clearInterval(t);
-  }, [open]);
+  }, [open, close]);
 
   // la fiecare încărcare din fereastră: numărăm paginile, ca „Înapoi” și „×” să știe câte sunt
   const onLoad = () => {

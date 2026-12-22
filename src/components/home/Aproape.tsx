@@ -55,7 +55,7 @@ function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boole
     <Link href={`/${load ? "marfuri" : "camioane"}/${o.id}`} className={s.card}>
       <span className={`${s.photo} ${photo ? "" : s.noPhoto}`}>
         {photo ? (
-          <Image src={photo} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1219px) 50vw, (max-width: 1339px) 25vw, 20vw" placeholder="blur" />
+          <Image src={photo} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1219px) 50vw, (max-width: 1339px) 25vw, min(20vw, 290px)" placeholder="blur" />
         ) : (
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z" />

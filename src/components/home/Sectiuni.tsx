@@ -41,7 +41,7 @@ const FAQ = [
 export async function Sectiuni() {
   const [countries, user] = await Promise.all([listCountries(), getCurrentUser()]);
   return (
-    <div className={s.all} data-fundal-cald data-lipit-subsol data-margine>
+    <div className={s.all} data-bucati data-fundal-cald data-lipit-subsol data-margine data-scalat data-scalare>
       <Aproape />
       {user && <ContulTau user={user} />}
 
@@ -52,7 +52,7 @@ export async function Sectiuni() {
       </section>
 
       <section className={`${s.pic} ${s.trust} ${s.after}`}>
-        <Photo src={incredereImg} sizes="(max-width: 767px) 125vw, 860px" />
+        <Photo src={incredereImg} sizes="(max-width: 767px) 125vw, min(860px, 56vw)" />
         <h3>Semnul „Verificată ANAF”</h3>
         <p>Îl primesc firmele cu CUI activ.</p>
       </section>
@@ -94,7 +94,7 @@ export async function Sectiuni() {
       </ol>
 
       <section className={`${s.pic} ${s.help}`}>
-        <Photo src={ajutorImg} sizes="(max-width: 767px) 140vw, 620px" className={s.desk} />
+        <Photo src={ajutorImg} sizes="(max-width: 767px) 140vw, min(620px, 41vw)" className={s.desk} />
         <h2>{SITE.phone ? "Ajutor la telefon" : "Întrebări frecvente"}</h2>
         {SITE.phone ? (
           <>

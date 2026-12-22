@@ -13,7 +13,13 @@ const globalForDb = globalThis as unknown as { pgPool?: Pool };
 export function dbUrl() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL lipsește (vezi .env.example).");
-  const u = new URL(url);
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    // fără adresa în mesaj: ar ajunge în log-uri cu tot cu parolă
+    throw new Error("DATABASE_URL nu e o adresă validă (parola are simboluri care trebuie codate?).");
+  }
   if (u.hostname.endsWith(".pooler.supabase.com")) u.port = "6543";
   return u.toString();
 }

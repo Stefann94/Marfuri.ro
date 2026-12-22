@@ -15,6 +15,7 @@ import { FirmsPhone } from "@/components/phone/pages";
 import { PlaceField } from "@/components/cereri/PlaceField";
 import { CC, Check, Skew, Tail, btnCls, inputBox, inputCls } from "@/components/cereri/ui";
 import { Pagination } from "@/components/ui";
+import { DoarPC } from "@/components/DoarPC";
 
 export const metadata: Metadata = {
   title: "Firme verificate de transport și expediții",
@@ -59,6 +60,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
   return (
     <>
     <FirmsPhone q={f.q} items={items} total={total} page={f.page} pages={pages} href={qs} />
+    <DoarPC>
     <div className="t-pc">
     <CereriShell
       band={
@@ -103,6 +105,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
       </div>
     </CereriShell>
     </div>
+    </DoarPC>
     </>
   );
 }
@@ -126,7 +129,7 @@ function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"]
       className={`${SOFT} flex w-full flex-col overflow-hidden transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgb(16_18_22/0.06),0_14px_28px_-12px_rgb(16_18_22/0.22)] motion-reduce:hover:translate-y-0`}
     >
       <span className="relative block aspect-[16/7] bg-[#434A54]">
-        <Image src={firmCover(c.name)} alt="" fill sizes="(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" className="object-cover" />
+        <Image src={firmCover(c.name)} alt="" fill sizes="(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, min(25vw, 370px)" className="object-cover" />
         <span className="absolute -bottom-6 left-3.5 size-14 overflow-hidden rounded-full border-[3px] border-white bg-[#DDD] shadow-[0_2px_6px_rgb(0_0_0/0.15)]">
           <Image src={firmPhoto(c.name)} alt="" width={56} height={56} className="size-full object-cover" />
         </span>

@@ -28,11 +28,11 @@ const More = ({ href, children }: { href: string; children: ReactNode }) => (
   </Link>
 );
 
-/** O poză cu text peste ea (știre sau sfat). */
-function Photo({ img, tag, title, text, sizes, className, id }: { img: string; tag: string; title: string; text?: string; sizes: string; className: string; id?: string }) {
+/** O poză cu text peste ea (știre sau sfat). `first`: se vede imediat la deschidere, deci se încarcă prima. */
+function Photo({ img, tag, title, text, sizes, className, id, first }: { img: string; tag: string; title: string; text?: string; sizes: string; className: string; id?: string; first?: boolean }) {
   return (
     <section id={id} className={`${s.tile} ${s.pic} ${className}`}>
-      <Image src={img} alt="" fill sizes={sizes} className="object-cover" />
+      <Image src={img} alt="" fill sizes={sizes} className="object-cover" {...(first && { loading: "eager", fetchPriority: "high" })} />
       <div className={s.over}>
         <span className={s.tag}>{tag}</span>
         <h2>{title}</h2>
@@ -107,9 +107,9 @@ export function Hub({ loads, trucks, bnr, diesel }: { loads: number; trucks: num
         </div>
       </div>
 
-      <div className={s.cols}>
-        <div className={s.grid}>
-          <Photo id="stiri" className={`${s.s8} ${s.r5} ${s.feat}`} img={FEATURE.img} tag="Știrea săptămânii" title={FEATURE.title} text={FEATURE.text} sizes="(min-width: 768px) 60vw, 100vw" />
+      <div className={s.cols} data-bucati>
+        <div className={s.grid} data-bucati>
+          <Photo first id="stiri" className={`${s.s8} ${s.r5} ${s.feat}`} img={FEATURE.img} tag="Știrea săptămânii" title={FEATURE.title} text={FEATURE.text} sizes="(min-width: 768px) min(60vw, 1000px), 100vw" />
 
           <Tile id="curs" className={`${s.s4} ${s.r3} ${s.dark} ${s.bnr}`}>
             <div>

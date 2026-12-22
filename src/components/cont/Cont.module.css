@@ -1,0 +1,1013 @@
+/* Paginile contului (varianta C): pe PC un bloc lipit de navbar, lat cât conținutul lui:
+   în stânga coloana albă (fișa grafit a firmei + opțiunile), în dreapta banda roșie cu titlul
+   și casetele, prima urcând peste bandă. Telefon: fără coloană; pagina „Cont” are lista (.tel). */
+.page {
+  background: #f4f4f5;
+}
+.main {
+  min-width: 0;
+  padding-bottom: 32px;
+}
+/* tot ce vine după bandă stă înăuntru, iar primul element urcă peste ea */
+.main > :not(.band) {
+  margin-right: 16px;
+  margin-left: 16px;
+}
+.band + * {
+  position: relative;
+  margin-top: -40px;
+}
+@media (min-width: 768px) {
+  .wrap {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: stretch;
+    min-height: calc(100dvh - 182px);
+    margin: 0 var(--cadru) 28px;
+    overflow: hidden;
+    border-radius: 0 0 8px 8px;
+    background: #f4f4f5;
+    box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
+  }
+  .main > :not(.band) {
+    margin-right: clamp(20px, 2.6vw, 36px);
+    margin-left: clamp(20px, 2.6vw, 36px);
+  }
+  .band + * {
+    margin-top: -46px;
+  }
+}
+@media (min-width: 1280px) {
+  .wrap {
+    grid-template-columns: 290px minmax(0, 1fr);
+    min-height: calc(100dvh - 126px);
+  }
+}
+
+/* —— coloana din stânga —— */
+.side {
+  border-right: 1px solid #e4e4e7;
+  background: #fff;
+}
+.fisa {
+  position: relative;
+  overflow: hidden;
+  background: #1f2228;
+  color: #fff;
+}
+.fisaCov {
+  object-fit: cover;
+  opacity: 0.28;
+}
+.fisaIn {
+  position: relative;
+  padding: 22px 20px 18px;
+}
+.fisaIn > span:first-child {
+  margin-bottom: 10px;
+}
+.fisaIn b {
+  display: block;
+  font: 700 24px/1.1 var(--font-logo);
+  overflow-wrap: anywhere;
+}
+.fisaIn small {
+  display: block;
+  margin-top: 2px;
+  color: #c9ccd2;
+  font-size: 13px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgb(224 161 0 / 0.2);
+  color: #f3c35a;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.pillOk {
+  background: rgb(31 138 76 / 0.25);
+  color: #7fd6a3;
+}
+.menu {
+  padding-bottom: 12px;
+}
+.menu small,
+.telMenu small {
+  display: block;
+  padding: 16px 22px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #6b717a;
+}
+.menu a,
+.menu .out {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 18px;
+  border-left: 4px solid transparent;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.menu .mi {
+  display: contents;
+  color: #8a9099;
+}
+.menu .mi svg {
+  flex: none;
+  color: #8a9099;
+  transition: color 0.15s;
+}
+.menu .ch {
+  display: none;
+}
+.menu a:hover {
+  background: #f6f6f7;
+}
+.menu a:hover .mi svg {
+  color: var(--color-ink);
+}
+.menu a.on {
+  border-left-color: var(--color-brand-600);
+  background: linear-gradient(90deg, #fdecea, #fff);
+  color: var(--color-brand-700);
+  font-weight: 800;
+}
+.menu a.on .mi svg {
+  color: var(--color-brand-600);
+}
+.menu a em,
+.telMenu a em {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+.menu a i,
+.telMenu a i {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #f0f0f2;
+  color: #6b717a;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+.menu form,
+.telMenu form {
+  margin-top: 10px;
+  border-top: 1px solid #ececee;
+}
+.menu .out {
+  margin-top: 4px;
+  color: var(--color-brand-700);
+}
+.menu .out .mi svg {
+  color: var(--color-brand-600);
+}
+.menu .out:hover {
+  background: #fff7f6;
+}
+
+/* —— banda roșie a paginii —— */
+.band {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  overflow: hidden;
+  padding: 18px var(--margine) 60px;
+  background: var(--color-brand-600);
+  color: #fff;
+}
+.band::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -50px;
+  width: 360px;
+  height: 360px;
+  border: 50px solid rgb(255 255 255 / 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.crumb {
+  font-size: 13px;
+  color: #ffd9d6;
+}
+.band h1 {
+  margin: 2px 0 2px;
+  color: #fff;
+  font: 700 28px/1.05 var(--font-logo);
+}
+.band p {
+  color: #ffe3e1;
+}
+@media (max-width: 767px) {
+  .band {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bandAct {
+    margin-left: 0 !important;
+  }
+  .stats > div {
+    gap: 10px;
+    padding: 12px;
+  }
+  .stats b {
+    font-size: 22px !important;
+  }
+  .si {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+.bandAct {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-left: auto;
+}
+.bandAct .btn {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: none;
+}
+.bandAct .btn:hover {
+  background: #f0f0f2;
+  box-shadow: none;
+}
+@media (min-width: 768px) {
+  .band {
+    padding: 26px clamp(20px, 2.6vw, 36px) 72px;
+  }
+  .band h1 {
+    font-size: 32px;
+  }
+}
+
+/* o pagină întreagă într-o singură casetă albă (Zona) */
+.main .panel {
+  padding: 20px 16px 24px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px -12px rgb(16 18 22 / 0.3);
+}
+@media (min-width: 768px) {
+  .main .panel {
+    padding: 26px 28px 30px;
+  }
+}
+
+/* —— casetele —— */
+.card {
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 18 22 / 0.06);
+}
+.band + .card,
+.band + div > .card:first-child {
+  box-shadow: 0 10px 30px -12px rgb(16 18 22 / 0.3);
+}
+/* Panoul: primul titlu stă pe bandă, deci e alb */
+.band + div > section:first-child > h2,
+.band + div > section:first-child > h2 span {
+  color: #fff !important;
+}
+.cardH {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #ececee;
+}
+.card h2 {
+  font: 700 22px/1.15 var(--font-logo);
+}
+.chR {
+  margin-left: auto;
+}
+.ch {
+  flex: none;
+  margin-left: auto;
+  color: #b5b8be;
+}
+.mi {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f4f4f5;
+  color: #3a404a;
+}
+.out .mi {
+  background: #fbeceb;
+  color: var(--color-brand-600);
+}
+
+/* —— telefon: pagina „Cont” —— */
+.tel {
+  padding-bottom: 16px;
+  background: #f4f4f5;
+}
+.telTop {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 16px 16px;
+  background: #1f2228;
+  color: #fff;
+}
+.telTop b {
+  display: block;
+  font: 700 23px/1.1 var(--font-logo);
+  overflow-wrap: anywhere;
+}
+.telTop small {
+  color: #a9adb4;
+  font-size: 13px;
+}
+.telQuick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #ececee;
+  background: #fff;
+}
+.telQuick a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.telQuick em {
+  position: absolute;
+  top: 7px;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 18px;
+  text-align: center;
+}
+.telQuick a + a {
+  border-left: 1px solid #ececee;
+}
+.telVer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 12px 0;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 4px 0 0 #e0a100;
+  font-size: 14px;
+}
+.telVer svg {
+  color: #9a5b00;
+}
+.telVer span {
+  margin-left: auto;
+  color: var(--color-brand-600);
+  font-weight: 800;
+}
+.telMenu {
+  margin: 12px 12px 0;
+  border-radius: 8px;
+}
+.telMenu a,
+.telMenu .out {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-align: left;
+}
+.telMenu a {
+  border-bottom: 1px solid #f1f1f3;
+}
+.telMenu .mi {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.telMenu .out {
+  color: var(--color-brand-700);
+}
+
+/* —— rânduri (date sau câmpuri): eticheta în stânga, valoarea în dreapta —— */
+.rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px 18px;
+  padding: 14px 20px;
+}
+.rows dt {
+  margin-top: 10px;
+  color: #6b717a;
+  font-size: 13px;
+}
+.rows dt:first-child {
+  margin-top: 0;
+}
+.rows dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.rows dd small {
+  margin-left: 8px;
+  color: #6b717a;
+  font-weight: 400;
+}
+.rows .lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  color: #6b717a;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rows .gol {
+  color: #8a9099;
+  font-weight: 400;
+}
+.rows .txt {
+  font-weight: 400;
+  white-space: pre-line;
+}
+@media (min-width: 768px) {
+  .rows {
+    grid-template-columns: 200px 1fr;
+    gap: 12px 18px;
+    padding: 16px 20px;
+  }
+  .rows dt {
+    margin-top: 0;
+    font-size: 15px;
+  }
+}
+
+.form {
+  padding: 6px 0 0;
+}
+.fr {
+  display: grid;
+  gap: 6px;
+  padding: 10px 20px;
+}
+.fr > label,
+.fr > span:first-child {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.fr small {
+  display: block;
+  color: #6b717a;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+@media (min-width: 768px) {
+  .fr {
+    grid-template-columns: 200px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .fr > label,
+  .fr > span:first-child {
+    padding-top: 11px;
+  }
+}
+.two {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.in {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 5px;
+  background: #f4f4f5;
+  box-shadow: inset 0 0 0 1px #e4e4e7;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+textarea.in {
+  padding: 11px 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.in:focus {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.locked {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 5px;
+  background: #fafafa;
+  box-shadow: inset 0 0 0 1px #ececee;
+  color: #3a404a;
+}
+.locked svg {
+  color: #1f8a4c;
+}
+.locked span {
+  margin-left: auto;
+  color: #6b717a;
+  font-size: 12.5px;
+}
+.cnt {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #6b717a;
+  font-size: 12.5px;
+}
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px 16px;
+}
+.form .formFoot {
+  border-top: 1px solid #ececee;
+  margin-top: 8px;
+}
+.formFootL {
+  justify-content: flex-start;
+}
+@media (min-width: 768px) {
+  .formFootL {
+    padding-left: calc(20px + 200px + 18px);
+  }
+}
+.formFoot .err,
+.formFoot .okMsg {
+  margin-right: auto;
+}
+.formFootL .err,
+.formFootL .okMsg {
+  margin: 0;
+}
+.err,
+.okMsg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.err {
+  color: var(--color-brand-700);
+}
+.okMsg {
+  color: #1f8a4c;
+}
+
+/* —— butoane —— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 5px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btnP {
+  background: var(--color-brand-600);
+  color: #fff;
+}
+.btnP:hover:not(:disabled) {
+  background: var(--color-brand-700);
+}
+.btnO {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #c9cbd0;
+}
+.btnO:hover {
+  background: #f6f6f7;
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.btnD {
+  background: #2a2e35;
+  color: #fff;
+}
+.btnD:hover {
+  background: #000;
+}
+.btnT {
+  color: #6b717a;
+}
+.btnT:hover {
+  color: var(--color-ink);
+}
+
+/* —— Firma mea —— */
+.warn {
+  display: flex;
+  align-items: center;
+  gap: 12px 14px;
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 18 22 / 0.06);
+}
+.warn .wi {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff4e0;
+  color: #9a5b00;
+}
+.warn b {
+  display: block;
+}
+.warn small {
+  color: #6b717a;
+  font-size: 13.5px;
+}
+.warn.ok .wi {
+  background: #e6f4ec;
+  color: #1f8a4c;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px -12px rgb(16 18 22 / 0.3);
+}
+.stats > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid #ececee;
+}
+.stats > div:nth-child(odd) {
+  border-right: 1px solid #ececee;
+}
+.si {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: var(--color-brand-600);
+}
+.siV {
+  background: #e6f4ec;
+  color: #1f8a4c;
+}
+.siK {
+  background: #e9eaec;
+  color: var(--color-ink);
+}
+.stats b {
+  display: block;
+  font: 700 28px/1 var(--font-logo);
+  white-space: nowrap;
+}
+.stats small {
+  color: #6b717a;
+  font-size: 13px;
+}
+@media (min-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stats > div {
+    padding: 16px 20px;
+    border-bottom: 0;
+    border-right: 1px solid #ececee;
+  }
+  .stats > div:last-child {
+    border-right: 0;
+  }
+}
+
+/* Firma mea: casetele în stânga, „Așa te văd ceilalți” în dreapta */
+.grid {
+  display: grid;
+  gap: 0 18px;
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.dark {
+  background: #1f2228;
+  color: #fff;
+}
+.dark h2 {
+  color: #fff;
+}
+.dark .cardH {
+  border-color: #30343b;
+}
+.pv {
+  position: relative;
+  height: 130px;
+}
+.pv .pvAv {
+  position: absolute !important;
+  bottom: -32px;
+  left: 18px;
+}
+.pvb {
+  padding: 40px 18px 18px;
+}
+.pvb b {
+  display: block;
+  font: 700 23px/1.15 var(--font-logo);
+}
+.pvb .pvM {
+  margin-top: 2px;
+  color: #a9adb4;
+  font-size: 13.5px;
+}
+.pvb .pvD {
+  margin-top: 10px;
+  color: #d6d8dc;
+  font-size: 14px;
+  white-space: pre-line;
+}
+.pvb .pvD i {
+  color: #a9adb4;
+}
+.pvLink {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-top: 1px solid #30343b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pvLink:hover {
+  background: #2a2e35;
+}
+
+/* —— Setări —— */
+.dev {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #ececee;
+}
+.dev:last-child {
+  border-bottom: 0;
+}
+.dev .di {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f4f4f5;
+}
+.dev b {
+  display: block;
+}
+.dev small {
+  color: #6b717a;
+  font-size: 13.5px;
+}
+.dev > :last-child:not(:first-child):not(div) {
+  margin-left: auto;
+}
+.dev form {
+  margin-left: auto;
+}
+
+/* —— Ajutor —— */
+.srch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-bottom: 14px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #d4d4d8;
+  color: #8a9099;
+}
+.srch:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.srch input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.faq {
+  border-bottom: 1px solid #ececee;
+  interpolate-size: allow-keywords;
+}
+.faq:last-child {
+  border-bottom: 0;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: -2px;
+}
+.faq summary:hover {
+  background: #fafafa;
+}
+.faq summary svg {
+  flex: none;
+  margin-left: auto;
+  color: #6b717a;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+}
+.faq[open] summary {
+  color: var(--color-brand-600);
+}
+.faq[open] summary svg {
+  transform: rotate(90deg);
+  color: var(--color-brand-600);
+}
+/* răspunsul coboară: înălțimea crește lin, iar textul apare și alunecă puțin în jos */
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    content-visibility 0.35s allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+}
+.faq p {
+  max-width: 760px;
+  padding: 0 20px 16px;
+  color: #3a404a;
+  font-size: 14.5px;
+  white-space: pre-line;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.3s ease 0.05s,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq[open] p {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .faq[open] p {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content,
+  .faq p {
+    transition: none;
+  }
+}
+.none {
+  margin: -4px 0 14px;
+  color: #6b717a;
+}
+.contact {
+  display: grid;
+}
+.contact > div {
+  padding: 16px 20px;
+}
+.contact > div + div {
+  border-top: 1px solid #ececee;
+}
+.contact small {
+  display: block;
+  color: #6b717a;
+  font-size: 12.5px;
+}
+.contact b,
+.contact a b {
+  display: block;
+  font: 700 22px/1.2 var(--font-logo);
+}
+.contact p {
+  color: #6b717a;
+  font-size: 13.5px;
+}
+@media (min-width: 768px) {
+  .contact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact > div + div {
+    border-top: 0;
+    border-left: 1px solid #ececee;
+  }
+}
+.soon {
+  padding: 34px 24px;
+  text-align: center;
+}
+.soon b {
+  display: block;
+  font: 700 26px/1.2 var(--font-logo);
+}
+.soon p {
+  max-width: 460px;
+  margin: 6px auto 16px;
+  color: #6b717a;
+}

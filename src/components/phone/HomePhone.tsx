@@ -1,23 +1,9 @@
 import Link from "next/link";
-import { getImageProps, type StaticImageData } from "next/image";
 import autostradaImg from "../../../public/brand/tel-autostrada.webp";
 import { siteStats } from "@/lib/queries";
 import { fmtInt } from "@/lib/format";
+import { PozaMare } from "@/components/PozaMare";
 import { TIc } from "./ui";
-
-const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-
-/** Poza se descarcă doar pe telefon (pe PC rămâne un pixel gol). Decupată cu mult cer sus, pentru titlu. */
-function PhonePhoto({ src }: { src: StaticImageData }) {
-  const { props } = getImageProps({ src, alt: "", sizes: "100vw", quality: 75 });
-  return (
-    <picture>
-      <source media="(max-width: 767px)" srcSet={props.srcSet} sizes={props.sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={EMPTY} alt="" width={props.width} height={props.height} decoding="async" fetchPriority="high" />
-    </picture>
-  );
-}
 
 /** Hero-ul primei pagini pe telefon: o poză cu titlul pe cer, o casetă cu „Am camion” / „Am marfă” și butoanele de publicare. */
 export async function HomePhone() {
@@ -29,7 +15,8 @@ export async function HomePhone() {
   return (
     <section className="t-home t-tel t-hero" aria-labelledby="t-hero-h">
       <div className="t-hero-ph">
-        <PhonePhoto src={autostradaImg} />
+        {/* doar pe telefon; decupată cu mult cer sus, pentru titlu */}
+        <PozaMare src={autostradaImg} sizes="100vw" media="(max-width: 767px)" />
         <div className="t-hero-t">
           <h1 id="t-hero-h">Marfă și camioane libere, în toată Europa</h1>
           <p>

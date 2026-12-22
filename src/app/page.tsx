@@ -4,6 +4,7 @@ import { HeroAlege } from "@/components/home/HeroAlege";
 import { Sectiuni } from "@/components/home/Sectiuni";
 import { HomePhone } from "@/components/phone/HomePhone";
 import { JsonLd } from "@/components/ui";
+import { DoarPC } from "@/components/DoarPC";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -36,10 +37,12 @@ export default async function HomePage() {
       />
 
       <HomePhone />
-      <div className="t-pc">
+      <DoarPC>
+      <div data-scalare className="@container t-pc">
         {/* HERO: Am camion / Am marfă */}
         <HeroAlege />
       </div>
+      </DoarPC>
       <Sectiuni />
     </>
   );

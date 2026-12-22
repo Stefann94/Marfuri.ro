@@ -5,6 +5,7 @@ import { CereriShell, NeedAccountCard, formData } from "@/components/cereri/page
 import { PublishPhone } from "@/components/phone/pages";
 import { PublishLoadForm } from "@/components/cereri/PublishForms";
 import { prefillFrom, queryOf, type SP } from "@/components/cereri/prefill";
+import { DoarPC } from "@/components/DoarPC";
 
 export const metadata: Metadata = {
   title: "Caută camion pentru marfa ta",
@@ -20,6 +21,7 @@ export default async function CautaCamionPage({ searchParams }: { searchParams: 
   return (
     <>
     <PublishPhone kind="marfa" />
+    <DoarPC>
     <div className="t-pc">
     <CereriShell band={<Band img="paleti" crumbs={<>Acasă / Caută camion</>} title="Caută camion pentru marfa ta" sub="Completezi cererea o singură dată. Transportatorii o văd la „Am camion liber” și o pot accepta; tu primești datele firmei care a acceptat." />}>
       {user ? (
@@ -29,6 +31,7 @@ export default async function CautaCamionPage({ searchParams }: { searchParams: 
       )}
     </CereriShell>
     </div>
+    </DoarPC>
     </>
   );
 }

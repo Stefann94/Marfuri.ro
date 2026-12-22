@@ -1,4 +1,8 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
+
+// pozele în toate mărimile se fac înainte de construire
+if (!existsSync("public/poze") && process.env.NODE_ENV === "production" && process.argv.includes("build")) throw new Error("Lipsesc pozele: rulează „npm run build”, nu „next build”.");
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -11,14 +15,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   output: "standalone",
-  // 90: pozele din bannere (pe toată lățimea ecranului) trebuie să rămână clare
+  // pozele vin gata făcute din public/poze (scripts/poze.mjs), nu se prelucrează la cerere
   images: {
-    qualities: [75, 90],
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
     // trepte și pentru ecranele de PC obișnuite (1366, 1440, 1600, 2560), ca să nu primească varianta următoare, mult mai mare
     deviceSizes: [640, 750, 828, 1080, 1200, 1366, 1440, 1600, 1920, 2048, 2560, 3840],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // numele pozei conține amprenta ei, deci nu se schimbă niciodată
+      { source: "/poze/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
   // adresele vechi duc la cele noi (filtrele din ?... rămân)
   async redirects() {

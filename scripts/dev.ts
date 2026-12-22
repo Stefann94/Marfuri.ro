@@ -1,6 +1,6 @@
 // `npm run dev`: pornește baza de date locală (dacă nu e deja pornită), apoi site-ul.
 // Când oprești site-ul (Ctrl+C), se oprește și baza pornită de aici.
-import { spawn, type ChildProcess } from "node:child_process";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { connect } from "node:net";
 
 const PORT = 54322;
@@ -42,6 +42,8 @@ if (await portOpen()) {
   }
   console.log("Baza de date locală e pornită.");
 }
+
+spawnSync(process.execPath, ["scripts/poze.mjs"], { stdio: "inherit" });
 
 const site = spawn(
   process.execPath,

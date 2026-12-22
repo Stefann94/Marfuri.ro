@@ -2,7 +2,7 @@
 @import "./telefon.css";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-inter-latin), var(--font-inter-extins), var(--font-inter-rest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-logo: var(--font-russo), "Russo One", sans-serif;
   /* Ecrane late: navbarul are loc pentru logo mare și etichete întregi */
   --breakpoint-wide: 90rem;
@@ -49,11 +49,26 @@
   /* marginea din stânga și din dreapta: aceeași la navbar, hero, casete și subsol */
   :root {
     --margine: 16px;
+    --z: 1;
   }
   @media (min-width: 768px) {
     :root {
-      --margine: max(clamp(24px, 5vw, 72px), (100vw - 1480px) / 2);
+      --m0: max(clamp(24px, 5vw, 72px), (100vw - 1480px) / 2);
+      --margine: var(--m0);
+      /* cât se micșorează paginile „scalate” (--z e 1 în afara lor): 1 de la 1536 px în sus, apoi proporțional cu fereastra, dar nu sub 70% */
+      --z-pc: clamp(0.7, tan(atan2(100vw, 1536px)), 1);
       /* aceeași margine, fixată aici: benzile de sus o folosesc pe dinafară, iar înăuntru își pun una mai mică */
+      --cadru: var(--margine);
+    }
+  }
+  /* Pagini scalate (au [data-scalat]): pe PC, antetul, conținutul și subsolul păstrează așezarea de la 1536 px
+     și se micșorează odată cu fereastra (cel mult până la 70%). Înăuntru, pragurile sunt @container, deci țin cont de micșorare.
+     Marginea se împarte la --z, ca pe ecran să rămână aceeași cu a restului paginii. */
+  @media (min-width: 768px) {
+    body:has([data-scalat]) [data-scalare] {
+      --z: var(--z-pc);
+      zoom: var(--z);
+      --margine: calc(var(--m0) / var(--z));
       --cadru: var(--margine);
     }
   }
@@ -328,6 +343,9 @@ html[data-pp="back"]::view-transition-new(pp-pane) {
 }
 
 /* Pagina deschisă într-o fereastră peste altă pagină (vezi components/fereastra): fără antet, subsol și bara de jos */
+html[data-fereastra] [data-fara-in-fereastra] {
+  display: none;
+}
 html[data-fereastra] [data-cadru] {
   display: none !important;
 }
@@ -341,7 +359,7 @@ html[data-fereastra] body {
   [data-banda] {
     /* lipită de navbar sus, cu loc liber dedesubt */
     margin: 0 var(--cadru) 24px;
-    --margine: clamp(28px, 3vw, 44px);
+    --margine: clamp(28px, 3vw / var(--z), 44px);
   }
 }
 

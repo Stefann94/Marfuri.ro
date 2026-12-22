@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { getRef } from "@/lib/ref";
 import { Logo } from "@/components/brand/Logo";
+import { DoarPC } from "@/components/DoarPC";
 
 export async function SiteFooter() {
   const { countries, popular, countryName, routePath } = await getRef();
@@ -28,8 +29,9 @@ export async function SiteFooter() {
         </details>
         <p>© {year} {SITE.name}</p>
       </div>
-      <div className="t-pc">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <DoarPC>
+      <div data-scalare className="@container t-pc">
+      <div className="container-page grid gap-10 py-14 @min-[640px]:grid-cols-2 @min-[1024px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label={`${SITE.name}, pagina principală`} className="inline-block">
             <Logo onDark className="h-[38px] w-auto" />
@@ -59,12 +61,13 @@ export async function SiteFooter() {
         </FooterCol>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-xs text-[#9AA0A8] sm:flex-row sm:justify-between">
+        <div className="container-page flex flex-col gap-2 py-6 text-xs text-[#9AA0A8] @min-[640px]:flex-row @min-[640px]:justify-between">
           <p>© {year} {SITE.name}. Toate drepturile rezervate.</p>
           <p>Acoperim {countries.length} de țări din Europa.</p>
         </div>
       </div>
       </div>
+      </DoarPC>
     </footer>
   );
 }

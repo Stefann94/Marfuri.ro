@@ -18,6 +18,7 @@ import { ListPhone } from "@/components/phone/pages";
 import { ListFilters } from "@/components/cereri/ListFilters";
 import { Pagination } from "@/components/ui";
 import { NoResults } from "@/components/cereri/NoResults";
+import { DoarPC } from "@/components/DoarPC";
 
 export const metadata: Metadata = {
   title: "Camioane libere care caută marfă",
@@ -62,6 +63,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
   return (
     <>
     <ListPhone kind="camion" items={items} action="/camioane" f={f} total={total} pages={pages} href={qs} myCompany={user?.company.id} newId={newId} />
+    <DoarPC>
     <div className="t-pc">
     <CereriShell band={<Band img="camioane" crumbs={<>Acasă / Am marfă de transportat</>} title="Camioane libere care caută marfă" sub="Transportatorii care au anunțat un camion liber, la „Caută marfă”. Acceptă unul potrivit pentru marfa ta: îi trimiți marfa, iar el primește datele tale." />}>
       <div className="grid grid-cols-1 items-start gap-[26px] pt-[26px] pb-[70px] lg:grid-cols-[280px_minmax(0,1fr)]">
@@ -164,6 +166,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
       </div>
     </CereriShell>
     </div>
+    </DoarPC>
     </>
   );
 }

@@ -439,6 +439,8 @@
 
 @media (min-width: 768px) {
   .all {
+    /* pragurile casetelor sunt după lățimea lor (@container), fiindcă pe PC pagina se micșorează cu --z */
+    container-type: inline-size;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 20px;
@@ -576,7 +578,7 @@
   }
 }
 
-@media (min-width: 1100px) {
+@container (min-width: 990px) {
   /* spațiu mai mare între ofertele de sus și mozaic */
   .after {
     margin-top: 22px;
@@ -774,5 +776,30 @@
   .btn::before {
     border-radius: 4px;
     transform: none;
+  }
+}
+
+/* telefon: înălțimea fiecărei casete (fără margini interioare), până se așază pe bune: vezi PeBucati.tsx */
+@media (max-width: 767px) {
+  .red {
+    --inalt: 196px;
+  }
+  .pic {
+    --inalt: 168px;
+  }
+  .calculator {
+    --inalt: 574px;
+  }
+  .dark {
+    --inalt: 68px;
+  }
+  .title {
+    --inalt: 24px;
+  }
+  .steps {
+    --inalt: 338px;
+  }
+  .faq {
+    --inalt: 235px;
   }
 }

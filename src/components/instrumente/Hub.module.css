@@ -860,3 +860,55 @@
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* telefon: înălțimea fiecărei casete (fără margini interioare), până se așază pe bune: vezi PeBucati.tsx */
+@media (max-width: 767px) {
+  .grid > :nth-child(1) {
+    --inalt: 340px;
+  }
+  .grid > :nth-child(2) {
+    --inalt: 125px;
+  }
+  .grid > :nth-child(3) {
+    --inalt: 96px;
+  }
+  .grid > :nth-child(4) {
+    --inalt: 175px;
+  }
+  .grid > :nth-child(5) {
+    --inalt: 208px;
+  }
+  .grid > :nth-child(6),
+  .grid > :nth-child(14) {
+    --inalt: 260px;
+  }
+  .grid > :nth-child(7) {
+    --inalt: 82px;
+  }
+  .grid > :nth-child(8),
+  .grid > :nth-child(9) {
+    --inalt: 230px;
+  }
+  .grid > :nth-child(10),
+  .grid > :nth-child(11) {
+    --inalt: 170px;
+  }
+  .grid > :nth-child(12) {
+    --inalt: 184px;
+  }
+  .grid > :nth-child(13) {
+    --inalt: 198px;
+  }
+  .grid > :nth-child(15) {
+    --inalt: 205px;
+  }
+  .grid > :nth-child(16) {
+    --inalt: 307px;
+  }
+  .grid > :nth-child(17) {
+    --inalt: 122px;
+  }
+  .side {
+    --inalt: 826px;
+  }
+}

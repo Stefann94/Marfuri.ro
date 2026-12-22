@@ -45,6 +45,12 @@ export async function createSession(userId: number) {
   });
 }
 
+/** Id-ul sesiunii de acum (hash-ul tokenului din cookie), ca să o putem păstra când ieși de pe celelalte. */
+export async function currentSessionId() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return token ? tokenId(token) : null;
+}
+
 export async function destroySession() {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;

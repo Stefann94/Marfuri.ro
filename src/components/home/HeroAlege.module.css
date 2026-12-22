@@ -32,6 +32,10 @@
 .camion .photo {
   object-position: 60% 20%;
 }
+/* până sunt gata amândouă pozele (vezi DEODATA în HeroAlege.tsx) */
+:global(html[data-hero-astept]) .photo {
+  opacity: 0;
+}
 /* mai lată decât jumătatea: taie din dreapta camionul de lângă rampă */
 .marfa .photo {
   width: 125%;
@@ -168,11 +172,13 @@
   }
 }
 
-@media (min-width: 1024px) {
+@container (min-width: 1024px) {
   .hero {
-    /* hero-ul umple ecranul până jos: ecranul minus bara de sus și navbarul (--sus) */
+    /* hero-ul umple ecranul până jos: ecranul minus bara de sus și navbarul (--sus).
+       Pragurile sunt @container: pe prima pagină totul e micșorat cu --z (vezi globals.css), iar ecranul se împarte la --z */
     --sus: 182px; /* până la 1280 px meniul stă pe un al doilea rând */
-    --hh: max(480px, calc(100vh - var(--sus)));
+    /* dar nu mai înalt decât la 1536 px: la fereastra îngustă și înaltă rămâne cu aceleași proporții */
+    --hh: max(480px, min(calc(100vh / var(--z) - var(--sus)), 56cqw));
     --x: calc(var(--hh) / 4); /* panta 1:4 ≈ 14°, ca în navbar, dar pe grila de pixeli */
     /* banda de jos crește și scade odată cu hero-ul: --u = 1px când hero-ul are 792 px (ecran 1920×1080 la 100%) */
     --u: calc(var(--hh) / 792);
@@ -302,21 +308,21 @@
   }
 }
 
-@media (min-width: 1280px) {
+@container (min-width: 1280px) {
   .hero {
     --sus: 126px;
   }
 }
 
 /* jumătățile sunt prea înguste pentru două butoane alăturate */
-@media (min-width: 1024px) and (max-width: 1219px) {
+@container (min-width: 1024px) and (max-width: 1180px) {
   .acts {
     flex-direction: column;
     align-items: flex-start;
   }
 }
 
-@media (min-width: 1440px) {
+@container (min-width: 1440px) {
   .josText {
     position: static;
     width: auto;
@@ -340,9 +346,9 @@
 /* înălțime multiplu de 4 px, ca dunga de pe mijloc să cadă pe pixeli întregi;
    rotunjită în sus, ca sub hero să nu rămână nicio fâșie (surplusul de 1–3 px iese sub ecran) */
 @supports (width: round(up, 5px, 4px)) {
-  @media (min-width: 1024px) {
+  @container (min-width: 1024px) {
     .hero {
-      --hh: round(up, max(480px, calc(100vh - var(--sus))), 4px);
+      --hh: round(up, max(480px, min(calc(100vh / var(--z) - var(--sus)), 56cqw)), 4px);
     }
   }
 }
@@ -370,8 +376,8 @@
 }
 
 /* Hero-ul încadrat (vezi globals.css, [data-banda]) e mai scund, ca să se vadă deja ce urmează dedesubt */
-@media (min-width: 1024px) {
+@container (min-width: 1024px) {
   .hero[data-banda] {
-    --hh: max(460px, calc(100vh - var(--sus) - 230px));
+    --hh: max(460px, min(calc(100vh / var(--z) - var(--sus) - 230px), 45cqw));
   }
 }

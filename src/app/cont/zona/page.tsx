@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Band } from "@/components/Band";
-import { CereriShell } from "@/components/cereri/pages";
+import { ContShell, ContTitlu } from "@/components/cont/ContShell";
+import c from "@/components/cont/Cont.module.css";
 import { Ruta } from "@/components/home/Ruta";
 import { loadsOf, trucksOf } from "@/components/phone/ui";
 import { requireUser } from "@/lib/auth";
@@ -23,8 +23,9 @@ export default async function ZonaPage() {
   const near = (x: { loads: number; trucks: number }) => `${some(x.loads)} și ${x.trucks ? trucksOf(x.trucks) : "niciun camion"}`;
 
   return (
-    <CereriShell band={<Band img="drona" crumbs={<>Acasă / Contul meu / Zona și rutele mele</>} title="Zona și rutele mele" sub="După ele alegem ofertele de pe prima pagină." />}>
-      <div className={s.page}>
+    <ContShell user={user} on="zona">
+      <ContTitlu title="Zona și rutele mele" sub="După ele alegem ofertele de pe prima pagină." />
+      <div className={`${s.page} ${c.panel}`}>
         <div className={s.form}>
           <ZonaForm countries={countries} zone={zone} />
 
@@ -64,6 +65,6 @@ export default async function ZonaPage() {
           <p>Orașul și rutele tale nu se văd la alte firme.</p>
         </aside>
       </div>
-    </CereriShell>
+    </ContShell>
   );
 }

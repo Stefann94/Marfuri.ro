@@ -800,10 +800,7 @@ a.line:hover .route {
   }
 }
 
-@media (min-width: 1220px) {
-  .card {
-    flex-basis: calc((100% - 72px) / 4);
-  }
+@container (min-width: 1098px) {
   .tiles {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -814,19 +811,21 @@ a.line:hover .route {
     grid-column: span 5;
   }
 }
-@media (min-width: 1220px) and (max-width: 1399px) {
+@container (min-width: 1098px) and (max-width: 1259px) {
   .nextPhoto img {
     object-position: 66% 50%;
   }
 }
 
-/* PC: cinci oferte pe rând, cu cardul mai mic */
-@media (min-width: 1340px) {
+/* PC: cinci oferte pe rând, cu cardul mai mic.
+   Pragurile de aici sunt @container (lățimea casetelor de pe prima pagină, nu a ferestrei): pagina se micșorează cu --z */
+@container (min-width: 980px) {
   .row {
     gap: 18px;
   }
+  /* sub cinci încap patru, la aceeași mărime */
   .card {
-    flex-basis: calc((100% - 72px) / 5);
+    flex-basis: calc((100% - 54px) / 4);
   }
   .photo {
     aspect-ratio: 2 / 1;
@@ -872,6 +871,12 @@ a.line:hover .route {
   }
   .fn b {
     font-size: 14px;
+  }
+}
+
+@container (min-width: 1206px) {
+  .card {
+    flex-basis: calc((100% - 72px) / 5);
   }
 }
 

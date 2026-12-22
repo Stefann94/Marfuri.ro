@@ -583,6 +583,20 @@
 li + li > .t-of {
   margin-top: 10px;
 }
+/* prima pagină deschisă pe telefon: ce e sub ecran se așază pe rând, după ce apare pagina (PeBucati.tsx scoate regula la sfârșit) */
+[data-treptat] [data-bucati] > * {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--inalt, 200px);
+}
+/* ofertele și firmele de sub ecran se așază abia când te apropii de ele (înălțimea lor e mereu cam aceeași) */
+.t-tel > .t-of:nth-of-type(n + 6),
+.t-pg > .t-box:nth-of-type(n + 6) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 166px;
+}
+.t-pg > .t-box:nth-of-type(n + 6) {
+  contain-intrinsic-size: auto 148px;
+}
 .t-of-new {
   border: 2px solid var(--color-brand-600);
 }
@@ -1153,6 +1167,8 @@ li + li > .t-of {
 
 /* ——— subsol ——— */
 .t-foot {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 370px;
   padding: 10px var(--t-m) 20px;
   background: var(--color-graphite);
   color: #fff;
@@ -1564,8 +1580,9 @@ li + li > .t-of {
 }
 
 /* vizibil doar pe telefon / doar pe PC și tabletă */
+/* [data-telefon]: telefoanele nu primesc versiunea de PC (DoarPC.tsx), deci a lor rămâne vizibilă și pe lat */
 @media (min-width: 768px) {
-  .t-tel {
+  html:not([data-telefon]) .t-tel {
     display: none !important;
   }
 }
