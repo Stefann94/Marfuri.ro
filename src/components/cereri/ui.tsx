@@ -16,8 +16,8 @@ export function Skew({ tone = "red", className = "" }: { tone?: "red" | "dark" |
     tone === "red"
       ? "bg-brand-600 group-hover:bg-[#A8180F]"
       : tone === "dark"
-        ? "bg-graphite group-hover:bg-[#121418]"
-        : "bg-white shadow-[inset_0_0_0_1.5px_#D4D4D8] group-hover:shadow-[inset_0_0_0_1.5px_#2A2E35]";
+        ? "bg-graphite group-hover:bg-[#0A2038]"
+        : "bg-white shadow-[inset_0_0_0_1.5px_#D4D4D8] group-hover:shadow-[inset_0_0_0_1.5px_#0E2A47]";
   return <span aria-hidden className={`btn-bg absolute inset-0 -z-10 rounded-[4px] transition ${bg} ${className}`} />;
 }
 
@@ -107,7 +107,7 @@ export function VerifiedPill({ ok }: { ok: boolean }) {
       Verificată ANAF
     </span>
   ) : (
-    <span className="inline-flex h-[22px] items-center bg-[#F4F4F5] px-2 text-xs font-bold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
+    <span className="inline-flex h-[22px] items-center bg-[#D9E3EF] px-2 text-xs font-bold whitespace-nowrap text-[#6B717A]">Neverificată încă</span>
   );
 }
 
@@ -171,12 +171,12 @@ export function ReqCard({
     <article
       id={id}
       className={`grid scroll-mt-24 grid-cols-1 items-center gap-3 border bg-white p-4 transition hover:border-[#B4B4BB] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
-        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
+        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#BFCDDD]"
       }`}
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-[7px] text-[17px] font-extrabold text-ink">{route}</div>
-        <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13.5px] font-semibold text-[#3A404A]">{meta}</div>
+        <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13.5px] font-semibold text-[#16202B]">{meta}</div>
       </div>
       <div className="min-w-0">
         <b className="block text-[14.5px] font-bold text-ink">{company}</b>
@@ -232,7 +232,7 @@ export function TripCard({
     <article
       id={id}
       className={`scroll-mt-24 overflow-hidden border bg-white transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] ${
-        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
+        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#BFCDDD]"
       }`}
     >
       <div className="grid gap-4 px-4 pt-4 pb-3.5 sm:px-[22px] sm:pt-[18px] md:grid-cols-[minmax(0,1fr)_190px] md:items-center md:gap-6">
@@ -256,7 +256,7 @@ export function TripCard({
           </div>
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
             {tags.map((t) => (
-              <span key={t} className=" bg-[#F1F1F3] px-[9px] py-1 text-[13px] font-bold text-[#3A404A]">
+              <span key={t} className=" bg-[#F1F1F3] px-[9px] py-1 text-[13px] font-bold text-[#16202B]">
                 {t}
               </span>
             ))}
@@ -268,7 +268,7 @@ export function TripCard({
           {action}
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E4E4E7] bg-[#FAFAFA] px-4 py-2.5 sm:px-[22px]">
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#BFCDDD] bg-[#EDF2F8] px-4 py-2.5 sm:px-[22px]">
         {logo}
         <b className="text-[14.5px] font-bold text-ink">{company}</b>
         {verified ? (
@@ -338,7 +338,7 @@ export function TruckCard({
     <article
       id={id}
       className={`grid scroll-mt-24 grid-cols-1 items-center gap-4 border bg-white px-4 py-4 transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] md:grid-cols-[minmax(0,1.5fr)_200px_minmax(0,1fr)_194px] md:gap-6 md:px-[22px] md:py-[18px] ${
-        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
+        highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#BFCDDD]"
       }`}
     >
       <div className="min-w-0">
@@ -355,14 +355,14 @@ export function TruckCard({
             <span className="font-bold text-[#6B717A]">Orice destinație</span>
           )}
         </div>
-        <div className="mt-[7px] flex flex-wrap items-center gap-x-1.5 text-[14px] font-bold text-[#3A404A]">
+        <div className="mt-[7px] flex flex-wrap items-center gap-x-1.5 text-[14px] font-bold text-[#16202B]">
           <Ico d={ICONS.cal} className="text-[#6B717A]" />
           {when}
           <span className="font-semibold text-[#6B717A]">· {whenSub}</span>
         </div>
       </div>
       <div className="flex min-w-0 items-center gap-[11px]">
-        <span className="grid h-[34px] w-[46px] shrink-0 place-items-center bg-[#F4F4F5] text-graphite">
+        <span className="grid h-[34px] w-[46px] shrink-0 place-items-center bg-[#D9E3EF] text-graphite">
           <VehicleIcon slug={vehicle} width={36} height={23} />
         </span>
         <div className="min-w-0">

@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #f4f4f5;
+  background: #D9E3EF;
   color: var(--color-ink);
 }
 .photo {
@@ -116,7 +116,7 @@
   transform: translateY(-50%);
 }
 .eye:hover {
-  background: #e4e4e7;
+  background: #BFCDDD;
 }
 .error {
   margin-top: 16px;
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 14px;
   margin-top: 24px;
-  color: #3a404a;
+  color: #16202B;
   font-size: 17px;
   font-weight: 600;
 }
@@ -190,7 +190,7 @@
   content: "";
   flex: 1;
   height: 1.5px;
-  background: #dcdce0;
+  background: #B6C5D7;
 }
 
 @media (min-width: 640px) {
@@ -204,7 +204,7 @@
 
 @media (min-width: 1024px) {
   .page {
-    --hh: max(660px, calc(100vh - 126px));
+    --hh: max(660px, calc(100vh - 110px));
     --x: calc(var(--hh) / 4);
     min-height: var(--hh);
   }
@@ -295,7 +295,7 @@
   .lead {
     display: block;
     margin: 8px 0 26px;
-    color: #3a404a;
+    color: #16202B;
     font-size: 18px;
   }
   .label {
@@ -324,7 +324,7 @@
 @supports (width: round(down, 5px, 4px)) {
   @media (min-width: 1024px) {
     .page {
-      --hh: round(down, max(660px, calc(100vh - 126px)), 4px);
+      --hh: round(down, max(660px, calc(100vh - 110px)), 4px);
     }
   }
 }

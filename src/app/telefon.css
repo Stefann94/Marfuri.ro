@@ -17,9 +17,9 @@
   --t-rb: 8px; /* colțul butoanelor și al câmpurilor */
   --t-m: 12px; /* marginea paginii */
   --t-bar: 60px; /* înălțimea barei de jos, care plutește la 10 px de marginile ecranului */
-  --t-line: #e4e4e7;
+  --t-line: #BFCDDD;
   --t-field: #cfcfd4;
-  --t-txt: #3a404a;
+  --t-txt: #16202B;
 }
 .t-ic {
   display: block;
@@ -37,7 +37,7 @@
   height: 56px;
   padding: 0 var(--t-m);
   background: #fff;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #BFCDDD;
 }
 .t-logo {
   display: block;
@@ -105,7 +105,7 @@
   justify-content: center;
   gap: 8px;
   height: 30px;
-  background: #23272e;
+  background: #0E2A47;
   color: #e3e6ea;
   font-size: var(--t-fs);
   font-weight: 500;
@@ -133,7 +133,7 @@
   height: 44px;
   padding: 0 var(--t-m) 0 0;
   background: #fff;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #BFCDDD;
   color: var(--color-ink);
 }
 .t-sub button,
@@ -148,7 +148,7 @@
 }
 .t-sub span {
   margin-left: auto;
-  color: #5e636b;
+  color: #43505E;
   font-size: var(--t-fp);
   font-weight: 600;
 }
@@ -261,7 +261,7 @@
   color: #5b5f66;
 }
 .t-b:disabled::before {
-  background: #dcdce0;
+  background: #B6C5D7;
 }
 
 /* ——— pagină ——— */
@@ -420,7 +420,7 @@
   color: var(--color-ink);
 }
 .t-hero-row + .t-hero-row {
-  border-top: 1px solid #efeff1;
+  border-top: 1px solid #CCD8E6;
 }
 .t-hero-ri {
   flex: none;
@@ -433,7 +433,7 @@
   color: #fff;
 }
 .t-hero-marfa .t-hero-ri {
-  background: #23272e;
+  background: #0E2A47;
 }
 .t-hero-rt {
   flex: 1;
@@ -446,12 +446,12 @@
 }
 .t-hero-rt small {
   margin-top: 1px;
-  color: #5e636b;
+  color: #43505E;
   font-size: var(--t-fs);
   font-weight: 600;
 }
 .t-hero-row em {
-  color: #3a404a;
+  color: #16202B;
   font: 700 var(--t-fp)/1 var(--font-sans);
 }
 .t-hero-row > .t-ic:last-child {
@@ -664,7 +664,7 @@ li + li > .t-of {
   gap: 12px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #efeff1;
+  border-top: 1px solid #CCD8E6;
 }
 .t-pr {
   font: 700 var(--t-fh2)/1 var(--font-logo);
@@ -875,7 +875,7 @@ li + li > .t-of {
   min-height: var(--t-hs);
   margin-right: 0;
   padding: 0 12px;
-  background: #f4f4f5;
+  background: #D9E3EF;
   border: 0;
   border-radius: var(--t-rb);
   color: var(--color-ink);
@@ -893,7 +893,7 @@ li + li > .t-of {
   justify-content: space-between;
   gap: 14px;
   padding: 10px 0;
-  border-top: 1px solid #efeff1;
+  border-top: 1px solid #CCD8E6;
 }
 .t-row:first-child {
   padding-top: 0;
@@ -1225,7 +1225,7 @@ li + li > .t-of {
   }
   body:has(.t-home),
   body:has(.t-pg) {
-    background-color: #f4f4f5;
+    background-color: #D9E3EF;
   }
   /* paginile rămase (cont, rute, orașe, firme): aceeași scară */
   main :is(.text-xs, .eyebrow, .field-label, [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[11px]"], [class~="text-[11.5px]"], [class~="text-[12px]"], [class~="text-[12.5px]"], [class~="text-[13px]"], [class~="text-[13.5px]"]) {
@@ -1278,7 +1278,7 @@ li + li > .t-of {
     transform: none;
   }
   main .btn-bg.bg-graphite {
-    background: linear-gradient(#3a3f47, #1b1e23);
+    background: linear-gradient(#3a3f47, #0A2038);
   }
   main span[class*="-skew-x-"][class*="from-[#DC2A21]"] {
     background: var(--color-brand-600);
@@ -1382,7 +1382,7 @@ li + li > .t-of {
   gap: 12px;
   padding: 12px;
   border-radius: var(--t-r);
-  background: #f4f4f5;
+  background: #D9E3EF;
 }
 .t-m-prof > svg {
   color: #8a9099;
@@ -1430,13 +1430,13 @@ li + li > .t-of {
   gap: 3px;
   padding: 14px;
   border-radius: var(--t-r);
-  background: #f4f4f5;
+  background: #D9E3EF;
 }
 .t-m-guest b {
   font: 700 var(--t-fh2)/1.05 var(--font-logo);
 }
 .t-m-guest > span {
-  color: #3a404a;
+  color: #16202B;
   font-size: var(--t-fs);
 }
 .t-m-two {
@@ -1481,7 +1481,7 @@ li + li > .t-of {
   gap: 12px;
   min-height: var(--t-hb);
   padding: 0 2px;
-  border-bottom: 1px solid #efeff1;
+  border-bottom: 1px solid #CCD8E6;
   color: var(--color-ink);
   cursor: pointer;
   list-style: none;
@@ -1490,7 +1490,7 @@ li + li > .t-of {
   display: none;
 }
 .t-m-row > .t-ic {
-  color: #3a404a;
+  color: #16202B;
 }
 .t-m-l {
   flex: 1;
@@ -1533,8 +1533,8 @@ li + li > .t-of {
 .t-m-sub {
   display: block;
   padding: 10px 0 10px 34px;
-  border-bottom: 1px solid #f4f4f5;
-  color: #3a404a;
+  border-bottom: 1px solid #D9E3EF;
+  color: #16202B;
   font-size: var(--t-fp);
   font-weight: 600;
 }
@@ -1545,7 +1545,7 @@ li + li > .t-of {
   margin-top: 6px;
   padding: 10px 12px;
   border-radius: var(--t-r);
-  background: #f4f4f5;
+  background: #D9E3EF;
   color: var(--color-ink);
 }
 .t-m-ci {
@@ -1574,7 +1574,7 @@ li + li > .t-of {
   gap: 8px;
   margin-top: 18px;
   padding: 0 2px;
-  color: #3a404a;
+  color: #16202B;
   font-size: var(--t-fp);
   font-weight: 700;
 }

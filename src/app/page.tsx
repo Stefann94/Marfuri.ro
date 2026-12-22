@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { SITE, absUrl } from "@/lib/site";
 import { HeroAlege } from "@/components/home/HeroAlege";
-import { Sectiuni } from "@/components/home/Sectiuni";
+import { HeroCarusel } from "@/components/home/HeroCarusel";import { Sectiuni } from "@/components/home/Sectiuni";
 import { HomePhone } from "@/components/phone/HomePhone";
 import { JsonLd } from "@/components/ui";
 import { DoarPC } from "@/components/DoarPC";
@@ -39,8 +39,10 @@ export default async function HomePage() {
       <HomePhone />
       <DoarPC>
       <div data-scalare className="@container t-pc">
-        {/* HERO: Am camion / Am marfă */}
-        <HeroAlege />
+        {/* HERO: Am camion / Am marfă, primul slide din carusel */}
+        <HeroCarusel>
+          <HeroAlege />
+        </HeroCarusel>
       </div>
       </DoarPC>
       <Sectiuni />

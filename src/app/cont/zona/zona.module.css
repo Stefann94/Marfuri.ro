@@ -124,7 +124,7 @@ form + .part {
   min-height: 72px;
   padding: 10px 0;
   border-bottom: 1px solid #d4d4d8;
-  color: #3a404a;
+  color: #16202B;
 }
 .route > span:first-child {
   flex: 1 1 260px;
@@ -142,7 +142,7 @@ form + .part {
 /* ce găsim acum */
 .side {
   padding: 24px 18px;
-  background: linear-gradient(#363b43, #1b1e23);
+  background: linear-gradient(#0F2D4D, #0A2038);
   color: #fff;
 }
 .side p {
@@ -207,7 +207,7 @@ form + .part {
   form + .part {
     margin-top: 24px;
     padding-top: 24px;
-    border-color: #e4e4e7;
+    border-color: #BFCDDD;
   }
   .choices {
     gap: 8px;
@@ -246,7 +246,7 @@ form + .part {
   }
   .route {
     min-height: 56px;
-    border-color: #e4e4e7;
+    border-color: #BFCDDD;
   }
   .page .route button {
     min-height: 36px !important;

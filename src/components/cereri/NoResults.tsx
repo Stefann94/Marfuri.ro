@@ -4,7 +4,7 @@ import type { Filters } from "@/lib/queries";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { Tail } from "./ui";
 
-const chip = "inline-flex h-9 items-center gap-[7px] bg-[#F4F4F5] px-3 text-sm font-semibold text-ink";
+const chip = "inline-flex h-9 items-center gap-[7px] bg-[#D9E3EF] px-3 text-sm font-semibold text-ink";
 const chipIco = (d: string, extra?: ReactNode) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-[#6B717A]">
     {extra}
@@ -103,12 +103,12 @@ export function NoResults({
       </span>,
     );
   return (
-    <div className="flex flex-col items-center border border-[#E4E4E7] bg-white px-8 pt-[38px] pb-[34px] text-center">
+    <div className="flex flex-col items-center border border-[#BFCDDD] bg-white px-8 pt-[38px] pb-[34px] text-center">
       <Exclam size={52} />
       <h3 className="mt-4 font-[family-name:var(--font-titlu)] text-[26px] leading-[1.2] font-bold text-ink">
         {what} {from || to ? "pe ruta asta, acum" : "pentru căutarea ta, acum"}
       </h3>
-      <p className="mt-1.5 text-[16px] leading-[1.45] text-[#3A404A]">{sub}</p>
+      <p className="mt-1.5 text-[16px] leading-[1.45] text-[#16202B]">{sub}</p>
       <Link href={link} className="group has-tail relative mt-5 inline-flex shrink-0 items-center px-[26px] py-3.5 text-base font-extrabold whitespace-nowrap text-white">
         <span aria-hidden className="btn-bg absolute inset-0 rounded-[4px] bg-brand-600 transition-colors group-hover:bg-[#A8180F]" />
         <span className="relative flex items-center gap-[9px]">
@@ -121,7 +121,7 @@ export function NoResults({
       </Link>
       {chips.length > 0 && (
         <>
-          <p className="mt-[22px] text-[14px] text-[#5E636B]">Formularul vine deja completat cu:</p>
+          <p className="mt-[22px] text-[14px] text-[#43505E]">Formularul vine deja completat cu:</p>
           <div className="mt-2.5 flex flex-wrap justify-center gap-2">{chips}</div>
         </>
       )}

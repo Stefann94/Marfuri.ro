@@ -22,7 +22,7 @@ export function WinVeil({ onClose }: { onClose: () => void }) {
 /** Butonul × din colțul ferestrei. */
 export function WinClose({ onClose }: { onClose: () => void }) {
   return (
-    <button type="button" onClick={onClose} aria-label="Închide" className="flex size-10 shrink-0 items-center justify-center text-[#4A505A] transition-colors hover:bg-[#F4F4F5] hover:text-ink">
+    <button type="button" onClick={onClose} aria-label="Închide" className="flex size-10 shrink-0 items-center justify-center text-[#4A505A] transition-colors hover:bg-[#D9E3EF] hover:text-ink">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
@@ -56,7 +56,7 @@ export function WinDone({ onDone, children = "Gata", className = "" }: { onDone:
 /** Banda de jos a ferestrei: ce e ales acum și „Gata”. */
 export function WinFoot({ children, onDone }: { children?: ReactNode; onDone: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-[#E4E4E7] py-3 pr-4 pl-5 text-[14.5px] font-bold text-[#4A505A]">
+    <div className="flex items-center justify-between gap-3 border-t border-[#BFCDDD] py-3 pr-4 pl-5 text-[14.5px] font-bold text-[#4A505A]">
       <span>{children}</span>
       <WinDone onDone={onDone} />
     </div>
@@ -72,7 +72,7 @@ export function WinRow({ on, onPick, children, center }: { on: boolean; onPick: 
       aria-selected={on}
       onClick={onPick}
       className={`relative flex min-h-[46px] w-full items-center gap-3 px-5 text-left text-[16px] font-semibold transition-colors ${center ? "justify-center" : ""} ${
-        on ? (center ? "bg-brand-600 text-white" : "bg-[#FBECEB]") : "hover:bg-[#F4F4F5]"
+        on ? (center ? "bg-brand-600 text-white" : "bg-[#FBECEB]") : "hover:bg-[#D9E3EF]"
       }`}
     >
       <span className="min-w-0 truncate">{children}</span>
@@ -215,7 +215,7 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
           big ? "h-14 px-3.5" : compact ? "h-11 px-3" : "h-[50px] px-3.5"
         } ${open ? "border-ink shadow-[0_0_0_3px_rgb(42_46_53/0.1)]" : "border-[#D4D4D8] hover:border-[#A1A1AA]"} ${open && place.shift ? "max-md:opacity-0" : ""}`}
       >
-        <Ico d={ICONS[icon]} size={big ? 19 : 18} className={big ? "text-[#3A404A]" : "text-[#6B717A]"} />
+        <Ico d={ICONS[icon]} size={big ? 19 : 18} className={big ? "text-[#16202B]" : "text-[#6B717A]"} />
         <span
           className={`min-w-0 flex-1 truncate ${
             big
@@ -304,7 +304,7 @@ export function PickRow({
       aria-selected={!!selected}
       onClick={onPick}
       onMouseEnter={onHover}
-      className={`relative flex w-full cursor-pointer items-center gap-3 px-5 text-left text-ink transition-colors ${selected ? "bg-[#FBECEB]" : active ? "bg-[#F4F4F5]" : "hover:bg-[#F4F4F5]"}`}
+      className={`relative flex w-full cursor-pointer items-center gap-3 px-5 text-left text-ink transition-colors ${selected ? "bg-[#FBECEB]" : active ? "bg-[#D9E3EF]" : "hover:bg-[#D9E3EF]"}`}
       style={{ minHeight: h }}
     >
       {children}
@@ -323,7 +323,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 
 export function CountryBadge({ code }: { code: string }) {
   return (
-    <span className="flex h-[22px] min-w-[30px] shrink-0 items-center justify-center rounded px-[5px] bg-[#F4F4F5] text-[11px] font-bold tracking-[0.04em] text-[#4A505A]">
+    <span className="flex h-[22px] min-w-[30px] shrink-0 items-center justify-center rounded px-[5px] bg-[#D9E3EF] text-[11px] font-bold tracking-[0.04em] text-[#4A505A]">
       {code}
     </span>
   );

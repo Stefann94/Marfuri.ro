@@ -11,7 +11,7 @@ import { IC } from "@/components/cont/meniu";
 const STATUS: Record<string, [string, string]> = {
   active: ["Așteaptă", "bg-[#EEEEF0] text-graphite"],
   accepted: ["Acceptată", "bg-[#E6F4EA] text-[#157F3B]"],
-  closed: ["Închisă", "bg-[#F4F4F5] text-[#6B717A]"],
+  closed: ["Închisă", "bg-[#D9E3EF] text-[#6B717A]"],
 };
 
 function Phone({ phone }: { phone: string | null }) {
@@ -30,7 +30,7 @@ function Section({ title, empty, children, count }: { title: string; empty: Reac
       <h2 className="mb-3 font-logo text-[22px] font-normal tracking-normal">
         {title} <span className="text-[#6B717A]">({count})</span>
       </h2>
-      {count === 0 ? <div className="rounded-lg bg-white px-6 py-8 text-center text-[15px] text-[#3A404A] shadow-[0_1px_2px_rgb(16_18_22/0.06)]">{empty}</div> : <div className="flex flex-col gap-3">{children}</div>}
+      {count === 0 ? <div className="rounded-lg bg-white px-6 py-8 text-center text-[15px] text-[#16202B] shadow-[0_1px_2px_rgb(16_18_22/0.06)]">{empty}</div> : <div className="flex flex-col gap-3">{children}</div>}
     </section>
   );
 }
@@ -75,8 +75,8 @@ function Row({ kind, href, tag, route, meta, status, children, close }: { kind: 
             )}
           </div>
         </div>
-        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-semibold text-[#3A404A]">{meta}</div>
-        {children && <div className="mt-2.5 rounded-md [&_a]:relative [&_a]:z-[1] bg-[#F4F4F5] px-3.5 py-2.5 text-[14px]">{children}</div>}
+        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-semibold text-[#16202B]">{meta}</div>
+        {children && <div className="mt-2.5 rounded-md [&_a]:relative [&_a]:z-[1] bg-[#D9E3EF] px-3.5 py-2.5 text-[14px]">{children}</div>}
       </div>
     </article>
   );
@@ -145,8 +145,8 @@ export async function Panou({ user }: { user: CurrentUser }) {
                     <Phone phone={l.accPhone} />
                     {l.accEmail && <a href={`mailto:${l.accEmail}`} className="underline">{l.accEmail}</a>}
                   </div>
-                  {l.acceptNote && <div className="mt-1 text-[#3A404A]">Camion: {l.acceptNote}</div>}
-                  {l.acceptPrice && <div className="mt-1 text-[#3A404A]">Preț propus: {fmtInt(l.acceptPrice)} €</div>}
+                  {l.acceptNote && <div className="mt-1 text-[#16202B]">Camion: {l.acceptNote}</div>}
+                  {l.acceptPrice && <div className="mt-1 text-[#16202B]">Preț propus: {fmtInt(l.acceptPrice)} €</div>}
                 </>
               )}
             </Row>
@@ -177,8 +177,8 @@ export async function Panou({ user }: { user: CurrentUser }) {
                     <Phone phone={t.accPhone} />
                     {t.accEmail && <a href={`mailto:${t.accEmail}`} className="underline">{t.accEmail}</a>}
                   </div>
-                  {t.acceptNote && <div className="mt-1 text-[#3A404A]">Marfa: {t.acceptNote}</div>}
-                  {t.acceptPrice && <div className="mt-1 text-[#3A404A]">Preț propus: {fmtInt(t.acceptPrice)} €</div>}
+                  {t.acceptNote && <div className="mt-1 text-[#16202B]">Marfa: {t.acceptNote}</div>}
+                  {t.acceptPrice && <div className="mt-1 text-[#16202B]">Preț propus: {fmtInt(t.acceptPrice)} €</div>}
                 </>
               )}
             </Row>
@@ -237,7 +237,7 @@ export async function Panou({ user }: { user: CurrentUser }) {
                 {t.contactName && <span>{t.contactName}</span>}
                 <Phone phone={t.contactPhone} />
               </div>
-              {t.acceptNote && <div className="mt-1 text-[#3A404A]">Marfa trimisă: {t.acceptNote}</div>}
+              {t.acceptNote && <div className="mt-1 text-[#16202B]">Marfa trimisă: {t.acceptNote}</div>}
             </Row>
           ))}
         </Section>

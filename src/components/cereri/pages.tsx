@@ -7,7 +7,7 @@ import { Skew, Tail, btnCls } from "./ui";
 /** Fundalul și lățimea paginilor de cereri (ca în machete). */
 export function CereriShell({ children, band }: { children: ReactNode; band?: ReactNode }) {
   return (
-    <div data-fundal-cald className="bg-[#F4F4F5]">
+    <div data-fundal-cald className="bg-[#D9E3EF]">
       {band}
       <div className="px-(--margine)">{children}</div>
     </div>
@@ -20,11 +20,11 @@ export function NeedAccountCard({ next, what }: { next: string; what: string }) 
     <div className="mx-auto my-8 max-w-[640px] overflow-hidden border-t-[3px] border-brand-600 bg-white shadow-[0_20px_44px_-28px_rgb(20_22_26/0.5)]">
       <div className="px-6 pt-6 pb-2 sm:px-8">
         <h2 className="font-logo text-[22px] font-normal tracking-normal">Intră în cont ca să {what}</h2>
-        <p className="mt-2 text-[15.5px] text-[#3A404A]">
+        <p className="mt-2 text-[15.5px] text-[#16202B]">
           Publicăm doar cereri ale firmelor cu CUI, ca transportatorii și expeditorii să știe cu cine lucrează. Contul se face într-un minut, iar numele firmei vine automat de la ANAF.
         </p>
       </div>
-      <ul className="flex flex-col gap-2 px-6 py-3 text-[14.5px] font-semibold text-[#3A404A] sm:px-8">
+      <ul className="flex flex-col gap-2 px-6 py-3 text-[14.5px] font-semibold text-[#16202B] sm:px-8">
         {["Firma ta apare cu „Verificată ANAF”", "Vezi în cont cine îți acceptă cererile"].map((t) => (
           <li key={t} className="flex items-center gap-2.5">
             <span className="flex size-5 items-center justify-center bg-brand-600 text-white">
@@ -36,7 +36,7 @@ export function NeedAccountCard({ next, what }: { next: string; what: string }) 
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap gap-3.5 border-t border-[#E4E4E7] px-6 py-5 sm:px-8">
+      <div className="flex flex-wrap gap-3.5 border-t border-[#BFCDDD] px-6 py-5 sm:px-8">
         <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={`${btnCls("lg")} has-tail`}>
           <Skew />
           Creează cont de firmă

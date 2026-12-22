@@ -2,7 +2,7 @@
    PC (≥1100): categoriile | lista pe zile | notificarea deschisă. 768–1099: categoriile sus, pe un rând; lista | deschisă.
    Telefon: categoriile ca butoane care se derulează, apoi lista; o notificare deschisă ia tot ecranul. */
 .page {
-  background: #f4f4f5;
+  background: #D9E3EF;
   padding-bottom: 40px;
 }
 .wrap {
@@ -83,13 +83,13 @@
   margin-left: 0;
 }
 .mi.on {
-  background: #1b1e23;
-  border-color: #1b1e23;
+  background: #0A2038;
+  border-color: #0A2038;
   color: #fff;
 }
 .mi.on .cnt {
   background: #fff;
-  color: #1b1e23;
+  color: #0A2038;
 }
 .mi.on .c0 {
   color: #c4c8ce;
@@ -124,7 +124,7 @@
   color: #a8180f;
 }
 .alert span span {
-  color: #5e636b;
+  color: #43505E;
 }
 .alert em {
   flex: none;
@@ -165,7 +165,7 @@
 }
 .empty {
   padding: 28px var(--margine);
-  color: #3a404a;
+  color: #16202B;
   font-size: 15px;
 }
 .it {
@@ -175,7 +175,7 @@
   border-bottom: 1px solid #ececee;
 }
 .it:hover {
-  background: #fafafa;
+  background: #EDF2F8;
 }
 .it.unread {
   background: #fdf6f5;
@@ -250,10 +250,10 @@
 }
 .bK {
   background: #ececee;
-  color: #1b1e23;
+  color: #0A2038;
 }
 .bP {
-  background: #17191d;
+  background: #0B2440;
   color: #ff6b62;
 }
 
@@ -272,7 +272,7 @@
   align-items: center;
   gap: 8px;
   padding: 14px var(--margine) 0;
-  color: #5e636b;
+  color: #43505E;
   font-size: 14px;
   font-weight: 700;
 }
@@ -296,7 +296,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px var(--margine) 0;
-  color: #2a2e35;
+  color: #0E2A47;
   font-size: 15.5px;
   line-height: 1.5;
 }
@@ -335,7 +335,7 @@
   text-align: center;
 }
 .sum p {
-  color: #1b1e23;
+  color: #0A2038;
   font-size: 17px;
   font-weight: 700;
 }
@@ -457,10 +457,10 @@
     font-size: 14.5px;
   }
   .mi:hover {
-    background: #f4f4f5;
+    background: #D9E3EF;
   }
   .mi.on {
-    background: #1b1e23;
+    background: #0A2038;
   }
   .mi svg {
     display: block;
@@ -479,7 +479,7 @@
 
 /* „Ce primesc și unde” în listă: despărțit de categorii */
 .setLink {
-  color: #5e636b;
+  color: #43505E;
 }
 @media (min-width: 1100px) {
   .setLink {

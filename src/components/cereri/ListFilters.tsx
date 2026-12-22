@@ -24,7 +24,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
       <input type="checkbox" id="arata-filtre" className="peer sr-only" />
       <label
         htmlFor="arata-filtre"
-        className="flex cursor-pointer items-center justify-between border border-[#E4E4E7] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
+        className="flex cursor-pointer items-center justify-between border border-[#BFCDDD] bg-white px-[18px] py-3.5 font-logo text-base peer-checked:border-b-0 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500 lg:hidden"
       >
         <span>Filtrează{n > 0 && <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 font-sans text-xs font-bold text-white">{n}</span>}</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -33,13 +33,14 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
       </label>
       <form
         action={action}
-        className="hidden flex-col border border-[#E4E4E7] bg-white [--win-w:290px] peer-checked:flex peer-checked:border-t-0 lg:flex"
+        className="hidden flex-col border border-[#BFCDDD] bg-white [--win-w:290px] peer-checked:flex peer-checked:border-t-0 lg:flex lg:rounded-xl lg:shadow-[0_1px_2px_rgb(16_18_22/0.06),0_10px_22px_-16px_rgb(16_18_22/0.4)]"
       >
         <div className="flex flex-col gap-3 px-4 pt-4 pb-3">
-          <div className="hidden items-baseline justify-between lg:flex">
-            <h2 className="font-logo text-base font-normal tracking-normal">Filtrează</h2>
+          {/* PC: titlul pe o bandă bleumarin, ca antet al casetei */}
+          <div className="hidden items-baseline justify-between lg:-mx-4 lg:-mt-4 lg:mb-1.5 lg:flex lg:rounded-t-[11px] lg:bg-[#0E2A47] lg:px-4 lg:py-[13px]">
+            <h2 className="font-logo text-base font-normal tracking-normal lg:text-white">Filtrează</h2>
             {n > 0 && (
-              <Link href={action} className="text-[13px] font-bold text-brand-600 hover:underline hover:underline-offset-[3px]">
+              <Link href={action} className="text-[13px] font-bold text-brand-600 hover:underline hover:underline-offset-[3px] lg:text-[#FF9A92]">
                 Șterge tot
               </Link>
             )}
@@ -65,7 +66,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
             Doar firme verificate ANAF
           </label>
         </div>
-        <div className="border-t border-[#E4E4E7] px-4 pt-3 pb-4">
+        <div className="border-t border-[#BFCDDD] px-4 pt-3 pb-4">
           <button type="submit" className={`${btnCls("md", "dark")} h-11 w-full`}>
             <Skew tone="dark" />
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden>

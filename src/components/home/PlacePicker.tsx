@@ -282,8 +282,8 @@ export function PlacePicker({
     <div ref={pane}>
     <div key={step} className={dir === "in" && step === "cities" ? "animate-[pp-in_.2s_cubic-bezier(.22,1,.36,1)]" : step === "countries" && dir === "back" ? "animate-[pp-back_.2s_cubic-bezier(.22,1,.36,1)]" : ""}>
       {step === "cities" && country && (
-        <div className="flex items-center gap-2 border-b border-[#E4E4E7] px-2 py-1.5">
-          <button type="button" onClick={back} className="flex h-9 cursor-pointer items-center gap-1 rounded-md px-2 text-sm font-bold text-[#4A505A] hover:bg-[#F4F4F5] hover:text-ink">
+        <div className="flex items-center gap-2 border-b border-[#BFCDDD] px-2 py-1.5">
+          <button type="button" onClick={back} className="flex h-9 cursor-pointer items-center gap-1 rounded-md px-2 text-sm font-bold text-[#4A505A] hover:bg-[#D9E3EF] hover:text-ink">
             <Chevron left />
             Toate țările
           </button>
@@ -300,7 +300,7 @@ export function PlacePicker({
           type="button"
           onClick={onLocate}
           disabled={locating === "busy"}
-          className="flex h-11 w-full cursor-pointer items-center gap-2.5 border-b border-[#E4E4E7] px-5 text-left text-sm font-extrabold text-brand-600 hover:bg-[#F4F4F5] disabled:cursor-wait"
+          className="flex h-11 w-full cursor-pointer items-center gap-2.5 border-b border-[#BFCDDD] px-5 text-left text-sm font-extrabold text-brand-600 hover:bg-[#D9E3EF] disabled:cursor-wait"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8201A" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
             <circle cx="12" cy="12" r="4" />

@@ -60,14 +60,14 @@ function Modal({ open, onClose, title, bare, children }: { open: boolean; onClos
 }
 
 function Summary({ children }: { children: ReactNode }) {
-  return <div className=" border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 text-[14.5px] font-semibold">{children}</div>;
+  return <div className=" border border-[#BFCDDD] bg-[#EDF2F8] px-4 py-3.5 text-[14.5px] font-semibold">{children}</div>;
 }
 
 /** Logoul firmei (deocamdată cel de probă), 64 px, ieșit peste colțul din dreapta-sus al cartonașului; fără logo, inițialele pe grafit. */
 function FirmLogo({ name }: { name: string }) {
   const logo = logoProba(name);
   const box =
-    "absolute -top-[22px] right-[18px] flex size-16 items-center justify-center overflow-hidden shadow-[0_0_0_4px_#fff,0_0_0_5px_#E4E4E7,0_14px_24px_-16px_rgb(16_18_22/0.55)]";
+    "absolute -top-[22px] right-[18px] flex size-16 items-center justify-center overflow-hidden shadow-[0_0_0_4px_#fff,0_0_0_5px_#BFCDDD,0_14px_24px_-16px_rgb(16_18_22/0.55)]";
   if (logo) {
     return (
       <span className={`${box} bg-white [&_svg]:size-full`} aria-hidden>
@@ -83,7 +83,7 @@ function FirmLogo({ name }: { name: string }) {
     .join("")
     .toUpperCase();
   return (
-    <span className={`${box} bg-gradient-to-b from-[#3A3F47] to-[#1B1E23] text-[19px] font-extrabold text-white`} aria-hidden>
+    <span className={`${box} bg-gradient-to-b from-[#3A3F47] to-[#0A2038] text-[19px] font-extrabold text-white`} aria-hidden>
       {ini}
     </span>
   );
@@ -114,7 +114,7 @@ function Done({ state, onClose, what, title, route, note = "Firma a fost anunța
         )}
       </div>
       {c && (
-        <div className="relative mt-[30px] bg-gradient-to-b from-white to-[#FAFAFA] px-[18px] pt-[18px] pb-4 shadow-[0_0_0_1px_#E4E4E7]">
+        <div className="relative mt-[30px] bg-gradient-to-b from-white to-[#EDF2F8] px-[18px] pt-[18px] pb-4 shadow-[0_0_0_1px_#BFCDDD]">
           <FirmLogo name={c.company} />
           <span className="block text-[12px] font-extrabold tracking-[0.06em] text-[#6B717A] uppercase">Sună acum</span>
           <span className="mt-1 block pr-[84px] font-[family-name:var(--font-titlu)] text-[22px] leading-[1.2] font-bold text-ink">{c.company}</span>
@@ -176,7 +176,7 @@ function NextSteps() {
       <span className="block text-[12px] font-extrabold tracking-[0.06em] text-[#6B717A] uppercase">Ce urmează</span>
       <ol className="mt-2 flex flex-col gap-1.5">
         {steps.map((t, i) => (
-          <li key={i} className="flex items-baseline gap-2.5 text-[14px] leading-[1.45] font-medium text-[#3A404A]">
+          <li key={i} className="flex items-baseline gap-2.5 text-[14px] leading-[1.45] font-medium text-[#16202B]">
             <span className="flex size-5 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-[#F1F1F3] text-[11.5px] font-extrabold text-ink">{i + 1}</span>
             <span>{t}</span>
           </li>
@@ -189,18 +189,19 @@ function NextSteps() {
 function NeedAccount({ next, onClose }: { next: string; onClose: () => void }) {
   return (
     <div className="flex flex-col gap-4 px-6 pt-2 pb-6">
-      <p className="text-[15px] text-[#3A404A]">Ca să accepți ai nevoie de un cont de firmă (cu CUI). Durează un minut, iar numele firmei vine automat de la ANAF.</p>
-      <div className="flex flex-wrap justify-end gap-3">
-        <button type="button" onClick={onClose} className={btnCls("md", "light")}>
+      <p className="text-[15px] text-[#16202B]">Ca să accepți ai nevoie de un cont de firmă (cu CUI). Durează un minut, iar numele firmei vine automat de la ANAF.</p>
+      {/* toate pe un rând: „Nu acum” în stânga, intrarea și contul nou în dreapta */}
+      <div className="flex items-center gap-2.5">
+        <button type="button" onClick={onClose} className={`${btnCls("sm", "light")} mr-auto`}>
           <Skew tone="light" />
           Nu acum
         </button>
-        <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className={`${btnCls("md", "dark")} has-tail`}>
+        <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className={`${btnCls("sm", "dark")} has-tail`}>
           <Skew tone="dark" />
           Intră în cont
           <Tail />
         </Link>
-        <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={`${btnCls("md")} has-tail`}>
+        <Link href={`/cont/inregistrare?next=${encodeURIComponent(next)}`} className={`${btnCls("sm")} has-tail`}>
           <Skew />
           Creează cont
           <Tail />

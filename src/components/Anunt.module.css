@@ -3,7 +3,7 @@
   /* fundalul gri ține până la subsol (care are 96px deasupra) */
   margin-bottom: -96px;
   padding: 0 var(--margine) 96px;
-  background: #f4f4f5;
+  background: #D9E3EF;
   color: var(--color-ink);
   font-size: 16px;
   line-height: 1.45;
@@ -15,13 +15,19 @@
   letter-spacing: 0;
 }
 .mut {
-  color: #5e636b;
+  color: #43505E;
 }
 .crumbs {
   padding: 18px 0 14px;
 }
+/* de la 1280 px sigla din navbar stă pe o tablă care coboară 30 px sub bară: firul pornește de sub ea */
+@media (min-width: 1280px) {
+  .crumbs {
+    padding-top: 42px;
+  }
+}
 .sheet {
-  border: 1px solid #dcdce0;
+  border: 1px solid #B6C5D7;
   background: #fff;
 }
 .link {
@@ -43,7 +49,7 @@
   place-items: center;
   min-height: clamp(240px, 22vw, 330px);
   overflow: hidden;
-  background: linear-gradient(#363b43, #1b1e23);
+  background: linear-gradient(#0F2D4D, #0A2038);
   color: #7d848e;
 }
 .tag {
@@ -68,7 +74,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 14px;
   font-weight: 600;
 }
@@ -119,7 +125,7 @@
   top: 50%;
   left: 50%;
   padding: 2px 8px;
-  border: 1px solid #dcdce0;
+  border: 1px solid #B6C5D7;
   background: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -148,10 +154,10 @@
 }
 .specs > div {
   padding: 10px 16px 12px 0;
-  border-top: 1px solid #e4e4e7;
+  border-top: 1px solid #BFCDDD;
 }
 .specs dt {
-  color: #5e636b;
+  color: #43505E;
   font-size: 13.5px;
 }
 .specs dd {
@@ -168,7 +174,7 @@
 .side {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid #dcdce0;
+  border-left: 1px solid #B6C5D7;
 }
 .act {
   padding: 18px clamp(16px, 1.6vw, 22px) 18px;
@@ -178,12 +184,12 @@
 }
 .act .say {
   margin: 4px 0 14px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 15px;
 }
 .act .small {
   margin-top: 10px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 14px;
   text-align: center;
 }
@@ -195,7 +201,7 @@
 }
 .firmBox p {
   margin: 10px 0 8px;
-  color: #5e636b;
+  color: #43505E;
 }
 .firm {
   display: flex;
@@ -212,8 +218,8 @@
   width: 46px;
   height: 46px;
   overflow: hidden;
-  border: 1px solid #e4e4e7;
-  background: #23272e;
+  border: 1px solid #BFCDDD;
+  background: #0E2A47;
   color: #fff;
   font-size: 15px;
   font-weight: 800;
@@ -236,7 +242,7 @@
   color: #157f3b;
 }
 .no {
-  color: #5e636b;
+  color: #43505E;
   font-weight: 600;
 }
 
@@ -275,7 +281,7 @@
 }
 .item small {
   margin-left: 5px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 13px;
   font-weight: 700;
 }
@@ -284,7 +290,7 @@
   text-align: right;
 }
 .ask {
-  color: #5e636b;
+  color: #43505E;
   font-weight: 600;
   font-size: 15px;
   text-align: right;
@@ -300,7 +306,7 @@
   .side {
     grid-column: 1 / -1;
     flex-direction: row;
-    border-top: 1px solid #dcdce0;
+    border-top: 1px solid #B6C5D7;
     border-left: 0;
   }
   .side > * {

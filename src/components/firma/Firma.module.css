@@ -1,7 +1,7 @@
 /* Pagina firmei (varianta A, „profil cu copertă”). Întâi telefonul, apoi PC-ul (≥768). */
 .page {
   padding-bottom: 40px;
-  background: #f4f4f5;
+  background: #D9E3EF;
 }
 
 /* —— coperta și capul —— */
@@ -9,7 +9,7 @@
   position: relative;
   height: 140px;
   overflow: hidden;
-  background: #2a2e35;
+  background: #0E2A47;
 }
 .id {
   display: flex;
@@ -24,7 +24,7 @@
   align-self: center !important;
   width: 100px !important;
   height: 100px !important;
-  box-shadow: 0 0 0 5px #f4f4f5 !important;
+  box-shadow: 0 0 0 5px #D9E3EF !important;
 }
 .nm h1 {
   margin-top: 10px;
@@ -91,7 +91,7 @@
 }
 .btn:hover {
   border-color: #b4b4bb;
-  background: #fafafa;
+  background: #EDF2F8;
 }
 .red {
   border-color: var(--color-brand-600);
@@ -137,7 +137,7 @@
 }
 .pick > p {
   padding: 12px 16px 8px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 13.5px;
   font-weight: 700;
 }
@@ -151,7 +151,7 @@
   cursor: pointer;
 }
 .pick button:hover {
-  background: #fafafa;
+  background: #EDF2F8;
   box-shadow: inset 3px 0 0 var(--color-brand-600);
 }
 .pick b {
@@ -183,7 +183,7 @@
   font: 700 24px/1.1 var(--font-titlu);
 }
 .nums span {
-  color: #5e636b;
+  color: #43505E;
   font-size: 12.5px;
 }
 .verTel {
@@ -199,7 +199,7 @@
 }
 .verTel.no {
   background: #f1f1f3;
-  color: #5e636b;
+  color: #43505E;
 }
 
 /* —— anunțurile —— */
@@ -215,13 +215,13 @@
   display: flex;
   gap: 2px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #dcdce0;
+  border-bottom: 1px solid #B6C5D7;
 }
 .tabs button {
   margin-bottom: -1px;
   padding: 10px 12px 11px;
   border-bottom: 3px solid transparent;
-  color: #5e636b;
+  color: #43505E;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -260,7 +260,7 @@
   height: 84px;
   overflow: hidden;
   border-radius: 6px;
-  background: #e4e4e7;
+  background: #BFCDDD;
 }
 .ci {
   display: flex;
@@ -346,7 +346,7 @@
   font: 700 22px/1.2 var(--font-titlu);
 }
 .box > p {
-  color: #3a404a;
+  color: #16202B;
   font-size: 14.5px;
 }
 .facts {
@@ -363,7 +363,7 @@
   border: 0;
 }
 .facts dt {
-  color: #5e636b;
+  color: #43505E;
   font-size: 12.5px;
 }
 .facts dd {
@@ -389,7 +389,7 @@
   font-size: 13px;
 }
 .ver.no h3 {
-  color: #5e636b;
+  color: #43505E;
 }
 /* pe telefon verificarea e deja sus, pe banda verde */
 .verBox {
@@ -401,7 +401,7 @@
   font: 700 24px/1.2 var(--font-titlu);
 }
 .line {
-  color: #3a404a;
+  color: #16202B;
   font-size: 14.5px;
 }
 .web {

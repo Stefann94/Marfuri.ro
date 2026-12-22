@@ -82,8 +82,8 @@ function MiniTrailer({ n }: { n: number }) {
   }
   return (
     <svg viewBox={`0 0 ${W} ${H + 12}`} className={s.trail} aria-hidden>
-      <rect x={2} y={y0 + H * 0.14} width={26} height={H * 0.72} rx={5} fill="#2A2E35" />
-      <rect x={X0} y={y0} width={L * sc} height={H} rx={4} fill="#fff" stroke="#2A2E35" strokeWidth={2} />
+      <rect x={2} y={y0 + H * 0.14} width={26} height={H * 0.72} rx={5} fill="#0E2A47" />
+      <rect x={X0} y={y0} width={L * sc} height={H} rx={4} fill="#fff" stroke="#0E2A47" strokeWidth={2} />
       {pals}
     </svg>
   );

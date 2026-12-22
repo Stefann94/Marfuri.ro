@@ -95,7 +95,7 @@
   display: grid;
   place-items: center;
   border: 5px solid #fff;
-  background: linear-gradient(#3a3f47, #1b1e23);
+  background: linear-gradient(#3a3f47, #0A2038);
   color: #fff;
   box-shadow:
     0 0 0 1px rgb(16 18 22 / 0.1),
@@ -140,7 +140,7 @@
 }
 .or {
   margin: 5px 0 14px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 15px;
   font-weight: 500;
 }

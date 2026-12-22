@@ -1,0 +1,153 @@
+/* Caruselul primei pagini (PC): ia locul și marginile hero-ului; slide-urile au toate înălțimea lui.
+   Textul de jos al hero-ului urcă puțin (--loc-puncte, vezi HeroAlege.module.css), ca liniile să încapă sub el. */
+.car {
+  --loc-puncte: 14px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 var(--cadru) 24px;
+  border-radius: 0 0 14px 14px;
+}
+/* hero-ul dinăuntru își lasă marginile și colțurile caruselului */
+.car :global([data-banda]) {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.track {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}
+.slide {
+  position: relative;
+  min-width: 0;
+}
+.promo {
+  overflow: hidden;
+  background: #0B2440;
+  color: #fff;
+}
+.img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(14 16 20 / 0.88) 0%, rgb(14 16 20 / 0.65) 42%, rgb(14 16 20 / 0) 75%);
+}
+.in {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: clamp(88px, 7cqw, 120px);
+  max-width: 560px;
+  transform: translateY(-50%);
+}
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.ad {
+  background: #f5c542;
+  color: #3a2a00;
+}
+.title {
+  margin: 12px 0 10px;
+  color: #fff;
+  font: 400 clamp(34px, 3.3cqw, 50px) / 1.05 var(--font-logo);
+}
+.text {
+  margin: 0 0 22px;
+  color: #e7e9ec;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  transition: background-color 0.15s;
+}
+.cta:hover {
+  background: #a8180f;
+}
+
+/* săgețile și punctele */
+.nav {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  color: var(--color-ink);
+  transform: translateY(-50%);
+  transition: background-color 0.15s;
+}
+.nav:hover {
+  background: #fff;
+}
+.prev {
+  left: 16px;
+}
+.next {
+  right: 16px;
+}
+/* linii subțiri jos, la mijloc, sub butoanele hero-ului */
+.dots {
+  position: absolute;
+  z-index: 3;
+  bottom: 7px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+}
+/* zona de clic e mai înaltă decât linia, ca să se nimerească ușor */
+.dots button {
+  position: relative;
+  width: 22px;
+  height: 12px;
+}
+.dots button::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.4);
+  transition: background-color 0.3s;
+}
+.dots button:hover::before {
+  background: rgb(255 255 255 / 0.7);
+}
+.dots button.on {
+  width: 34px;
+}
+.dots button.on::before {
+  background: #fff;
+}

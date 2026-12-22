@@ -3,12 +3,16 @@ import { SITE } from "@/lib/site";
 import { getRef } from "@/lib/ref";
 import { Logo } from "@/components/brand/Logo";
 import { DoarPC } from "@/components/DoarPC";
+import { PAGINI } from "@/components/legal/Legal";
+
+/** Soluționarea alternativă a litigiilor (ANPC); platforma europeană SOL s-a închis în iulie 2025. */
+const ANPC = "https://anpc.ro/ce-este-sal/";
 
 export async function SiteFooter() {
   const { countries, popular, countryName, routePath } = await getRef();
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-gradient-to-b from-[#363B43] to-[#1B1E23] text-white mt-10 md:mt-24">
+    <footer className="bg-gradient-to-b from-[#0F2D4D] to-[#0A2038] text-white mt-10 md:mt-24">
       <div className="t-foot t-tel">
         <Link href="/marfuri">Caută marfă</Link>
         <Link href="/camioane">Caută camion</Link>
@@ -26,6 +30,13 @@ export async function SiteFooter() {
           {popular.slice(0, 6).map((c) => (
             <Link key={c} href={routePath(c, "RO")}>{countryName(c)}</Link>
           ))}
+        </details>
+        <details>
+          <summary>Informații legale</summary>
+          {PAGINI.map((p) => (
+            <Link key={p.href} href={p.href}>{p.label}</Link>
+          ))}
+          <a href={ANPC} target="_blank" rel="noopener noreferrer">ANPC – soluționarea litigiilor</a>
         </details>
         <p>© {year} {SITE.name}</p>
       </div>
@@ -63,6 +74,12 @@ export async function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-[#9AA0A8] @min-[640px]:flex-row @min-[640px]:justify-between">
           <p>© {year} {SITE.name}. Toate drepturile rezervate.</p>
+          <nav aria-label="Informații legale" className="flex flex-wrap gap-x-5 gap-y-2">
+            {PAGINI.map((p) => (
+              <Link key={p.href} href={p.href} className="hover:text-white">{p.label}</Link>
+            ))}
+            <a href={ANPC} target="_blank" rel="noopener noreferrer" className="hover:text-white">ANPC – soluționarea litigiilor</a>
+          </nav>
           <p>Acoperim {countries.length} de țări din Europa.</p>
         </div>
       </div>

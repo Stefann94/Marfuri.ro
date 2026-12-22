@@ -136,7 +136,7 @@ function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"]
       </span>
       <span className="flex flex-1 flex-col px-3.5 pt-8 pb-3.5">
         <h2 className="truncate font-sans text-[16.5px] leading-[1.35] font-bold tracking-normal text-ink">{c.name}</h2>
-        <span className="mt-0.5 text-[14px] text-[#5E636B]">
+        <span className="mt-0.5 text-[14px] text-[#43505E]">
           {kindLabel(c.kind)} · {c.city} <CC code={c.country} />
         </span>
         <span className="mt-1.5">
@@ -148,14 +148,14 @@ function CompanyCard({ c, kindLabel }: { c: Company; kindLabel: Ref["kindLabel"]
               Verificată ANAF
             </span>
           ) : (
-            <span className="text-[13px] font-semibold text-[#5E636B]">Neverificată încă</span>
+            <span className="text-[13px] font-semibold text-[#43505E]">Neverificată încă</span>
           )}
         </span>
         {/* linia dintre firmă și cifre, la mijlocul spațiului liber */}
         <span aria-hidden className="flex min-h-[22px] flex-1 items-center before:h-px before:flex-1 before:bg-[#ECECEE]" />
         <span className="flex justify-between gap-2">
           {nums.map(([n, label]) => (
-            <span key={label} className="flex flex-col text-[12.5px] text-[#5E636B]">
+            <span key={label} className="flex flex-col text-[12.5px] text-[#43505E]">
               <b className="font-logo text-[18px] leading-tight font-normal text-ink">{n}</b>
               {label}
             </span>

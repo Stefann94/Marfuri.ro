@@ -104,20 +104,20 @@ export function DateRangeFields({
 
   const body = (
     <>
-      <div className="mx-3 mt-1.5 flex gap-3 border-b border-[#E4E4E7]">
+      <div className="mx-3 mt-1.5 flex gap-3 border-b border-[#BFCDDD]">
         <button type="button" onClick={() => setTab(0)} aria-pressed={tab === 0} className={tabCls(tab === 0)}>
           {tabs[0]}
-          <b className={`block truncate text-[14.5px] ${tab === 0 ? "font-bold text-ink" : "font-semibold text-[#3A404A]"}`}>{nice(draft.start)}</b>
+          <b className={`block truncate text-[14.5px] ${tab === 0 ? "font-bold text-ink" : "font-semibold text-[#16202B]"}`}>{nice(draft.start)}</b>
         </button>
         <button type="button" onClick={() => setTab(1)} aria-pressed={tab === 1} className={tabCls(tab === 1)}>
           {tabs[1]}
-          <b className={`block truncate text-[14.5px] ${tab === 1 ? "font-bold text-ink" : "font-semibold text-[#3A404A]"}`}>{draft.end ? nice(draft.end) : "nu contează"}</b>
+          <b className={`block truncate text-[14.5px] ${tab === 1 ? "font-bold text-ink" : "font-semibold text-[#16202B]"}`}>{draft.end ? nice(draft.end) : "nu contează"}</b>
         </button>
       </div>
       <MonthNav view={view} atFirst={atFirst} move={move} />
       <div className="grid grid-cols-7 px-3 pb-3">
         {DAYS.map((d) => (
-          <span key={d} className="py-1 text-center text-[11.5px] font-extrabold text-[#5E636B]">
+          <span key={d} className="py-1 text-center text-[11.5px] font-extrabold text-[#43505E]">
             {d}
           </span>
         ))}
@@ -140,8 +140,8 @@ export function DateRangeFields({
                     : inside
                       ? "bg-[#FBECEB] font-bold text-[#8E1712]"
                       : past
-                        ? "rounded-full font-semibold text-[#5E636B] opacity-45"
-                        : `rounded-full font-bold text-ink hover:bg-[#F4F4F5] ${d === today ? "ring-[1.5px] ring-ink ring-inset" : ""}`
+                        ? "rounded-full font-semibold text-[#43505E] opacity-45"
+                        : `rounded-full font-bold text-ink hover:bg-[#D9E3EF] ${d === today ? "ring-[1.5px] ring-ink ring-inset" : ""}`
                 }`}
               >
                 {parts(d)[2]}
@@ -153,7 +153,7 @@ export function DateRangeFields({
     </>
   );
   const footer = (
-    <div className="flex items-center gap-2.5 border-t border-[#EFEFF1] bg-[#FAFAFA] py-3 pr-3 pl-4">
+    <div className="flex items-center gap-2.5 border-t border-[#CCD8E6] bg-[#EDF2F8] py-3 pr-3 pl-4">
       <b className="min-w-0 flex-1 truncate text-[15px] text-ink">
         {short(draft.start)} → {draft.end ? short(draft.end) : "oricând"}
       </b>
@@ -299,7 +299,7 @@ export function DateField({
       </div>
       <div className="grid grid-cols-7 px-3 pb-3">
         {DAYS.map((d) => (
-          <span key={d} className="py-1 text-center text-[11.5px] font-extrabold text-[#5E636B]">
+          <span key={d} className="py-1 text-center text-[11.5px] font-extrabold text-[#43505E]">
             {d}
           </span>
         ))}
@@ -318,8 +318,8 @@ export function DateField({
                   d === value
                     ? "bg-brand-600 font-extrabold text-white"
                     : past
-                      ? "font-semibold text-[#5E636B] opacity-45"
-                      : `font-bold text-ink hover:bg-[#F4F4F5] ${d === today ? "ring-[1.5px] ring-ink ring-inset" : ""}`
+                      ? "font-semibold text-[#43505E] opacity-45"
+                      : `font-bold text-ink hover:bg-[#D9E3EF] ${d === today ? "ring-[1.5px] ring-ink ring-inset" : ""}`
                 }`}
               >
                 {parts(d)[2]}

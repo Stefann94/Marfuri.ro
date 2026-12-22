@@ -34,13 +34,13 @@
 }
 .sub {
   margin-top: 8px;
-  color: #3a404a;
+  color: #16202B;
 }
 
 /* caseta simplă. Fără overflow ascuns, ca ferestrele câmpurilor să poată ieși din ea */
 .tile {
   padding: 24px 18px;
-  border: 1px solid #dcdce0;
+  border: 1px solid #B6C5D7;
   background: #fff;
 }
 .calculator {
@@ -53,7 +53,7 @@
   gap: 16px;
   padding-block: 22px;
   border: 0;
-  background: linear-gradient(#363b43, #1b1e23);
+  background: linear-gradient(#0F2D4D, #0A2038);
   color: #fff;
 }
 .dark i {
@@ -81,13 +81,13 @@
   border-color: #fff;
 }
 .red .btn::before {
-  background: #1b1e23;
+  background: #0A2038;
 }
 .red .btn:hover::before {
-  background: #363b43;
+  background: #0F2D4D;
 }
 .red .btn:disabled::before {
-  background: #5e636b;
+  background: #43505E;
 }
 
 /* caseta cu poză: textul stă jos, peste partea întunecată */
@@ -165,7 +165,7 @@
   background: #a8180f;
 }
 .btn:disabled::before {
-  background: #5e636b;
+  background: #43505E;
 }
 
 /* câmpurile */
@@ -199,12 +199,12 @@
   font-weight: 600;
 }
 .input input::placeholder {
-  color: #5e636b;
+  color: #43505E;
   font-weight: 500;
   opacity: 1;
 }
 .input small {
-  color: #5e636b;
+  color: #43505E;
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
@@ -237,7 +237,7 @@
 .totals {
   margin-top: 20px;
   overflow: hidden;
-  background: #23272e;
+  background: #0E2A47;
   color: #fff;
 }
 .totals p {
@@ -263,7 +263,7 @@
 }
 .note {
   margin-top: 12px;
-  color: #5e636b;
+  color: #43505E;
   font-size: 16px;
 }
 
@@ -300,7 +300,7 @@
   margin-top: 12px;
 }
 .result dt {
-  color: #5e636b;
+  color: #43505E;
 }
 .result dd {
   font-weight: 700;
@@ -333,7 +333,7 @@
   margin-top: 14px !important;
 }
 .steps {
-  border: 1px solid #dcdce0;
+  border: 1px solid #B6C5D7;
   background: #fff;
 }
 .steps li {
@@ -346,7 +346,7 @@
   color: inherit;
 }
 .steps li + li {
-  border-top: 1px solid #dcdce0;
+  border-top: 1px solid #B6C5D7;
 }
 .steps li::after {
   display: none;
@@ -371,7 +371,7 @@
 }
 .steps p {
   margin-top: 4px;
-  color: #3a404a;
+  color: #16202B;
   font-size: 17px;
   line-height: 1.4;
 }
@@ -398,7 +398,7 @@
   scroll-margin-top: 112px;
 }
 .faq details {
-  border-bottom: 1px solid #dcdce0;
+  border-bottom: 1px solid #B6C5D7;
 }
 .faq summary {
   display: flex;
@@ -431,7 +431,7 @@
 }
 .faq details p {
   padding: 0 50px 18px 0;
-  color: #3a404a;
+  color: #16202B;
 }
 .faq details:last-of-type {
   border: 0;
@@ -452,12 +452,15 @@
   .all h3 {
     font-size: 22px;
   }
+  /* colțuri rotunjite, ca restul casetelor (caseta simplă nu-și taie conținutul: listele câmpurilor ies din ea) */
   .tile {
     padding: 28px;
+    border-radius: 12px;
   }
   .pic {
     min-height: 270px;
     padding: 24px 28px;
+    border-radius: 12px;
   }
   .calculator,
   .title,
@@ -649,7 +652,7 @@
   }
   .tile {
     padding: 16px;
-    border-color: #e4e4e7;
+    border-color: #BFCDDD;
   }
   .pic:not(li) {
     min-height: 200px;
@@ -664,7 +667,7 @@
   }
   .steps {
     overflow: hidden;
-    border-color: #e4e4e7;
+    border-color: #BFCDDD;
   }
   .dark i {
     width: var(--t-hs);

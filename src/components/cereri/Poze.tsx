@@ -41,7 +41,7 @@ export function PhotoStrip({ photos, label }: { photos: string[]; label: string 
           </button>
         ))}
         {more > 0 && (
-          <button type="button" onClick={() => setAt(3)} aria-label={`Încă ${more} ${more === 1 ? "poză" : "poze"}`} className={`${tile} grid place-items-center bg-[#EEEEF0] text-[14px] font-extrabold text-graphite transition-colors hover:bg-[#E4E4E7]`}>
+          <button type="button" onClick={() => setAt(3)} aria-label={`Încă ${more} ${more === 1 ? "poză" : "poze"}`} className={`${tile} grid place-items-center bg-[#EEEEF0] text-[14px] font-extrabold text-graphite transition-colors hover:bg-[#BFCDDD]`}>
             +{more}
           </button>
         )}

@@ -161,7 +161,8 @@
     isolation: isolate;
     bottom: 0;
     width: fit-content;
-    padding: 20px 0 24px;
+    /* în carusel textul urcă puțin (--loc-puncte), ca liniile de jos să încapă sub butoane */
+    padding: 20px 0 calc(24px + var(--loc-puncte, 0px));
   }
   .in::before {
     content: "";
@@ -176,7 +177,7 @@
   .hero {
     /* hero-ul umple ecranul până jos: ecranul minus bara de sus și navbarul (--sus).
        Pragurile sunt @container: pe prima pagină totul e micșorat cu --z (vezi globals.css), iar ecranul se împarte la --z */
-    --sus: 182px; /* până la 1280 px meniul stă pe un al doilea rând */
+    --sus: 166px; /* până la 1280 px meniul stă pe un al doilea rând */
     /* dar nu mai înalt decât la 1536 px: la fereastra îngustă și înaltă rămâne cu aceleași proporții */
     --hh: max(480px, min(calc(100vh / var(--z) - var(--sus)), 56cqw));
     --x: calc(var(--hh) / 4); /* panta 1:4 ≈ 14°, ca în navbar, dar pe grila de pixeli */
@@ -226,7 +227,7 @@
   }
   .in,
   .camion .in {
-    padding: clamp(14px, calc(var(--u) * 20), 22px) 0 clamp(16px, calc(var(--u) * 24), 26px);
+    padding: clamp(14px, calc(var(--u) * 20), 22px) 0 calc(clamp(16px, calc(var(--u) * 24), 26px) + var(--loc-puncte, 0px));
   }
   .title {
     font-size: clamp(32px, calc(var(--u) * var(--t)), calc(var(--t) * 1px + 4px));
@@ -264,7 +265,7 @@
     position: absolute;
     z-index: 2;
     right: 40px; /* mai spre marginea ecranului decât restul conținutului */
-    bottom: clamp(16px, calc(var(--u) * 24), 26px);
+    bottom: calc(clamp(16px, calc(var(--u) * 24), 26px) + var(--loc-puncte, 0px));
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -310,7 +311,7 @@
 
 @container (min-width: 1280px) {
   .hero {
-    --sus: 126px;
+    --sus: 110px;
   }
 }
 

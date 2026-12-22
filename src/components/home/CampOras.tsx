@@ -69,8 +69,9 @@ export function SchimbaOras({ className }: { className?: string }) {
 }
 
 /** Orașul, ales direct pe prima pagină. Se salvează imediat ce e ales.
-    `ascuns`: orașul e deja ales, așa că nu-l mai cerem; câmpul apare doar la „Schimbă orașul”. */
-export function CampOras({ countries, place, ascuns = false }: { countries: CountryItem[]; place?: Place; ascuns?: boolean }) {
+    `ascuns`: orașul e deja ales, așa că nu-l mai cerem; câmpul apare doar la „Schimbă orașul”.
+    `inline`: pe PC, mic, pe rândul titlului („Oferte noi lângă [oraș] · Locația mea”). */
+export function CampOras({ countries, place, ascuns = false, inline = false }: { countries: CountryItem[]; place?: Place; ascuns?: boolean; inline?: boolean }) {
   const [state, action, pending] = useActionState<ZoneState, FormData>(setCity, {});
   const [cur, setCur] = useState(place);
   const [err, setErr] = useState("");
@@ -97,7 +98,7 @@ export function CampOras({ countries, place, ascuns = false }: { countries: Coun
   const error = err || state.error;
   if (!arata) return null;
   return (
-    <div className={s.city}>
+    <div className={`${s.city} ${inline ? s.inline : ""}`}>
       <div className={`${s.cityRow} ${s.joined}`}>
         <div className={s.field}>
           <PlaceField key={`${cur?.country}|${cur?.text}`} label="În ce oraș ești?" cityName="oras" countryName="tara" countries={countries} defaultPlace={cur} placeholder="Alege orașul" allowWhole={false} onPlace={pick} />

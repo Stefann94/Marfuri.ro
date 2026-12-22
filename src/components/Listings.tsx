@@ -33,7 +33,7 @@ export async function LoadList({ items, empty }: { items: LoadListItem[]; empty?
     </div>
     <DoarPC>
     <div className="t-pc card overflow-hidden">
-      <div className={`hidden border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${loadGrid}`}>
+      <div className={`hidden border-b border-slate-200 bg-[#D9E3EF] px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${loadGrid}`}>
         <span>Încărcare</span>
         <span>Rută</span>
         <span>Vehicul</span>
@@ -87,7 +87,7 @@ export async function TruckList({ items, empty }: { items: TruckListItem[]; empt
     </div>
     <DoarPC>
     <div className="t-pc card overflow-hidden">
-      <div className={`hidden border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${truckGrid}`}>
+      <div className={`hidden border-b border-slate-200 bg-[#D9E3EF] px-4 py-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase ${truckGrid}`}>
         <span>Disponibil</span>
         <span>Liber în → direcția</span>
         <span>Vehicul</span>

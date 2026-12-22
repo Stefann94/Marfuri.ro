@@ -114,7 +114,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                         </div>
                       ) : (
                         <div>
-                          <b className="block text-[15px] font-bold text-[#3A404A]">Preț de stabilit</b>
+                          <b className="block text-[15px] font-bold text-[#16202B]">Preț de stabilit</b>
                           <small className="mt-0.5 block text-[13px] font-semibold text-[#6B717A]">Spui tu prețul</small>
                         </div>
                       )
@@ -134,14 +134,14 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                               <span className="flex flex-wrap items-center gap-1.5 text-[16px] font-extrabold">
                                 {l.fromCity} ({l.fromCountry}) → {l.toCity} ({l.toCountry})
                               </span>
-                              <span className="mt-1 block font-medium text-[#3A404A]">
+                              <span className="mt-1 block font-medium text-[#16202B]">
                                 Încărcare {fmtDate(l.loadDate)}
                                 {size && ` · ${size}`} · {vehicleShort(l.vehicle)}
                                 {l.price ? ` · ${fmtInt(l.price)} €` : ""}
                               </span>
                               <span className="mt-2 flex items-center gap-2">
                                 {logo ? (
-                                  <span className="size-6 shrink-0 overflow-hidden border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
+                                  <span className="size-6 shrink-0 overflow-hidden border border-[#BFCDDD] [&_svg]:size-full" aria-hidden>
                                     {logo}
                                   </span>
                                 ) : (
@@ -158,7 +158,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                     }
                     logo={
                       logo ? (
-                        <span className="size-[30px] shrink-0 overflow-hidden border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>
+                        <span className="size-[30px] shrink-0 overflow-hidden border border-[#BFCDDD] [&_svg]:size-full" aria-hidden>
                           {logo}
                         </span>
                       ) : (

@@ -114,7 +114,7 @@ export function FaqList({ items }: { items: Faq[] }) {
     <>
       <div className="divide-y divide-slate-200 overflow-hidden border border-slate-200 bg-white">
         {items.map((f) => (
-          <details key={f.q} className="group px-5 py-4 open:bg-slate-50/60">
+          <details key={f.q} className="group px-5 py-4 open:bg-[#D9E3EF]/60">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
               {f.q}
               <span aria-hidden className="text-xl leading-none text-slate-400 transition group-open:rotate-45">+</span>

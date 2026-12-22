@@ -9,6 +9,7 @@ import { getRoutes, getZone, visitorZone, type Zone } from "@/lib/zona";
 import { PHOTO } from "@/lib/pozeExemplu";
 import { firmPhoto } from "@/lib/pozeFirme";
 import { CampOras, SchimbaOras } from "./CampOras";
+import { peTelefon } from "@/lib/telefon";
 import { Carusel, type Fila } from "./Carusel";
 import { logoProba } from "./LogouriProba";
 import { Ruta } from "./Ruta";
@@ -159,7 +160,11 @@ export async function Aproape() {
   const title = zone ? `Aproape de ${zone.city}` : routes.length && onlyRoutes ? "Pe rutele tale" : "Oferte noi";
   const area = !zone ? "" : zone.radiusKm == null ? nom.countryName(zone.country) : `${zone.radiusKm} km${user ? " de tine" : ""}`;
   const radius = !zone ? "" : zone.radiusKm == null ? `Din toată țara: ${area}` : `Până la ${area}`;
-  const text = zone
+  // PC, fără oraș ales: alegerea orașului stă pe rândul titlului („Oferte noi lângă [oraș]”), nu într-un bloc separat deasupra
+  const inline = !saved && !zone && title === "Oferte noi" && !(await peTelefon());
+  const text = inline
+    ? "Cele mai noi mărfuri și camioane libere."
+    : zone
     ? far && !near
       ? `Acum nu e nimic ${zone.radiusKm == null ? `în ${area}` : `pe ${area}`}. Iată cele mai apropiate.`
       : `${radius}${routes.length ? " și pe rutele tale" : ""}${far ? ", apoi cele mai apropiate" : ""}.`
@@ -169,14 +174,22 @@ export async function Aproape() {
 
   return (
     <section id="aproape" className={s.sec}>
-      {!saved && <CampOras countries={countries} place={zone ? { text: zone.city, country: zone.country } : undefined} ascuns={!!zone} />}
+      {!saved && !inline && <CampOras countries={countries} place={zone ? { text: zone.city, country: zone.country } : undefined} ascuns={!!zone} />}
       <Carusel
         key={`${zone?.country}|${zone?.city}|${zone?.radiusKm}|${want}|${routes.map((r) => r.id).join()}`}
         tabs={tabs}
         first={want === "camioane" ? 1 : 0}
         head={
           <div>
-            <h2>{title}</h2>
+            {inline ? (
+              <div className={s.titluOras}>
+                <h2>{title}</h2>
+                <span className={s.langa}>lângă</span>
+                <CampOras countries={countries} inline />
+              </div>
+            ) : (
+              <h2>{title}</h2>
+            )}
             <p className={s.sub}>
               {text}{" "}
               {user ? (

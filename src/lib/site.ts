@@ -12,4 +12,21 @@ export const SITE = {
   phone: process.env.NEXT_PUBLIC_PHONE || (process.env.NODE_ENV === "development" ? "07XX XXX XXX" : ""),
 };
 
+/**
+ * Firma care deține site-ul: apare în paginile legale (Termeni, Confidențialitate, Cookies).
+ * Câmpurile goale apar acolo marcate cu galben, „de completat”: completează-le înainte de lansare.
+ */
+export const OPERATOR = {
+  /** denumirea firmei, ex. „Exemplu Transport SRL” */
+  firma: "",
+  cui: "",
+  regCom: "",
+  /** sediul social, ca în certificatul de înregistrare */
+  sediu: "",
+  /** adresa la care oamenii scriu pentru date personale și reclamații */
+  email: "",
+  /** unde stau datele: furnizorul de găzduire și al bazei de date, cu țara (ex. „Hostico, România”) */
+  gazduire: "",
+};
+
 export const absUrl = (path = "/") => `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;

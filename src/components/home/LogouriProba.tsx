@@ -154,7 +154,7 @@ const LOGO: Record<string, Logo> = {
     ),
   },
   Mega: {
-    bg: "#111318",
+    bg: "#0A2038",
     mark: <path d="M9 30V10h4l7 10 7-10h4v20h-4V17l-7 9.5L13 17v13z" fill="#ffd200" />,
   },
 };

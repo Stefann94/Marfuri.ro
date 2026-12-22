@@ -57,7 +57,7 @@ export function RegisterForm({ next }: { next: string }) {
             placeholder="ex. 14399840"
             className={inputCls}
           />
-          <button type="button" onClick={() => check(cui)} className="cursor-pointer bg-[#EEEEF0] px-3 py-1.5 text-[13px] font-bold text-graphite hover:bg-[#E4E4E7]">
+          <button type="button" onClick={() => check(cui)} className="cursor-pointer bg-[#EEEEF0] px-3 py-1.5 text-[13px] font-bold text-graphite hover:bg-[#BFCDDD]">
             {anaf.loading ? "Caut…" : "Caută la ANAF"}
           </button>
         </div>
@@ -83,7 +83,7 @@ export function RegisterForm({ next }: { next: string }) {
       <Inp name="parola" label="Parolă (cel puțin 8 caractere)" type="password" autoComplete="new-password" minLength={8} required />
       <ErrorBox>{state.error}</ErrorBox>
       <SubmitButton>Creează contul firmei</SubmitButton>
-      <p className="text-center text-[14.5px] text-[#3A404A]">
+      <p className="text-center text-[14.5px] text-[#16202B]">
         Ai deja cont?{" "}
         <Link href={`/cont/autentificare?next=${encodeURIComponent(next)}`} className="font-bold text-brand-600 underline underline-offset-[3px]">
           Intră în cont
