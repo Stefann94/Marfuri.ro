@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { and, asc, count, desc, eq, gte, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { companies, loads, trucks } from "@/db/schema";
@@ -122,7 +123,7 @@ export async function loadsForCity(citySlug: string, direction: "from" | "to", l
     .limit(limit);
 }
 
-export async function getLoad(id: number) {
+async function getLoadDb(id: number) {
   const [row] = await db
     .select({
       load: loads,
@@ -206,7 +207,7 @@ export async function trucksInCity(citySlug: string, limit = 10) {
     .limit(limit);
 }
 
-export async function getTruck(id: number) {
+async function getTruckDb(id: number) {
   const [row] = await db
     .select({
       truck: trucks,
@@ -234,7 +235,7 @@ export function siteStats() {
 }
 
 /** Statistici pentru o pagină de rută: număr de oferte, preț median, vehicule frecvente. */
-export async function routeStats(from: string, to: string) {
+async function routeStatsDb(from: string, to: string) {
   const route = and(eq(loads.fromCountry, from), eq(loads.toCountry, to));
   const [[active], [prices], vehicles, [truckCount]] = await Promise.all([
     db.select({ n: count() }).from(loads).where(and(activeLoad(), route)),
@@ -281,7 +282,7 @@ export async function countryRoutes(code: string, direction: "from" | "to") {
 
 /* ------------------------------------------------------------------ firme */
 
-export async function getCompany(slug: string) {
+async function getCompanyDb(slug: string) {
   const [c] = await db.select().from(companies).where(eq(companies.slug, slug)).limit(1);
   if (!c) return undefined;
   const [companyLoads, companyTrucks, [doneLoads], [doneTrucks]] = await Promise.all([
@@ -375,3 +376,9 @@ export async function searchCompanies(f: CompanyFilters) {
   ]);
   return { items, total };
 }
+
+/* o singură interogare pe cerere, chiar dacă titlul paginii (generateMetadata) și pagina o cer amândouă; datele rămân cele de acum */
+export const getLoad = cache(getLoadDb);
+export const getTruck = cache(getTruckDb);
+export const routeStats = cache(routeStatsDb);
+export const getCompany = cache(getCompanyDb);

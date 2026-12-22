@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteChrome";
 import { bannereMeniu } from "@/components/Band";
 import { PozeInainte } from "@/components/PozeInainte";
+import { PregatireHover } from "@/components/PregatireHover";
 import { PeBucati } from "@/components/PeBucati";
 import { TelefonPeLat } from "@/components/DoarPC";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ScrollToTop />
         <PeBucati />
         <PozeInainte bannere={bannereMeniu()} />
+        <PregatireHover />
         <main id="continut" className="flex-1">
           {children}
         </main>

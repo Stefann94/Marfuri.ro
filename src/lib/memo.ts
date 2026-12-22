@@ -5,7 +5,8 @@ export function memo<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promi
   const now = Date.now();
   const hit = store.get(key);
   if (hit && hit.expires > now) return hit.value as Promise<T>;
-  const value = fn();
+  // Promise.resolve: o interogare Drizzle se execută din nou la fiecare `await`; așa se execută o singură dată și se ține rezultatul
+  const value = Promise.resolve(fn());
   store.set(key, { expires: now + ttlMs, value });
   value.catch(() => store.delete(key));
   return value;

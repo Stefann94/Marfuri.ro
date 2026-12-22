@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   output: "standalone",
+  experimental: {
+    // o pagină pregătită la hover (vezi PregatireHover.tsx) e folosită cel mult 30 s, apoi se cere din nou;
+    // paginile cerute la clic rămân necache-uite (dynamic: 0, implicit)
+    staleTimes: { static: 30 },
+  },
   // pozele vin gata făcute din public/poze (scripts/poze.mjs), nu se prelucrează la cerere
   images: {
     loader: "custom",
