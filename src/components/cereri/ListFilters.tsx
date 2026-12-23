@@ -19,7 +19,7 @@ export async function ListFilters({ action, p, weightLabel, countries }: { actio
   const n = [p.from || p.fromCity, p.to || p.toCity, p.date, p.vehicle, p.weight, p.verified].filter(Boolean).length;
   // lipită sus doar dacă încape toată pe ecran (bara de sus + coloana ≈ 690 px pe ecrane late, 745 px pe cele de 1024–1279)
   return (
-    <div className="lg:top-[165px] xl:top-[112px] lg:[@media(min-height:745px)]:sticky xl:[@media(min-height:690px)]:sticky">
+    <div className="lg:top-[165px] xl:top-[158px] lg:[@media(min-height:745px)]:sticky xl:[@media(min-height:736px)]:sticky">
       {/* Pe ecrane înguste filtrele stau ascunse sub un buton, ca rezultatele să apară imediat (merge fără JavaScript). */}
       <input type="checkbox" id="arata-filtre" className="peer sr-only" />
       <label

@@ -170,7 +170,7 @@ export function ReqCard({
   return (
     <article
       id={id}
-      className={`grid scroll-mt-24 grid-cols-1 items-center gap-3 border bg-white p-4 transition hover:border-[#B4B4BB] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
+      className={`grid scroll-mt-24 xl:scroll-mt-[142px]grid-cols-1 items-center gap-3 border bg-white p-4 transition hover:border-[#B4B4BB] hover:shadow-[0_12px_28px_-20px_rgb(20_22_26/0.45)] ${compact ? "" : "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_210px] md:gap-5 md:px-5 md:py-[18px]"} ${
         highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
       }`}
     >
@@ -231,7 +231,7 @@ export function TripCard({
   return (
     <article
       id={id}
-      className={`scroll-mt-24 overflow-hidden border bg-white transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] ${
+      className={`scroll-mt-24 xl:scroll-mt-[142px]overflow-hidden border bg-white transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] ${
         highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
       }`}
     >
@@ -337,7 +337,7 @@ export function TruckCard({
   return (
     <article
       id={id}
-      className={`grid scroll-mt-24 grid-cols-1 items-center gap-4 border bg-white px-4 py-4 transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] md:grid-cols-[minmax(0,1.5fr)_200px_minmax(0,1fr)_194px] md:gap-6 md:px-[22px] md:py-[18px] ${
+      className={`grid scroll-mt-24 xl:scroll-mt-[142px]grid-cols-1 items-center gap-4 border bg-white px-4 py-4 transition-[border-color,box-shadow] duration-200 hover:border-[#C8C8CD] hover:shadow-[0_12px_26px_-18px_rgb(16_18_22/0.4)] md:grid-cols-[minmax(0,1.5fr)_200px_minmax(0,1fr)_194px] md:gap-6 md:px-[22px] md:py-[18px] ${
         highlight || mine ? "border-graphite shadow-[0_0_0_3px_rgb(42_46_53/0.08)]" : "border-[#E4E4E7]"
       }`}
     >

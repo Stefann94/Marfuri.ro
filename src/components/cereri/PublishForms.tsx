@@ -23,7 +23,7 @@ const fmtD = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? fmtDate(iso) : 
 
 function Side({ who, preview, button, note, after }: { who: Who; preview: ReactNode; button: ReactNode; note: string; after?: string[] }) {
   return (
-    <aside className="flex flex-col gap-4 lg:sticky lg:top-[165px] xl:top-[112px]">
+    <aside className="flex flex-col gap-4 lg:sticky lg:top-[165px] xl:top-[158px]">
       <div>
         <div className="mb-2 ml-0.5 text-[11.5px] font-extrabold tracking-[0.07em] text-[#6B717A] uppercase">Publici ca</div>
         <div className="flex items-center gap-3 border border-[#E4E4E7] bg-white px-4 py-3.5">

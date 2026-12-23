@@ -183,15 +183,16 @@ export function WinField({ label, optional, icon, text, empty, end, ariaText, op
         setPlace({ up: false, right: false, shift: over > 0 ? Math.max(0, Math.min(over + 2, b.bottom + 10 - 68)) : 0 });
         return;
       }
-      // 140 px = bara de sus, care rămâne lipită
-      const up = b.bottom + need > window.innerHeight && b.top - need > 140;
+      // 140 px = bara de sus, care rămâne lipită (de la 1280 px, cu bara de scurtături, 18 px în plus)
+      const sus = window.matchMedia("(min-width: 1280px)").matches ? 18 : 0;
+      const up = b.bottom + need > window.innerHeight && b.top - need > 140 + sus;
       const over = up ? 0 : b.bottom + need - window.innerHeight;
       // coloana de filtre e lipită de ecran: derularea n-o mișcă, așa că fereastra urcă peste câmp cât lipsește
       let sticky = false;
       for (let n = wrap.current?.parentElement; n && !sticky; n = n.parentElement) sticky = getComputedStyle(n).position === "sticky";
-      setPlace({ up, right: b.left + el.offsetWidth > window.innerWidth - 12, shift: sticky && over > 0 ? Math.max(0, Math.min(over, b.bottom + 10 - 146)) : 0 });
+      setPlace({ up, right: b.left + el.offsetWidth > window.innerWidth - 12, shift: sticky && over > 0 ? Math.max(0, Math.min(over, b.bottom + 10 - 146 - sus)) : 0 });
       // în rest derulăm pagina cât lipsește, fără să ascundem câmpul sub bara de sus
-      const missing = Math.min(over, b.top - 150);
+      const missing = Math.min(over, b.top - 150 - sus);
       if (!sticky && missing > 0) window.scrollBy({ top: missing, behavior: "smooth" });
     };
     measure();

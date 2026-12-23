@@ -4,6 +4,12 @@
   min-width: 0;
   scroll-margin-top: 112px;
 }
+/* pe PC rămâne sus și bara de scurtături (46 px) */
+@media (min-width: 896px) {
+  .sec {
+    scroll-margin-top: 158px;
+  }
+}
 .sec + .sec {
   margin-top: 14px;
 }

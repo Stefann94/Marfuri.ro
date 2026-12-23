@@ -32,6 +32,12 @@
 .part {
   scroll-margin-top: 112px;
 }
+/* de la 1280 px rămâne sus și bara de scurtături (46 px) */
+@media (min-width: 1280px) {
+  .part {
+    scroll-margin-top: 158px;
+  }
+}
 .part + .part,
 form + .part {
   margin-top: 30px;

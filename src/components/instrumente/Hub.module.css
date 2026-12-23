@@ -100,6 +100,12 @@
   box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
   scroll-margin-top: 110px;
 }
+/* de la 1280 px rămâne sus și bara de scurtături (46 px) */
+@media (min-width: 1280px) {
+  .tile {
+    scroll-margin-top: 156px;
+  }
+}
 /* chenarul ales din meniul „Instrumente”: roșu, până alegi altceva sau dai clic în altă parte */
 .tile {
   outline: 3px solid transparent;
@@ -835,7 +841,8 @@
   }
   .side {
     position: sticky;
-    top: 100px;
+    /* sub navbar (72 px) și bara de scurtături (46 px), cu 28 px liberi */
+    top: 146px;
     display: block;
   }
 }

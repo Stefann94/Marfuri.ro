@@ -397,6 +397,12 @@
 .faq {
   scroll-margin-top: 112px;
 }
+/* pe PC rămâne sus și bara de scurtături (46 px) */
+@media (min-width: 896px) {
+  .faq {
+    scroll-margin-top: 158px;
+  }
+}
 .faq details {
   border-bottom: 1px solid #dcdce0;
 }

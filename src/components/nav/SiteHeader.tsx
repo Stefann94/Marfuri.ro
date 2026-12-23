@@ -350,9 +350,10 @@ const SCURTATURI = [
   { href: "/ghiduri", label: "Ghiduri", icon: Book },
 ];
 
-function Scurtaturi() {
+function Scurtaturi({ sticky }: { sticky: boolean }) {
+  // lipită sub navbar (72 px), ca la scroll să rămână tot antetul la fel; tabla siglei (z-40, din navbar) stă peste ea
   return (
-    <div data-scalare className="@container t-pc">
+    <div data-scalare className={`@container t-pc ${sticky ? "sticky top-[72px] z-30" : ""}`}>
       <nav aria-label="Scurtături" className={sc.wrap}>
         {SCURTATURI.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className={sc.item}>
@@ -441,8 +442,8 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           <NavLink href="/preturi">Prețuri</NavLink>
         </nav>
       </header>
-      {/* sub navbar, nu fixă: se duce odată cu pagina, iar navbarul rămâne sus */}
-      <Scurtaturi />
+      {/* sub navbar; la scroll rămâne lipită de el */}
+      <Scurtaturi sticky={sticky} />
       </DoarPC>
       {sticky && <PhoneTabs loggedIn={!!user} unread={user?.unreadMessages ?? 0} />}
     </>

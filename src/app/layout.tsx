@@ -10,6 +10,7 @@ import { PeBucati } from "@/components/PeBucati";
 import { TelefonPeLat } from "@/components/DoarPC";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { FereastraHost } from "@/components/fereastra/Fereastra";
+import { Asistent } from "@/components/asistent/Asistent";
 import { SiteHeader, type NavUser } from "@/components/nav/SiteHeader";
 import { getCurrentUser, initials } from "@/lib/auth";
 import { navInbox } from "@/lib/inbox";
@@ -74,6 +75,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </main>
         <div className="contents" data-cadru>
           <SiteFooter />
+          {/* asistentul (butonul din dreapta jos); nu apare în paginile deschise într-o fereastră */}
+          {/* online doar cu cheia Anthropic pusă; pe serverul de lucru (npm run dev) se vede oricum, ca să se poată încerca */}
+          {(process.env.ANTHROPIC_API_KEY || process.env.NODE_ENV === "development") && <Asistent />}
         </div>
         <FereastraHost />
       </body>

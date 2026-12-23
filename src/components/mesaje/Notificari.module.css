@@ -471,6 +471,13 @@
     margin-left: auto;
   }
 }
+/* de la 1280 px rămâne sus și bara de scurtături (46 px) */
+@media (min-width: 1280px) {
+  .right,
+  .menu {
+    top: 142px;
+  }
+}
 @media (min-width: 1360px) {
   .wrap {
     grid-template-columns: 250px minmax(0, 1fr) minmax(0, 430px);
