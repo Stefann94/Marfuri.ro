@@ -102,7 +102,7 @@ export default async function LoadDetailPage({ params }: Props) {
                 <span className="block text-[16px] font-extrabold">
                   {l.fromCity} ({l.fromCountry}) → {l.toCity} ({l.toCountry})
                 </span>
-                <span className="mt-1 block font-medium text-[#16202B]">
+                <span className="mt-1 block font-medium text-[#3A404A]">
                   {[`Încărcare ${fmtDate(l.loadDate)}`, l.weightT != null && `${fmtNum(l.weightT)} t`, vehicleLabel(l.vehicle), fmtPrice(l.price, l.currency)].filter(Boolean).join(" · ")}
                 </span>
                 <span className="mt-1 block">{company.name}</span>

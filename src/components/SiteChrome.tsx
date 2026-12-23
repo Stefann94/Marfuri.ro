@@ -12,7 +12,7 @@ export async function SiteFooter() {
   const { countries, popular, countryName, routePath } = await getRef();
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-gradient-to-b from-[#0F2D4D] to-[#0A2038] text-white mt-10 md:mt-24">
+    <footer className="bg-gradient-to-b from-[#363B43] to-[#1B1E23] text-white mt-10 md:mt-24">
       <div className="t-foot t-tel">
         <Link href="/marfuri">Caută marfă</Link>
         <Link href="/camioane">Caută camion</Link>

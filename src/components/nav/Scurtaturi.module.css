@@ -1,0 +1,100 @@
+/* Bara de scurtături de sub navbar (PC, de la 1280 px): grafit, opțiuni egale despărțite de linii fine.
+   Începe la 20 px după tabla siglei (care coboară peste ea) și se termină la marginea navbarului, unde se termină „Publică”.
+   Lățimea tablei: 2 × spațiul lateral + sigla (înălțimea × 1434/248), ca în SiteHeader. */
+.wrap {
+  display: none;
+}
+@container (min-width: 1280px) {
+  .wrap {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: stretch;
+    height: 46px;
+    padding: 0 var(--margine) 0 calc(var(--margine) + 24px + 30px * 1434 / 248 + 20px);
+    background: #23272e;
+    color: #e3e6ea;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+}
+@container (min-width: 1440px) {
+  .wrap {
+    padding-left: calc(var(--margine) + 36px + 32px * 1434 / 248 + 20px);
+  }
+}
+@container (min-width: 1600px) {
+  .wrap {
+    padding-left: calc(var(--margine) + 60px + 40px * 1434 / 248 + 20px);
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 7px;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.item + .item::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  left: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 0.1);
+}
+.item svg {
+  flex: none;
+  color: #9aa0a8;
+  transition: color 0.15s;
+}
+/* la trecerea cu mouse-ul: text alb și o linie roșie jos */
+.item::after {
+  content: "";
+  position: absolute;
+  right: 18%;
+  bottom: 0;
+  left: 18%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-brand-600);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.item:hover,
+.item:focus-visible {
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+}
+.item:hover svg,
+.item:focus-visible svg {
+  color: #fff;
+}
+.item:hover::after,
+.item:focus-visible::after {
+  transform: none;
+}
+/* pe ecranele late: mai aerisit, cu text puțin mai mare */
+@container (min-width: 1536px) {
+  .wrap {
+    font-size: 14px;
+  }
+  .item {
+    gap: 8px;
+    padding: 0 12px;
+  }
+}
+/* sub 1366 px: fără iconițe, ca să încapă tot textul */
+@container (max-width: 1365px) {
+  .item svg {
+    display: none;
+  }
+}

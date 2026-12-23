@@ -26,7 +26,7 @@ function Side({ who, preview, button, note, after }: { who: Who; preview: ReactN
     <aside className="flex flex-col gap-4 lg:sticky lg:top-[165px] xl:top-[112px]">
       <div>
         <div className="mb-2 ml-0.5 text-[11.5px] font-extrabold tracking-[0.07em] text-[#6B717A] uppercase">Publici ca</div>
-        <div className="flex items-center gap-3 border border-[#BFCDDD] bg-white px-4 py-3.5">
+        <div className="flex items-center gap-3 border border-[#E4E4E7] bg-white px-4 py-3.5">
           <span className="flex size-[42px] shrink-0 items-center justify-center bg-graphite font-logo text-base text-white">
             {who.company.slice(0, 2).toUpperCase()}
           </span>
@@ -50,12 +50,12 @@ function Side({ who, preview, button, note, after }: { who: Who; preview: ReactN
       {button}
       <p className="mx-1.5 text-center text-[13px] leading-[1.45] font-medium text-[#6B717A]">{note}</p>
       {after && (
-        <div className=" border border-[#BFCDDD] bg-white px-[18px] py-4">
+        <div className=" border border-[#E4E4E7] bg-white px-[18px] py-4">
           <div className="mb-2.5 text-[11.5px] font-extrabold tracking-[0.07em] text-[#6B717A] uppercase">După ce publici</div>
           <ol className="flex flex-col gap-2.5">
             {after.map((t, i) => (
-              <li key={i} className="flex gap-2.5 text-sm leading-[1.4] font-medium text-[#16202B]">
-                <span className="flex size-[22px] shrink-0 items-center justify-center border border-[#BFCDDD] bg-[#EDF2F8] font-logo text-xs text-graphite">{i + 1}</span>
+              <li key={i} className="flex gap-2.5 text-sm leading-[1.4] font-medium text-[#3A404A]">
+                <span className="flex size-[22px] shrink-0 items-center justify-center border border-[#E4E4E7] bg-[#FAFAFA] font-logo text-xs text-graphite">{i + 1}</span>
                 {t}
               </li>
             ))}
@@ -118,8 +118,8 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
 
   return (
     <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
-      <div className="border border-[#BFCDDD] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#BFCDDD] px-4 py-[18px] sm:px-6">
+      <div className="border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#E4E4E7] px-4 py-[18px] sm:px-6">
           <h2 className="font-[family-name:var(--font-titlu)] text-[22px] leading-tight font-bold text-ink">Marfa ta</h2>
           <span className="text-[13px] font-semibold text-[#6B717A]">
             <span className="text-brand-600">*</span> obligatoriu, restul opțional
@@ -127,7 +127,7 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
         </div>
 
         {/* traseul, mare, și datele */}
-        <div className="border-b border-[#BFCDDD] bg-gradient-to-b from-white to-[#EDF2F8] px-4 py-5 sm:px-6">
+        <div className="border-b border-[#E4E4E7] bg-gradient-to-b from-white to-[#FAFAFA] px-4 py-5 sm:px-6">
           <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
             <div className="min-w-0">
               <div className={`mb-1.5 ${lab}`}>
@@ -140,7 +140,7 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
 
             <div className="hidden flex-col items-center gap-2.5 pt-[22px] md:flex" aria-hidden>
               {km != null ? (
-                <span className="border border-[#BFCDDD] bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold whitespace-nowrap text-[#16202B]">≈ {fmtInt(km)} km</span>
+                <span className="border border-[#E4E4E7] bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold whitespace-nowrap text-[#3A404A]">≈ {fmtInt(km)} km</span>
               ) : (
                 <span className="h-6" />
               )}
@@ -225,7 +225,7 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
         <Group title="Preț și contact" />
         <Row label="Preț" sub="un preț clar aduce acceptări mai rapide">
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex border border-[#BFCDDD] bg-[#EDF2F8] p-1">
+            <div className="inline-flex border border-[#E4E4E7] bg-[#FAFAFA] p-1">
               {[
                 ["pret", "Ofer un preț"],
                 ["oferte", "Aștept oferte"],
@@ -404,7 +404,7 @@ function ExactAddress({ name, label, placeholder, right }: { name: string; label
   if (open) return <Box name={name} icon="pin" placeholder={placeholder} aria-label={`${label} (opțional)`} maxLength={160} autoFocus className="mt-2" />;
   return (
     <div className={`mt-2 flex min-h-[30px] items-center ${right ? "md:justify-end" : ""}`}>
-      <button type="button" onClick={() => setOpen(true)} className="border-b-[1.5px] border-dashed border-[#A1A1AA] text-[13px] font-bold text-[#16202B] transition-colors hover:border-graphite hover:text-ink">
+      <button type="button" onClick={() => setOpen(true)} className="border-b-[1.5px] border-dashed border-[#A1A1AA] text-[13px] font-bold text-[#3A404A] transition-colors hover:border-graphite hover:text-ink">
         + adresa exactă
       </button>
     </div>
@@ -416,13 +416,13 @@ function ExactAddress({ name, label, placeholder, right }: { name: string; label
 /** Tipurile arătate ca plăcuțe; restul sunt la „Alt tip”. */
 const COMMON_TRUCKS = ["prelata", "mega", "frigorific", "box", "platforma", "duba"];
 
-const lab = "text-[11.5px] font-extrabold tracking-[0.07em] text-[#16202B] uppercase";
+const lab = "text-[11.5px] font-extrabold tracking-[0.07em] text-[#3A404A] uppercase";
 const Star = () => <span className="text-brand-600"> *</span>;
 
 /** Un rând al foii: întrebarea în stânga, răspunsul în dreapta. */
 function Row({ label, sub, req, children }: { label: string; sub: string; req?: boolean; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-1 gap-2 border-b border-[#CCD8E6] px-4 py-3.5 last:border-b-0 sm:px-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-5">
+    <div className="grid grid-cols-1 gap-2 border-b border-[#EFEFF1] px-4 py-3.5 last:border-b-0 sm:px-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-5">
       <div className="md:pt-2.5">
         <b className="block text-[14.5px] font-bold text-ink">
           {label}
@@ -437,7 +437,7 @@ function Row({ label, sub, req, children }: { label: string; sub: string; req?: 
 
 function Group({ title }: { title: string }) {
   return (
-    <div className="flex items-center gap-3 px-4 pt-4 pb-1 text-[11.5px] font-extrabold tracking-[0.08em] text-[#6B717A] uppercase after:h-px after:flex-1 after:bg-[#BFCDDD] sm:px-6">
+    <div className="flex items-center gap-3 px-4 pt-4 pb-1 text-[11.5px] font-extrabold tracking-[0.08em] text-[#6B717A] uppercase after:h-px after:flex-1 after:bg-[#E4E4E7] sm:px-6">
       {title}
     </div>
   );
@@ -533,7 +533,7 @@ function TruckTiles(props: TilesProps) {
           </>
         ) : (
           <>
-            <b className="text-[13px] font-bold text-[#16202B]">Alt tip ▾</b>
+            <b className="text-[13px] font-bold text-[#3A404A]">Alt tip ▾</b>
             <small className="text-[11px] font-semibold text-[#6B717A]">încă {rest.length}</small>
           </>
         )}
@@ -588,7 +588,7 @@ const emptySpec = (vehicul: string): Spec => ({ vehicul, capacitate: "", lungime
 function SavedPicker({ saved, pick, short, onPick, onNew }: { saved: SavedTruck[]; pick: number | null; short: (slug: string) => string; onPick: (t: SavedTruck) => void; onNew: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-2 px-4 pt-3 pb-1.5 sm:px-6">
-      <span className="mr-1 text-[13px] font-bold text-[#16202B]">Camioanele tale</span>
+      <span className="mr-1 text-[13px] font-bold text-[#3A404A]">Camioanele tale</span>
       {saved.map((t) => {
         const on = pick === t.id;
         const info = [short(t.vehicle), t.capacityT != null ? `${numTxt(t.capacityT)} t` : null, t.plate].filter(Boolean).join(" · ");
@@ -613,7 +613,7 @@ function SavedPicker({ saved, pick, short, onPick, onNew }: { saved: SavedTruck[
         aria-pressed={pick === null}
         onClick={onNew}
         className={`flex h-[46px] items-center border-[1.5px] border-dashed px-3 text-[13.5px] font-bold transition-colors ${
-          pick === null ? "border-graphite text-ink" : "border-[#D4D4D8] text-[#16202B] hover:border-[#A1A1AA]"
+          pick === null ? "border-graphite text-ink" : "border-[#D4D4D8] text-[#3A404A] hover:border-[#A1A1AA]"
         }`}
       >
         + Camion nou
@@ -682,8 +682,8 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
 
   return (
     <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
-      <div className="border border-[#BFCDDD] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#BFCDDD] px-4 py-[18px] sm:px-6">
+      <div className="border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#E4E4E7] px-4 py-[18px] sm:px-6">
           <h2 className="font-[family-name:var(--font-titlu)] text-[22px] leading-tight font-bold text-ink">Camionul tău liber</h2>
           <span className="text-[13px] font-semibold text-[#6B717A]">
             <span className="text-brand-600">*</span> obligatoriu, restul opțional
@@ -691,7 +691,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
         </div>
 
         {/* traseul, mare, și data */}
-        <div className="border-b border-[#BFCDDD] bg-gradient-to-b from-white to-[#EDF2F8] px-4 py-5 sm:px-6">
+        <div className="border-b border-[#E4E4E7] bg-gradient-to-b from-white to-[#FAFAFA] px-4 py-5 sm:px-6">
           <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
             <div className="min-w-0">
               <div className={`mb-1.5 ${lab}`}>
@@ -715,7 +715,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
 
             <div className="hidden flex-col items-center gap-2.5 pb-[30px] md:flex" aria-hidden>
               {km != null ? (
-                <span className="border border-[#BFCDDD] bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold whitespace-nowrap text-[#16202B]">≈ {fmtInt(km)} km</span>
+                <span className="border border-[#E4E4E7] bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold whitespace-nowrap text-[#3A404A]">≈ {fmtInt(km)} km</span>
               ) : (
                 <span className="h-6" />
               )}
@@ -750,7 +750,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
                 />
               )}
               <div className="mt-2 flex min-h-[30px] items-center md:justify-end">
-                <div className="inline-flex border border-[#BFCDDD] bg-[#EDF2F8] p-[3px]">
+                <div className="inline-flex border border-[#E4E4E7] bg-[#FAFAFA] p-[3px]">
                   {[
                     ["tara", "Țară / oraș"],
                     ["oriunde", "Oriunde"],
@@ -873,7 +873,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
         }
         button={
           <div className="flex flex-col gap-3">
-            <div className=" border border-[#BFCDDD] bg-white px-4 py-3.5">
+            <div className=" border border-[#E4E4E7] bg-white px-4 py-3.5">
               <label className="flex cursor-pointer items-start gap-2.5 select-none">
                 <input type="checkbox" name="salveaza" value="1" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="peer sr-only" />
                 <span className="mt-px flex size-5 shrink-0 items-center justify-center border-[1.5px] border-[#B4B4BB] bg-white text-transparent peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">

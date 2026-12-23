@@ -111,7 +111,7 @@ export default async function TruckDetailPage({ params }: Props) {
                 <span className="block text-[16px] font-extrabold">
                   {t.fromCity} ({t.fromCountry}) → {dest}
                 </span>
-                <span className="mt-1 block font-medium text-[#16202B]">
+                <span className="mt-1 block font-medium text-[#3A404A]">
                   {[`Liber ${fmtDate(t.availableFrom)}${t.availableTo && t.availableTo !== t.availableFrom ? ` – ${fmtDate(t.availableTo)}` : ""}`, vehicleLabel(t.vehicle), t.capacityT != null && `${fmtNum(t.capacityT)} t`].filter(Boolean).join(" · ")}
                 </span>
                 <span className="mt-1 block">{company.name}</span>

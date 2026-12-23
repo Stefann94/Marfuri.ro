@@ -6,7 +6,8 @@ import {
 } from "@/components/icons";
 import { AuthLink } from "./AuthLink";
 import { Dropdown, NavLink } from "./NavClient";
-import { navItem, navItemIdle } from "./styles";
+import sc from "./Scurtaturi.module.css";
+import { navFont, navItem, navItemIdle } from "./styles";
 import { PhoneHeader, PhoneTabs } from "@/components/phone/PhoneNav";
 import { loadsOf, trucksOf } from "@/components/phone/ui";
 import { Logo } from "@/components/brand/Logo";
@@ -56,9 +57,9 @@ function LineRow({ href, icon, title, text, compact }: { href: string; icon: Rea
   return (
     <Link
       href={href}
-      className={`group/row flex items-center border-t border-[#CCD8E6] px-5 ${compact ? "gap-3 py-2.5" : "gap-3.5 py-3.5"} transition-[background-color,box-shadow] hover:bg-[#EDF2F8] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#EDF2F8] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
+      className={`group/row flex items-center border-t border-[#EFEFF1] px-5 ${compact ? "gap-3 py-2.5" : "gap-3.5 py-3.5"} transition-[background-color,box-shadow] hover:bg-[#FAFAFA] hover:shadow-[inset_3px_0_0_#C8201A] focus-visible:bg-[#FAFAFA] focus-visible:shadow-[inset_3px_0_0_#C8201A] focus-visible:outline-none`}
     >
-      <span className={`flex shrink-0 items-center justify-center bg-[#D9E3EF] text-graphite ${compact ? "size-[34px] [&_svg]:size-[18px]" : "size-[42px]"}`}>{icon}</span>
+      <span className={`flex shrink-0 items-center justify-center bg-[#F4F4F5] text-graphite ${compact ? "size-[34px] [&_svg]:size-[18px]" : "size-[42px]"}`}>{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className={`${compact ? "text-[15px]" : "text-[16px]"} leading-tight font-bold text-ink transition-colors group-hover/row:text-brand-600 group-focus-visible/row:text-brand-600`}>{title}</span>
         {text && <span className={`mt-0.5 leading-snug text-muted ${compact ? "text-[13px]" : "text-[14px]"}`}>{text}</span>}
@@ -120,7 +121,7 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
   return (
     <Dropdown
       align="right"
-      buttonClass="group relative flex min-h-[42px] cursor-pointer items-center px-5 @min-[1280px]:@max-[1440px]:px-4 text-[15.5px] font-bold whitespace-nowrap text-white"
+      buttonClass={`group relative flex min-h-[42px] cursor-pointer items-center px-5 @min-[1280px]:@max-[1440px]:px-4 text-[17px] ${navFont} whitespace-nowrap text-white`}
       trigger={
         <>
           {/* singurul buton din bară: rotunjit, cu „+” în față */}
@@ -149,7 +150,7 @@ function PublishMenu({ loggedIn }: { loggedIn: boolean }) {
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#DC2A21] to-[#B8190F] text-white"><Box width={24} height={24} /></span>
             <span><span className="block text-[15px] font-bold text-ink">Am marfă de transportat</span><span className="text-[13px] text-muted">Transportatorii o văd și o pot accepta</span></span>
           </Link>
-          <Link href="/publica/camion" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#D4D4D8] hover:bg-[#EDF2F8]">
+          <Link href="/publica/camion" className="flex items-center gap-3.5 rounded-xl border-[1.5px] border-line p-3.5 hover:border-[#D4D4D8] hover:bg-[#FAFAFA]">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-graphite text-white"><Truck width={24} height={24} /></span>
             <span><span className="block text-[15px] font-bold text-ink">Am camion liber</span><span className="text-[13px] text-muted">Firmele cu marfă îl văd și îl pot accepta</span></span>
           </Link>
@@ -198,11 +199,11 @@ function NotificationsMenu({ user }: { user: NavUser }) {
             <Link
               key={n.id}
               href={n.href}
-              className={`relative flex gap-3 border-b border-[#BFCDDD] px-5 py-3 last:border-b-0 hover:bg-[#D9E3EF] ${n.unread ? "bg-[#FBECEB]" : ""}`}
+              className={`relative flex gap-3 border-b border-[#E4E4E7] px-5 py-3 last:border-b-0 hover:bg-[#F4F4F5] ${n.unread ? "bg-[#FBECEB]" : ""}`}
             >
               <span
                 className={`flex size-9 shrink-0 items-center justify-center rounded-[6px] ${
-                  n.kind === "load" ? "bg-brand-600 text-white" : "bg-[#D9E3EF] text-ink"
+                  n.kind === "load" ? "bg-brand-600 text-white" : "bg-[#F4F4F5] text-ink"
                 }`}
               >
                 <Icon width={19} height={19} />
@@ -227,7 +228,7 @@ function AccountMenu({ user }: { user: NavUser }) {
       label="Contul meu"
       buttonClass="mr-1.5 ml-1.5 flex min-h-[42px] items-center gap-1 rounded-[4px] p-1 pr-3 text-graphite shadow-[inset_0_0_0_1.5px_#C9C9CE] transition hover:bg-[#FFF8F7] hover:shadow-[inset_0_0_0_1.5px_var(--color-brand-600)]"
       openClass="border-brand-600 bg-[#FFF8F7]"
-      trigger={<><span className="flex size-[34px] items-center justify-center rounded-[3px] bg-graphite text-[13px] font-extrabold text-white">{initials(user.name)}</span><span className="ml-1.5 max-w-[110px] truncate text-[16px] font-bold text-ink @min-[1024px]:@max-[1280px]:max-w-[190px] @min-[1440px]:max-w-[130px] @min-[1600px]:max-w-[220px]">{user.name}</span><ChevronDown /></>}
+      trigger={<><span className="flex size-[34px] items-center justify-center rounded-[3px] bg-graphite text-[13px] font-extrabold text-white">{initials(user.name)}</span><span className={`ml-1.5 max-w-[110px] truncate text-[17px] ${navFont} text-ink @min-[1024px]:@max-[1280px]:max-w-[190px] @min-[1440px]:max-w-[130px] @min-[1600px]:max-w-[220px]`}>{user.name}</span><ChevronDown /></>}
       title="Contul meu"
       meta={user.company}
       width={540}
@@ -252,7 +253,7 @@ function AccountMenu({ user }: { user: NavUser }) {
           <Link
             key={a.href}
             href={a.href}
-            className={`flex min-h-[46px] items-center gap-3 rounded-[6px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#D9E3EF] ${i === 0 ? "bg-[#D9E3EF]" : ""}`}
+            className={`flex min-h-[46px] items-center gap-3 rounded-[6px] px-3 py-2 text-[15.5px] leading-tight font-semibold text-ink hover:bg-[#F4F4F5] ${i === 0 ? "bg-[#F4F4F5]" : ""}`}
           >
             <a.icon width={20} height={20} className={`shrink-0 ${i === 0 ? "text-brand-600" : "text-muted"}`} />
             {a.label}
@@ -275,7 +276,7 @@ function TrustStrip({ loads, trucks }: { loads?: number; trucks?: number }) {
   const item = "flex items-center gap-2 whitespace-nowrap";
   const ic = { width: 18, height: 18, className: "text-[#7FD39A]" };
   return (
-    <div data-scalare className="@container t-pc bg-[#0E2A47] text-[14.5px] font-medium text-[#E3E6EA]">
+    <div data-scalare className="@container t-pc bg-[#23272E] text-[14.5px] font-medium text-[#E3E6EA]">
       <div className="flex h-[38px] items-center gap-6 px-(--margine)">
         <span className={item}>
           <Shield {...ic} />
@@ -328,13 +329,39 @@ function TablaJos() {
     <span aria-hidden className="absolute inset-0 -z-[5] hidden flex-col @min-[1280px]:flex">
       <span className="flex-1 bg-white" />
       {/* linia gri de pe laterale: de sub bară până unde încep curbele */}
-      <span className="absolute inset-x-0 top-[72px] bottom-[20px] shadow-[1px_0_0_#B6C5D7,-1px_0_0_#B6C5D7]" />
+      <span className="absolute inset-x-0 top-[72px] bottom-[20px] shadow-[1px_0_0_#DCDCE0,-1px_0_0_#DCDCE0]" />
       <span className="flex h-[20px]">
         <span className="-scale-x-100">{colt}</span>
         <span className="flex-1 bg-[linear-gradient(#fff_0_16px,#C8201A_16px_20px)]" />
         {colt}
       </span>
     </span>
+  );
+}
+
+/** Scurtăturile de sub navbar (PC, de la 1280 px): acțiuni și unelte pentru oricine, fără să repete meniul de sus. */
+const SCURTATURI = [
+  { href: "/publica/marfa", label: "Publică marfă", icon: Box },
+  { href: "/publica/camion", label: "Anunță camion liber", icon: Truck },
+  { href: "/firme", label: "Verifică firma", icon: Shield },
+  { href: "/instrumente#cursa", label: "Calculează cursa", icon: Calc },
+  { href: "/instrumente#restrictii", label: "Restricții de circulație", icon: Ban },
+  { href: "/transport-marfa", label: "Rute populare", icon: RouteIcon },
+  { href: "/ghiduri", label: "Ghiduri", icon: Book },
+];
+
+function Scurtaturi() {
+  return (
+    <div data-scalare className="@container t-pc">
+      <nav aria-label="Scurtături" className={sc.wrap}>
+        {SCURTATURI.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} className={sc.item}>
+            <Icon width={16} height={16} strokeWidth={1.9} aria-hidden />
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
 }
 
@@ -358,7 +385,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
         />
       )}
       <DoarPC>
-      <header data-scalare className={`@container t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_3px_0_#0E2A47,0_14px_30px_-22px_rgb(8_25_44/0.55)]`}>
+      <header data-scalare className={`@container t-pc ${sticky ? "sticky top-0" : "relative"} z-40 overflow-x-clip bg-white shadow-[0_1px_0_rgb(20_22_26/0.06),0_14px_30px_-22px_rgb(20_22_26/0.45)]`}>
         <div data-rand className="relative z-10 flex h-[72px] items-center gap-4 px-(--margine) @min-[1440px]:gap-5 @min-[1600px]:gap-7">
           {/* De la 1280 px sigla stă pe o tablă: aceeași bucată albă cu bara, care coboară sub ea (ca plăcuța unei remorci),
               cu colțurile de jos rotunjite și o dungă roșie jos, care urcă pe curbe (vezi TablaJos). Pe lateralele părții care coboară
@@ -380,7 +407,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
             {!user && <NavLink href="/preturi">Prețuri</NavLink>}
           </nav>
 
-          <span aria-hidden className="hidden h-[26px] w-px shrink-0 bg-[#B6C5D7] @min-[1440px]:block" />
+          <span aria-hidden className="hidden h-[26px] w-px shrink-0 bg-[#DCDCE0] @min-[1440px]:block" />
           <div className="ml-auto flex shrink-0 items-center gap-2 @min-[1280px]:ml-0">
             <div className="flex items-center gap-1">
               {user ? (
@@ -395,7 +422,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
               ) : (
                 <AuthLink
                   to="autentificare"
-                  className="mr-1 flex shrink-0 items-center rounded-[10px] px-3 py-[9px] text-[15.5px] font-semibold whitespace-nowrap text-[#0E2A47] transition-colors hover:bg-[#F2F2F4]"
+                  className={`mr-1 flex shrink-0 items-center rounded-[10px] px-3 py-[9px] text-[17px] ${navFont} whitespace-nowrap text-[#23272E] transition-colors hover:bg-[#F2F2F4]`}
                 >
                   {/* link simplu, nu încă un buton: „Publică” rămâne singurul buton din bară */}
                   Intră în cont
@@ -406,7 +433,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           </div>
         </div>
         {/* Pe tabletă: opțiunile pe un rând care se derulează */}
-        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#BFCDDD] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] @min-[1280px]:hidden">
+        <nav aria-label="Principal (tabletă)" className="flex items-center gap-1 overflow-x-auto border-t border-[#E4E4E7] px-[calc(var(--margine)-10px)] py-1 [scrollbar-width:none] @min-[1280px]:hidden">
           <NavLink href="/marfuri" icon={<Box {...ic} />}>Caută marfă</NavLink>
           <NavLink href="/camioane" icon={<Truck {...ic} />}>Caută camion</NavLink>
           <NavLink href="/firme">Firme</NavLink>
@@ -414,6 +441,8 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
           <NavLink href="/preturi">Prețuri</NavLink>
         </nav>
       </header>
+      {/* sub navbar, nu fixă: se duce odată cu pagina, iar navbarul rămâne sus */}
+      <Scurtaturi />
       </DoarPC>
       {sticky && <PhoneTabs loggedIn={!!user} unread={user?.unreadMessages ?? 0} />}
     </>

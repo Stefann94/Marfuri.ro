@@ -2,7 +2,7 @@
    PC (≥1280): trei coloane — conversațiile, discuția, firma. 768–1279: fără coloana firmei.
    Telefon: lista sau discuția (pe toată înălțimea, câmpul de scris deasupra barei de jos). */
 .page {
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .wrap {
   display: grid;
@@ -65,7 +65,7 @@
   min-width: 0;
   padding: 7px 2px 6px;
   border-radius: 7px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   color: #4a4f57;
   transition: background-color 0.15s, color 0.15s;
 }
@@ -109,7 +109,7 @@
   font-weight: 800;
 }
 .chip.on {
-  background: #0A2038;
+  background: #1b1e23;
   color: #fff;
 }
 .chip.on small {
@@ -127,7 +127,7 @@
 }
 .empty {
   padding: 28px var(--margine);
-  color: #16202B;
+  color: #3a404a;
   font-size: 15px;
 }
 .conv {
@@ -137,7 +137,7 @@
   border-bottom: 1px solid #ececee;
 }
 .conv:hover {
-  background: #EDF2F8;
+  background: #fafafa;
 }
 .conv.cur {
   background: #fbeceb;
@@ -198,7 +198,7 @@
   color: #6b717a;
 }
 .unread .l3 {
-  color: #0A2038;
+  color: #1b1e23;
   font-weight: 700;
 }
 .cnt {
@@ -228,7 +228,7 @@
   gap: 11px;
   padding: 10px var(--margine);
   background: #fff;
-  border-bottom: 1px solid #BFCDDD;
+  border-bottom: 1px solid #e4e4e7;
 }
 .back {
   display: grid;
@@ -236,7 +236,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #D9E3EF;
+  background: #f4f4f5;
   flex: none;
 }
 .thw {
@@ -273,10 +273,10 @@
   gap: 12px;
   padding: 9px var(--margine);
   background: #fff;
-  border-bottom: 1px solid #BFCDDD;
+  border-bottom: 1px solid #e4e4e7;
 }
 .pin:hover {
-  background: #EDF2F8;
+  background: #fafafa;
 }
 .ph {
   position: relative;
@@ -347,7 +347,7 @@
   padding: 3px 10px;
   border-radius: 10px;
   background: #e2e3e6;
-  color: #43505E;
+  color: #5e636b;
   font-size: 12px;
   font-weight: 700;
 }
@@ -381,7 +381,7 @@
 }
 .me {
   align-self: flex-end;
-  background: #0E2A47;
+  background: #2a2e35;
   color: #fff;
   border-bottom-right-radius: 3px;
 }
@@ -398,7 +398,7 @@
   border-radius: 8px;
   border: 1px dashed #c3c6cc;
   background: #fff;
-  color: #16202B;
+  color: #3a404a;
   font-size: 14px;
 }
 .sys svg {
@@ -461,8 +461,8 @@
   color: #a8180f;
 }
 .oldTag {
-  background: #CCD8E6;
-  color: #43505E;
+  background: #efeff1;
+  color: #5e636b;
 }
 .oa {
   display: grid;
@@ -476,12 +476,12 @@
   width: 100%;
   height: 42px;
   cursor: pointer;
-  color: #43505E;
+  color: #5e636b;
   font-size: 14px;
   font-weight: 700;
 }
 .oa button:hover {
-  background: #EDF2F8;
+  background: #fafafa;
 }
 .oa .acc {
   color: var(--color-brand-600);
@@ -498,7 +498,7 @@
 }
 .composeWrap {
   background: #fff;
-  border-top: 1px solid #BFCDDD;
+  border-top: 1px solid #e4e4e7;
 }
 .quick {
   display: flex;
@@ -519,7 +519,7 @@
   white-space: nowrap;
 }
 .quick button:hover {
-  border-color: #0A2038;
+  border-color: #1b1e23;
 }
 .compose {
   display: flex;
@@ -534,7 +534,7 @@
   max-height: 160px;
   padding: 11px 14px;
   border-radius: 6px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   resize: none;
   outline: none;
   font: inherit;
@@ -542,7 +542,7 @@
   line-height: 1.4;
 }
 .compose textarea:focus {
-  box-shadow: inset 0 0 0 1.5px #0A2038;
+  box-shadow: inset 0 0 0 1.5px #1b1e23;
 }
 .priceBtn {
   height: 44px;
@@ -591,7 +591,7 @@
   height: 44px;
   padding: 0 12px;
   border-radius: 6px;
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .sumBox span {
   color: #6b717a;
@@ -609,7 +609,7 @@
   height: 44px;
   padding: 0 14px;
   border-radius: 6px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   outline: none;
   font-size: 14.5px;
 }
@@ -775,12 +775,12 @@
     grid-template-columns: 320px minmax(0, 1fr);
     height: max(560px, calc(100dvh - var(--sus) - 26px));
     overflow: hidden;
-    border-top: 1px solid #BFCDDD;
+    border-top: 1px solid #e4e4e7;
     border-radius: 0 0 8px 8px;
     box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
   }
   .list {
-    border-right: 1px solid #BFCDDD;
+    border-right: 1px solid #e4e4e7;
   }
   .lh,
   .conv,
@@ -810,10 +810,9 @@
   }
 }
 @media (min-width: 1280px) {
-  /* de la 1280 px sigla din navbar stă pe o tablă care coboară 30 px sub bară: mesajele pornesc de sub ea */
+  /* de la 1280 px sub navbar e bara de scurtături (46 px), peste care coboară tabla siglei: mesajele pornesc lipite de ea */
   .page {
-    --sus: 140px;
-    padding-top: 30px;
+    --sus: 156px;
   }
   .wrap {
     grid-template-columns: 340px minmax(0, 1fr) 320px;
@@ -823,6 +822,6 @@
   }
   .side {
     display: block;
-    border-left: 1px solid #BFCDDD;
+    border-left: 1px solid #e4e4e7;
   }
 }

@@ -35,13 +35,13 @@ export function SortMenu({ current, items }: { current: string; items: { href: s
           <path d="m6 9 6 6 6-6" />
         </svg>
       </summary>
-      <div className="absolute right-0 z-20 mt-1.5 min-w-full overflow-hidden border border-[#BFCDDD] bg-white py-1 shadow-[0_14px_30px_-16px_rgb(16_18_22/0.45)]">
+      <div className="absolute right-0 z-20 mt-1.5 min-w-full overflow-hidden border border-[#E4E4E7] bg-white py-1 shadow-[0_14px_30px_-16px_rgb(16_18_22/0.45)]">
         {items.map((s) => (
           <Link
             key={s.href}
             href={s.href}
             onClick={() => ref.current?.removeAttribute("open")}
-            className={`block px-3.5 py-2 text-sm whitespace-nowrap hover:bg-[#D9E3EF] ${s.on ? "font-bold text-ink" : "font-medium text-[#16202B]"}`}
+            className={`block px-3.5 py-2 text-sm whitespace-nowrap hover:bg-[#F4F4F5] ${s.on ? "font-bold text-ink" : "font-medium text-[#3A404A]"}`}
           >
             {s.label}
           </Link>

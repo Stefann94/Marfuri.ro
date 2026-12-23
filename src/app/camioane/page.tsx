@@ -114,7 +114,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                     vehicle={t.vehicle}
                     vehicleName={vehicleShort(t.vehicle)}
                     size={size}
-                    logo={logo && <span className="size-[34px] shrink-0 overflow-hidden border border-[#BFCDDD] [&_svg]:size-full" aria-hidden>{logo}</span>}
+                    logo={logo && <span className="size-[34px] shrink-0 overflow-hidden border border-[#E4E4E7] [&_svg]:size-full" aria-hidden>{logo}</span>}
                     company={t.companyName}
                     verified={t.verified}
                     posted={ago(t.createdAt)}
@@ -140,7 +140,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                               <span className="block text-[16px] font-extrabold">
                                 {t.fromCity} ({t.fromCountry}) → {t.toCountry ? `${t.toCity || countryName(t.toCountry)} (${t.toCountry})` : "orice destinație"}
                               </span>
-                              <span className="mt-1 block font-medium text-[#16202B]">
+                              <span className="mt-1 block font-medium text-[#3A404A]">
                                 Liber {fmtDate(t.availableFrom)}
                                 {until} · {vehicleShort(t.vehicle)}
                                 {size && ` · ${size}`}

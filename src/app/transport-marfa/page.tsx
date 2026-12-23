@@ -37,7 +37,7 @@ export default async function RoutesIndexPage() {
           {COUNTRIES.map((c) => (
             <li key={c.code}>
               <Link href={countryPath(c.code)} className="card group flex items-center justify-between px-4 py-3 hover:border-brand-200">
-                <span className="font-medium text-[#16202B]">Transport {c.name}</span>
+                <span className="font-medium text-slate-800">Transport {c.name}</span>
                 <ArrowRight className="text-slate-300 group-hover:text-brand-600" />
               </Link>
             </li>

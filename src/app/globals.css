@@ -20,13 +20,13 @@
   --color-brand-950: #3d0705;
   /* Grafit (al doilea ton al mărcii) */
   --color-accent-400: #4a5058;
-  --color-accent-500: #0E2A47;
+  --color-accent-500: #2a2e35;
   --color-accent-600: #14161a;
   --color-ink: #14161a;
-  --color-graphite: #0E2A47;
-  --color-muted: #43505E;
+  --color-graphite: #2a2e35;
+  --color-muted: #5e636b;
   --color-line: #eeeef0;
-  --color-soft: #EDF2F8;
+  --color-soft: #fafafa;
 }
 
 /* Navbar: lumina de pe „Publică”; pornește deja pe buton (la jumătate intrată) și rapid, ca să se vadă din prima clipă a hover-ului */
@@ -41,10 +41,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-[#D9E3EF] text-[#16202B] antialiased;
+    @apply bg-slate-50 text-slate-800 antialiased;
     font-feature-settings: "cv11", "ss01";
   }
-  /* Paginile de cereri (Caută marfă / camion, Am marfă / camion liber, Firme, Contul meu) au fundal gri neutru (#D9E3EF):
+  /* Paginile de cereri (Caută marfă / camion, Am marfă / camion liber, Firme, Contul meu) au fundal gri neutru (#f4f4f5):
      aceeași culoare și sub conținut, până la subsol, nu o bandă de altă culoare. */
   /* marginea din stânga și din dreapta: aceeași la navbar, hero, casete și subsol */
   :root {
@@ -78,7 +78,7 @@
     padding-inline: var(--margine) !important;
   }
   body:has([data-fundal-cald]) {
-    background-color: #D9E3EF;
+    background-color: #f4f4f5;
   }
   /* pagini cu poză până jos: subsolul vine lipit de ele */
   body:has([data-lipit-subsol]) footer {
@@ -122,7 +122,7 @@
     @apply text-slate-700 hover:bg-slate-100 hover:text-slate-900;
   }
   .btn-outline {
-    @apply border border-slate-300 bg-white text-[#16202B] hover:border-slate-400 hover:bg-[#D9E3EF];
+    @apply border border-slate-300 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50;
   }
   .card {
     @apply border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_1px_3px_rgba(16,24,40,0.03)];
@@ -378,7 +378,7 @@ html[data-fereastra] body {
 
 /* Mesaje (PC): navbarul fără umbră, ca mesajele să pară lipite de el (vezi Mesaje.module.css) */
 body:has([data-mesaje]) header.t-pc {
-  box-shadow: 0 1px 0 #B6C5D7;
+  box-shadow: 0 1px 0 #dcdce0;
 }
 /* Mesaje (PC): fără subsol, pagina e exact cât ecranul și nu se mai derulează; derulează doar lista și discuția */
 @media (min-width: 768px) {

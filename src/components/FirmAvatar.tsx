@@ -8,7 +8,7 @@ import { firmPhoto } from "@/lib/pozeFirme";
 export function FirmAvatar({ name, size, ring, className = "" }: { name: string; size: number; ring?: "white" | "soft"; className?: string }) {
   return (
     <span
-      className={`relative block shrink-0 self-start overflow-hidden rounded-full bg-[#BFCDDD] ${ring === "white" ? "shadow-[0_0_0_3px_#fff]" : "shadow-[inset_0_0_0_1px_rgb(16_18_22/0.08)]"} ${className}`}
+      className={`relative block shrink-0 self-start overflow-hidden rounded-full bg-[#E4E4E7] ${ring === "white" ? "shadow-[0_0_0_3px_#fff]" : "shadow-[inset_0_0_0_1px_rgb(16_18_22/0.08)]"} ${className}`}
       style={{ width: size, height: size }}
     >
       <Image src={firmPhoto(name)} alt="" fill sizes={`${size}px`} quality={90} className="object-cover" />

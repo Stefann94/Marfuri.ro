@@ -311,7 +311,7 @@
 
 @container (min-width: 1280px) {
   .hero {
-    --sus: 110px;
+    --sus: 156px; /* bara de sus (38) + navbarul (72) + bara de scurtături (46) */
   }
 }
 

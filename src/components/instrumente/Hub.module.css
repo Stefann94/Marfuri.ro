@@ -3,13 +3,13 @@
    Tabletă (768–1099): chenarele câte două pe rând.
    PC (≥1100): mozaic pe 12 coloane, cu rânduri de 74 px; de la 1360 px știrile stau într-o coloană în dreapta. */
 .page {
-  background: #D9E3EF;
+  background: #f4f4f5;
   padding-bottom: 56px;
 }
 
 /* —— bara de azi —— */
 .today {
-  background: #0B2440;
+  background: #17191d;
   color: #fff;
   border-bottom: 5px solid var(--color-brand-600);
 }
@@ -41,7 +41,7 @@
   flex: none;
   min-width: 168px;
   padding: 14px 18px 16px;
-  border-left: 1px solid #123457;
+  border-left: 1px solid #2c3038;
 }
 .todayRow > div:first-child {
   padding-left: 0;
@@ -150,7 +150,7 @@
 }
 .p {
   margin-top: 4px;
-  color: #43505E;
+  color: #5e636b;
   font-size: 14px;
 }
 .note {
@@ -178,7 +178,7 @@
 }
 .big small {
   margin-left: 6px;
-  color: #43505E;
+  color: #5e636b;
   font: 600 15px var(--font-sans);
 }
 .mid {
@@ -193,7 +193,7 @@
   text-transform: uppercase;
 }
 .dark {
-  background: #0B2440;
+  background: #17191d;
   color: #fff;
 }
 .dark .k {
@@ -214,7 +214,7 @@
 .pic {
   min-height: 260px;
   padding: 0;
-  background: #0E2A47;
+  background: #2a2e35;
 }
 .pic::after {
   content: "";
@@ -277,7 +277,7 @@
   white-space: nowrap;
 }
 .dark .rows > div {
-  border-color: #123457;
+  border-color: #2c3038;
 }
 .grow {
   flex: 1;
@@ -292,7 +292,7 @@
   background: #ececee;
 }
 .dark .bar {
-  background: #123457;
+  background: #2c3038;
 }
 .bar i {
   display: block;
@@ -312,7 +312,7 @@
   width: 32px;
   height: 22px;
   border-radius: 3px;
-  background: #0E2A47;
+  background: #2a2e35;
   color: #fff;
   font-size: 11.5px;
   font-style: normal;
@@ -356,7 +356,7 @@
 }
 .bnr > div + div {
   padding-left: 16px;
-  border-left: 1px solid #123457;
+  border-left: 1px solid #2c3038;
 }
 .bnr .big {
   font-size: 36px;
@@ -373,7 +373,7 @@
   box-shadow: inset 0 0 0 1.5px #d4d4d8;
 }
 .box:focus-within {
-  box-shadow: inset 0 0 0 1.5px #0E2A47;
+  box-shadow: inset 0 0 0 1.5px #2a2e35;
 }
 .box input {
   flex: 1;
@@ -383,7 +383,7 @@
   outline: none;
 }
 .box span {
-  color: #43505E;
+  color: #5e636b;
   font-size: 13px;
   font-weight: 700;
 }
@@ -395,7 +395,7 @@
   margin-top: 12px;
 }
 .conv i {
-  color: #43505E;
+  color: #5e636b;
   font-style: normal;
   font-weight: 800;
 }
@@ -435,7 +435,7 @@
 .num button {
   width: 36px;
   height: 100%;
-  background: #D9E3EF;
+  background: #f4f4f5;
   font-size: 20px;
   font-weight: 600;
   cursor: pointer;
@@ -464,8 +464,8 @@
 .week div {
   padding: 6px 0 7px;
   border-radius: 4px;
-  background: #D9E3EF;
-  color: #43505E;
+  background: #f4f4f5;
+  color: #5e636b;
   text-align: center;
   font-size: 12px;
   font-weight: 700;
@@ -483,7 +483,7 @@
   color: var(--color-brand-600);
 }
 .week .now {
-  box-shadow: inset 0 0 0 1.5px #0E2A47;
+  box-shadow: inset 0 0 0 1.5px #2a2e35;
 }
 .flags {
   display: flex;
@@ -494,7 +494,7 @@
 .flags span {
   padding: 4px 8px;
   border-radius: 4px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   font-size: 13px;
   font-weight: 600;
 }
@@ -533,7 +533,7 @@
 }
 .clock .pause {
   flex: 0.35;
-  background: #0E2A47;
+  background: #2a2e35;
 }
 .rules {
   display: grid;
@@ -562,7 +562,7 @@
   font: 700 15px var(--font-logo);
 }
 .gl dd {
-  color: #16202B;
+  color: #3a404a;
 }
 
 /* sărbători */
@@ -585,13 +585,13 @@
   width: 44px;
   padding: 3px 0;
   border-radius: 4px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   text-align: center;
   font: 700 16px/1.05 var(--font-logo);
 }
 .hol time small {
   display: block;
-  color: #43505E;
+  color: #5e636b;
   font: 700 10px var(--font-sans);
   text-transform: uppercase;
 }
@@ -633,7 +633,7 @@
 }
 .doc small {
   display: block;
-  color: #43505E;
+  color: #5e636b;
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -642,7 +642,7 @@
   padding: 2px 7px;
   border-radius: 4px;
   background: #f1f1f3;
-  color: #43505E;
+  color: #5e636b;
   font-size: 12px;
   font-style: normal;
   font-weight: 700;
@@ -677,13 +677,13 @@
 .cats button {
   padding: 4px 8px;
   border-radius: 4px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 .cats button.on {
-  background: #0E2A47;
+  background: #2a2e35;
   color: #fff;
 }
 .lead {
@@ -702,7 +702,7 @@
 }
 .lead small,
 .news small {
-  color: #43505E;
+  color: #5e636b;
   font-size: 13px;
 }
 .news {
@@ -755,7 +755,7 @@
   }
   .todayRow > div:first-child {
     padding-left: 20px;
-    border-left: 1px solid #123457;
+    border-left: 1px solid #2c3038;
   }
   .cols {
     padding-top: 22px;

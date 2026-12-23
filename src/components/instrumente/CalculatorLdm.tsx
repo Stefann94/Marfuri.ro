@@ -52,8 +52,8 @@ function Trailer({ kind, count, stack, ldm }: { kind: Kind; count: number; stack
   }
   return (
     <svg viewBox={`0 0 ${W} ${H + 26}`} className={s.trailer} role="img" aria-label={`Remorca de 13,6 m, ocupată ${fmt(Math.min(ldm, TIR))} m`}>
-      <rect x={4} y={y0 + H * 0.12} width={46} height={H * 0.76} rx={8} fill="#0E2A47" />
-      <rect x={X0} y={y0} width={TIR * sc} height={H} rx={6} fill="#fff" stroke="#0E2A47" strokeWidth={3} />
+      <rect x={4} y={y0 + H * 0.12} width={46} height={H * 0.76} rx={8} fill="#2A2E35" />
+      <rect x={X0} y={y0} width={TIR * sc} height={H} rx={6} fill="#fff" stroke="#2A2E35" strokeWidth={3} />
       {Array.from({ length: 13 }, (_, i) => (
         <line key={i} x1={X0 + (i + 1) * sc} y1={y0 + 4} x2={X0 + (i + 1) * sc} y2={y0 + H - 4} stroke="#ECECEE" strokeWidth={1} />
       ))}

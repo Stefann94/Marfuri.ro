@@ -61,7 +61,7 @@ export function PlaceField({
       empty={empty}
       end={
         !empty && place.whole && big ? (
-          <span className="shrink-0 bg-[#EEEEF0] px-[7px] py-0.5 text-[12px] font-extrabold whitespace-nowrap text-[#16202B]">toată țara</span>
+          <span className="shrink-0 bg-[#EEEEF0] px-[7px] py-0.5 text-[12px] font-extrabold whitespace-nowrap text-[#3A404A]">toată țara</span>
         ) : (
           !empty && place.country && !place.whole && <CountryBadge code={place.country} />
         )

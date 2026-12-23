@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #D9E3EF;
+  background: #f4f4f5;
   color: var(--color-ink);
 }
 .photo {
@@ -116,7 +116,7 @@
   transform: translateY(-50%);
 }
 .eye:hover {
-  background: #BFCDDD;
+  background: #e4e4e7;
 }
 .error {
   margin-top: 16px;
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 14px;
   margin-top: 24px;
-  color: #16202B;
+  color: #3a404a;
   font-size: 17px;
   font-weight: 600;
 }
@@ -190,7 +190,7 @@
   content: "";
   flex: 1;
   height: 1.5px;
-  background: #B6C5D7;
+  background: #dcdce0;
 }
 
 @media (min-width: 640px) {
@@ -295,7 +295,7 @@
   .lead {
     display: block;
     margin: 8px 0 26px;
-    color: #16202B;
+    color: #3a404a;
     font-size: 18px;
   }
   .label {
@@ -325,6 +325,20 @@
   @media (min-width: 1024px) {
     .page {
       --hh: round(down, max(660px, calc(100vh - 110px)), 4px);
+    }
+  }
+}
+
+/* de la 1280 px sub navbar e și bara de scurtături (46 px): pagina umple tot ce rămâne din ecran */
+@media (min-width: 1280px) {
+  .page {
+    --hh: max(660px, calc(100vh - 156px));
+  }
+}
+@supports (width: round(down, 5px, 4px)) {
+  @media (min-width: 1280px) {
+    .page {
+      --hh: round(down, max(660px, calc(100vh - 156px)), 4px);
     }
   }
 }

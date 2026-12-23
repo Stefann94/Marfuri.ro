@@ -36,7 +36,7 @@
   height: 56px;
   padding: 0 6px 0 8px;
   padding-top: env(safe-area-inset-top);
-  border-bottom: 1px solid #BFCDDD;
+  border-bottom: 1px solid #e4e4e7;
   background: #fff;
 }
 .dot {
@@ -78,7 +78,7 @@
 .back:hover,
 .full:hover,
 .x:hover {
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .back {
   color: var(--color-brand-600);
@@ -87,10 +87,10 @@
   display: none;
 }
 .x {
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .x:hover {
-  background: #BFCDDD;
+  background: #e4e4e7;
 }
 
 .body {

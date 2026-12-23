@@ -14,7 +14,7 @@
 }
 .head p {
   margin-top: 4px;
-  color: #43505E;
+  color: #5e636b;
   font-size: 15px;
 }
 .status {
@@ -176,7 +176,7 @@
   display: none;
 }
 .cat summary:hover {
-  background: #EDF2F8;
+  background: #fafafa;
 }
 .ct {
   flex: 1;
@@ -192,7 +192,7 @@
   font-size: 13px;
 }
 .st {
-  color: #43505E;
+  color: #5e636b;
   font-size: 13px;
   font-weight: 600;
   text-align: right;
@@ -231,19 +231,19 @@
   display: inline-flex;
   padding: 3px;
   border-radius: 6px;
-  background: #CCD8E6;
+  background: #efeff1;
 }
 .seg button {
   padding: 6px 10px;
   border-radius: 4px;
   cursor: pointer;
-  color: #43505E;
+  color: #5e636b;
   font-size: 13px;
   font-weight: 700;
 }
 .seg .segOn {
   background: #fff;
-  color: #0A2038;
+  color: #1b1e23;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
 }
 .badge {
@@ -268,10 +268,10 @@
 }
 .bK {
   background: #ececee;
-  color: #0A2038;
+  color: #1b1e23;
 }
 .bP {
-  background: #0B2440;
+  background: #17191d;
   color: #ff6b62;
 }
 
@@ -350,7 +350,7 @@
   height: 36px;
   padding: 0 8px;
   border-radius: 6px;
-  background: #D9E3EF;
+  background: #f4f4f5;
   font-weight: 700;
 }
 .time select:disabled {

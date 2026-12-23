@@ -2,7 +2,7 @@
    în stânga coloana albă (fișa grafit a firmei + opțiunile), în dreapta banda roșie cu titlul
    și casetele, prima urcând peste bandă. Telefon: fără coloană; pagina „Cont” are lista (.tel). */
 .page {
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .main {
   min-width: 0;
@@ -26,7 +26,7 @@
     margin: 0 var(--cadru) 28px;
     overflow: hidden;
     border-radius: 0 0 8px 8px;
-    background: #D9E3EF;
+    background: #f4f4f5;
     box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
   }
   .main > :not(.band) {
@@ -38,23 +38,22 @@
   }
 }
 @media (min-width: 1280px) {
-  /* de la 1280 px sigla din navbar stă pe o tablă care coboară 30 px sub bară: contul pornește de sub ea */
+  /* de la 1280 px sub navbar e bara de scurtături (46 px), peste care coboară tabla siglei: contul e lipit de ea */
   .wrap {
     grid-template-columns: 290px minmax(0, 1fr);
-    min-height: calc(100dvh - 140px);
-    margin-top: 30px;
+    min-height: calc(100dvh - 156px);
   }
 }
 
 /* —— coloana din stânga —— */
 .side {
-  border-right: 1px solid #BFCDDD;
+  border-right: 1px solid #e4e4e7;
   background: #fff;
 }
 .fisa {
   position: relative;
   overflow: hidden;
-  background: #0B2440;
+  background: #1f2228;
   color: #fff;
 }
 .fisaCov {
@@ -326,8 +325,8 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #D9E3EF;
-  color: #16202B;
+  background: #f4f4f5;
+  color: #3a404a;
 }
 .out .mi {
   background: #fbeceb;
@@ -337,14 +336,14 @@
 /* —— telefon: pagina „Cont” —— */
 .tel {
   padding-bottom: 16px;
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .telTop {
   display: flex;
   align-items: center;
   gap: 13px;
   padding: 18px 16px 16px;
-  background: #0B2440;
+  background: #1f2228;
   color: #fff;
 }
 .telTop b {
@@ -533,8 +532,8 @@
   min-height: 44px;
   padding: 0 13px;
   border-radius: 5px;
-  background: #D9E3EF;
-  box-shadow: inset 0 0 0 1px #BFCDDD;
+  background: #f4f4f5;
+  box-shadow: inset 0 0 0 1px #e4e4e7;
   font: inherit;
   font-size: 16px;
   outline: none;
@@ -555,9 +554,9 @@ textarea.in {
   min-height: 44px;
   padding: 0 13px;
   border-radius: 5px;
-  background: #EDF2F8;
+  background: #fafafa;
   box-shadow: inset 0 0 0 1px #ececee;
-  color: #16202B;
+  color: #3a404a;
 }
 .locked svg {
   color: #1f8a4c;
@@ -652,7 +651,7 @@ textarea.in {
   box-shadow: inset 0 0 0 1.5px var(--color-ink);
 }
 .btnD {
-  background: #0E2A47;
+  background: #2a2e35;
   color: #fff;
 }
 .btnD:hover {
@@ -770,7 +769,7 @@ textarea.in {
   }
 }
 .dark {
-  background: #0B2440;
+  background: #1f2228;
   color: #fff;
 }
 .dark h2 {
@@ -820,7 +819,7 @@ textarea.in {
   font-weight: 700;
 }
 .pvLink:hover {
-  background: #0E2A47;
+  background: #2a2e35;
 }
 
 /* —— Setări —— */
@@ -841,7 +840,7 @@ textarea.in {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #D9E3EF;
+  background: #f4f4f5;
 }
 .dev b {
   display: block;
@@ -910,7 +909,7 @@ textarea.in {
   outline-offset: -2px;
 }
 .faq summary:hover {
-  background: #EDF2F8;
+  background: #fafafa;
 }
 .faq summary svg {
   flex: none;
@@ -939,7 +938,7 @@ textarea.in {
 .faq p {
   max-width: 760px;
   padding: 0 20px 16px;
-  color: #16202B;
+  color: #3a404a;
   font-size: 14.5px;
   white-space: pre-line;
   opacity: 0;

@@ -50,7 +50,7 @@
 }
 .seg button small {
   display: block;
-  color: #43505E;
+  color: #5e636b;
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -74,7 +74,7 @@
 .num button {
   width: 50px;
   height: 100%;
-  background: #D9E3EF;
+  background: #f4f4f5;
   font-size: 22px;
   font-weight: 600;
   cursor: pointer;
@@ -90,7 +90,7 @@
 }
 .num span {
   padding: 0 12px;
-  color: #43505E;
+  color: #5e636b;
   font-size: 14px;
   font-weight: 700;
 }
@@ -110,7 +110,7 @@
 }
 .box:focus-within,
 .num:focus-within {
-  box-shadow: inset 0 0 0 1.5px #0E2A47;
+  box-shadow: inset 0 0 0 1.5px #2a2e35;
 }
 .box input {
   flex: 1;
@@ -120,7 +120,7 @@
   outline: none;
 }
 .box span {
-  color: #43505E;
+  color: #5e636b;
   font-size: 14px;
   font-weight: 700;
 }
@@ -174,7 +174,7 @@
   font: 700 48px/1 var(--font-logo);
 }
 .big span {
-  color: #43505E;
+  color: #5e636b;
   font-size: 17px;
   font-weight: 600;
 }
@@ -200,7 +200,7 @@
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
-  color: #43505E;
+  color: #5e636b;
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -219,7 +219,7 @@
 }
 .facts small {
   display: block;
-  color: #43505E;
+  color: #5e636b;
   font-size: 13px;
 }
 .facts b {
@@ -239,7 +239,7 @@
   width: 100%;
 }
 .hint {
-  color: #43505E;
+  color: #5e636b;
   font-size: 14px;
 }
 
@@ -278,7 +278,7 @@
 .how p {
   max-width: 760px;
   margin-top: 6px;
-  color: #16202B;
+  color: #3a404a;
   font-size: 15.5px;
   line-height: 1.55;
 }
