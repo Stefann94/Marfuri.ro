@@ -58,8 +58,9 @@ jobs:
 
       # pozele pregătite se păstrează între publicări: se refac doar cele noi sau schimbate
       - name: Pozele pregătite
+        id: poze
         if: steps.gata.outputs.ok == 'da'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: public/poze
           key: poze-${{ hashFiles('public/brand/**', 'public/proba/**', 'scripts/poze.mjs') }}
@@ -67,8 +68,9 @@ jobs:
 
       # ce a construit Next data trecută se refolosește
       - name: Construirea de data trecută
+        id: next
         if: steps.gata.outputs.ok == 'da'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .next/cache
           key: next-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts') }}
@@ -85,6 +87,21 @@ jobs:
         env:
           DATABASE_URL: postgres://build:build@127.0.0.1:5432/build
         run: npm run build
+
+      # se păstrează imediat după construire, chiar dacă urcarea de mai jos eșuează
+      - name: Păstrez pozele pentru data viitoare
+        if: steps.gata.outputs.ok == 'da' && steps.poze.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: public/poze
+          key: ${{ steps.poze.outputs.cache-primary-key }}
+
+      - name: Păstrez construirea pentru data viitoare
+        if: steps.gata.outputs.ok == 'da' && steps.next.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .next/cache
+          key: ${{ steps.next.outputs.cache-primary-key }}
 
       - name: Pachetul de urcat
         if: steps.gata.outputs.ok == 'da'
