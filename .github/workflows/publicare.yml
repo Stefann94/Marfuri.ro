@@ -1,14 +1,14 @@
 # Publicare automată pe cargobursa.com la fiecare push pe main.
 # GitHub construiește site-ul (hostingul are prea puțină memorie pentru asta), îl urcă prin FTP
-# (doar fișierele schimbate) și repornește aplicația. Hostico nu permite SSH din afară, doar FTP.
+# ca o singură arhivă și repornește aplicația. Hostico nu permite SSH din afară, doar FTP.
 #
 # Secrete (GitHub → Settings → Secrets and variables → Actions → New repository secret):
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD – un cont FTP din cPanel cu folderul = folderul aplicației (cargobursa-app)
 #   DATABASE_URL (opțional)               – dacă e pus, se aplică migrările bazei de date înainte de urcare
 # Variabile opționale (fila Variables): FTP_PROTOCOL (ftps implicit), NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SITE_NAME, NEXT_PUBLIC_PHONE
 #
-# În folderul aplicației stau și fișiere ale hostingului (app.cjs – pornirea din cPanel –, .htaccess, .env):
-# urcarea nu le atinge; șterge doar fișiere pe care le-a urcat ea și care nu mai fac parte din site.
+# Pornirea din cPanel e app.cjs (din hosting/app.cjs): la repornire despachetează arhiva nouă și înlocuiește
+# .next, public, server.js și package.json; restul folderului (.htaccess, .env, tmp, jurnale) rămâne neatins.
 
 name: Publicare
 
@@ -103,16 +103,23 @@ jobs:
           path: .next/cache
           key: ${{ steps.next.outputs.cache-primary-key }}
 
-      - name: Pachetul de urcat
+      # Tot site-ul într-o singură arhivă: FTP-ul de la Hostico pierde ~1 s la fiecare fișier
+      # (1.600 de fișiere = ~28 min), iar o arhivă de ~45 MB urcă în câteva secunde.
+      # node_modules nu intră: pe Hostico pachetele stau separat (~/nodevenv/cargobursa-app/22).
+      - name: Arhiva de urcat
         if: steps.gata.outputs.ok == 'da'
         run: |
-          mkdir -p pachet/.next pachet/tmp
-          cp -a .next/standalone/. pachet/
+          mkdir -p pachet
+          tar -C .next/standalone --exclude=node_modules -cf - . | tar -C pachet -xf -
+          # legăturile din .next/node_modules (pg-…, sharp-…) devin foldere reale: pe server nu există ținta lor
+          if [ -d .next/standalone/.next/node_modules ]; then cp -rL .next/standalone/.next/node_modules pachet/.next/node_modules; fi
           cp -a .next/static pachet/.next/static
           cp -a public pachet/public
+          # nefolosite pe server
+          find pachet -type f \( -name '*.map' -o -name '*.nft.json' \) -delete
           rm -f pachet/.env*
-          # fișier schimbat la fiecare publicare: așa știe serverul să repornească aplicația
-          date -u +%FT%TZ > pachet/tmp/restart.txt
+          tar -czf site.tar.gz -C pachet .
+          echo "Arhiva: $(du -h site.tar.gz | cut -f1), $(find pachet -type f | wc -l) fișiere"
           echo "BUILD_ID=$(cat .next/BUILD_ID)" >> "$GITHUB_ENV"
 
       - name: Migrările bazei de date
@@ -123,26 +130,25 @@ jobs:
           if [ -z "$DATABASE_URL" ]; then echo "Fără DATABASE_URL – sar peste migrări."; exit 0; fi
           node scripts/migrate.ts
 
-      # ține minte pe server ce a urcat (amprenta fiecărui fișier) și urcă doar ce s-a schimbat
-      - name: Urcare prin FTP (doar ce s-a schimbat)
+      # Urcă arhiva sub alt nume și abia la final o redenumește, ca serverul să nu prindă niciodată o arhivă pe jumătate.
+      # Apoi urcă app.cjs (pornirea: despachetează arhiva, apoi pornește site-ul) și tmp/restart.txt (repornirea).
+      - name: Urcare prin FTP
         if: steps.gata.outputs.ok == 'da'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          security: loose
-          local-dir: ./pachet/
-          server-dir: ./
-          state-name: .publicare-github.json
-          timeout: 120000
-          # node_modules nu se urcă: pe Hostico pachetele stau separat (~/nodevenv/cargobursa-app/22),
-          # instalate din package.json cu „Run NPM install” din cPanel. Dacă se schimbă package.json, se apasă din nou acolo.
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+        run: |
+          tls=""; if [ "$FTP_PROTOCOL" != "ftp" ]; then tls="--ssl-reqd --insecure"; fi
+          urca() { # fișier, folder pe server ("" = rădăcina aplicației), nume pe server
+            curl -sS $tls --retry 3 --ftp-create-dirs --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              -T "$1" "ftp://$FTP_SERVER/$2$3.part" -Q "-RNFR $3.part" -Q "-RNTO $3"
+          }
+          date -u +%FT%TZ > restart.txt
+          time urca site.tar.gz actualizare/ site.tar.gz
+          urca hosting/app.cjs "" app.cjs
+          urca restart.txt tmp/ restart.txt
 
       - name: Versiunea nouă e live?
         if: steps.gata.outputs.ok == 'da'
