@@ -3,6 +3,7 @@ import { INSTRUCTIUNI } from "@/lib/asistent/instructiuni";
 import { ruleaza, unelte, type Fisa } from "@/lib/asistent/unelte";
 import { getCurrentUser } from "@/lib/auth";
 import { getRef } from "@/lib/ref";
+import { asistentPermis } from "@/lib/asistent/acces";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,9 @@ type Eveniment =
   | { t: "fise"; v: Fisa[] }
   | { t: "link"; v: { text: string; href: string } }
   | { t: "gata" }
-  | { t: "eroare"; v: string };
+  | { t: "eroare"; v: string }
+  /** doar în dezvoltare: consumul fiecărui pas, ca să măsurăm costul (fereastra îl ignoră) */
+  | { t: "consum"; v: { model: string; intrare: number; cacheCitit: number; cacheScris: number; iesire: number } };
 
 const CE_FACE: Record<string, string> = {
   cauta_marfuri: "Caut mărfuri…",
@@ -62,6 +65,8 @@ export async function POST(req: Request) {
   if (!mesaje.length || mesaje.at(-1)!.role !== "user") return Response.json({ eroare: "Scrie o întrebare." }, { status: 400 });
 
   const user = await getCurrentUser().catch(() => null);
+  // în perioada de test răspunde doar conturilor de test (ca butonul); restul nu consumă credit
+  if (!asistentPermis(user?.email)) return Response.json({ eroare: "Asistentul nu e disponibil încă." }, { status: 403 });
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "necunoscut";
   if (!consuma(user ? `u${user.id}` : `ip${ip}`, user ? PE_ZI.cont : PE_ZI.vizitator))
     return Response.json({ eroare: "Ai ajuns la limita de mesaje pentru azi. Revino mâine sau caută direct în site." }, { status: 429 });
@@ -103,6 +108,10 @@ export async function POST(req: Request) {
           );
           s.on("text", (d) => trimite({ t: "text", v: d }));
           const msg = await s.finalMessage();
+          if (process.env.NODE_ENV === "development") {
+            const u = msg.usage;
+            trimite({ t: "consum", v: { model: msg.model, intrare: u.input_tokens, cacheCitit: u.cache_read_input_tokens ?? 0, cacheScris: u.cache_creation_input_tokens ?? 0, iesire: u.output_tokens } });
+          }
 
           if (msg.stop_reason === "refusal") {
             trimite({ t: "text", v: "\n\nNu pot ajuta cu asta. Te pot ajuta cu mărfuri, camioane, firme sau cu folosirea site-ului." });

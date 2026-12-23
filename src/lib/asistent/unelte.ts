@@ -140,7 +140,7 @@ export async function ruleaza(nume: string, input: unknown): Promise<RezultatUne
       return {
         pentruModel: JSON.stringify({ total, primele: fise.map((x, k) => ({ ...x, marfa: items[k].goods, firma: items[k].companyName })), lista_completa: href }),
         fise,
-        link: total ? { text: `Vezi toate cele ${total}`, href } : undefined,
+        link: total ? { text: total === 1 ? "Vezi marfa în listă" : `Vezi toate cele ${total}`, href } : undefined,
       };
     }
     const { items, total } = await listOpenTrucks(f);
@@ -156,7 +156,7 @@ export async function ruleaza(nume: string, input: unknown): Promise<RezultatUne
     return {
       pentruModel: JSON.stringify({ total, primele: fise.map((x, k) => ({ ...x, firma: items[k].companyName })), lista_completa: href }),
       fise,
-      link: total ? { text: `Vezi toate cele ${total}`, href } : undefined,
+      link: total ? { text: total === 1 ? "Vezi camionul în listă" : `Vezi toate cele ${total}`, href } : undefined,
     };
   }
 
