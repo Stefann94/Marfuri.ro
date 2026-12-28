@@ -47,10 +47,10 @@ jobs:
             echo "ok=da" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.gata.outputs.ok == 'da'
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.gata.outputs.ok == 'da'
         with:
           node-version: 22
@@ -60,7 +60,7 @@ jobs:
       - name: Pozele pregătite
         id: poze
         if: steps.gata.outputs.ok == 'da'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: public/poze
           key: poze-${{ hashFiles('public/brand/**', 'public/proba/**', 'scripts/poze.mjs') }}
@@ -70,7 +70,7 @@ jobs:
       - name: Construirea de data trecută
         id: next
         if: steps.gata.outputs.ok == 'da'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .next/cache
           key: next-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts') }}
@@ -91,14 +91,14 @@ jobs:
       # se păstrează imediat după construire, chiar dacă urcarea de mai jos eșuează
       - name: Păstrez pozele pentru data viitoare
         if: steps.gata.outputs.ok == 'da' && steps.poze.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: public/poze
           key: ${{ steps.poze.outputs.cache-primary-key }}
 
       - name: Păstrez construirea pentru data viitoare
         if: steps.gata.outputs.ok == 'da' && steps.next.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .next/cache
           key: ${{ steps.next.outputs.cache-primary-key }}
@@ -150,13 +150,33 @@ jobs:
           urca hosting/app.cjs "" app.cjs
           urca restart.txt tmp/ restart.txt
 
+      # Hostico repornește aplicația când vede un tmp/restart.txt nou, dar uneori abia după câteva minute
+      # (așteaptă să se termine conexiunile deschise). Dacă site-ul arată tot versiunea veche, cere din nou
+      # repornirea (restart.txt cu altă oră) la ~1 minut și la ~3 minute; în total așteaptă cel mult ~6 minute.
       - name: Versiunea nouă e live?
         if: steps.gata.outputs.ok == 'da'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftps' }}
         run: |
-          for i in $(seq 1 40); do
-            if curl -fsS "$NEXT_PUBLIC_SITE_URL/?v=$i" | grep -q "$BUILD_ID"; then
-              echo "Live: $NEXT_PUBLIC_SITE_URL (versiunea $BUILD_ID)"; exit 0
+          tls=""; if [ "$FTP_PROTOCOL" != "ftp" ]; then tls="--ssl-reqd --insecure"; fi
+          urca() {
+            curl -sS $tls --retry 3 --ftp-create-dirs --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              -T "$1" "ftp://$FTP_SERVER/$2$3.part" -Q "-RNFR $3.part" -Q "-RNTO $3"
+          }
+          start=$(date +%s); cereri=0
+          while :; do
+            if curl -fsS --max-time 20 "$NEXT_PUBLIC_SITE_URL/?v=$(date +%s)" | grep -q "$BUILD_ID"; then
+              echo "Live: $NEXT_PUBLIC_SITE_URL (versiunea $BUILD_ID), după $(( $(date +%s) - start )) s"; exit 0
             fi
-            sleep 3
+            t=$(( $(date +%s) - start ))
+            if [ "$t" -ge 360 ]; then break; fi
+            if { [ "$cereri" -eq 0 ] && [ "$t" -ge 60 ]; } || { [ "$cereri" -eq 1 ] && [ "$t" -ge 180 ]; }; then
+              date -u +%FT%TZ > restart.txt
+              urca restart.txt tmp/ restart.txt && cereri=$((cereri + 1)) && echo "Încă versiunea veche după $t s: cer din nou repornirea aplicației."
+            fi
+            sleep 5
           done
-          echo "::error::Fișierele sunt urcate, dar site-ul încă arată versiunea veche (aplicația nu a repornit?)"; exit 1
+          echo "::error::Fișierele sunt urcate, dar după 6 minute site-ul încă arată versiunea veche (aplicația nu a repornit?)"; exit 1
