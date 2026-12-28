@@ -376,6 +376,14 @@ html[data-fereastra] body {
   }
 }
 
+/* Formularele de publicare (varianta A): contur mai închis la câmpuri, ca să iasă în evidență pe fundalul alb.
+   Doar cât câmpul nu e activ: la scris și la deschidere își păstrează conturul grafit. */
+form[data-publica] label[class*="border-[#D4D4D8]"]:not(:focus-within),
+form[data-publica] textarea[class*="border-[#D4D4D8]"]:not(:focus),
+form[data-publica] button[class*="border-[#D4D4D8]"]:not(:hover):not([aria-pressed]) {
+  border-color: #a1a1aa;
+}
+
 /* Mesaje (PC): navbarul fără umbră, ca mesajele să pară lipite de el (vezi Mesaje.module.css) */
 body:has([data-mesaje]) header.t-pc {
   box-shadow: 0 1px 0 #dcdce0;

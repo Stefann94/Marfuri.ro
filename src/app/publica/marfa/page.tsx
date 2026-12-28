@@ -6,6 +6,7 @@ import { PublishPhone } from "@/components/phone/pages";
 import { PublishLoadForm } from "@/components/cereri/PublishForms";
 import { prefillFrom, queryOf, type SP } from "@/components/cereri/prefill";
 import { DoarPC } from "@/components/DoarPC";
+import { asistentPermis } from "@/lib/asistent/acces";
 
 export const metadata: Metadata = {
   title: "Caută camion pentru marfa ta",
@@ -25,7 +26,14 @@ export default async function CautaCamionPage({ searchParams }: { searchParams: 
     <div className="t-pc">
     <CereriShell band={<Band img="paleti" crumbs={<>Acasă / Caută camion</>} title="Caută camion pentru marfa ta" sub="Completezi cererea o singură dată. Transportatorii o văd la „Am camion liber” și o pot accepta; tu primești datele firmei care a acceptat." />}>
       {user ? (
-        <PublishLoadForm who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }} {...(await formData())} prefill={prefill} />
+        <PublishLoadForm
+          // se reface când se schimbă adresa (de ex. după completarea cu vocea), ca să ia valorile noi
+          key={qs}
+          who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }}
+          {...(await formData())}
+          prefill={prefill}
+          voce={asistentPermis(user.email)}
+        />
       ) : (
         <NeedAccountCard next={qs ? `/publica/marfa?${qs}` : "/publica/marfa"} what="publici cererea" />
       )}

@@ -30,6 +30,8 @@ export async function prefillFrom(sp: SP, toWhole = false): Promise<FormPrefill 
     vehicle: f.vehicle,
     // de la calculatorul LDM: metrii de podea, câți paleți, dacă se pot stivui
     ...ldmPrefill(sp),
+    // de la completarea cu vocea (și de la asistent): marfa, prețul, plata, alte detalii, ADR, temperatură
+    ...restPrefill(sp),
   };
   return Object.values(p).some(Boolean) ? p : undefined;
 }
@@ -42,6 +44,21 @@ function ldmPrefill(sp: SP) {
     ldm: ldm > 0 && ldm <= 40 ? fmtNum(Math.round(ldm * 10) / 10) : undefined,
     pallets: pallets > 0 && pallets <= 200 ? String(pallets) : undefined,
     stack: one("stivuibil") === "1" || undefined,
+  };
+}
+
+const PLATI = ["La descărcare", "15 zile", "30 de zile", "45 de zile", "60 de zile"];
+function restPrefill(sp: SP) {
+  const one = (k: string, max: number) => (typeof sp[k] === "string" ? (sp[k] as string).replace(/\s+/g, " ").trim().slice(0, max) : "");
+  const pret = Number.parseInt(one("pret", 12).replace(/\D/g, ""), 10);
+  const plata = one("plata", 20);
+  return {
+    goods: one("marfa", 160) || undefined,
+    price: pret > 0 && pret < 1_000_000 ? fmtNum(pret) : undefined,
+    payment: PLATI.includes(plata) ? plata : undefined,
+    notes: typeof sp.detalii === "string" ? (sp.detalii as string).trim().slice(0, 1000) || undefined : undefined,
+    adr: one("adr", 2) === "1" || undefined,
+    temp: one("temp", 2) === "1" || undefined,
   };
 }
 

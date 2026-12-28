@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState, type ReactNode } from "rea
 import { publishLoad, publishTruck, type PublishState } from "@/lib/cereri-actions";
 import { ErrorBox, SubmitButton, type CountryOpt } from "./client";
 import { DateRangeFields } from "./DateField";
+import { TextButon, VoceButon, VoceFormular } from "@/components/asistent/VoceFormular";
 import { SelectField } from "./PickFields";
 import { PlaceField } from "./PlaceField";
 import { PhotoCount, PhotoPicker } from "./Poze";
@@ -83,9 +84,25 @@ function useLive(initial: Record<string, string>) {
 /* ------------------------------------------------------------ Caută camion */
 
 /** Datele cu care vine completat formularul (din căutarea fără rezultate de pe /camioane sau /marfuri). */
-export type FormPrefill = { from?: Place; to?: Place; date?: string; tons?: string; vehicle?: string; ldm?: string; pallets?: string; stack?: boolean };
+export type FormPrefill = {
+  from?: Place;
+  to?: Place;
+  date?: string;
+  tons?: string;
+  vehicle?: string;
+  ldm?: string;
+  pallets?: string;
+  stack?: boolean;
+  /* și din completarea cu vocea: marfa, prețul, plata, alte detalii, ADR, temperatură */
+  goods?: string;
+  price?: string;
+  payment?: string;
+  notes?: string;
+  adr?: boolean;
+  temp?: boolean;
+};
 
-export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Common & { prefill?: FormPrefill }) {
+export function PublishLoadForm({ who, countries, today, vehicles, prefill, voce }: Common & { prefill?: FormPrefill; voce?: boolean }) {
   const [state, action] = useActionState(publishLoad, {} as PublishState);
   const { ref, v, read } = useLive({ din_oras: "", spre_oras: "", data: today, tone: "", vehicul: "prelata", pret_mod: "pret", pret: "" });
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
@@ -117,14 +134,22 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
   }, [types, ref]);
 
   return (
-    <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
+    <form ref={ref} action={action} onChange={read} onInput={read} data-publica className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
       <div className="border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#E4E4E7] px-4 py-[18px] sm:px-6">
           <h2 className="font-[family-name:var(--font-titlu)] text-[22px] leading-tight font-bold text-ink">Marfa ta</h2>
+          {voce && (
+            <span className="ml-auto flex flex-wrap items-center gap-2">
+              <TextButon />
+              <VoceButon />
+            </span>
+          )}
           <span className="text-[13px] font-semibold text-[#6B717A]">
             <span className="text-brand-600">*</span> obligatoriu, restul opțional
           </span>
         </div>
+        {/* completarea cu vocea (doar pentru conturile cu asistentul pornit) */}
+        {voce && <VoceFormular />}
 
         {/* traseul, mare, și datele */}
         <div className="border-b border-[#E4E4E7] bg-gradient-to-b from-white to-[#FAFAFA] px-4 py-5 sm:px-6">
@@ -189,7 +214,7 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
 
         <Group title="Marfa" />
         <Row label="Ce transporți" sub="pe scurt" req>
-          <Box name="marfa" required icon="box" placeholder="ex. Paleți cu piese auto" aria-label="Ce transporți" maxLength={160} />
+          <Box name="marfa" required icon="box" placeholder="ex. Paleți cu piese auto" aria-label="Ce transporți" maxLength={160} defaultValue={prefill?.goods} />
         </Row>
         <Row label="Cât e" sub="greutate și mărime" req>
           <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
@@ -202,8 +227,8 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
         <Row label="Are nevoie de" sub="bifează ce se potrivește">
           <div className="flex flex-wrap gap-2 md:pt-1">
             <Chip name="stivuibil" value="1" label="Se poate stivui" defaultChecked={prefill?.stack} />
-            <Chip name="adr" value="1" label="Marfă periculoasă (ADR)" />
-            <Chip name="temp" value="1" label="Temperatură controlată" />
+            <Chip name="adr" value="1" label="Marfă periculoasă (ADR)" defaultChecked={prefill?.adr} />
+            <Chip name="temp" value="1" label="Temperatură controlată" defaultChecked={prefill?.temp} />
           </div>
         </Row>
         <Row label="Poze cu marfa" sub={nPoze ? `${nPoze} din 6` : "opțional"}>
@@ -238,13 +263,13 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
                 </label>
               ))}
             </div>
-            {!askOffers && <Box name="pret" icon="euro" inputMode="numeric" placeholder="1.250" unit="€ pe cursă" aria-label="Prețul oferit, în euro" className="min-w-[200px] flex-1" />}
+            {!askOffers && <Box name="pret" icon="euro" inputMode="numeric" placeholder="1.250" unit="€ pe cursă" aria-label="Prețul oferit, în euro" className="min-w-[200px] flex-1" defaultValue={prefill?.price} />}
           </div>
         </Row>
         {!askOffers && (
           <Row label="Plata" sub="termen și factură">
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <SelectField bare name="plata" label="Plata la" icon="card" defaultValue="30 de zile" options={["La descărcare", "15 zile", "30 de zile", "45 de zile", "60 de zile"].map((x) => ({ value: x, label: x === "La descărcare" ? x : `La ${x}` }))} />
+              <SelectField bare name="plata" label="Plata la" icon="card" defaultValue={prefill?.payment ?? "30 de zile"} options={["La descărcare", "15 zile", "30 de zile", "45 de zile", "60 de zile"].map((x) => ({ value: x, label: x === "La descărcare" ? x : `La ${x}` }))} />
               <SelectField bare name="factura" label="Factură" icon="doc" defaultValue="Cu TVA" options={["Cu TVA", "Fără TVA"].map((x) => ({ value: x, label: x === "Cu TVA" ? "Factură cu TVA" : "Factură fără TVA" }))} />
             </div>
           </Row>
@@ -260,6 +285,7 @@ export function PublishLoadForm({ who, countries, today, vehicles, prefill }: Co
             id="f-detalii"
             name="detalii"
             rows={2}
+            defaultValue={prefill?.notes}
             aria-label="Alte detalii (opțional)"
             placeholder="Rampă de încărcare, documente, cerințe speciale…"
             className="min-h-16 w-full resize-y border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"
@@ -422,9 +448,9 @@ const Star = () => <span className="text-brand-600"> *</span>;
 /** Un rând al foii: întrebarea în stânga, răspunsul în dreapta. */
 function Row({ label, sub, req, children }: { label: string; sub: string; req?: boolean; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-1 gap-2 border-b border-[#EFEFF1] px-4 py-3.5 last:border-b-0 sm:px-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-5">
+    <div className="grid grid-cols-1 gap-2 border-b border-[#E4E4E7] px-4 py-3.5 last:border-b-0 sm:px-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-5">
       <div className="md:pt-2.5">
-        <b className="block text-[14.5px] font-bold text-ink">
+        <b className="block text-[15px] font-bold text-[#14161A]">
           {label}
           {req && <Star />}
         </b>
@@ -435,9 +461,10 @@ function Row({ label, sub, req, children }: { label: string; sub: string; req?: 
   );
 }
 
+/** Titlul unei secțiuni (Marfa, Camionul, Preț și contact): bandă gri cu o linie roșie în stânga (varianta A, aleasă de user). */
 function Group({ title }: { title: string }) {
   return (
-    <div className="flex items-center gap-3 px-4 pt-4 pb-1 text-[11.5px] font-extrabold tracking-[0.08em] text-[#6B717A] uppercase after:h-px after:flex-1 after:bg-[#E4E4E7] sm:px-6">
+    <div className="mt-2 flex items-center bg-[#F4F4F5] px-4 py-[11px] text-[12.5px] font-extrabold tracking-[0.08em] text-[#1B1E23] uppercase shadow-[inset_3px_0_0_#C8201A,inset_0_1px_0_#E4E4E7,inset_0_-1px_0_#E4E4E7] sm:px-6">
       {title}
     </div>
   );
@@ -681,7 +708,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
       : null;
 
   return (
-    <form ref={ref} action={action} onChange={read} onInput={read} className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
+    <form ref={ref} action={action} onChange={read} onInput={read} data-publica className="grid grid-cols-1 items-start gap-6 pt-[26px] pb-[70px] lg:grid-cols-[minmax(0,1fr)_360px]">
       <div className="border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#E4E4E7] px-4 py-[18px] sm:px-6">
           <h2 className="font-[family-name:var(--font-titlu)] text-[22px] leading-tight font-bold text-ink">Camionul tău liber</h2>

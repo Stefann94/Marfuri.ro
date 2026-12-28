@@ -64,6 +64,26 @@ function seteazaCanta(v: boolean) {
   if (canta === v) return;
   canta = v;
   ascultatori.forEach((f) => f(v));
+  urmaresteAdresa(v);
+}
+
+/* cât vorbește, verificăm adresa paginii: dacă s-a schimbat (link, meniu, înapoi/înainte, filtre), vocea tace (vezi laPaginaNoua) */
+let ceas: ReturnType<typeof setInterval> | null = null;
+let adresaPaginii = "";
+function urmaresteAdresa(da: boolean) {
+  if (typeof window === "undefined") return;
+  if (!da) {
+    if (ceas) clearInterval(ceas);
+    ceas = null;
+    return;
+  }
+  if (ceas) return;
+  adresaPaginii = location.href;
+  ceas = setInterval(() => {
+    if (location.href === adresaPaginii) return;
+    adresaPaginii = location.href;
+    laPaginaNoua();
+  }, 250);
 }
 export function urmaresteCitirea(f: (citeste: boolean) => void) {
   ascultatori.add(f);
@@ -134,6 +154,7 @@ function adaugaInCoada(gen: number, t: string) {
 }
 
 export function opresteVocea() {
+  pestePaginaPanaLa = 0;
   generatie++;
   for (const b of coada) void b.gata?.then((u) => u && URL.revokeObjectURL(u));
   coada = [];
@@ -174,11 +195,41 @@ export function cititor() {
   };
 }
 
-/** Citește un text întreg (anunțurile navigării), tot pe propoziții. */
-export function citeste(t: string) {
+/**
+ * Citește un text întreg, tot pe propoziții. Cu `pestePagina` (anunțul navigării cu AI: „Te duc la…”), vocea nu se oprește
+ * la schimbarea paginii care urmează: e chiar anunțul paginii noi.
+ */
+export function citeste(t: string, opt?: { pestePagina?: boolean }) {
   const c = cititor();
+  // câteva secunde: pagina nouă își mai poate schimba adresa după ce se deschide (de ex. Instrumente scoate „#…”)
+  pestePaginaPanaLa = opt?.pestePagina ? Date.now() + 6000 : 0;
   c.adauga(t);
   c.gata();
+}
+
+/* ——— Când tace singură vocea: la orice schimbare a paginii (linkuri, meniu, înapoi/înainte, filtre: vezi urmaresteAdresa),
+   cu excepția anunțului navigării, și când omul pleacă din tab. Restul cazurilor (chatul închis, butoanele din chat, scrisul, microfonul) sunt în ferestre. ——— */
+let pestePaginaPanaLa = 0;
+/** Se aude ceva acum (vocea Azure sau cea din browser)? Verificat direct, nu după semnale. */
+export function vorbesteAcum() {
+  if (canta || coada.length) return true;
+  if (player && !player.paused && player.src !== LINISTE) return true;
+  return typeof speechSynthesis !== "undefined" && speechSynthesis.speaking;
+}
+/** Oprește vocea dacă vorbește (de ex. când omul începe să scrie). */
+export function opresteDacaVorbeste() {
+  if (vorbesteAcum()) opresteVocea();
+}
+export function laPaginaNoua() {
+  if (Date.now() < pestePaginaPanaLa) return;
+  opresteDacaVorbeste();
+}
+if (typeof window !== "undefined" && !(window as unknown as { __voceUrmareste?: boolean }).__voceUrmareste) {
+  (window as unknown as { __voceUrmareste?: boolean }).__voceUrmareste = true;
+  // a schimbat tabul sau a minimizat browserul
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) opresteVocea();
+  });
 }
 
 /* ——— Ascultarea: recunoașterea din browser acolo unde merge (Chrome, Edge, Safari: arată cuvintele pe loc),

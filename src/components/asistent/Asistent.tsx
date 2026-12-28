@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./Asistent.module.css";
-import { asculta as pornesteAscultarea, cititor, deblocheazaSunetul, opresteVocea, poateAsculta, urmaresteCitirea, type Ascultare } from "./voce";
+import { asculta as pornesteAscultarea, cititor, deblocheazaSunetul, laPaginaNoua, opresteDacaVorbeste, opresteVocea, poateAsculta, urmaresteCitirea, type Ascultare } from "./voce";
 import { Navigare } from "./Navigare";
 
 type Fisa = { titlu: string; detalii: string; href: string; eticheta?: string };
@@ -35,7 +35,8 @@ function inline(t: string, k: string): ReactNode[] {
   while ((m = re.exec(t))) {
     if (m.index > last) out.push(t.slice(last, m.index));
     if (m[1]) out.push(<b key={`${k}b${i++}`}>{m[1]}</b>);
-    else out.push(<Link key={`${k}a${i++}`} href={m[3]} className={s.inlink}>{m[2]}</Link>);
+    // un link din răspuns duce pe altă pagină: vocea tace
+    else out.push(<Link key={`${k}a${i++}`} href={m[3]} className={s.inlink} onClick={opresteVocea}>{m[2]}</Link>);
     last = re.lastIndex;
   }
   if (last < t.length) out.push(t.slice(last));
@@ -73,6 +74,15 @@ export function Asistent() {
   const [areMicrofon, setAreMicrofon] = useState(false);
   const [citesteAcum, setCitesteAcum] = useState(false); // vocea citește un răspuns (pentru butonul de stop)
   useEffect(() => urmaresteCitirea(setCitesteAcum), []);
+  // pagină nouă (Next): vocea tace, în afară de anunțul navigării cu AI (vezi laPaginaNoua din voce.ts)
+  const primaPagina = useRef(true);
+  useEffect(() => {
+    if (primaPagina.current) {
+      primaPagina.current = false;
+      return;
+    }
+    laPaginaNoua();
+  }, [path]);
   // alerta din fereastră: cere voie la microfon („cere”) sau explică unde se deblochează („blocat”)
   const [alertaMic, setAlertaMic] = useState<null | "cere" | "blocat">(null);
   const jos = useRef<HTMLDivElement>(null);
@@ -133,7 +143,12 @@ export function Asistent() {
   useEffect(() => {
     if (!deschis) return;
     camp.current?.focus();
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setDeschis(false);
+    // Esc închide chatul (și vocea tace)
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setDeschis(false);
+      opresteVocea();
+    };
     addEventListener("keydown", esc);
     return () => removeEventListener("keydown", esc);
   }, [deschis]);
@@ -336,7 +351,12 @@ export function Asistent() {
                 </svg>
               </button>
             )}
-            <button type="button" className={s.iconBtn} onClick={() => setDeschis(false)} aria-label="Închide asistentul">
+            <button type="button" className={s.iconBtn} onClick={() => {
+                setDeschis(false);
+                opresteVocea();
+              }}
+              aria-label="Închide asistentul"
+            >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
@@ -373,14 +393,14 @@ export function Asistent() {
                     </div>
                   )}
                   {m.fise?.map((f) => (
-                    <Link key={f.href + f.titlu} href={f.href} className={s.fisa}>
+                    <Link key={f.href + f.titlu} href={f.href} className={s.fisa} onClick={opresteVocea}>
                       <b>{f.titlu}</b>
                       <span>{f.detalii}</span>
                       {f.eticheta && <em className={/inactiv/i.test(f.eticheta) ? s.rau : ""}>{f.eticheta}</em>}
                     </Link>
                   ))}
                   {m.linkuri?.map((l) => (
-                    <Link key={l.href} href={l.href} className={s.actiune}>
+                    <Link key={l.href} href={l.href} className={s.actiune} onClick={opresteVocea}>
                       {l.text}
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M5 12h14M13 6l6 6-6 6" />
@@ -403,7 +423,11 @@ export function Asistent() {
             <textarea
               ref={camp}
               value={scrie}
-              onChange={(e) => setScrie(e.target.value)}
+              onChange={(e) => {
+                setScrie(e.target.value);
+                // începe să scrie un mesaj nou: vocea tace
+                if (e.target.value.trim()) opresteDacaVorbeste();
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();

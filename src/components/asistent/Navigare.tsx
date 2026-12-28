@@ -43,6 +43,7 @@ export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce:
   const camp = useRef<HTMLInputElement>(null);
 
   const inchide = useCallback(() => {
+    opresteVocea();
     asc.current?.anuleaza();
     asc.current = null;
     cerere.current?.abort();
@@ -69,8 +70,9 @@ export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce:
         if (j.tip === "du") {
           setFaza("inchis");
           setAnunt(j.mesaj);
+          // anunțul („Te duc la…”) pornește înainte de schimbarea paginii și nu se oprește la ea
+          if (voce) citeste(j.mesaj, { pestePagina: true });
           router.push(j.href);
-          if (voce) void citeste(j.mesaj);
         } else {
           setFaza(j.tip);
           if (voce) void citeste(j.tip === "intreaba" ? `${j.titluVoce}. ${j.mesaj}` : j.mesaj);

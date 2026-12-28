@@ -193,7 +193,9 @@ function NotificationsMenu({ user }: { user: NavUser }) {
       {user.notifications.length === 0 ? (
         <p className="px-4 py-6 text-sm text-muted">Nu ai notificări noi.</p>
       ) : (
-        user.notifications.map((n) => {
+        // lista mai scundă, cu scroll: antetul și butoanele de jos rămân mereu la vedere
+        <div className="max-h-[min(340px,calc(100dvh-240px))] overflow-y-auto overscroll-contain">
+        {user.notifications.map((n) => {
           const Icon = NOTIF_ICON[n.kind];
           return (
             <Link
@@ -215,7 +217,8 @@ function NotificationsMenu({ user }: { user: NavUser }) {
               </span>
             </Link>
           );
-        })
+        })}
+        </div>
       )}
     </Dropdown>
   );
