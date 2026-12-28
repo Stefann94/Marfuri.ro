@@ -28,14 +28,55 @@ const recunoastere = (): (new () => Recunoastere) | undefined =>
 /** textul pentru citit cu voce: fără linkuri și semne de formatare */
 const deCitit = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_#`>]/g, "").replace(/\s+/g, " ").trim();
 
-function citeste(t: string) {
+/** vocea din browser: rezerva, când vocea Azure nu e pornită sau nu merge */
+function citesteBrowser(t: string) {
   if (typeof speechSynthesis === "undefined" || !t) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(deCitit(t));
+  const u = new SpeechSynthesisUtterance(t);
   u.lang = "ro-RO";
   const v = speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith("ro"));
   if (v) u.voice = v;
   speechSynthesis.speak(u);
+}
+
+/* ce se citește acum: sunetul Azure și cererea lui (ca să le poată opri microfonul, butonul de voce sau conversația nouă) */
+let sunet: HTMLAudioElement | null = null;
+let cerereVoce: AbortController | null = null;
+function opresteVocea() {
+  cerereVoce?.abort();
+  cerereVoce = null;
+  if (sunet) {
+    sunet.pause();
+    URL.revokeObjectURL(sunet.src);
+    sunet = null;
+  }
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+}
+
+/** citește răspunsul: întâi cu vocea Azure (de pe server), iar dacă nu merge, cu vocea din browser */
+async function citeste(t: string) {
+  const text = deCitit(t);
+  opresteVocea();
+  if (!text) return;
+  const ctrl = new AbortController();
+  cerereVoce = ctrl;
+  try {
+    const r = await fetch("/api/asistent/voce", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal: ctrl.signal });
+    if (!r.ok) throw new Error(String(r.status));
+    const blob = await r.blob();
+    if (ctrl.signal.aborted) return;
+    const a = new Audio(URL.createObjectURL(blob));
+    sunet = a;
+    a.onended = () => {
+      URL.revokeObjectURL(a.src);
+      if (sunet === a) sunet = null;
+    };
+    await a.play();
+  } catch {
+    if (!ctrl.signal.aborted) citesteBrowser(text);
+  } finally {
+    if (cerereVoce === ctrl) cerereVoce = null;
+  }
 }
 
 /* —— formatare simplă: **îngroșat**, [link](/cale) doar spre site, liste cu „- ” —— */
@@ -155,7 +196,7 @@ export function Asistent() {
           }
         }
         actualizeaza((m) => ({ ...m, caut: undefined }));
-        if (voce) citeste(final);
+        if (voce) void citeste(final);
       } catch {
         if (!ctrl.signal.aborted) actualizeaza((m) => ({ ...m, text: m.text || "Nu am putut ajunge la asistent. Verifică internetul și încearcă din nou.", eroare: !m.text, caut: undefined }));
         else actualizeaza((m) => ({ ...m, caut: undefined }));
@@ -171,7 +212,7 @@ export function Asistent() {
     if (asculta) return rec.current?.stop();
     const R = recunoastere();
     if (!R) return;
-    if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    opresteVocea();
     const r = new R();
     r.lang = "ro-RO";
     r.interimResults = true;
@@ -199,12 +240,12 @@ export function Asistent() {
     try {
       localStorage.setItem("asistent_voce", v ? "1" : "");
     } catch {}
-    if (!v && typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    if (!v) opresteVocea();
   };
 
   const nou = () => {
     oprire.current?.abort();
-    if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    opresteVocea();
     setMesaje([]);
   };
 
