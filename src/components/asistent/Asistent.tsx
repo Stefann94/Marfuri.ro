@@ -4,80 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./Asistent.module.css";
+import { cititor, deblocheazaSunetul, opresteVocea, recunoastere, urmaresteCitirea, type Recunoastere } from "./voce";
+import { Navigare } from "./Navigare";
 
 type Fisa = { titlu: string; detalii: string; href: string; eticheta?: string };
 type Mesaj = { rol: "user" | "asistent"; text: string; fise?: Fisa[]; linkuri?: { text: string; href: string }[]; caut?: string; eroare?: boolean };
 
 const SUGESTII = ["Am un camion liber în Timișoara, ce marfă găsesc?", "Caut camion pentru 10 t din Cluj spre Germania", "Verifică o firmă după CUI", "Cum public o marfă?"];
 const CHEIE = "asistent_conversatie";
-
-/* —— vorbirea din browser (Chrome, Edge, Safari): fără costuri, fără nimic instalat —— */
-type Recunoastere = {
-  lang: string;
-  interimResults: boolean;
-  continuous: boolean;
-  start(): void;
-  stop(): void;
-  onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
-  onend: (() => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-};
-const recunoastere = (): (new () => Recunoastere) | undefined =>
-  typeof window === "undefined" ? undefined : ((window as unknown as Record<string, unknown>).SpeechRecognition ?? (window as unknown as Record<string, unknown>).webkitSpeechRecognition) as (new () => Recunoastere) | undefined;
-
-/** textul pentru citit cu voce: fără linkuri și semne de formatare */
-const deCitit = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_#`>]/g, "").replace(/\s+/g, " ").trim();
-
-/** vocea din browser: rezerva, când vocea Azure nu e pornită sau nu merge */
-function citesteBrowser(t: string) {
-  if (typeof speechSynthesis === "undefined" || !t) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t);
-  u.lang = "ro-RO";
-  const v = speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith("ro"));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
-}
-
-/* ce se citește acum: sunetul Azure și cererea lui (ca să le poată opri microfonul, butonul de voce sau conversația nouă) */
-let sunet: HTMLAudioElement | null = null;
-let cerereVoce: AbortController | null = null;
-function opresteVocea() {
-  cerereVoce?.abort();
-  cerereVoce = null;
-  if (sunet) {
-    sunet.pause();
-    URL.revokeObjectURL(sunet.src);
-    sunet = null;
-  }
-  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
-}
-
-/** citește răspunsul: întâi cu vocea Azure (de pe server), iar dacă nu merge, cu vocea din browser */
-async function citeste(t: string) {
-  const text = deCitit(t);
-  opresteVocea();
-  if (!text) return;
-  const ctrl = new AbortController();
-  cerereVoce = ctrl;
-  try {
-    const r = await fetch("/api/asistent/voce", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal: ctrl.signal });
-    if (!r.ok) throw new Error(String(r.status));
-    const blob = await r.blob();
-    if (ctrl.signal.aborted) return;
-    const a = new Audio(URL.createObjectURL(blob));
-    sunet = a;
-    a.onended = () => {
-      URL.revokeObjectURL(a.src);
-      if (sunet === a) sunet = null;
-    };
-    await a.play();
-  } catch {
-    if (!ctrl.signal.aborted) citesteBrowser(text);
-  } finally {
-    if (cerereVoce === ctrl) cerereVoce = null;
-  }
-}
 
 /* —— formatare simplă: **îngroșat**, [link](/cale) doar spre site, liste cu „- ” —— */
 function inline(t: string, k: string): ReactNode[] {
@@ -121,7 +55,12 @@ export function Asistent() {
   const [lucreaza, setLucreaza] = useState(false);
   const [voce, setVoce] = useState(false);
   const [asculta, setAsculta] = useState(false);
+  const [pornireNav, setPornireNav] = useState(0); // butonul cu microfon: navigarea cu AI
   const [areMicrofon, setAreMicrofon] = useState(false);
+  const [citesteAcum, setCitesteAcum] = useState(false); // vocea citește un răspuns (pentru butonul de stop)
+  useEffect(() => urmaresteCitirea(setCitesteAcum), []);
+  // alerta din fereastră: cere voie la microfon („cere”) sau explică unde se deblochează („blocat”)
+  const [alertaMic, setAlertaMic] = useState<null | "cere" | "blocat">(null);
   const jos = useRef<HTMLDivElement>(null);
   const camp = useRef<HTMLTextAreaElement>(null);
   const rec = useRef<Recunoastere | null>(null);
@@ -142,6 +81,40 @@ export function Asistent() {
     } catch {}
     jos.current?.scrollIntoView({ block: "end" });
   }, [mesaje]);
+  // la deschiderea ferestrei: dacă browserul n-a primit încă voie la microfon, îl întrebăm frumos (o dată pe vizită, dacă alege „Mai târziu”)
+  useEffect(() => {
+    if (!deschis || !areMicrofon) return;
+    try {
+      if (sessionStorage.getItem("asistent_mic_mai_tarziu")) return;
+    } catch {}
+    let gata = false;
+    const p = navigator.permissions?.query({ name: "microphone" as PermissionName });
+    if (!p) return;
+    p.then((st) => {
+      if (gata) return;
+      if (st.state === "prompt") setAlertaMic("cere");
+      else if (st.state === "denied") setAlertaMic("blocat");
+    }).catch(() => {});
+    return () => {
+      gata = true;
+    };
+  }, [deschis, areMicrofon]);
+  const permiteMicrofonul = async () => {
+    try {
+      const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+      flux.getTracks().forEach((t) => t.stop());
+      setAlertaMic(null);
+    } catch {
+      setAlertaMic("blocat");
+    }
+  };
+  const maiTarziu = () => {
+    try {
+      sessionStorage.setItem("asistent_mic_mai_tarziu", "1");
+    } catch {}
+    setAlertaMic(null);
+  };
+
   useEffect(() => {
     if (!deschis) return;
     camp.current?.focus();
@@ -154,6 +127,8 @@ export function Asistent() {
     async (text: string) => {
       const t = text.trim();
       if (!t || lucreaza) return;
+      // din clicul omului, ca browserul să lase vocea să pornească după ce vine răspunsul
+      if (voce) deblocheazaSunetul();
       setScrie("");
       const istoric = [...mesaje.filter((m) => !m.eroare), { rol: "user" as const, text: t }];
       setMesaje([...istoric, { rol: "asistent", text: "", caut: "Mă gândesc…" }]);
@@ -161,7 +136,8 @@ export function Asistent() {
       const actualizeaza = (f: (m: Mesaj) => Mesaj) => setMesaje((ms) => [...ms.slice(0, -1), f(ms.at(-1)!)]);
       const ctrl = new AbortController();
       oprire.current = ctrl;
-      let final = "";
+      // cu vocea pornită, răspunsul se citește pe propoziții, pe măsură ce se scrie
+      const cit = voce ? cititor() : null;
       try {
         const res = await fetch("/api/asistent", {
           method: "POST",
@@ -187,7 +163,7 @@ export function Asistent() {
             if (!l) continue;
             const e = JSON.parse(l) as { t: string; v?: unknown };
             if (e.t === "text") {
-              final += e.v as string;
+              cit?.adauga(e.v as string);
               actualizeaza((m) => ({ ...m, text: m.text + (e.v as string), caut: undefined }));
             } else if (e.t === "caut") actualizeaza((m) => ({ ...m, caut: e.v as string }));
             else if (e.t === "fise") actualizeaza((m) => ({ ...m, fise: [...(m.fise ?? []), ...(e.v as Fisa[])] }));
@@ -196,10 +172,11 @@ export function Asistent() {
           }
         }
         actualizeaza((m) => ({ ...m, caut: undefined }));
-        if (voce) void citeste(final);
+        cit?.gata();
       } catch {
         if (!ctrl.signal.aborted) actualizeaza((m) => ({ ...m, text: m.text || "Nu am putut ajunge la asistent. Verifică internetul și încearcă din nou.", eroare: !m.text, caut: undefined }));
-        else actualizeaza((m) => ({ ...m, caut: undefined }));
+        // oprit cu butonul de stop: rămâne ce apucase să scrie (sau o notă scurtă, care nu se trimite mai departe)
+        else actualizeaza((m) => ({ ...m, text: m.text || "Ai oprit răspunsul.", eroare: !m.text, caut: undefined }));
       } finally {
         setLucreaza(false);
         oprire.current = null;
@@ -213,6 +190,7 @@ export function Asistent() {
     const R = recunoastere();
     if (!R) return;
     opresteVocea();
+    if (voce) deblocheazaSunetul();
     const r = new R();
     r.lang = "ro-RO";
     r.interimResults = true;
@@ -241,6 +219,13 @@ export function Asistent() {
       localStorage.setItem("asistent_voce", v ? "1" : "");
     } catch {}
     if (!v) opresteVocea();
+    else deblocheazaSunetul();
+  };
+
+  // butonul de stop: oprește răspunsul care se scrie și vocea care îl citește
+  const opreste = () => {
+    oprire.current?.abort();
+    opresteVocea();
   };
 
   const nou = () => {
@@ -249,49 +234,56 @@ export function Asistent() {
     setMesaje([]);
   };
 
-  // nu acoperă câmpul de scris din Mesaje și butoanele din formularele de publicare
-  if (/^\/(cont\/mesaje|publica)(\/|$)/.test(path ?? "")) return null;
+  // „Continuă cu asistentul” din navigare: chatul pornește de la ce a spus omul și ce i s-a răspuns
+  const continuaInChat = (spus: string, raspuns: string) => {
+    setMesaje((m) => [...m, ...(spus ? [{ rol: "user" as const, text: spus }] : []), ...(raspuns ? [{ rol: "asistent" as const, text: raspuns }] : [])]);
+    setDeschis(true);
+  };
+
+  // butonul și chatul nu acoperă câmpul de scris din Mesaje și butoanele din formularele de publicare;
+  // navigarea rămâne, ca să se vadă anunțul după ce te-a dus pe formular
+  const ascunsAici = /^\/(cont\/mesaje|publica)(\/|$)/.test(path ?? "");
+  const navigare = <Navigare pornire={pornireNav} voce={voce} onContinua={continuaInChat} />;
+  if (ascunsAici) return navigare;
 
   return (
     <>
-      {/* un singur buton, cu două zone: „Asistent” deschide chatul, microfonul îl deschide direct ascultând */}
+      {navigare}
+      {/* un singur buton, cu două zone: „Întreabă” deschide chatul, microfonul pornește navigarea cu AI (spui unde vrei să ajungi) */}
       <div className={`${s.grup} ${deschis ? s.ascuns : ""}`}>
         <button type="button" className={s.buton} onClick={() => setDeschis(true)} aria-label="Deschide asistentul" aria-expanded={deschis}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" />
-            <path d="M12 7.5v2M12 14.5v2M8.5 12h-2M17.5 12h-2" />
+            <path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 1.9-2.2 3.3M12 16.3h.01" />
           </svg>
-          <span>Asistent</span>
+          <span>Întreabă</span>
         </button>
-        {areMicrofon && (
-          <button
-            type="button"
-            className={s.butonMic}
-            onClick={() => {
-              setDeschis(true);
-              microfon();
-            }}
-            aria-label="Spune-i asistentului cu voce"
-            title="Spune-i asistentului cu voce"
-          >
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="9" y="3" width="6" height="11" rx="3" />
-              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-            </svg>
-          </button>
-        )}
+        <button
+          type="button"
+          className={s.butonMic}
+          onClick={() => setPornireNav((n) => n + 1)}
+          aria-label="Navighează cu vocea: spune unde vrei să ajungi"
+          title="Spune unde vrei să ajungi (navigare cu AI)"
+        >
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+          </svg>
+        </button>
       </div>
 
+      {deschis && alertaMic && <div className={s.umbra} onClick={maiTarziu} aria-hidden />}
       {deschis && (
         <section className={s.fereastra} role="dialog" aria-label="Asistentul Mărfuri.ro">
           <header className={s.cap}>
             <span className={s.semn} aria-hidden>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" />
+                <path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 1.9-2.2 3.3M12 16.3h.01" />
               </svg>
             </span>
             <span className={s.titlu}>
-              <b>Asistent</b>
+              <b>Întreabă</b>
               <small>Caută marfă, camioane, verifică firme</small>
             </span>
             <button type="button" className={`${s.iconBtn} ${voce ? s.pornit : ""}`} onClick={schimbaVoce} aria-pressed={voce} title={voce ? "Nu mai citi răspunsurile" : "Citește răspunsurile cu voce tare"}>
@@ -392,13 +384,56 @@ export function Asistent() {
                 </svg>
               </button>
             )}
-            <button type="submit" className={s.trimite} disabled={lucreaza || !scrie.trim()} aria-label="Trimite">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </button>
+            {lucreaza || citesteAcum ? (
+              <button type="button" className={s.stop} onClick={opreste} aria-label="Oprește răspunsul" title={lucreaza ? "Oprește răspunsul" : "Oprește vocea"}>
+                <span aria-hidden />
+              </button>
+            ) : (
+              <button type="submit" className={s.trimite} disabled={!scrie.trim()} aria-label="Trimite">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            )}
           </form>
           <p className={s.nota}>Asistentul poate greși: verifică oferta înainte să accepți. Nu publică și nu acceptă nimic singur.</p>
+
+          {alertaMic && (
+            <div className={s.alertaMic} role="alertdialog" aria-labelledby="alerta-mic-titlu" aria-describedby="alerta-mic-text">
+              <span className={`${s.alertaSemn} ${alertaMic === "blocat" ? s.alertaGri : ""}`} aria-hidden>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                  {alertaMic === "blocat" && <path d="M4 4l16 16" />}
+                </svg>
+              </span>
+              {alertaMic === "cere" ? (
+                <>
+                  <h3 id="alerta-mic-titlu">Vorbește cu asistentul</h3>
+                  <p id="alerta-mic-text">
+                    Permite accesul la microfon și spune-i direct ce cauți. Îți răspunde cu voce și te duce exact unde ai nevoie pe site, fără să mai scrii nimic.
+                  </p>
+                  <small>Microfonul pornește doar când apeși pe el. Poți schimba oricând din setările browserului.</small>
+                  <button type="button" className={s.alertaDa} onClick={() => void permiteMicrofonul()}>
+                    Permite microfonul
+                  </button>
+                  <button type="button" className={s.alertaNu} onClick={maiTarziu}>
+                    Mai târziu
+                  </button>
+                </>
+              ) : (
+                <>
+                  <h3 id="alerta-mic-titlu">Microfonul e blocat</h3>
+                  <p id="alerta-mic-text">
+                    Ca să vorbești cu asistentul, permite microfonul din iconița de lângă adresa site-ului, din bara de sus a browserului, apoi reîncarcă pagina.
+                  </p>
+                  <button type="button" className={s.alertaDa} onClick={maiTarziu}>
+                    Am înțeles
+                  </button>
+                </>
+              )}
+            </div>
+          )}
         </section>
       )}
     </>

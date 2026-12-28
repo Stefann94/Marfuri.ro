@@ -8,7 +8,8 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+  // microfonul doar pentru site-ul nostru: asistentul ascultă comenzile vorbite (fără el, browserul îl blochează)
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(self)" },
 ];
 
 const nextConfig: NextConfig = {

@@ -1,0 +1,420 @@
+/* Navigarea cu AI (varianta B, aleasă de user): fereastra apare deasupra butonului din dreapta jos, ca o continuare a lui.
+   Casetă albă cu dunga roșie jos, ca tabla siglei, și o etichetă grafit „Navigare cu AI” deasupra; culorile și fonturile site-ului. */
+
+.fereastra {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 70;
+  /* aceeași mărime în toate momentele (ascultă, caută, întreabă), ca fereastra să nu sară când se schimbă textul */
+  width: min(440px, calc(100vw - 32px));
+  padding-top: 12px;
+  color: #1b1e23;
+  animation: urca 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.eticheta {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 6px;
+  background: #23272e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.eticheta svg {
+  color: #ff6a4d;
+}
+.corp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* înălțime fixă: încap și mesajele lungi (microfon blocat, „nu am înțeles”); dacă tot nu, se derulează */
+  height: min(360px, calc(100dvh - 140px));
+  overflow-y: auto;
+  padding: 24px 22px 22px;
+  border-radius: 8px 8px 18px 18px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #e4e4e7,
+    0 26px 50px -22px rgb(16 18 22 / 0.55),
+    inset 0 -5px 0 #c8201a;
+}
+.x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: #6b717a;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.x:hover {
+  background: #f4f4f5;
+  color: #1b1e23;
+}
+
+.rand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 28px;
+}
+.text {
+  min-width: 0;
+}
+.mic {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  color: #fff;
+  box-shadow: 0 0 0 6px rgb(200 32 26 / 0.12);
+  animation: puls 1.6s ease-in-out infinite;
+}
+.gri {
+  background: #f4f4f5;
+  color: #23272e;
+  box-shadow: none;
+  animation: none;
+}
+.patrat {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  color: #23272e;
+}
+.spus {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 700 21px/1.2 var(--font-titlu), sans-serif;
+}
+.mai {
+  font-size: 17px;
+}
+.hint {
+  margin: 3px 0 0;
+  color: #6b717a;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rand h2 {
+  margin: 0;
+  /* stilul general al site-ului dă titlurilor alt font și altă culoare */
+  color: #1b1e23;
+  font: 700 22px/1.15 var(--font-titlu), sans-serif;
+}
+.citat {
+  margin: 0 28px 12px 0;
+  color: #6b717a;
+  font-size: 14px;
+  font-style: italic;
+}
+.mesaj {
+  margin: 14px 0 0;
+  color: #3a404a;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+/* undele cât ascultă: roșu și grafit, ca restul site-ului */
+/* în fereastra cu înălțime fixă, rândurile își păstrează înălțimea (nu se strâng) */
+.rand,
+.citat,
+.mesaj,
+.bara {
+  flex: none;
+}
+/* cât ascultă și cât caută: totul centrat pe înălțimea ferestrei, cu microfonul (sau lupa) mare sus */
+.centrat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px 10px;
+  text-align: center;
+}
+.micMare {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  color: #fff;
+  box-shadow: 0 0 0 8px rgb(200 32 26 / 0.12);
+  animation: pulsMare 1.6s ease-in-out infinite;
+}
+.micMare.gri {
+  background: #f4f4f5;
+  color: #23272e;
+  box-shadow: none;
+  animation: none;
+}
+.centrat .hint {
+  max-width: 330px;
+  margin-top: 6px;
+}
+.centrat .bara {
+  width: 70%;
+  margin: 18px 0 0;
+}
+.unde {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  margin-top: 16px;
+}
+.unde i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: #c8201a;
+  animation: unda 0.9s ease-in-out infinite;
+}
+.unde i:nth-child(2) {
+  background: #23272e;
+  animation-delay: 0.12s;
+}
+.unde i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.unde i:nth-child(4) {
+  background: #23272e;
+  animation-delay: 0.36s;
+}
+.unde i:nth-child(5) {
+  animation-delay: 0.48s;
+}
+/* bara cât caută */
+.bara {
+  position: relative;
+  height: 4px;
+  margin: 18px 0 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #efeff1;
+}
+.bara i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #dc2a21, #b8190f);
+  animation: bara 1.1s ease-in-out infinite;
+}
+
+.scrie {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin-top: auto;
+}
+.scrie input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #1b1e23;
+  font-size: 15px;
+  outline: none;
+}
+.scrie input:focus {
+  border-color: #c8201a;
+  background: #fff;
+}
+.scrie button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  color: #fff;
+}
+.scrie button:disabled {
+  background: #e4e4e7;
+  color: #a1a1aa;
+}
+
+.butoane {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 9px;
+  /* butoanele stau mereu jos, oricât de scurt e mesajul */
+  margin-top: auto;
+  padding-top: 18px;
+}
+.doi {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.da {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  color: #fff;
+  font: 700 17px var(--font-titlu), sans-serif;
+  box-shadow: 0 12px 24px -14px rgb(200 32 26 / 0.9);
+  transition: filter 0.15s;
+}
+.da:hover {
+  filter: brightness(1.07);
+}
+.continua {
+  height: 46px;
+  border: 1.5px solid #23272e;
+  border-radius: 12px;
+  color: #23272e;
+  font: 700 16px var(--font-titlu), sans-serif;
+  transition: background-color 0.15s;
+}
+.continua:hover {
+  background: #f4f4f5;
+}
+.nu {
+  height: 46px;
+  padding: 0 12px;
+  color: #6b717a;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+.nu:hover {
+  color: #1b1e23;
+}
+
+/* după ce l-a dus pe pagină: grafit, cu dunga roșie jos, în același loc */
+.anunt {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 12px 18px 12px 12px;
+  border-radius: 12px;
+  background: #23272e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 -3px 0 #c8201a,
+    0 20px 40px -20px rgb(0 0 0 / 0.55);
+  animation: anunt 5s ease both;
+}
+.bifa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1f9d55;
+}
+
+@keyframes urca {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes puls {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(200 32 26 / 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(200 32 26 / 0.06);
+  }
+}
+@keyframes pulsMare {
+  0%,
+  100% {
+    box-shadow: 0 0 0 8px rgb(200 32 26 / 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 13px rgb(200 32 26 / 0.06);
+  }
+}
+@keyframes unda {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes bara {
+  to {
+    left: 100%;
+  }
+}
+@keyframes anunt {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  6%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic,
+  .micMare,
+  .unde i,
+  .bara i {
+    animation: none;
+  }
+}

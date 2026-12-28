@@ -87,7 +87,7 @@ function tara(ref: Ref, v: unknown) {
 }
 
 /** Filtrele în parametrii de URL ai site-ului (aceiași ca la /marfuri, /camioane și /publica). */
-function parametri(ref: Ref, i: Record<string, unknown>) {
+export function parametri(ref: Ref, i: Record<string, unknown>) {
   const q = new URLSearchParams();
   const din = tara(ref, i.de_la_tara);
   const spre = tara(ref, i.pana_la_tara);

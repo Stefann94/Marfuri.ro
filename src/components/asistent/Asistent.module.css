@@ -367,6 +367,37 @@
   background: var(--color-brand-600);
   color: #fff;
 }
+/* stop (cât scrie sau citește răspunsul): grafit, cu pătrat alb ca la muzică și un inel roșu care arată că e în curs */
+.stop {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #23272e;
+  cursor: pointer;
+  animation: stop 1.4s ease-in-out infinite;
+  transition: background-color 0.15s;
+}
+.stop span {
+  width: 12px;
+  height: 12px;
+  border-radius: 2.5px;
+  background: #fff;
+}
+.stop:hover {
+  background: #3a404a;
+}
+@keyframes stop {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(200 32 26 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(200 32 26 / 0.18);
+  }
+}
 .trimite:disabled,
 .mic:disabled {
   opacity: 0.4;
@@ -379,6 +410,105 @@
   font-size: 11.5px;
   line-height: 1.35;
   text-align: center;
+}
+
+/* —— alerta pentru microfon: restul paginii se întunecă, iar în fereastră urcă o casetă albă cu întrebarea —— */
+.umbra {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(20 22 26 / 0.55);
+  backdrop-filter: blur(2px);
+  animation: umbra 0.2s ease both;
+}
+.alertaMic {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 24px 18px;
+  border-radius: 18px 18px 16px 16px;
+  background: #fff;
+  text-align: center;
+  /* dunga roșie sus, ca tabla siglei; umbra mare întunecă și restul ferestrei, deasupra casetei */
+  box-shadow:
+    inset 0 4px 0 #c8201a,
+    0 0 0 100vmax rgb(20 22 26 / 0.38);
+  animation: alerta 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.alertaSemn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  color: #fff;
+  box-shadow: 0 0 0 7px rgb(200 32 26 / 0.12);
+}
+.alertaGri {
+  background: #f4f4f5;
+  color: #23272e;
+  box-shadow: none;
+}
+.alertaMic h3 {
+  margin: 0;
+  color: #1b1e23;
+  font: 700 23px/1.15 var(--font-titlu), sans-serif;
+}
+.alertaMic p {
+  margin: 8px 0 0;
+  color: #3a404a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.alertaMic small {
+  display: block;
+  margin-top: 10px;
+  color: #6b717a;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.alertaDa {
+  width: 100%;
+  height: 50px;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  color: #fff;
+  font: 700 17px var(--font-titlu), sans-serif;
+  box-shadow: 0 12px 24px -14px rgb(200 32 26 / 0.9);
+  transition: filter 0.15s;
+}
+.alertaDa:hover {
+  filter: brightness(1.07);
+}
+.alertaNu {
+  height: 40px;
+  margin-top: 4px;
+  padding: 0 14px;
+  color: #6b717a;
+  font-weight: 600;
+}
+.alertaNu:hover {
+  color: #1b1e23;
+}
+@keyframes umbra {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes alerta {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 /* telefon: deasupra barei de jos; fereastra ocupă aproape tot ecranul */
