@@ -17,6 +17,8 @@ import { SortMenu } from "@/components/cereri/SortMenu";
 import { Pagination } from "@/components/ui";
 import { NoResults } from "@/components/cereri/NoResults";
 import { DoarPC } from "@/components/DoarPC";
+import { TrimiteWhatsApp } from "@/components/TrimiteWhatsApp";
+import { mesajMarfa } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Mărfuri",
@@ -104,6 +106,7 @@ export default async function AmCamionLiberPage({ searchParams }: { searchParams
                     when={`încărcare ${fmtWeekday(l.loadDate)}, ${fmtDate(l.loadDate)}`}
                     tags={[vehicleShort(l.vehicle), size, l.goods].filter((x): x is string => !!x)}
                     isNew={isFresh(l.createdAt)}
+                    share={<TrimiteWhatsApp scurt text={mesajMarfa(l, ref)} />}
                     price={
                       l.price ? (
                         <div>

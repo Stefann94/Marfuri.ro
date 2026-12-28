@@ -10,6 +10,8 @@ import { listCountries } from "@/lib/places";
 import { getRef } from "@/lib/ref";
 import { fmtDate, fmtInt, fmtNum, fmtWeekday } from "@/lib/format";
 import { Skew, Tail, TruckCard, ago, btnCls } from "@/components/cereri/ui";
+import { TrimiteWhatsApp } from "@/components/TrimiteWhatsApp";
+import { mesajCamion } from "@/lib/whatsapp";
 import { SortMenu } from "@/components/cereri/SortMenu";
 import { logoProba } from "@/components/home/LogouriProba";
 import { AcceptTruck } from "@/components/cereri/client";
@@ -118,6 +120,7 @@ export default async function AmMarfaPage({ searchParams }: { searchParams: Prom
                     company={t.companyName}
                     verified={t.verified}
                     posted={ago(t.createdAt)}
+                    share={<TrimiteWhatsApp scurt text={mesajCamion(t, ref)} />}
                     photos={poze.length}
                     action={
                       own ? (

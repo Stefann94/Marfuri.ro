@@ -174,6 +174,7 @@ export function OfferAction({
   say,
   contact,
   children,
+  share,
 }: {
   kind: "marfa" | "camion";
   /** numărul anunțului, pentru „Scrie firmei” */
@@ -190,6 +191,8 @@ export function OfferAction({
   contact: { name: string | null; phone: string | null };
   /** butonul de acceptare, cu fereastra lui */
   children: ReactNode;
+  /** „Trimite pe WhatsApp” (doar cât timp cererea e activă) */
+  share?: ReactNode;
 }) {
   const load = kind === "marfa";
   const box = (title: string, text: string, rest: ReactNode) => (
@@ -224,6 +227,7 @@ export function OfferAction({
         <Wide href="/cont" light>
           Vezi în contul tău
         </Wide>
+        {isActive && share}
       </div>,
     );
   if (!isActive)
@@ -243,6 +247,7 @@ export function OfferAction({
         <div className="mt-2.5">
           <ScrieFirmei kind={kind} id={id} />
         </div>
+        {share}
         <p className={s.small}>După ce accepți, vezi telefonul firmei. Ai o întrebare înainte? Scrie-i firmei.</p>
       </>,
     );
@@ -255,6 +260,7 @@ export function OfferAction({
       <Wide href={`/cont/autentificare${next}`} light>
         Am cont
       </Wide>
+      {share}
     </div>,
   );
 }

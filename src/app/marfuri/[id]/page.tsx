@@ -8,6 +8,8 @@ import { FirmBox, MoreOffers, OfferAction, OfferPage, OfferPhoto, OfferSheet } f
 import { Breadcrumbs } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { getRef } from "@/lib/ref";
+import { TrimiteWhatsApp } from "@/components/TrimiteWhatsApp";
+import { mesajMarfa } from "@/lib/whatsapp";
 import { loadPhotos } from "@/lib/poze";
 
 // ISR: pagina se generează la prima vizită și se reîmprospătează la 5 minute.
@@ -35,7 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LoadDetailPage({ params }: Props) {
-  const { countryName, routePath, vehicleLabel } = await getRef();
+  const ref = await getRef();
+  const { countryName, routePath, vehicleLabel } = ref;
   const { load: l, company, isActive } = await load(params);
   const similar = (await searchLoads({ from: l.fromCountry, to: l.toCountry, page: 1 }, 6)).items.filter((x) => x.id !== l.id).slice(0, 5);
   const route = routePath(l.fromCountry, l.toCountry);
@@ -89,6 +92,7 @@ export default async function LoadDetailPage({ params }: Props) {
             price={fmtPrice(l.price, l.currency) ?? "Preț de stabilit"}
             say={l.price != null ? "Prețul firmei, pentru toată cursa." : "Spui tu prețul când accepți."}
             contact={{ name: l.contactName, phone: l.contactPhone ?? company.phone }}
+            share={<TrimiteWhatsApp mare text={mesajMarfa(l, ref)} />}
           >
           <AcceptLoad
             wide

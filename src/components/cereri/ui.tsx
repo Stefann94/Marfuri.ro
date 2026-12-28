@@ -208,6 +208,7 @@ export function TripCard({
   posted,
   mine,
   highlight,
+  share,
 }: {
   id?: string;
   from: string;
@@ -227,6 +228,8 @@ export function TripCard({
   posted: string;
   mine?: boolean;
   highlight?: boolean;
+  /** „Trimite pe WhatsApp”, jos lângă data publicării */
+  share?: ReactNode;
 }) {
   return (
     <article
@@ -282,6 +285,7 @@ export function TripCard({
           <span className="text-[12.5px] font-semibold text-[#6B717A]">Neverificată încă</span>
         )}
         <span className="ml-auto text-[13px] text-[#6B717A]">publicată {posted}</span>
+        {share}
       </div>
     </article>
   );
@@ -310,6 +314,7 @@ export function TruckCard({
   mine,
   highlight,
   photos = 0,
+  share,
 }: {
   id?: string;
   from: string;
@@ -333,6 +338,8 @@ export function TruckCard({
   highlight?: boolean;
   /** câte poze are camionul (0 = nu arată nimic) */
   photos?: number;
+  /** „Trimite pe WhatsApp”, sub buton */
+  share?: ReactNode;
 }) {
   return (
     <article
@@ -388,7 +395,10 @@ export function TruckCard({
           <span className="block text-[12.5px] text-[#6B717A]">publicat {posted}</span>
         </div>
       </div>
-      <div className="flex md:justify-end">{action}</div>
+      <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-end">
+        {action}
+        {share}
+      </div>
     </article>
   );
 }

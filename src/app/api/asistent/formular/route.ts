@@ -9,6 +9,14 @@ import { getRef } from "@/lib/ref";
 
 const NU_E_TRANSPORT = "Nu putem ajuta cu acest aspect. Formularul se completează doar cu detaliile unui transport de marfă: de unde, până unde, când, ce marfă și câte tone.";
 const NECLAR = "Cererea nu a fost înțeleasă. Exemplu: „12 tone de paleți de la Cluj la München, poimâine”.";
+const NU_E_WHATSAPP = "Nu putem ajuta cu acest aspect. Aici se lipesc doar mesaje despre o marfă de transportat sau despre un camion liber.";
+/** „Lipește din WhatsApp”: ce fel de cerere e mesajul (fix, ca să rămână în cache). */
+const SCHEMA_FEL = { type: "object", additionalProperties: false, required: ["fel"], properties: { fel: { type: "string", enum: ["marfa", "camion", "altceva"] } } } as const;
+const INSTRUCTIUNI_FEL = `Primești un mesaj lipit dintr-un grup de WhatsApp al firmelor de transport. Spui ce fel de anunț e:
+- „marfa” – cineva are o marfă de transportat și caută camion (ex. „caut camion 12 t Cluj–München”, „am 2 paleți de dus la Iași”, „marfă de la… la…”);
+- „camion” – cineva are un camion liber și caută marfă (ex. „camion liber la Arad de mâine”, „disponibil prelată 24 t spre Germania”, „caut marfă pentru retur”);
+- „altceva” – orice altceva (o întrebare, o glumă, alt subiect).
+Mesajul poate avea greșeli, prescurtări sau iconițe; gândește-te ce vrea omul care l-a scris.`;
 const NU_E_CAMION = "Nu putem ajuta cu acest aspect. Formularul se completează doar cu detaliile camionului liber: unde e, încotro merge, de când e liber, ce camion și câte tone duce.";
 const NECLAR_CAMION = "Anunțul nu a fost înțeles. Exemplu: „Prelată de 24 de tone liberă la Arad de mâine, merge spre Germania”.";
 
@@ -61,9 +69,10 @@ export async function POST(req: Request) {
   if (!user || !asistentPermis(user.email)) return Response.json({ eroare: "Asistentul nu e disponibil încă." }, { status: 403 });
 
   const body = (await req.json().catch(() => null)) as { text?: unknown; actual?: unknown; tip?: unknown } | null;
-  // formularul de pe care vine: marfa (implicit) sau camionul liber
-  const camion = body?.tip === "camion";
-  const spus = typeof body?.text === "string" ? body.text.replace(/\s+/g, " ").trim().slice(0, 800) : "";
+  // formularul de pe care vine: marfa (implicit), camionul liber sau „auto” (Lipește din WhatsApp: își dă seama singur)
+  const auto = body?.tip === "auto";
+  let camion = body?.tip === "camion";
+  const spus = typeof body?.text === "string" ? body.text.replace(/\s+/g, " ").trim().slice(0, auto ? 1500 : 800) : "";
   if (!spus) return Response.json({ eroare: "Spune ce vrei să publici." }, { status: 400 });
   // la „Corectează cu vocea”: ce e deja în formular (parametrii din adresă), ca modelul să schimbe doar ce spune acum
   const actual = typeof body?.actual === "string" ? body.actual.slice(0, 1500) : "";
@@ -73,6 +82,31 @@ export async function POST(req: Request) {
   client ??= new Anthropic();
   const azi = new Date().toLocaleDateString("ro-RO", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "Europe/Bucharest" });
   const isoAzi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Bucharest" });
+
+  // mesaj lipit din WhatsApp: întâi ce fel de cerere e (marfă sau camion liber), apoi formularul potrivit
+  if (auto) {
+    let fel: string | null = null;
+    try {
+      const r = await client.messages.parse(
+        {
+          model: MODEL,
+          max_tokens: 200,
+          thinking: { type: "between_tools" },
+          output_config: { effort: "low", format: jsonSchemaOutputFormat(SCHEMA_FEL) },
+          system: [{ type: "text", text: INSTRUCTIUNI_FEL, cache_control: { type: "ephemeral" } }],
+          messages: [{ role: "user", content: `Mesajul: „${spus}”` }],
+        },
+        { signal: req.signal },
+      );
+      if (r.stop_reason !== "refusal") fel = (r.parsed_output as { fel: string } | null)?.fel ?? null;
+    } catch (err) {
+      if (req.signal.aborted) return new Response(null, { status: 499 });
+      console.error("formular (fel):", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
+      return Response.json({ eroare: "Nu am putut completa formularul acum. Încearcă din nou." }, { status: 502 });
+    }
+    if (fel !== "marfa" && fel !== "camion") return Response.json({ eroare: NU_E_WHATSAPP }, { status: 422 });
+    camion = fel === "camion";
+  }
 
   let c: CampuriFormular | null = null;
   let k: CampuriCamion | null = null;
@@ -149,7 +183,7 @@ export async function POST(req: Request) {
     !q.has("tone") ? "greutatea" : "",
   ].filter(Boolean);
 
-  return Response.json({ query: q.toString(), rezumat, campuri, lipsa });
+  return Response.json({ tip: "marfa", query: q.toString(), rezumat, campuri, lipsa });
 }
 
 /** Formularul de camion liber: parametrii lui (ca la /publica/camion?…), ce s-a completat și ce mai lipsește. */
@@ -210,5 +244,5 @@ function camionLiber(k: CampuriCamion | null, ref: Awaited<ReturnType<typeof get
     !q.has("oras_din") && !q.has("din") ? "unde e camionul" : "",
     !q.has("tone") ? "câte tone duce" : "",
   ].filter(Boolean);
-  return Response.json({ query: q.toString(), rezumat, campuri, lipsa });
+  return Response.json({ tip: "camion", query: q.toString(), rezumat, campuri, lipsa });
 }

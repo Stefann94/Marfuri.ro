@@ -10,6 +10,8 @@ import { Breadcrumbs } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { findCityByName } from "@/lib/places";
 import { getRef } from "@/lib/ref";
+import { TrimiteWhatsApp } from "@/components/TrimiteWhatsApp";
+import { mesajCamion } from "@/lib/whatsapp";
 import { truckPhotos } from "@/lib/poze";
 
 
@@ -36,7 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TruckDetailPage({ params }: Props) {
-  const { countryName, countryPath, vehicleLabel } = await getRef();
+  const ref = await getRef();
+  const { countryName, countryPath, vehicleLabel } = ref;
   const { truck: t, company, isActive } = await load(params);
   const [matchingLoads, otherTrucks, toCity] = await Promise.all([
     searchLoads({ from: t.fromCountry, to: t.toCountry ?? undefined, page: 1 }, 5),
@@ -98,6 +101,7 @@ export default async function TruckDetailPage({ params }: Props) {
             price={t.capacityT != null ? `${fmtNum(t.capacityT)} t loc liber` : "Camion liber"}
             say="Îi trimiți marfa ta, iar firma confirmă."
             contact={{ name: t.contactName, phone: t.contactPhone ?? company.phone }}
+            share={<TrimiteWhatsApp mare text={mesajCamion(t, ref)} />}
           >
           <AcceptTruck
             wide

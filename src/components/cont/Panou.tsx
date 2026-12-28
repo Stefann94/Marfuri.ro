@@ -7,6 +7,8 @@ import { fmtDate, fmtInt, fmtNum } from "@/lib/format";
 import { CC, Ico, ICONS, VerifiedPill, ago } from "@/components/cereri/ui";
 import { LinkFereastra } from "@/components/fereastra/Fereastra";
 import { IC } from "@/components/cont/meniu";
+import { TrimiteWhatsApp } from "@/components/TrimiteWhatsApp";
+import { mesajCamion, mesajMarfa } from "@/lib/whatsapp";
 
 const STATUS: Record<string, [string, string]> = {
   active: ["Așteaptă", "bg-[#EEEEF0] text-graphite"],
@@ -42,7 +44,7 @@ const FEL = {
 } as const;
 
 /* „Vezi” deschide anunțul (cu pozele lui) într-o fereastră peste Panou; tot chenarul face la fel */
-function Row({ kind, href, tag, route, meta, status, children, close }: { kind: keyof typeof FEL; href: string; tag: string; route: React.ReactNode; meta: React.ReactNode; status?: string; children?: React.ReactNode; close?: () => Promise<void> }) {
+function Row({ kind, href, tag, route, meta, status, children, close, share }: { kind: keyof typeof FEL; href: string; tag: string; route: React.ReactNode; meta: React.ReactNode; status?: string; children?: React.ReactNode; close?: () => Promise<void>; /** „Trimite pe WhatsApp”, la ce încă așteaptă */ share?: React.ReactNode }) {
   const [label, cls] = STATUS[status ?? "accepted"] ?? STATUS.active;
   const f = FEL[kind];
   return (
@@ -57,6 +59,7 @@ function Row({ kind, href, tag, route, meta, status, children, close }: { kind: 
             <div className="mt-0.5 flex flex-wrap items-center gap-[7px] text-[15.5px] font-extrabold">{route}</div>
           </div>
           <div className="flex items-center gap-2.5">
+            {share}
             <LinkFereastra
               href={href}
               label="Anunțul"
@@ -100,7 +103,8 @@ const routeWith = (countryName: (code: string | null) => string) => (from: strin
 
 /** „Panoul meu”: ce ai publicat și ce ai acceptat (în dreapta coloanei contului). */
 export async function Panou({ user }: { user: CurrentUser }) {
-  const { vehicleShort, countryName } = await getRef();
+  const ref = await getRef();
+  const { vehicleShort, countryName } = ref;
   const route = routeWith(countryName);
   const [pub, acc] = await Promise.all([myPublished(user.company.id), myAccepted(user.company.id)]);
   const published = pub.loads.length + pub.trucks.length;
@@ -136,6 +140,7 @@ export async function Panou({ user }: { user: CurrentUser }) {
                 </>
               }
               close={l.status === "active" ? closeOwn.bind(null, "load", l.id) : undefined}
+              share={l.status === "active" ? <TrimiteWhatsApp scurt text={mesajMarfa({ ...l, loadDate: l.date }, ref)} /> : undefined}
             >
               {l.status === "accepted" && l.accCompany && (
                 <>
@@ -168,6 +173,7 @@ export async function Panou({ user }: { user: CurrentUser }) {
                 </>
               }
               close={t.status === "active" ? closeOwn.bind(null, "truck", t.id) : undefined}
+              share={t.status === "active" ? <TrimiteWhatsApp scurt text={mesajCamion({ ...t, availableFrom: t.date }, ref)} /> : undefined}
             >
               {t.status === "accepted" && t.accCompany && (
                 <>
