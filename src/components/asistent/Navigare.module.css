@@ -1,5 +1,5 @@
 /* Navigarea cu AI (varianta B, aleasă de user): fereastra apare deasupra butonului din dreapta jos, ca o continuare a lui.
-   Casetă albă cu dunga roșie jos, ca tabla siglei, și o etichetă grafit „Navigare cu AI” deasupra; culorile și fonturile site-ului. */
+   Casetă albă cu o etichetă grafit „Navigare cu AI” deasupra; butoanele, câmpul și culorile sunt ca în restul site-ului (fără gradient). */
 
 .fereastra {
   position: fixed;
@@ -30,7 +30,7 @@
   text-transform: uppercase;
 }
 .eticheta svg {
-  color: #ff6a4d;
+  color: #e5605a;
 }
 .corp {
   position: relative;
@@ -40,12 +40,12 @@
   height: min(360px, calc(100dvh - 140px));
   overflow-y: auto;
   padding: 24px 22px 22px;
-  border-radius: 8px 8px 18px 18px;
+  /* casetă albă simplă, ca restul site-ului (fără dunga roșie) */
+  border-radius: 12px;
   background: #fff;
   box-shadow:
     0 0 0 1px #e4e4e7,
-    0 26px 50px -22px rgb(16 18 22 / 0.55),
-    inset 0 -5px 0 #c8201a;
+    0 26px 50px -22px rgb(16 18 22 / 0.55);
 }
 .x {
   position: absolute;
@@ -83,11 +83,10 @@
   justify-content: center;
   width: 52px;
   height: 52px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  border-radius: 50%;
+  background: var(--color-brand-600);
   color: #fff;
-  box-shadow: 0 0 0 6px rgb(200 32 26 / 0.12);
-  animation: puls 1.6s ease-in-out infinite;
+  box-shadow: none;
 }
 .gri {
   background: #f4f4f5;
@@ -165,11 +164,10 @@
   width: 72px;
   height: 72px;
   margin-bottom: 14px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  border-radius: 50%;
+  background: var(--color-brand-600);
   color: #fff;
-  box-shadow: 0 0 0 8px rgb(200 32 26 / 0.12);
-  animation: pulsMare 1.6s ease-in-out infinite;
+  box-shadow: none;
 }
 .micMare.gri {
   background: #f4f4f5;
@@ -231,7 +229,7 @@
   left: -40%;
   width: 40%;
   border-radius: 2px;
-  background: linear-gradient(90deg, #dc2a21, #b8190f);
+  background: var(--color-brand-600);
   animation: bara 1.1s ease-in-out infinite;
 }
 
@@ -246,16 +244,16 @@
   min-width: 0;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid #e4e4e7;
-  border-radius: 10px;
-  background: #fafafa;
+  border: 1.5px solid #d4d4d8;
+  border-radius: 4px;
+  background: #fff;
   color: #1b1e23;
   font-size: 15px;
   outline: none;
 }
 .scrie input:focus {
-  border-color: #c8201a;
-  background: #fff;
+  border-color: #2a2e35;
+  box-shadow: 0 0 0 3px rgb(42 46 53 / 0.1);
 }
 .scrie button {
   display: flex;
@@ -264,8 +262,8 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #dc2a21, #b8190f);
+  border-radius: 4px;
+  background: var(--color-brand-600);
   color: #fff;
 }
 .scrie button:disabled {
@@ -292,33 +290,35 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 50px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #dc2a21, #b8190f);
-  color: #fff;
-  font: 700 17px var(--font-titlu), sans-serif;
-  box-shadow: 0 12px 24px -14px rgb(200 32 26 / 0.9);
-  transition: filter 0.15s;
-}
-.da:hover {
-  filter: brightness(1.07);
-}
-.continua {
   height: 46px;
-  border: 1.5px solid #23272e;
-  border-radius: 12px;
-  color: #23272e;
-  font: 700 16px var(--font-titlu), sans-serif;
+  border-radius: 4px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
   transition: background-color 0.15s;
 }
+.da:hover {
+  background: #a8180f;
+}
+.continua {
+  height: 44px;
+  border-radius: 4px;
+  background: #fff;
+  color: #1b1e23;
+  font-size: 14.5px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px #d4d4d8;
+  transition: box-shadow 0.15s;
+}
 .continua:hover {
-  background: #f4f4f5;
+  box-shadow: inset 0 0 0 1.5px #2a2e35;
 }
 .nu {
-  height: 46px;
+  height: 44px;
   padding: 0 12px;
   color: #6b717a;
-  font-weight: 600;
+  font-weight: 700;
   transition: color 0.15s;
 }
 .nu:hover {
@@ -336,14 +336,12 @@
   gap: 12px;
   max-width: min(440px, calc(100vw - 32px));
   padding: 12px 18px 12px 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: #23272e;
   color: #fff;
   font-size: 15px;
   font-weight: 600;
-  box-shadow:
-    inset 0 -3px 0 #c8201a,
-    0 20px 40px -20px rgb(0 0 0 / 0.55);
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.55);
   animation: anunt 5s ease both;
 }
 .bifa {

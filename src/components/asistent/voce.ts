@@ -9,6 +9,7 @@ export type Recunoastere = {
   continuous: boolean;
   start(): void;
   stop(): void;
+  abort?(): void;
   onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
   onend: (() => void) | null;
   onerror: ((e: { error: string }) => void) | null;
@@ -178,4 +179,199 @@ export function citeste(t: string) {
   const c = cititor();
   c.adauga(t);
   c.gata();
+}
+
+/* ——— Ascultarea: recunoașterea din browser acolo unde merge (Chrome, Edge, Safari: arată cuvintele pe loc),
+   altfel înregistrarea trimisă la Azure (Brave, Firefox și orice browser fără recunoaștere). Dacă recunoașterea
+   din browser cade (Brave o taie: eroarea „network”), trece singură pe Azure și ține minte pentru restul vizitei. ——— */
+
+export type CodMicrofon = "not-allowed" | "service-not-allowed" | "network" | "audio-capture" | "no-speech" | "server" | "limita" | "fara-microfon";
+export type Ascultator = {
+  /** ce a spus până acum (doar cu recunoașterea din browser) */
+  onSpus?(t: string): void;
+  /** Azure: s-a oprit înregistrarea și se transformă în text */
+  onTranscrie?(): void;
+  onFinal(t: string): void;
+  onEroare(cod: CodMicrofon): void;
+};
+export type Ascultare = { gata(): void; anuleaza(): void };
+
+const CHEIE_AZURE = "asistent_mic_azure";
+/** Poate asculta în acest browser (recunoaștere proprie sau măcar microfon, pentru Azure). */
+export const poateAsculta = () => typeof window !== "undefined" && (!!recunoastere() || !!navigator.mediaDevices?.getUserMedia);
+function folosesteAzure() {
+  try {
+    if (sessionStorage.getItem(CHEIE_AZURE)) return true;
+  } catch {}
+  return !recunoastere() || "brave" in navigator;
+}
+
+export function asculta(h: Ascultator): Ascultare {
+  return folosesteAzure() ? ascultaAzure(h) : ascultaBrowser(h);
+}
+
+function ascultaBrowser(h: Ascultator): Ascultare {
+  const R = recunoastere()!;
+  const r = new R();
+  r.lang = "ro-RO";
+  r.interimResults = true;
+  r.continuous = false;
+  let spus = "";
+  let eroare = "";
+  let oprit = false;
+  let azure: Ascultare | null = null;
+  const treciPeAzure = () => {
+    try {
+      sessionStorage.setItem(CHEIE_AZURE, "1");
+    } catch {}
+    azure = ascultaAzure(h);
+  };
+  r.onresult = (e) => {
+    let t = "";
+    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+    spus = t;
+    h.onSpus?.(t);
+  };
+  r.onerror = (e) => {
+    eroare = e.error;
+  };
+  r.onend = () => {
+    if (oprit || azure) return;
+    if (spus.trim()) return h.onFinal(spus);
+    // browserul n-are serviciul de recunoaștere (de ex. Brave): ascultăm prin Azure
+    if (eroare === "network" || eroare === "service-not-allowed") return treciPeAzure();
+    h.onEroare((eroare || "no-speech") as CodMicrofon);
+  };
+  try {
+    r.start();
+  } catch {
+    treciPeAzure();
+  }
+  return {
+    gata: () => (azure ? azure.gata() : r.stop()),
+    anuleaza: () => {
+      oprit = true;
+      azure?.anuleaza();
+      if (r.abort) r.abort();
+      else r.stop();
+    },
+  };
+}
+
+/** Înregistrează de la microfon până când omul tace (sau apasă „Gata”), apoi trimite la /api/asistent/auz. */
+function ascultaAzure(h: Ascultator): Ascultare {
+  let anulat = false;
+  let cerutGata = false;
+  let opreste = () => {
+    cerutGata = true;
+  };
+  let renunta = () => {};
+  void (async () => {
+    let flux: MediaStream;
+    try {
+      flux = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+    } catch (e) {
+      if (anulat) return;
+      const n = (e as { name?: string })?.name;
+      return h.onEroare(n === "NotAllowedError" || n === "SecurityError" ? "not-allowed" : n === "NotFoundError" ? "audio-capture" : "fara-microfon");
+    }
+    if (anulat) return flux.getTracks().forEach((t) => t.stop());
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new AC();
+    const sursa = ctx.createMediaStreamSource(flux);
+    const proc = ctx.createScriptProcessor(4096, 1, 1);
+    const rata = ctx.sampleRate;
+    const bucati: Float32Array[] = [];
+    const PRAG = 0.012; // sub atât e liniște
+    let aVorbit = false;
+    let liniste = 0;
+    let lungime = 0;
+    let terminat = false;
+    const termina = (trimite: boolean) => {
+      if (terminat) return;
+      terminat = true;
+      proc.disconnect();
+      sursa.disconnect();
+      flux.getTracks().forEach((t) => t.stop());
+      void ctx.close();
+      if (!trimite || anulat) return;
+      if (!aVorbit) return h.onEroare("no-speech");
+      h.onTranscrie?.();
+      fetch("/api/asistent/auz", { method: "POST", headers: { "content-type": "audio/wav" }, body: wav16k(bucati, lungime, rata) })
+        .then(async (r) => {
+          const j = (await r.json().catch(() => null)) as { text?: string } | null;
+          if (anulat) return;
+          if (r.status === 429) return h.onEroare("limita");
+          if (!r.ok) return h.onEroare("server");
+          if (j?.text) h.onFinal(j.text);
+          else h.onEroare("no-speech");
+        })
+        .catch(() => !anulat && h.onEroare("server"));
+    };
+    proc.onaudioprocess = (e) => {
+      if (terminat) return;
+      const d = e.inputBuffer.getChannelData(0);
+      bucati.push(new Float32Array(d));
+      lungime += d.length;
+      let s = 0;
+      for (let i = 0; i < d.length; i++) s += d[i] * d[i];
+      if (Math.sqrt(s / d.length) > PRAG) {
+        aVorbit = true;
+        liniste = 0;
+      } else if (aVorbit) liniste += d.length;
+      if (aVorbit && liniste > rata * 1.3) termina(true); // s-a oprit din vorbit
+      else if (!aVorbit && lungime > rata * 7) termina(true); // n-a spus nimic în 7 s
+      else if (lungime > rata * 30) termina(true); // cel mult 30 s
+    };
+    sursa.connect(proc);
+    proc.connect(ctx.destination);
+    opreste = () => termina(true);
+    renunta = () => termina(false);
+    if (cerutGata) termina(true);
+  })();
+  return {
+    gata: () => opreste(),
+    anuleaza: () => {
+      anulat = true;
+      renunta();
+    },
+  };
+}
+
+/** Bucățile înregistrate → WAV 16 kHz, mono, 16 biți (formatul pe care îl primește Azure). */
+function wav16k(bucati: Float32Array[], lungime: number, rata: number) {
+  const tot = new Float32Array(lungime);
+  let o = 0;
+  for (const b of bucati) {
+    tot.set(b, o);
+    o += b.length;
+  }
+  const pas = rata / 16000;
+  const n = Math.floor(lungime / pas);
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const scrie = (p: number, s: string) => [...s].forEach((c, i) => v.setUint8(p + i, c.charCodeAt(0)));
+  scrie(0, "RIFF");
+  v.setUint32(4, 36 + n * 2, true);
+  scrie(8, "WAVE");
+  scrie(12, "fmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true);
+  v.setUint32(28, 32000, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  scrie(36, "data");
+  v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    // media eșantioanelor din intervalul fiecărui eșantion nou (coborârea la 16 kHz)
+    const a = Math.floor(i * pas);
+    const b = Math.max(a + 1, Math.floor((i + 1) * pas));
+    let s = 0;
+    for (let j = a; j < b && j < lungime; j++) s += tot[j];
+    const x = Math.max(-1, Math.min(1, s / (b - a)));
+    v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
 }

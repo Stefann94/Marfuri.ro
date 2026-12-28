@@ -14,7 +14,8 @@ import { getRef, type Ref } from "@/lib/ref";
 
 /** Un rezultat arătat și ca o fișă cu link sub răspunsul asistentului. */
 export type Fisa = { titlu: string; detalii: string; href: string; eticheta?: string };
-export type RezultatUnealta = { pentruModel: string; fise?: Fisa[]; link?: { text: string; href: string } };
+export type Link = { text: string; href: string };
+export type RezultatUnealta = { pentruModel: string; fise?: Fisa[]; link?: Link; linkuri?: Link[] };
 
 const TARA = "Țara: codul ISO din 2 litere (RO, DE, IT…) sau numele în română (România, Germania).";
 const filtre = {
@@ -128,6 +129,23 @@ export async function ruleaza(nume: string, input: unknown): Promise<RezultatUne
       weight: q.has("tone") ? Number(q.get("tone")) : undefined,
       page: 1,
     };
+    // nimic pe ruta asta: butoane spre site, ca omul să aibă un pas următor
+    const cuNimic = async (marfa: boolean) => {
+      const linkuri: Link[] = [];
+      const pub = cu(marfa ? "/publica/camion" : "/publica/marfa", q);
+      linkuri.push({ text: marfa ? "Anunță camion liber pe ruta asta" : "Publică marfa pe ruta asta", href: pub });
+      // ruta mai largă: doar țările (fără oraș, dată, tone, tip de camion), dacă acolo există ceva
+      const larg = new URLSearchParams();
+      if (q.get("din")) larg.set("din", q.get("din")!);
+      if (q.get("spre")) larg.set("spre", q.get("spre")!);
+      if (larg.size && larg.toString() !== q.toString()) {
+        const fl = { from: larg.get("din") ?? undefined, to: larg.get("spre") ?? undefined, page: 1 };
+        const n = (marfa ? await listOpenLoads(fl) : await listOpenTrucks(fl)).total;
+        const ruta = [larg.get("din") ? ref.countryName(larg.get("din")) : "oriunde", larg.get("spre") ? ref.countryName(larg.get("spre")) : "oriunde"].join(" → ");
+        if (n > 0) linkuri.push({ text: marfa ? `Vezi ${n === 1 ? "marfa" : `cele ${n} mărfuri`} ${ruta}` : `Vezi ${n === 1 ? "camionul liber" : `cele ${n} camioane libere`} ${ruta}`, href: cu(marfa ? "/marfuri" : "/camioane", larg) });
+      }
+      return linkuri;
+    };
     if (nume === "cauta_marfuri") {
       const { items, total } = await listOpenLoads(f);
       const fise = items.slice(0, 5).map((m) => ({
@@ -137,10 +155,12 @@ export async function ruleaza(nume: string, input: unknown): Promise<RezultatUne
         eticheta: m.verified ? "Verificată ANAF" : undefined,
       }));
       const href = cu("/marfuri", q);
+      const linkuri = total ? undefined : await cuNimic(true);
       return {
-        pentruModel: JSON.stringify({ total, primele: fise.map((x, k) => ({ ...x, marfa: items[k].goods, firma: items[k].companyName })), lista_completa: href }),
+        pentruModel: JSON.stringify({ total, primele: fise.map((x, k) => ({ ...x, marfa: items[k].goods, firma: items[k].companyName })), lista_completa: href, butoane_sub_raspuns: linkuri?.map((l) => l.text) }),
         fise,
         link: total ? { text: total === 1 ? "Vezi marfa în listă" : `Vezi toate cele ${total}`, href } : undefined,
+        linkuri,
       };
     }
     const { items, total } = await listOpenTrucks(f);
@@ -153,10 +173,12 @@ export async function ruleaza(nume: string, input: unknown): Promise<RezultatUne
       eticheta: c.verified ? "Verificată ANAF" : undefined,
     }));
     const href = cu("/camioane", q);
+    const linkuri = total ? undefined : await cuNimic(false);
     return {
-      pentruModel: JSON.stringify({ total, primele: fise.map((x, k) => ({ ...x, firma: items[k].companyName })), lista_completa: href }),
+      pentruModel: JSON.stringify({ total, primele: fise.map((x, k) => ({ ...x, firma: items[k].companyName })), lista_completa: href, butoane_sub_raspuns: linkuri?.map((l) => l.text) }),
       fise,
       link: total ? { text: total === 1 ? "Vezi camionul în listă" : `Vezi toate cele ${total}`, href } : undefined,
+      linkuri,
     };
   }
 

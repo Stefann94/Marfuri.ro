@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import s from "./Navigare.module.css";
-import { citeste, deblocheazaSunetul, opresteVocea, recunoastere, type Recunoastere } from "./voce";
+import { asculta as pornesteAscultarea, citeste, deblocheazaSunetul, opresteVocea, poateAsculta, type Ascultare } from "./voce";
 
 /**
  * Navigarea cu AI: butonul cu microfon. Omul spune unde vrea să ajungă, iar site-ul îl duce acolo
@@ -23,6 +23,10 @@ const ERORI_MICROFON: Record<string, string> = {
   "service-not-allowed": "Browserul nu lasă site-ul să folosească microfonul. Scrie aici ce cauți.",
   network: "Microfonul nu merge în acest browser (de exemplu în Brave). Folosește Chrome sau Edge, sau scrie aici ce cauți.",
   "audio-capture": "Nu găsesc niciun microfon. Scrie aici ce cauți.",
+  "no-speech": "Nu te-am auzit. Apasă din nou microfonul sau scrie aici.",
+  server: "Nu am putut transforma vocea în text acum. Încearcă din nou sau scrie aici ce cauți.",
+  limita: "S-a atins limita de azi pentru voce. Scrie aici ce cauți.",
+  "fara-microfon": "Browserul tău nu poate folosi microfonul. Scrie aici ce cauți.",
 };
 
 export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce: boolean; onContinua: (spus: string, raspuns: string) => void }) {
@@ -34,13 +38,13 @@ export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce:
   const [eroare, setEroare] = useState("");
   const [nota, setNota] = useState(""); // sub textul ascultat: de ce nu merge microfonul
   const [anunt, setAnunt] = useState(""); // după ce l-a dus pe pagină
-  const rec = useRef<Recunoastere | null>(null);
+  const asc = useRef<Ascultare | null>(null);
   const cerere = useRef<AbortController | null>(null);
   const camp = useRef<HTMLInputElement>(null);
 
   const inchide = useCallback(() => {
-    rec.current?.stop();
-    rec.current = null;
+    asc.current?.anuleaza();
+    asc.current = null;
     cerere.current?.abort();
     setFaza("inchis");
   }, []);
@@ -49,7 +53,9 @@ export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce:
     async (text: string) => {
       const t = text.trim();
       if (!t) return;
-      rec.current?.stop();
+      // a scris în câmp cât asculta: ascultarea se oprește
+      asc.current?.anuleaza();
+      asc.current = null;
       setSpus(t);
       setScris("");
       setFaza("gandeste");
@@ -86,38 +92,27 @@ export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce:
     setNota("");
     setRaspuns(null);
     setFaza("asculta");
-    const R = recunoastere();
-    if (!R) {
-      setNota("Browserul tău nu are recunoaștere vocală. Scrie aici ce cauți.");
+    if (!poateAsculta()) {
+      setNota(ERORI_MICROFON["fara-microfon"]);
       setTimeout(() => camp.current?.focus(), 50);
       return;
     }
-    const r = new R();
-    r.lang = "ro-RO";
-    r.interimResults = true;
-    r.continuous = false;
-    let final = "";
-    r.onresult = (e) => {
-      let t = "";
-      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-      final = t;
-      setSpus(t);
-    };
-    r.onerror = (e) => {
-      if (e.error === "no-speech") setNota("Nu te-am auzit. Apasă din nou microfonul sau scrie aici.");
-      else if (e.error !== "aborted") setNota(ERORI_MICROFON[e.error] ?? "Microfonul nu merge acum. Scrie aici ce cauți.");
-    };
-    r.onend = () => {
-      if (rec.current !== r) return;
-      rec.current = null;
-      if (final.trim()) void trimite(final);
-    };
-    rec.current = r;
-    try {
-      r.start();
-    } catch {
-      setNota("Microfonul nu merge acum. Scrie aici ce cauți.");
-    }
+    // recunoașterea din browser acolo unde merge, altfel (Brave, Firefox) Azure; vezi voce.ts
+    const a: Ascultare = pornesteAscultarea({
+      onSpus: (t) => setSpus(t),
+      onTranscrie: () => setNota("Scriu ce ai spus…"),
+      onFinal: (t) => {
+        if (asc.current !== a) return;
+        asc.current = null;
+        void trimite(t);
+      },
+      onEroare: (cod) => {
+        if (asc.current !== a) return;
+        asc.current = null;
+        setNota(ERORI_MICROFON[cod] ?? "Microfonul nu merge acum. Scrie aici ce cauți.");
+      },
+    });
+    asc.current = a;
   }, [trimite, voce]);
 
   // butonul cu microfon (din Asistent.tsx) mărește „pornire”: deschide și ascultă

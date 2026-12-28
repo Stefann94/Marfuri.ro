@@ -130,6 +130,7 @@ export async function POST(req: Request) {
               const r = await ruleaza(a.name, a.input);
               if (r.fise?.length) trimite({ t: "fise", v: r.fise });
               if (r.link) trimite({ t: "link", v: r.link });
+              for (const l of r.linkuri ?? []) trimite({ t: "link", v: l });
               rezultate.push({ type: "tool_result", tool_use_id: a.id, content: r.pentruModel });
             } catch {
               rezultate.push({ type: "tool_result", tool_use_id: a.id, content: "Căutarea nu a mers acum (eroare în site).", is_error: true });

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./Asistent.module.css";
-import { cititor, deblocheazaSunetul, opresteVocea, recunoastere, urmaresteCitirea, type Recunoastere } from "./voce";
+import { asculta as pornesteAscultarea, cititor, deblocheazaSunetul, opresteVocea, poateAsculta, urmaresteCitirea, type Ascultare } from "./voce";
 import { Navigare } from "./Navigare";
 
 type Fisa = { titlu: string; detalii: string; href: string; eticheta?: string };
@@ -12,6 +12,18 @@ type Mesaj = { rol: "user" | "asistent"; text: string; fise?: Fisa[]; linkuri?: 
 
 const SUGESTII = ["Am un camion liber în Timișoara, ce marfă găsesc?", "Caut camion pentru 10 t din Cluj spre Germania", "Verifică o firmă după CUI", "Cum public o marfă?"];
 const CHEIE = "asistent_conversatie";
+
+/** De ce nu merge microfonul, pe înțelesul omului (erorile recunoașterii vocale din browser). */
+const ERORI_MICROFON: Record<string, string> = {
+  "not-allowed": "Browserul nu lasă site-ul să folosească microfonul. Permite-l din iconița de lângă adresa site-ului, apoi încearcă din nou.",
+  "service-not-allowed": "Browserul nu lasă site-ul să folosească microfonul. Permite-l din setările browserului sau scrie mesajul.",
+  network: "Microfonul nu merge în acest browser (de exemplu în Brave). Folosește Chrome sau Edge, sau scrie mesajul.",
+  "audio-capture": "Nu găsesc niciun microfon la calculator. Verifică dacă e conectat sau scrie mesajul.",
+  "no-speech": "Nu te-am auzit. Apasă „Încearcă din nou” și vorbește după ce apare „Te ascult…”.",
+  server: "Nu am putut transforma vocea în text acum. Încearcă din nou sau scrie mesajul.",
+  limita: "Ai folosit vocea mult azi și s-a atins limita zilei. Scrie mesajul sau revino mâine.",
+  "fara-microfon": "Browserul tău nu poate folosi microfonul. Scrie mesajul sau încearcă alt browser.",
+};
 
 /* —— formatare simplă: **îngroșat**, [link](/cale) doar spre site, liste cu „- ” —— */
 function inline(t: string, k: string): ReactNode[] {
@@ -55,6 +67,8 @@ export function Asistent() {
   const [lucreaza, setLucreaza] = useState(false);
   const [voce, setVoce] = useState(false);
   const [asculta, setAsculta] = useState(false);
+  // caseta din fereastră cât vorbește omul: „asculta” (microfonul pulsează, apare ce spune) sau „eroare” (de ce nu merge)
+  const [vorbire, setVorbire] = useState<null | { stare: "asculta" | "eroare"; spus: string; eroare?: string; transcrie?: boolean }>(null);
   const [pornireNav, setPornireNav] = useState(0); // butonul cu microfon: navigarea cu AI
   const [areMicrofon, setAreMicrofon] = useState(false);
   const [citesteAcum, setCitesteAcum] = useState(false); // vocea citește un răspuns (pentru butonul de stop)
@@ -63,7 +77,7 @@ export function Asistent() {
   const [alertaMic, setAlertaMic] = useState<null | "cere" | "blocat">(null);
   const jos = useRef<HTMLDivElement>(null);
   const camp = useRef<HTMLTextAreaElement>(null);
-  const rec = useRef<Recunoastere | null>(null);
+  const asc = useRef<Ascultare | null>(null);
   const oprire = useRef<AbortController | null>(null);
 
   // conversația ține cât e deschis tabul
@@ -73,7 +87,8 @@ export function Asistent() {
       if (v) setMesaje(JSON.parse(v));
       setVoce(localStorage.getItem("asistent_voce") === "1");
     } catch {}
-    setAreMicrofon(!!recunoastere());
+    // în orice browser cu microfon: recunoașterea lui sau, unde nu există (Brave, Firefox), Azure
+    setAreMicrofon(poateAsculta());
   }, []);
   useEffect(() => {
     try {
@@ -167,7 +182,11 @@ export function Asistent() {
               actualizeaza((m) => ({ ...m, text: m.text + (e.v as string), caut: undefined }));
             } else if (e.t === "caut") actualizeaza((m) => ({ ...m, caut: e.v as string }));
             else if (e.t === "fise") actualizeaza((m) => ({ ...m, fise: [...(m.fise ?? []), ...(e.v as Fisa[])] }));
-            else if (e.t === "link") actualizeaza((m) => ({ ...m, linkuri: [...(m.linkuri ?? []), e.v as { text: string; href: string }] }));
+            else if (e.t === "link") {
+              // același buton de două ori (de ex. a căutat de două ori aceeași rută) apare o singură dată
+              const l = e.v as { text: string; href: string };
+              actualizeaza((m) => (m.linkuri?.some((x) => x.href === l.href) ? m : { ...m, linkuri: [...(m.linkuri ?? []), l] }));
+            }
             else if (e.t === "eroare") actualizeaza((m) => ({ ...m, text: (m.text ? m.text + "\n\n" : "") + (e.v as string), eroare: !m.text, caut: undefined }));
           }
         }
@@ -186,31 +205,49 @@ export function Asistent() {
   );
 
   const microfon = () => {
-    if (asculta) return rec.current?.stop();
-    const R = recunoastere();
-    if (!R) return;
+    if (asculta) return asc.current?.gata();
+    if (!poateAsculta()) {
+      setVorbire({ stare: "eroare", spus: "", eroare: ERORI_MICROFON["fara-microfon"] });
+      return;
+    }
     opresteVocea();
     if (voce) deblocheazaSunetul();
-    const r = new R();
-    r.lang = "ro-RO";
-    r.interimResults = true;
-    r.continuous = false;
-    let spus = "";
-    r.onresult = (e) => {
-      let t = "";
-      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-      spus = t;
-      setScrie(t);
-    };
-    r.onerror = () => setAsculta(false);
-    r.onend = () => {
-      setAsculta(false);
-      if (spus.trim()) void trimite(spus);
-    };
-    rec.current = r;
     setAsculta(true);
-    r.start();
+    setVorbire({ stare: "asculta", spus: "" });
+    const a: Ascultare = pornesteAscultarea({
+      onSpus: (t) => {
+        setScrie(t);
+        setVorbire((v) => (v ? { ...v, spus: t } : v));
+      },
+      onTranscrie: () => setVorbire((v) => (v ? { ...v, transcrie: true } : v)),
+      // când omul se oprește din vorbit, trimitem ce a spus
+      onFinal: (t) => {
+        if (asc.current !== a) return;
+        asc.current = null;
+        setAsculta(false);
+        setVorbire(null);
+        void trimite(t);
+      },
+      onEroare: (cod) => {
+        if (asc.current !== a) return;
+        asc.current = null;
+        setAsculta(false);
+        setVorbire({ stare: "eroare", spus: "", eroare: ERORI_MICROFON[cod] ?? "Microfonul nu merge acum. Încearcă din nou sau scrie mesajul." });
+      },
+    });
+    asc.current = a;
   };
+  // „Gata, trimite”: oprește ascultarea; ce a spus se trimite
+  const gataVorbit = () => asc.current?.gata();
+  const anuleazaVorbit = () => {
+    const a = asc.current;
+    asc.current = null;
+    a?.anuleaza();
+    setAsculta(false);
+    setVorbire(null);
+  };
+
+
 
   const schimbaVoce = () => {
     const v = !voce;
@@ -306,6 +343,8 @@ export function Asistent() {
             </button>
           </header>
 
+          {/* tot ce e sub bara neagră: aici se centrează alerta pentru microfon */}
+          <div className={s.zona}>
           <div className={s.corp}>
             {mesaje.length === 0 ? (
               <div className={s.bun}>
@@ -398,7 +437,79 @@ export function Asistent() {
           </form>
           <p className={s.nota}>Asistentul poate greși: verifică oferta înainte să accepți. Nu publică și nu acceptă nimic singur.</p>
 
+          {vorbire && (
+            <div className={s.alertaStrat}>
+              <div className={s.alertaMic} role="dialog" aria-label="Vorbește cu asistentul" aria-live="polite">
+                {/* × închide caseta (cât ascultă, oprește și ascultarea) */}
+                <button type="button" className={s.alertaX} onClick={anuleazaVorbit} aria-label="Închide">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+                {vorbire.stare === "asculta" ? (
+                  <>
+                    <span className={s.vorbireMic} aria-hidden>
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="9" y="3" width="6" height="11" rx="3" />
+                        <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                      </svg>
+                    </span>
+                    <span className={s.valuri} aria-hidden>
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <h3>{vorbire.transcrie ? "Scriu ce ai spus…" : "Te ascult…"}</h3>
+                    {vorbire.transcrie ? (
+                      <p>O secundă, transform vocea în text.</p>
+                    ) : vorbire.spus ? (
+                      <p className={s.vorbireSpus}>„{vorbire.spus.length > 140 ? `…${vorbire.spus.slice(-140)}` : vorbire.spus}”</p>
+                    ) : (
+                      <p>Spune ce cauți. Când te oprești din vorbit, trimit singur mesajul.</p>
+                    )}
+                    {!vorbire.transcrie && (
+                      <button type="button" className={s.alertaDa} onClick={gataVorbit}>
+                        Gata, trimite
+                      </button>
+                    )}
+                    <button type="button" className={s.alertaNu} onClick={anuleazaVorbit}>
+                      Anulează
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span className={`${s.alertaSemn} ${s.alertaGri}`} aria-hidden>
+                      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="9" y="3" width="6" height="11" rx="3" />
+                        <path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16" />
+                      </svg>
+                    </span>
+                    <h3>Nu te-am putut asculta</h3>
+                    <p>{vorbire.eroare}</p>
+                    <button type="button" className={s.alertaDa} onClick={microfon}>
+                      Încearcă din nou
+                    </button>
+                    <button
+                      type="button"
+                      className={s.alertaNu}
+                      onClick={() => {
+                        setVorbire(null);
+                        camp.current?.focus();
+                      }}
+                    >
+                      Scrie mesajul
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
           {alertaMic && (
+            <div className={s.alertaStrat}>
             <div className={s.alertaMic} role="alertdialog" aria-labelledby="alerta-mic-titlu" aria-describedby="alerta-mic-text">
               <span className={`${s.alertaSemn} ${alertaMic === "blocat" ? s.alertaGri : ""}`} aria-hidden>
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -433,7 +544,9 @@ export function Asistent() {
                 </>
               )}
             </div>
+            </div>
           )}
+          </div>
         </section>
       )}
     </>
