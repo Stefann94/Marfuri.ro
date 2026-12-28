@@ -24,6 +24,13 @@ const SCRIE = "voce-formular-scrie";
  * Sclipirile AI din colțul iconițelor de pe butoane (varianta E, cu sclipiri goale, doar conturate):
  * arată că AI-ul completează formularul. O steluță mare și una mică, cu marginea albă ca să se despartă de iconiță.
  */
+// sclipirile AI, mici, în textul de sub caseta de rezumat
+const SCLIPIRI_MICI = (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
+    <path d="M10 2l2 5.5L17.5 9.5 12 11.5 10 17l-2-5.5-5.5-2L8 7.5z" />
+    <path d="M18.5 13.5l1 2.7 2.7 1-2.7 1-1 2.8-1-2.8-2.7-1 2.7-1z" />
+  </svg>
+);
 const SCLIPIRI = (
   <span className={s.sclipiri} aria-hidden>
     <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
@@ -49,7 +56,7 @@ export function TextButon() {
   );
 }
 
-/** Butonul „Completează cu vocea” din antetul formularului (varianta 5C: roșu deschis, cu contur). */
+/** Butonul „Completează cu vocea” din antetul formularului (roșu plin, colțuri de 4 px ca „Scrie rezumatul”). */
 export function VoceButon() {
   return (
     <button type="button" className={s.pilula} onClick={() => dispatchEvent(new Event(PORNESTE))}>
@@ -69,7 +76,7 @@ const ERORI: Partial<Record<CodMicrofon, string>> = {
   "not-allowed": "Browserul nu lasă site-ul să folosească microfonul. Permite-l din iconița de lângă adresa site-ului, apoi încearcă din nou.",
   "service-not-allowed": "Browserul nu lasă site-ul să folosească microfonul. Permite-l din setările browserului.",
   "audio-capture": "Nu găsesc niciun microfon la calculator. Verifică dacă e conectat.",
-  "no-speech": "Nu te-am auzit. Apasă „Încearcă din nou” și vorbește după ce apare „Te ascult…”.",
+  "no-speech": "Nu s-a auzit nimic. Se poate încerca din nou, vorbind după ce apare „Microfon pornit”.",
   server: "Nu am putut transforma vocea în text acum. Încearcă din nou.",
   limita: "S-a atins limita de azi pentru voce. Completează formularul de mână.",
   "fara-microfon": "Browserul tău nu poate folosi microfonul. Completează formularul de mână sau încearcă alt browser.",
@@ -125,6 +132,11 @@ export function VoceFormular() {
   // caseta în care omul scrie cererea (butonul „Scrie rezumatul”)
   const [scris, setScris] = useState<null | string>(null);
   const campText = useRef<HTMLTextAreaElement>(null);
+  // caseta de rezumat deschisă după ce vocea n-a mers: e scoasă în evidență până se închide
+  const [dinEroare, setDinEroare] = useState(false);
+  useEffect(() => {
+    if (scris === null) setDinEroare(false);
+  }, [scris]);
 
   // după completare pagina se redeschide cu formularul nou: arătăm rezumatul și marcăm câmpurile
   useEffect(() => {
@@ -250,7 +262,8 @@ export function VoceFormular() {
     <div ref={radacina}>
       {scris !== null && (
         // stă în formularul de publicare, deci nu e un <form> al lui: se trimite din buton sau cu Ctrl+Enter
-        <div className={s.scris} role="group" aria-label="Rezumatul cererii">
+        <div className={`${s.scris} ${dinEroare ? s.evidentiat : ""}`} role="group" aria-label="Rezumatul cererii">
+          {dinEroare && <p className={s.inLoc}>Vocea nu a mers. Cererea se poate descrie aici, în scris.</p>}
           <label htmlFor="rezumat-publicare">Descrie cererea pe scurt</label>
           <textarea
             id="rezumat-publicare"
@@ -269,7 +282,13 @@ export function VoceFormular() {
             placeholder="De exemplu: 12 tone de paleți cu piese auto, de la Cluj la München, încărcare poimâine, prelată, 1.800 €, plata la 30 de zile."
           />
           <div className={s.scrisJos}>
-            <small>Completez eu câmpurile din ce scrii; tu verifici și publici.</small>
+            <small>
+              <span className={s.aiTot}>
+                {SCLIPIRI_MICI}
+                AI-ul completează automat tot formularul din rezumat.
+              </span>{" "}
+              Câmpurile se verifică înainte de publicare.
+            </small>
             <button type="button" className={s.alb} onClick={() => setScris(null)}>
               Anulează
             </button>
@@ -331,7 +350,19 @@ export function VoceFormular() {
                   <button type="button" className={s.rosu} onClick={() => vorbeste(corectare.current)}>
                     Încearcă din nou
                   </button>
-                  <button type="button" className={s.alb} onClick={inchide}>
+                  <button
+                    type="button"
+                    className={s.alb}
+                    onClick={() => {
+                      inchide();
+                      setScris((x) => x ?? "");
+                      setDinEroare(true);
+                      setTimeout(() => {
+                        campText.current?.focus({ preventScroll: true });
+                        campText.current?.closest("[role=group]")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      }, 30);
+                    }}
+                  >
                     Completez de mână
                   </button>
                 </div>
@@ -364,14 +395,14 @@ export function VoceFormular() {
                     <i />
                   </span>
                 )}
-                <h3>{stare.faza === "asculta" ? (corectare.current ? "Spune ce corectez…" : "Te ascult…") : stare.faza === "transcrie" ? "Scriu ce ai spus…" : "Completez formularul…"}</h3>
+                <h3>{stare.faza === "asculta" ? (corectare.current ? "Corectare cu vocea" : "Microfon pornit") : stare.faza === "transcrie" ? "Transcriere în curs…" : "Completarea formularului…"}</h3>
                 {stare.spus ? (
                   <p className={s.spus}>„{stare.spus.length > 220 ? `…${stare.spus.slice(-220)}` : stare.spus}”</p>
                 ) : (
                   <p>
                     {corectare.current
-                      ? "De exemplu: „nu, sunt 14 tone” sau „descărcarea e la Stuttgart”."
-                      : "Spune de unde, până unde, când, ce marfă, câte tone și ce camion. Când te oprești din vorbit, completez formularul."}
+                      ? "Exemple: „sunt 14 tone” sau „descărcarea e la Stuttgart”."
+                      : "Se precizează locul de încărcare și de descărcare, data, marfa, tonajul și tipul de camion. Formularul se completează automat la finalul vorbirii."}
                   </p>
                 )}
                 {stare.faza === "asculta" && (

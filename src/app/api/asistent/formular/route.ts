@@ -7,6 +7,9 @@ import { parametri } from "@/lib/asistent/unelte";
 import { fmtNum } from "@/lib/format";
 import { getRef } from "@/lib/ref";
 
+const NU_E_TRANSPORT = "Nu putem ajuta cu acest aspect. Formularul se completează doar cu detaliile unui transport de marfă: de unde, până unde, când, ce marfă și câte tone.";
+const NECLAR = "Cererea nu a fost înțeleasă. Exemplu: „12 tone de paleți de la Cluj la München, poimâine”.";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -78,8 +81,10 @@ export async function POST(req: Request) {
     console.error("formular:", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
     return Response.json({ eroare: "Nu am putut completa formularul acum. Încearcă din nou." }, { status: 502 });
   }
-  if (!c) return Response.json({ eroare: "Nu am înțeles. Spune, de exemplu: „12 tone de paleți de la Cluj la München, poimâine”." }, { status: 422 });
-  if (c.neinteles && !c.de_la_oras && !c.pana_la_oras && !c.marfa && !c.tone) return Response.json({ eroare: c.neinteles.slice(0, 240) }, { status: 422 });
+  // mesajele de eroare sunt fixe, scrise aici: modelul alege doar motivul
+  if (!c) return Response.json({ eroare: NECLAR }, { status: 422 });
+  if (c.neinteles && !c.de_la_oras && !c.pana_la_oras && !c.marfa && !c.tone)
+    return Response.json({ eroare: c.neinteles === "nu_e_transport" ? NU_E_TRANSPORT : NECLAR }, { status: 422 });
 
   // aceiași parametri ca formularul: ruta, data, tonele, camionul (la fel ca la asistent), plus restul
   const q = parametri(ref, { de_la_tara: c.de_la_tara, de_la_oras: c.de_la_oras, pana_la_tara: c.pana_la_tara, pana_la_oras: c.pana_la_oras, data: c.data, tone: c.tone, tip_camion: c.tip_camion });

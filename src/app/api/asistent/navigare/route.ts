@@ -101,9 +101,9 @@ async function navigheaza(req: Request) {
     return Response.json({ eroare: "Asistentul nu poate răspunde acum. Încearcă din nou." }, { status: 502 });
   }
 
+  // toate textele de aici sunt fixe, scrise în cod: modelul alege doar acțiunea și filtrele
   const neclar = (mesaj?: string) => Response.json({ tip: "neclar", mesaj: mesaj || "Nu am înțeles exact unde vrei să mergi. Spune din nou, de exemplu „mărfuri de la Cluj spre Olanda”." });
   if (!d || !ACTIUNI.includes(d.actiune)) return neclar();
-  const mesaj = d.mesaj?.trim().slice(0, 240) ?? "";
   const filtre = { de_la_tara: d.de_la_tara, de_la_oras: d.de_la_oras, pana_la_tara: d.pana_la_tara, pana_la_oras: d.pana_la_oras, data: d.data, tone: d.tone, tip_camion: d.tip_camion };
 
   switch (d.actiune) {
@@ -138,7 +138,7 @@ async function navigheaza(req: Request) {
       return Response.json({ tip: "du", href: pub.link?.href, mesaj: "Am completat formularul cu ce ai spus. Verifică datele și apasă „Publică”." });
     }
     case "firma": {
-      if (!d.cui) return Response.json({ tip: "du", href: "/firme", mesaj: mesaj || "Îți arăt firmele. Scrie CUI-ul firmei ca s-o verifici." });
+      if (!d.cui) return Response.json({ tip: "du", href: "/firme", mesaj: "Îți arăt firmele. Scrie CUI-ul firmei ca s-o verifici." });
       const r = await ruleaza("verifica_firma", { cui: d.cui });
       const f = r.fise?.[0];
       if (!f) return neclar(r.pentruModel.startsWith("{") ? undefined : r.pentruModel);
@@ -146,10 +146,16 @@ async function navigheaza(req: Request) {
     }
     case "pagina": {
       const p = d.pagina ? PAGINI[d.pagina] : undefined;
-      if (!p) return neclar(mesaj);
-      return Response.json({ tip: "du", href: p.href, mesaj: mesaj || `Te duc la ${p.nume}.` });
+      if (!p) return neclar();
+      return Response.json({ tip: "du", href: p.href, mesaj: `Te duc la ${p.nume}.` });
     }
+    case "altceva":
+      return Response.json({
+        tip: "neclar",
+        titlu: "Nu putem ajuta cu asta",
+        mesaj: "Nu putem ajuta cu acest aspect. Navigarea duce doar la paginile site-ului: mărfuri, camioane libere, firme sau publicarea unei curse.",
+      });
     default:
-      return neclar(mesaj);
+      return neclar();
   }
 }

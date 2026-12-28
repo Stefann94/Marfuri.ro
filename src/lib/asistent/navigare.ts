@@ -7,7 +7,7 @@ import type { Ref } from "@/lib/ref";
  * paginile fixe sunt doar cele de mai jos, iar listele și formularele le face serverul din filtre.
  */
 
-export const ACTIUNI = ["marfuri", "camioane", "publica_marfa", "publica_camion", "firma", "pagina", "neclar"] as const;
+export const ACTIUNI = ["marfuri", "camioane", "publica_marfa", "publica_camion", "firma", "pagina", "neclar", "altceva"] as const;
 export type Actiune = (typeof ACTIUNI)[number];
 
 /** Paginile fixe în care poate duce (cheia e ce alege modelul). */
@@ -46,7 +46,7 @@ const nul = <T extends "string" | "number">(t: T) => ({ anyOf: [{ type: t }, { t
 export const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["actiune", "de_la_tara", "de_la_oras", "pana_la_tara", "pana_la_oras", "data", "tone", "tip_camion", "cui", "pagina", "mesaj"],
+  required: ["actiune", "de_la_tara", "de_la_oras", "pana_la_tara", "pana_la_oras", "data", "tone", "tip_camion", "cui", "pagina"],
   properties: {
     actiune: { type: "string", enum: [...ACTIUNI] },
     de_la_tara: nul("string"),
@@ -58,7 +58,6 @@ export const SCHEMA = {
     tip_camion: nul("string"),
     cui: nul("string"),
     pagina: nul("string"),
-    mesaj: { type: "string" },
   },
 } as const;
 
@@ -73,7 +72,6 @@ export type Decizie = {
   tip_camion: string | null;
   cui: string | null;
   pagina: string | null;
-  mesaj: string;
 };
 
 /** Instrucțiunile navigării: fixe (se țin în cache), cu tipurile de camion din nomenclator. */
@@ -91,7 +89,8 @@ Alegi o singură acțiune:
 - publica_camion – vrea să anunțe un camion liber.
 - firma – vrea să verifice o firmă: pune CUI-ul în „cui” (doar cifrele, fără RO). Fără CUI, alege pagina „firme”.
 - pagina – vrea o pagină fixă din lista de mai jos: pune cheia ei în „pagina”.
-- neclar – nu e clar ce vrea sau nu are legătură cu site-ul.
+- neclar – pare să caute ceva pe site, dar nu e clar ce.
+- altceva – ce spune nu are legătură cu site-ul sau cu transportul de marfă.
 
 Filtre (doar pentru marfuri, camioane, publica_marfa, publica_camion; altfel null):
 - de_la_tara / pana_la_tara: codul ISO din 2 litere (RO, NL, DE, IT, FR, HU, AT…). Olanda = NL. Dacă spune doar un oraș românesc, țara e RO.
@@ -102,7 +101,5 @@ Filtre (doar pentru marfuri, camioane, publica_marfa, publica_camion; altfel nul
 Ce nu s-a spus rămâne null. Nu ghici rute.
 
 Paginile fixe (cheie – ce e):
-${pagini}
-
-mesaj: o propoziție scurtă, în română, cu „tu”, care spune ce faci (ex. „Îți arăt mărfurile de la Cluj-Napoca spre Olanda.”). Fără cifre despre rezultate: pe acelea le adaugă site-ul. La neclar: o întrebare scurtă care îl ajută să spună din nou (ex. „Nu am înțeles: cauți marfă sau camion?”).`;
+${pagini}`;
 }

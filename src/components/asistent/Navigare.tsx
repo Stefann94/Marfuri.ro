@@ -14,7 +14,7 @@ import { asculta as pornesteAscultarea, citeste, deblocheazaSunetul, opresteVoce
 type Raspuns =
   | { tip: "du"; href: string; mesaj: string }
   | { tip: "intreaba"; ce: "marfuri" | "camioane"; titlu: string; ruta: string; titluVoce: string; mesaj: string; da: { text: string; href: string } }
-  | { tip: "neclar"; mesaj: string };
+  | { tip: "neclar"; mesaj: string; titlu?: string };
 
 type Faza = "inchis" | "asculta" | "gandeste" | "intreaba" | "neclar" | "eroare";
 
@@ -291,7 +291,7 @@ export function Navigare({ pornire, voce, onContinua }: { pornire: number; voce:
                     </svg>
                   </span>
                   <div className={s.text}>
-                    <h2>{faza === "neclar" ? "Nu am înțeles" : "Nu a mers"}</h2>
+                    <h2>{faza === "neclar" ? (raspuns?.tip === "neclar" && raspuns.titlu) || "Nu am înțeles" : "Nu a mers"}</h2>
                   </div>
                 </div>
                 <p className={s.mesaj}>{faza === "neclar" && raspuns?.tip === "neclar" ? raspuns.mesaj : eroare}</p>

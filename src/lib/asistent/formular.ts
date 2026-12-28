@@ -32,7 +32,7 @@ export const SCHEMA_FORMULAR = {
     pret: nul("number"),
     plata: { anyOf: [{ type: "string", enum: [...PLATI] }, { type: "null" }] },
     detalii: nul("string"),
-    neinteles: { type: "string" },
+    neinteles: { type: "string", enum: ["", "nu_e_transport", "neclar"] },
   },
 } as const;
 
@@ -53,7 +53,7 @@ export type CampuriFormular = {
   pret: number | null;
   plata: (typeof PLATI)[number] | null;
   detalii: string | null;
-  neinteles: string;
+  neinteles: "" | "nu_e_transport" | "neclar";
 };
 
 export function instructiuniFormular(ref: Ref) {
@@ -72,7 +72,7 @@ Pui în fiecare câmp doar ce reiese clar din ce a spus; ce n-a spus rămâne nu
 - pret: prețul oferit pe cursă, în euro (ex. „1.800 de euro” → 1800). Dacă spune lei, transformă cu aproximativ 5 lei = 1 euro.
 - plata: termenul de plată, doar una dintre valorile permise; „la 30 de zile” → „30 de zile”.
 - detalii: ce mai spune util pentru transportator și nu încape în celelalte câmpuri (rampă, documente, ore, cerințe), scurt.
-- neinteles: dacă ce a spus nu e o cerere de transport sau e de neînțeles, o propoziție scurtă cu „tu” care îi spune ce să spună; altfel text gol.
+- neinteles: „nu_e_transport” dacă ce a spus nu e o cerere de transport de marfă (alt subiect, o glumă, o întrebare oarecare); „neclar” dacă pare o cerere de transport, dar nu se înțelege; altfel "".
 
 Dacă primești și valorile completate deja, omul face o corectare: păstrează valorile vechi și schimbă doar ce spune acum (ex. „nu, sunt 14 tone”).`;
 }

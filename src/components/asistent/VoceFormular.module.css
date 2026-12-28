@@ -32,9 +32,11 @@
   color: #1b1e23;
   font-size: 14px;
   font-weight: 800;
-  box-shadow: inset 0 0 0 1.5px #d4d4d8;
+  box-shadow: inset 0 0 0 1.5px #c9c9ce;
   cursor: pointer;
-  transition: box-shadow 0.15s;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
 }
 .alb:hover {
   box-shadow: inset 0 0 0 1.5px #2a2e35;
@@ -48,44 +50,40 @@
   height: 38px;
   margin-left: auto;
   padding: 0 14px;
-  border-radius: 19px;
-  background: #fdeceb;
-  color: #a3170f;
+  border-radius: 4px;
+  background: var(--color-brand-600);
+  color: #fff;
   font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: inset 0 0 0 1.5px var(--color-brand-600);
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    box-shadow 0.15s;
+  transition: background-color 0.15s;
 }
 .pilula svg {
-  color: var(--color-brand-600);
+  color: #fff;
 }
 .pilula:hover {
-  background: #fad4d1;
-  box-shadow: inset 0 0 0 1.5px #a3170f;
+  background: #a8180f;
 }
 .pilula em {
   padding: 1px 6px;
   border-radius: 9px;
-  background: var(--color-brand-600);
-  color: #fff;
+  background: #fff;
+  color: var(--color-brand-600);
   font-size: 10.5px;
   font-style: normal;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-/* butonul „Scrie rezumatul”: alb cu contur, lângă cel cu vocea (mai discret decât el) */
+/* butonul „Scrie rezumatul”: alb cu contur, ca butonul contului din bara de sus */
 .pilulaText {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   height: 38px;
   padding: 0 14px;
-  border-radius: 19px;
+  border-radius: 4px;
   background: #fff;
   color: #1b1e23;
   font-size: 14px;
@@ -99,7 +97,8 @@
   color: #6b717a;
 }
 .pilulaText:hover {
-  box-shadow: inset 0 0 0 1.5px #2a2e35;
+  background: #fff8f7;
+  box-shadow: inset 0 0 0 1.5px var(--color-brand-600);
 }
 /* caseta în care se scrie rezumatul */
 .scris {
@@ -109,6 +108,21 @@
   border-radius: 8px;
   background: #fafafa;
   animation: urca 0.2s ease both;
+}
+/* deschisă din „Completez de mână”, după ce vocea n-a mers: contur roșu și fundal roz, ca să se vadă unde se scrie */
+.scris.evidentiat {
+  border: 1.5px solid var(--color-brand-600);
+  background: #fff8f7;
+  box-shadow: 0 0 0 4px rgb(200 32 26 / 0.08);
+}
+.inLoc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: #a3170f;
+  font-size: 13.5px;
+  font-weight: 700;
 }
 .scris label {
   display: block;
@@ -130,7 +144,9 @@
   color: #1b1e23;
   font-size: 15px;
   line-height: 1.5;
-  resize: vertical;
+  /* înălțime fixă (3 rânduri): nu se mai trage din colț, textul lung primește scroll */
+  resize: none;
+  overflow-y: auto;
   outline: none;
 }
 .scris textarea:focus {
@@ -149,6 +165,16 @@
   min-width: 200px;
   color: #6b717a;
   font-size: 12.5px;
+}
+/* „AI-ul completează automat tot formularul”: scos în evidență, cu roșul site-ului */
+.aiTot {
+  color: #a3170f;
+  font-weight: 700;
+}
+.aiTot svg {
+  display: inline;
+  margin-right: 4px;
+  vertical-align: -2px;
 }
 .rosu:disabled {
   background: #e4e4e7;
@@ -174,10 +200,12 @@
   color: #1b1e23;
 }
 .pilula .sclipiri svg {
-  color: var(--color-brand-600);
+  color: #fff;
+  fill: var(--color-brand-600);
+  transition: fill 0.15s;
 }
-.pilula .iconita svg:first-child {
-  color: var(--color-brand-600);
+.pilula:hover .sclipiri svg {
+  fill: #a8180f;
 }
 
 /* rezumatul după completare */
