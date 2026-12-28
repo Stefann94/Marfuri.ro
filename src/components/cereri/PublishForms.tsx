@@ -100,6 +100,15 @@ export type FormPrefill = {
   notes?: string;
   adr?: boolean;
   temp?: boolean;
+  /* la camionul liber: până când e liber, raza, „oriunde”, volumul, numărul, dotările, prețurile */
+  until?: string;
+  radius?: string;
+  anywhere?: boolean;
+  volume?: string;
+  plate?: string;
+  equipment?: string[];
+  priceKm?: string;
+  priceTrip?: string;
 };
 
 export function PublishLoadForm({ who, countries, today, vehicles, prefill, voce }: Common & { prefill?: FormPrefill; voce?: boolean }) {
@@ -649,17 +658,23 @@ function SavedPicker({ saved, pick, short, onPick, onNew }: { saved: SavedTruck[
   );
 }
 
-export function PublishTruckForm({ who, countries, today, vehicles, saved = [], prefill }: Common & { saved?: SavedTruck[]; prefill?: FormPrefill }) {
+export function PublishTruckForm({ who, countries, today, vehicles, saved = [], prefill, voce }: Common & { saved?: SavedTruck[]; prefill?: FormPrefill; voce?: boolean }) {
   const [state, action] = useActionState(publishTruck, {} as PublishState);
   // primul camion din cont (cel folosit ultima dată) e ales din start;
   // venit din căutare: cu tone, un camion nou cu tonele (și tipul) căutate; doar cu tip, camionul din cont de tipul ăsta, dacă există
-  const start = prefill?.tons ? undefined : prefill?.vehicle ? saved.find((x) => x.vehicle === prefill.vehicle) : saved[0];
+  // completat cu vocea sau din rezumat, cu datele camionului: un camion nou cu datele spuse
+  const spus = !!(prefill?.ldm || prefill?.volume || prefill?.plate || prefill?.equipment);
+  const start = prefill?.tons || spus ? undefined : prefill?.vehicle ? saved.find((x) => x.vehicle === prefill.vehicle) : saved[0];
   const [pick, setPick] = useState<number | null>(start?.id ?? null);
-  const [spec, setSpec] = useState<Spec>(start ? specOf(start) : { ...emptySpec(prefill?.vehicle ?? "prelata"), capacitate: prefill?.tons ?? "" });
+  const [spec, setSpec] = useState<Spec>(
+    start
+      ? specOf(start)
+      : { ...emptySpec(prefill?.vehicle ?? "prelata"), capacitate: prefill?.tons ?? "", lungime: prefill?.ldm ?? "", volum: prefill?.volume ?? "", nr: prefill?.plate ?? "", echipament: prefill?.equipment ?? [] },
+  );
   const [keep, setKeep] = useState(true);
   const [nume, setNume] = useState(start?.name ?? "");
   const poze = usePhotos(start?.photoIds);
-  const { ref, v, read } = useLive({ din_oras: "", liber_de: today, dest_mod: "tara", spre_tara: "RO", vehicul: spec.vehicul, capacitate: spec.capacitate });
+  const { ref, v, read } = useLive({ din_oras: "", liber_de: today, dest_mod: prefill?.anywhere ? "oriunde" : "tara", spre_tara: "RO", vehicul: spec.vehicul, capacitate: spec.capacitate });
   const anywhere = v.dest_mod === "oriunde";
   const short = (slug: string) => vehicles.find((x) => x.slug === slug)?.short ?? slug;
   const set = (k: keyof Spec) => (e: React.ChangeEvent<HTMLInputElement>) => setSpec({ ...spec, [k]: e.target.value });
@@ -712,10 +727,18 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
       <div className="border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgb(16_18_22/0.04)]">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#E4E4E7] px-4 py-[18px] sm:px-6">
           <h2 className="font-[family-name:var(--font-titlu)] text-[22px] leading-tight font-bold text-ink">Camionul tău liber</h2>
+          {voce && (
+            <span className="ml-auto flex flex-wrap items-center gap-2">
+              <TextButon />
+              <VoceButon />
+            </span>
+          )}
           <span className="text-[13px] font-semibold text-[#6B717A]">
             <span className="text-brand-600">*</span> obligatoriu, restul opțional
           </span>
         </div>
+        {/* completarea cu vocea sau din rezumat (doar pentru conturile cu asistentul pornit) */}
+        {voce && <VoceFormular tip="camion" />}
 
         {/* traseul, mare, și data */}
         <div className="border-b border-[#E4E4E7] bg-gradient-to-b from-white to-[#FAFAFA] px-4 py-5 sm:px-6">
@@ -731,6 +754,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
                 <input
                   id="f-distanta"
                   name="distanta"
+                  defaultValue={prefill?.radius}
                   inputMode="numeric"
                   placeholder="100"
                   aria-label="Cât poate merge până la încărcare, în km (opțional)"
@@ -783,7 +807,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
                     ["oriunde", "Oriunde"],
                   ].map(([val, label]) => (
                     <label key={val} className="cursor-pointer">
-                      <input type="radio" name="dest_mod" value={val} defaultChecked={val === "tara"} className="peer sr-only" />
+                      <input type="radio" name="dest_mod" value={val} defaultChecked={val === (prefill?.anywhere ? "oriunde" : "tara")} className="peer sr-only" />
                       <span className="flex h-[26px] items-center px-2.5 text-[12.5px] font-bold text-[#6B717A] peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-[0_1px_3px_rgb(0_0_0/0.12)] peer-focus-visible:outline-2 peer-focus-visible:outline-brand-500">
                         {label}
                       </span>
@@ -807,6 +831,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
               tabs={["Liber de la", "până la"]}
               today={today}
               defaultStart={prefill?.date}
+              defaultEnd={prefill?.until}
               between={<span className="text-sm font-bold text-[#6B717A]">până la</span>}
             />
           </div>
@@ -847,9 +872,9 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
         <Group title="Preț și contact" />
         <Row label="Preț dorit" sub="gol = primești oferte">
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5">
-            <Box icon="euro" name="pret_km" inputMode="decimal" placeholder="1,10" unit="€/km" aria-label="Preț dorit pe km (opțional)" />
+            <Box icon="euro" name="pret_km" inputMode="decimal" placeholder="1,10" unit="€/km" aria-label="Preț dorit pe km (opțional)" defaultValue={prefill?.priceKm} />
             <span className="text-sm font-bold text-[#6B717A]">sau</span>
-            <Box icon="euro" name="pret_cursa" inputMode="numeric" placeholder="1.400" unit="€ pe cursă" aria-label="Preț dorit pe cursă (opțional)" />
+            <Box icon="euro" name="pret_cursa" inputMode="numeric" placeholder="1.400" unit="€ pe cursă" aria-label="Preț dorit pe cursă (opțional)" defaultValue={prefill?.priceTrip} />
           </div>
         </Row>
         <Row label="Cine răspunde" sub="la telefon" req>
@@ -863,6 +888,7 @@ export function PublishTruckForm({ who, countries, today, vehicles, saved = [], 
             id="f-detalii"
             name="detalii"
             rows={2}
+            defaultValue={prefill?.notes}
             aria-label="Alte detalii (opțional)"
             placeholder="Restricții, documente, preferințe…"
             className="min-h-16 w-full resize-y border-[1.5px] border-[#D4D4D8] px-3.5 py-3 text-[15px] leading-normal outline-none focus:border-graphite"

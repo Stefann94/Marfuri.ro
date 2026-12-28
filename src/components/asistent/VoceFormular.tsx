@@ -89,10 +89,32 @@ const MIC = (w: number) => (
   </svg>
 );
 
+/** Textele care diferă între formularul de marfă și cel de camion liber. */
+const TEXTE = {
+  marfa: {
+    eticheta: "Descrie cererea pe scurt",
+    exemplu: "De exemplu: 12 tone de paleți cu piese auto, de la Cluj la München, încărcare poimâine, prelată, 1.800 €, plata la 30 de zile.",
+    asculta: "Se precizează locul de încărcare și de descărcare, data, marfa, tonajul și tipul de camion. Formularul se completează automat la finalul vorbirii.",
+    corectare: "Exemple: „sunt 14 tone” sau „descărcarea e la Stuttgart”.",
+    buton: "Publică cererea",
+  },
+  camion: {
+    eticheta: "Descrie camionul liber pe scurt",
+    exemplu: "De exemplu: prelată de 24 de tone, 13,6 m, liberă la Arad de mâine până joi, merge spre Germania, 1,10 €/km, are lift.",
+    asculta: "Se precizează unde e camionul, încotro merge, de când e liber, tipul camionului și câte tone duce. Formularul se completează automat la finalul vorbirii.",
+    corectare: "Exemple: „duce 22 de tone” sau „e liber de luni”.",
+    buton: "Publică camionul",
+  },
+};
+
 /** Elementul vizibil al unui câmp din formular, după numele lui (ca să-l marcăm cu verde). */
 function campVizibil(form: HTMLFormElement, nume: string): HTMLElement[] {
-  if (nume === "din_oras") return [form.querySelector<HTMLElement>('button[aria-label^="De unde"]')].filter(Boolean) as HTMLElement[];
-  if (nume === "spre_oras") return [form.querySelector<HTMLElement>('button[aria-label^="Până unde"]')].filter(Boolean) as HTMLElement[];
+  // orașele: butonul care deschide lista („De unde” / „Până unde” la marfă, „Pleacă din” / „Merge spre” la camion)
+  if (nume === "din_oras") return [form.querySelector<HTMLElement>('button[aria-label^="De unde"], button[aria-label^="Pleacă din"]')].filter(Boolean) as HTMLElement[];
+  if (nume === "spre_oras") return [form.querySelector<HTMLElement>('button[aria-label^="Până unde"], button[aria-label^="Merge spre"]')].filter(Boolean) as HTMLElement[];
+  // dotările camionului: toate bifele alese
+  if (nume === "echipament")
+    return [...form.querySelectorAll<HTMLInputElement>('input[name="echipament"]:checked')].flatMap((x) => x.closest("label")?.querySelector<HTMLElement>("span") ?? []);
   const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${nume}"]`);
   if (!el) return [];
   if (el instanceof HTMLTextAreaElement) return [el];
@@ -120,7 +142,8 @@ function campVizibil(form: HTMLFormElement, nume: string): HTMLElement[] {
   return l ? [l] : [];
 }
 
-export function VoceFormular() {
+export function VoceFormular({ tip = "marfa" }: { tip?: "marfa" | "camion" }) {
+  const T = TEXTE[tip];
   const router = useRouter();
   const cale = usePathname();
   const radacina = useRef<HTMLDivElement>(null);
@@ -201,7 +224,7 @@ export function VoceFormular() {
       const r = await fetch("/api/asistent/formular", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text, actual: corectare.current ? location.search.slice(1) : "" }),
+        body: JSON.stringify({ text, tip, actual: corectare.current ? location.search.slice(1) : "" }),
         signal: ctrl.signal,
       });
       const j = (await r.json().catch(() => null)) as (Rezultat & { eroare?: string }) | null;
@@ -264,7 +287,7 @@ export function VoceFormular() {
         // stă în formularul de publicare, deci nu e un <form> al lui: se trimite din buton sau cu Ctrl+Enter
         <div className={`${s.scris} ${dinEroare ? s.evidentiat : ""}`} role="group" aria-label="Rezumatul cererii">
           {dinEroare && <p className={s.inLoc}>Vocea nu a mers. Cererea se poate descrie aici, în scris.</p>}
-          <label htmlFor="rezumat-publicare">Descrie cererea pe scurt</label>
+          <label htmlFor="rezumat-publicare">{T.eticheta}</label>
           <textarea
             id="rezumat-publicare"
             ref={campText}
@@ -279,7 +302,7 @@ export function VoceFormular() {
             }}
             rows={3}
             maxLength={800}
-            placeholder="De exemplu: 12 tone de paleți cu piese auto, de la Cluj la München, încărcare poimâine, prelată, 1.800 €, plata la 30 de zile."
+            placeholder={T.exemplu}
           />
           <div className={s.scrisJos}>
             <small>
@@ -305,7 +328,7 @@ export function VoceFormular() {
             <i aria-hidden>✓</i>
             {rezultat.campuri.length === 1 ? "Am completat un câmp" : `Am completat ${rezultat.campuri.length} câmpuri`} din ce ai {rezultat.sursa === "text" ? "scris" : "spus"}
           </b>
-          <p>Verifică-le (sunt marcate cu verde) și apasă „Publică cererea”.</p>
+          <p>Verifică-le (sunt marcate cu verde) și apasă „{T.buton}”.</p>
           <div className={s.etichete}>
             {rezultat.rezumat.map((x) => (
               <span key={x}>{x}</span>
@@ -401,8 +424,8 @@ export function VoceFormular() {
                 ) : (
                   <p>
                     {corectare.current
-                      ? "Exemple: „sunt 14 tone” sau „descărcarea e la Stuttgart”."
-                      : "Se precizează locul de încărcare și de descărcare, data, marfa, tonajul și tipul de camion. Formularul se completează automat la finalul vorbirii."}
+                      ? T.corectare
+                      : T.asculta}
                   </p>
                 )}
                 {stare.faza === "asculta" && (

@@ -7,6 +7,7 @@ import { PublishTruckForm } from "@/components/cereri/PublishForms";
 import { listSavedTrucks } from "@/lib/camioane-salvate";
 import { prefillFrom, queryOf, type SP } from "@/components/cereri/prefill";
 import { DoarPC } from "@/components/DoarPC";
+import { asistentPermis } from "@/lib/asistent/acces";
 
 export const metadata: Metadata = {
   title: "Anunță camionul liber",
@@ -27,6 +28,8 @@ export default async function AnuntaCamionPage({ searchParams }: { searchParams:
     <CereriShell band={<Band img="camionLiber" crumbs={<>Acasă / Anunță camion liber</>} title="Anunță camionul liber" sub="Spune unde e și când e liber. Firmele cu marfă te sună." />}>
       {user ? (
         <PublishTruckForm
+          key={qs}
+          voce={asistentPermis(user.email)}
           who={{ company: user.company.name, verified: user.company.verified, name: user.name, phone: user.phone }}
           saved={await listSavedTrucks(user.company.id)}
           {...(await formData())}

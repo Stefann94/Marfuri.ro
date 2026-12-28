@@ -56,6 +56,7 @@ export function DateRangeFields({
   between,
   tabs = ["Se încarcă", "Descarcă până la"],
   defaultStart,
+  defaultEnd,
 }: {
   startName: string;
   endName: string;
@@ -68,8 +69,11 @@ export function DateRangeFields({
   tabs?: [string, string];
   /** prima dată, venită din filtre (doar dacă nu e în trecut) */
   defaultStart?: string;
+  /** a doua dată, venită completată (doar dacă nu e înaintea primei) */
+  defaultEnd?: string;
 }) {
-  const [saved, setSaved] = useState({ start: defaultStart && defaultStart > today ? defaultStart : today, end: "" });
+  const s0 = defaultStart && defaultStart > today ? defaultStart : today;
+  const [saved, setSaved] = useState({ start: s0, end: defaultEnd && defaultEnd >= s0 ? defaultEnd : "" });
   const [draft, setDraft] = useState(saved);
   const [tab, setTab] = useState<0 | 1>(0);
   const [open, setOpen] = useState<0 | 1 | null>(null);

@@ -287,7 +287,12 @@
   font: 800 10px/1.4 var(--font-sans), sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   pointer-events: none;
+}
+/* bifele alese (fundal închis, scris alb): rămân închise, doar cu conturul verde, ca scrisul să se vadă */
+input:checked + .dinVoce {
+  background: #1b1e23 !important;
 }
 
 .dinText::after {

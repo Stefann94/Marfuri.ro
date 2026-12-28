@@ -292,11 +292,8 @@ export function Asistent() {
     setDeschis(true);
   };
 
-  // butonul și chatul nu acoperă câmpul de scris din Mesaje și butoanele din formularele de publicare;
-  // navigarea rămâne, ca să se vadă anunțul după ce te-a dus pe formular
-  const ascunsAici = /^\/(cont\/mesaje|publica)(\/|$)/.test(path ?? "");
+  // butonul și chatul rămân pe toate paginile (și pe formularele de publicare, și în Mesaje)
   const navigare = <Navigare pornire={pornireNav} voce={voce} onContinua={continuaInChat} />;
-  if (ascunsAici) return navigare;
 
   return (
     <>

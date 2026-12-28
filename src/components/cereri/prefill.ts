@@ -32,6 +32,8 @@ export async function prefillFrom(sp: SP, toWhole = false): Promise<FormPrefill 
     ...ldmPrefill(sp),
     // de la completarea cu vocea (și de la asistent): marfa, prețul, plata, alte detalii, ADR, temperatură
     ...restPrefill(sp),
+    // la camionul liber: până când e liber, raza, „oriunde”, volumul, numărul, dotările, prețurile
+    ...(toWhole ? camionPrefill(sp) : {}),
   };
   return Object.values(p).some(Boolean) ? p : undefined;
 }
@@ -59,6 +61,28 @@ function restPrefill(sp: SP) {
     notes: typeof sp.detalii === "string" ? (sp.detalii as string).trim().slice(0, 1000) || undefined : undefined,
     adr: one("adr", 2) === "1" || undefined,
     temp: one("temp", 2) === "1" || undefined,
+  };
+}
+
+const DOTARI = ["lift / oblon", "ADR", "prelată culisantă", "șofer cu experiență internațională"];
+function camionPrefill(sp: SP) {
+  const one = (k: string, max: number) => (typeof sp[k] === "string" ? (sp[k] as string).replace(/\s+/g, " ").trim().slice(0, max) : "");
+  const nr = (k: string) => Number.parseFloat(one(k, 12).replace(",", "."));
+  const pana = one("liber_pana", 10);
+  const raza = Math.round(nr("distanta"));
+  const volum = Math.round(nr("volum"));
+  const km = nr("pret_km");
+  const cursa = Number.parseInt(one("pret_cursa", 12).replace(/\D/g, ""), 10);
+  const dotari = one("echipament", 200).split("|").filter((x) => DOTARI.includes(x));
+  return {
+    until: /^\d{4}-\d{2}-\d{2}$/.test(pana) ? pana : undefined,
+    radius: raza > 0 && raza <= 2000 ? String(raza) : undefined,
+    anywhere: one("oriunde", 2) === "1" || undefined,
+    volume: volum > 0 && volum <= 200 ? String(volum) : undefined,
+    plate: one("nr", 15).toUpperCase() || undefined,
+    equipment: dotari.length ? dotari : undefined,
+    priceKm: km > 0 && km < 20 ? String(Math.round(km * 100) / 100).replace(".", ",") : undefined,
+    priceTrip: cursa > 0 && cursa < 1_000_000 ? fmtNum(cursa) : undefined,
   };
 }
 
