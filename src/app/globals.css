@@ -63,13 +63,17 @@
   }
   /* Pagini scalate (au [data-scalat]): pe PC, antetul, conținutul și subsolul păstrează așezarea de la 1536 px
      și se micșorează odată cu fereastra (cel mult până la 70%). Înăuntru, pragurile sunt @container, deci țin cont de micșorare.
-     Marginea se împarte la --z, ca pe ecran să rămână aceeași cu a restului paginii. */
-  @media (min-width: 768px) {
-    body:has([data-scalat]) [data-scalare] {
-      --z: var(--z-pc);
-      zoom: var(--z);
-      --margine: calc(var(--m0) / var(--z));
-      --cadru: var(--margine);
+     Marginea se împarte la --z, ca pe ecran să rămână aceeași cu a restului paginii.
+     Doar unde browserul înțelege calculul (în Firefox mai vechi nu): altfel --z ieșea nevalid, marginile ajungeau 0
+     și antetul nu se mai micșora; acolo pagina rămâne la mărimea normală, ca celelalte pagini. */
+  @supports (zoom: tan(atan2(100vw, 1536px))) {
+    @media (min-width: 768px) {
+      body:has([data-scalat]) [data-scalare] {
+        --z: var(--z-pc);
+        zoom: var(--z);
+        --margine: calc(var(--m0) / var(--z));
+        --cadru: var(--margine);
+      }
     }
   }
   /* prima pagină: subsolul pe aceeași margine cu casetele */
