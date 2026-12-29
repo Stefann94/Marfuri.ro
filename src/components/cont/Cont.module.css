@@ -24,7 +24,8 @@
     align-items: stretch;
     min-height: calc(100dvh - 166px);
     margin: 0 var(--cadru) 28px;
-    overflow: hidden;
+    /* fără overflow: hidden, altfel ferestrele de locații de jos (ex. rutele din „Zona”) sunt tăiate pe ecranele mici;
+       colțul rotunjit de jos-stânga îl are coloana albă (.side) */
     border-radius: 0 0 8px 8px;
     background: #f4f4f5;
     box-shadow: 0 1px 2px rgb(16 18 22 / 0.06), 0 6px 16px -8px rgb(16 18 22 / 0.14);
@@ -48,6 +49,7 @@
 /* —— coloana din stânga —— */
 .side {
   border-right: 1px solid #e4e4e7;
+  border-bottom-left-radius: 8px;
   background: #fff;
 }
 .fisa {
