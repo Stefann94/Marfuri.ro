@@ -79,7 +79,7 @@ export async function Sectiuni() {
         </div>
       </section>
 
-      <h2 className={s.title}>Cum găsești marfă sau camion</h2>
+      <h2 id="cum" className={s.title}>Cum găsești marfă sau camion</h2>
       <ol className={s.steps}>
         {STEPS.map(({ photo, title, text }, i) => (
           <li key={title} className={s.pic}>

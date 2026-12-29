@@ -2,7 +2,7 @@ import { DoarPC } from "@/components/DoarPC";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  ArrowRight, Ban, Clock, Bell, Book, Box, Building, Calc, Card, Chat, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, Users, Wrench,
+  ArrowRight, Ban, Clock, Bell, Book, Box, Building, Calc, Card, Chat, CheckCircle, ChevronDown, Doc, Fuel, Gear, Grid, Help, LogOut, Paste, Phone, Pin, Plus, RouteIcon, Shield, Star, Truck, User, Users, Wrench,
 } from "@/components/icons";
 import { AuthLink } from "./AuthLink";
 import { Dropdown, NavLink } from "./NavClient";
@@ -342,23 +342,30 @@ function TablaJos() {
   );
 }
 
-/** Scurtăturile de sub navbar (PC, de la 1280 px): acțiuni și unelte pentru oricine, fără să repete meniul de sus. */
-const SCURTATURI = [
-  { href: "/publica/marfa", label: "Publică marfă", icon: Box },
-  { href: "/publica/camion", label: "Anunță camion liber", icon: Truck },
-  { href: "/firme", label: "Verifică firma", icon: Shield },
-  { href: "/instrumente#cursa", label: "Calculează cursa", icon: Calc },
-  { href: "/instrumente#restrictii", label: "Restricții de circulație", icon: Ban },
-  { href: "/transport-marfa", label: "Rute populare", icon: RouteIcon },
-  { href: "/ghiduri", label: "Ghiduri", icon: Book },
+/** Scurtăturile de sub navbar (PC, de la 1280 px): contul la un clic pentru cine e intrat, primii pași pentru vizitatori. */
+const SCURTATURI_CONT = [
+  { href: "/cont/panou", label: "Cererile mele", icon: Box },
+  { href: "/cont/notificari?f=oferte", label: "Oferte și acceptări", icon: CheckCircle },
+  { href: "/cont/notificari?f=rute", label: "Marfă pe rutele mele", icon: RouteIcon },
+  { href: "/cont/zona", label: "Zona și rutele mele", icon: Pin },
+  { href: "/cont/firma", label: "Firma mea", icon: Building },
+  // abonamentele nu sunt încă active: toate conturile sunt pe Gratuit
+  { href: "/preturi", label: "Planul meu: Gratuit", icon: Card },
+];
+const SCURTATURI_VIZITATOR = [
+  { href: "/#cum", label: "Cum funcționează", icon: Help },
+  { href: "/preturi", label: "Planuri", icon: Card },
+  { href: "/firme", label: "Verifică o firmă", icon: Shield },
+  { href: "/publica/whatsapp", label: "Lipește din WhatsApp", icon: Paste },
+  { href: "/cont/inregistrare", label: "Fă-ți cont gratuit", icon: User },
 ];
 
-function Scurtaturi({ sticky }: { sticky: boolean }) {
+function Scurtaturi({ sticky, loggedIn }: { sticky: boolean; loggedIn: boolean }) {
   // lipită sub navbar (72 px), ca la scroll să rămână tot antetul la fel; tabla siglei (z-40, din navbar) stă peste ea
   return (
     <div data-scalare className={`@container t-pc ${sticky ? "sticky top-[72px] z-30" : ""}`}>
       <nav aria-label="Scurtături" className={sc.wrap}>
-        {SCURTATURI.map(({ href, label, icon: Icon }) => (
+        {(loggedIn ? SCURTATURI_CONT : SCURTATURI_VIZITATOR).map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className={sc.item}>
             <Icon width={16} height={16} strokeWidth={1.9} aria-hidden />
             {label}
@@ -446,7 +453,7 @@ export function SiteHeader({ user, loads, trucks, sticky = true }: { user: NavUs
         </nav>
       </header>
       {/* sub navbar; la scroll rămâne lipită de el */}
-      <Scurtaturi sticky={sticky} />
+      <Scurtaturi sticky={sticky} loggedIn={!!user} />
       </DoarPC>
       {sticky && <PhoneTabs loggedIn={!!user} unread={user?.unreadMessages ?? 0} />}
     </>

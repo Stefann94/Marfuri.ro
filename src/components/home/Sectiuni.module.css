@@ -331,6 +331,13 @@
 /* pașii: pe telefon listă scurtă, pe PC text peste poză */
 .title {
   margin-top: 14px !important;
+  /* „Cum funcționează” din bara de scurtături: titlul nu intră sub antetul lipit */
+  scroll-margin-top: 112px;
+}
+@media (min-width: 896px) {
+  .title {
+    scroll-margin-top: 170px;
+  }
 }
 .steps {
   border: 1px solid #dcdce0;
@@ -450,7 +457,13 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 20px;
-    padding-block: 48px 64px;
+    /* aceeași distanță între secțiuni (56 px pe ecran), de la hero până la întrebări; în interiorul unei secțiuni casetele au 20 px între ele.
+       Valorile țin cont de spațiul de deasupra/dedesubtul textului, ca distanța văzută să iasă la fel */
+    padding-block: 33px 56px;
+  }
+  /* prima casetă de după oferte (sau după „Contul tău”) */
+  .after {
+    margin-top: 36px;
   }
   .all h2 {
     font-size: 28px;
@@ -495,11 +508,11 @@
     /* poza are înălțimea ei și stă pe loc: când deschizi întrebări, se lungește doar caseta din dreapta */
     align-self: start;
     height: 372px;
-    margin-top: 30px;
+    margin-top: 36px;
   }
   .faq {
     grid-column: span 7;
-    margin-top: 30px;
+    margin-top: 36px;
   }
   .calc {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -533,7 +546,7 @@
     width: 100%;
   }
   .title {
-    margin-top: 30px !important;
+    margin-top: 37px !important;
   }
   .steps {
     display: grid;
@@ -588,10 +601,6 @@
 }
 
 @container (min-width: 990px) {
-  /* spațiu mai mare între ofertele de sus și mozaic */
-  .after {
-    margin-top: 22px;
-  }
   .tile {
     padding: 34px 36px;
   }

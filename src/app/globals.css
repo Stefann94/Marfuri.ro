@@ -74,6 +74,11 @@
         --margine: calc(var(--m0) / var(--z));
         --cadru: var(--margine);
       }
+      /* pagina „Planuri”: se micșorează și după înălțimea ferestrei (cât e mai mic dintre lățime/1536 și înălțime/960),
+         ca planurile să încapă întregi și pe laptopurile scunde */
+      body:has([data-scalat-inaltime]) {
+        --z-pc: clamp(0.7, min(tan(atan2(100vw, 1536px)), tan(atan2(100vh, 960px))), 1);
+      }
     }
   }
   /* prima pagină: subsolul pe aceeași margine cu casetele */

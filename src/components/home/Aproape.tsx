@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { fmtDate, fmtNum, fmtPrice } from "@/lib/format";
@@ -14,6 +14,12 @@ import { Carusel, type Fila } from "./Carusel";
 import { logoProba } from "./LogouriProba";
 import { Ruta } from "./Ruta";
 import s from "./Aproape.module.css";
+import paletiImg from "../../../public/brand/banner-paleti.webp";
+import prelataImg from "../../../public/brand/oferta-prelata.webp";
+import contImg from "../../../public/brand/intra-in-cont.webp";
+import autostradaImg from "../../../public/brand/tel-autostrada.webp";
+import camioaneImg from "../../../public/brand/banner-camioane-1.webp";
+import firmaImg from "../../../public/brand/acasa-incredere.webp";
 
 /** „3 – 5 dec.” */
 function days(o: Offer) {
@@ -132,6 +138,42 @@ function Card({ o, zone, mine, nom }: { o: Offer; zone: Zone | null; mine: boole
   );
 }
 
+type Pas = { title: string; text: string; act: string; href: string; img: StaticImageData; tag?: string };
+
+/* Cardurile de început (PC), când fila nu are nicio ofertă: poza în stânga, textul în dreapta.
+   Promit doar ce face site-ul deja: notificări pentru marfa de pe rute; zona se poate mări. */
+function Start({ load, zone, user, routes }: { load: boolean; zone: Zone | null; user: boolean; routes: number }) {
+  const city = zone?.city;
+  const pasi: Pas[] = [
+    load
+      ? { title: city ? `Ai marfă din ${city}?` : "Ai marfă de transportat?", text: "Public-o în 2 minute. O văd transportatorii care trec prin zonă.", act: "Publică marfa", href: "/publica/marfa", img: paletiImg, tag: "Gratuit" }
+      : { title: city ? `Ai un camion liber în ${city}?` : "Ai un camion liber?", text: "Anunță-l în 2 minute. Îl văd firmele care au marfă în zonă.", act: "Anunță camionul liber", href: "/publica/camion", img: prelataImg, tag: "Gratuit" },
+    !user
+      ? { title: "Ține minte orașul și rutele", text: "Cu cont, ținem minte orașul și rutele tale, iar marfa nouă de pe rute îți vine ca notificare.", act: "Fă-ți cont", href: "/cont/inregistrare", img: contImg }
+      : load && !routes
+        ? { title: "Marfa de pe rutele tale", text: "Adaugă rutele pe care le faci des: când apare marfă pe ele, primești notificare.", act: "Adaugă rutele", href: "/cont/zona#rute", img: autostradaImg }
+        : { title: "Caută mai departe", text: zone?.radiusKm != null ? `Acum cauți la ${zone.radiusKm} km. Mărește zona la 200 km sau la toată țara.` : "Mărește zona de căutare sau alege alt oraș.", act: "Schimbă zona", href: "/cont/zona", img: camioaneImg },
+    { title: "Verifică o firmă", text: "Scrii CUI-ul și vezi pe loc dacă e activă la ANAF. Fără cont.", act: "Verifică firma", href: "/firme", img: firmaImg },
+  ];
+  return (
+    <div className={s.start}>
+      {pasi.map((p) => (
+        <Link key={p.href} href={p.href} className={s.pas}>
+          <span className={s.pasFoto}>
+            <Image src={p.img} alt="" fill sizes="(max-width: 767px) 40vw, 200px" placeholder="blur" />
+            {p.tag && <span className={s.pasTag}>{p.tag}</span>}
+          </span>
+          <span className={s.pasText}>
+            <b>{p.title}</b>
+            <span>{p.text}</span>
+            <span className={s.pasAct}>{p.act} →</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 /** Sub hero: ofertele din apropierea omului și de pe rutele lui, pe un rând care se derulează. */
 export async function Aproape() {
   const [user, countries, nom] = await Promise.all([getCurrentUser(), listCountries(), getRef()]);
@@ -147,10 +189,13 @@ export async function Aproape() {
   ]);
 
   const cards = (items: Offer[]) => items.map((o) => <Card key={o.id} o={o} zone={zone} mine={!!user} nom={nom} />);
+  // fila fără oferte: pe PC cardurile de început, nu un rând gol (telefonul rămâne cu textul, până se reface)
+  const pc = !(await peTelefon());
+  const start = (load: boolean) => (pc ? <Start load={load} zone={zone} user={!!user} routes={routes.length} /> : undefined);
   // ambele file apar mereu; din cont se alege doar care e deschisă întâi
   const tabs: Fila[] = [
-    { key: "marfa", label: "Marfă", all: "Vezi toate mărfurile", href: "/marfuri", count: loads.length, cards: cards(loads) },
-    { key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/camioane", count: trucks.length, cards: cards(trucks) },
+    { key: "marfa", label: "Marfă", all: "Vezi toate mărfurile", href: "/marfuri", count: loads.length, cards: cards(loads), empty: loads.length ? undefined : start(true) },
+    { key: "camioane", label: "Camioane", all: "Vezi toate camioanele", href: "/camioane", count: trucks.length, cards: cards(trucks), empty: trucks.length ? undefined : start(false) },
   ];
   const all = [...loads, ...trucks];
   // rândul se completează cu oferte de mai departe când în zonă sunt prea puține: o spunem
@@ -205,7 +250,8 @@ export async function Aproape() {
           </div>
         }
       />
-      {!user && (
+      {/* când ambele file au cardurile de început, al doilea card spune deja asta */}
+      {!user && !(pc && !loads.length && !trucks.length) && (
         <p className={s.sub}>
           Cu cont, ținem minte orașul și rutele tale.{" "}
           <Link href="/cont/inregistrare" className={s.link}>

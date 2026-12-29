@@ -751,8 +751,9 @@ a.line:hover .route {
   .inline .short {
     display: inline;
   }
+  /* între oferte și „Contul tău”: aceeași distanță ca între celelalte secțiuni ale paginii (56 px pe ecran) */
   .sec + .sec {
-    margin-top: 22px;
+    margin-top: 37px;
   }
   .top {
     gap: 14px 36px;
@@ -1416,5 +1417,90 @@ a.line:hover .route {
   .rtTag i {
     color: var(--color-brand-600);
     font-style: normal;
+  }
+}
+
+/* —— cardurile de început (PC): când fila nu are nicio ofertă, în locul rândului gol ——
+   trei carduri orizontale, poza în stânga și textul în dreapta (varianta 5 din machete) */
+.start {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pas {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #fff;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.pas:hover {
+  border-color: #c8c8cd;
+  box-shadow: 0 12px 26px -16px rgb(16 18 22 / 0.4);
+}
+.pas:focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: -3px;
+}
+.pasFoto {
+  position: relative;
+  flex-shrink: 0;
+  width: 38%;
+  min-height: 168px;
+  background: #2a2e35;
+}
+.pasFoto img {
+  object-fit: cover;
+}
+.pasTag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 10px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pasText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 20px;
+  color: #4a505a;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pasText b {
+  color: #14161a;
+  font-family: var(--font-titlu);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pasAct {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #b8190f;
+  font-size: 16px;
+  font-weight: 800;
+}
+.pas:hover .pasAct {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* rândul „Cu cont, ținem minte…” de sub carduri (când doar o filă e goală) */
+div:has(> .start) ~ .sub {
+  margin-top: 18px;
+}
+@media (max-width: 767px) {
+  .start {
+    grid-template-columns: 1fr;
   }
 }

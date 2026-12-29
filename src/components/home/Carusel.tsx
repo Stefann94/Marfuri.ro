@@ -5,7 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { ArrowRight } from "@/components/icons";
 import s from "./Aproape.module.css";
 
-export type Fila = { key: "marfa" | "camioane"; label: string; all: string; href: string; count: number; cards: ReactNode };
+/** `empty`: ce arată fila când nu e nicio ofertă (pe PC, cardurile de început); fără el, textul „Nu e nicio…”. */
+export type Fila = { key: "marfa" | "camioane"; label: string; all: string; href: string; count: number; cards: ReactNode; empty?: ReactNode };
 
 /** Titlul cu file (Marfă / Camioane), săgețile și rândul de oferte care se derulează. */
 export function Carusel({ head, tabs, first = 0 }: { head: ReactNode; tabs: Fila[]; first?: number }) {
@@ -100,19 +101,24 @@ export function Carusel({ head, tabs, first = 0 }: { head: ReactNode; tabs: Fila
         <div className={`${s.row} ${dir ? s[`in-${dir}`] : ""}`} ref={row} onScroll={measure} key={t.key}>
           {t.cards}
         </div>
+      ) : t.empty ? (
+        <div key={t.key}>{t.empty}</div>
       ) : (
         <p className={s.none}>{t.key === "marfa" ? "Nu e nicio marfă aici acum." : "Nu e niciun camion liber aici acum."}</p>
       )}
-      <div className={s.foot}>
-        {t.count > 0 && (
-          <span>
-            {pos.from === pos.to ? pos.from : `${pos.from} – ${pos.to}`} din {t.count}
-          </span>
-        )}
-        <Link href={t.href} className={s.all}>
-          {t.all}
-        </Link>
-      </div>
+      {/* cu cardurile de început, „Vezi toate…” n-are rost: nu e nimic de văzut */}
+      {!(t.count === 0 && t.empty) && (
+        <div className={s.foot}>
+          {t.count > 0 && (
+            <span>
+              {pos.from === pos.to ? pos.from : `${pos.from} – ${pos.to}`} din {t.count}
+            </span>
+          )}
+          <Link href={t.href} className={s.all}>
+            {t.all}
+          </Link>
+        </div>
+      )}
     </>
   );
 }

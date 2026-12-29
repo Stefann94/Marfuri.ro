@@ -1,0 +1,260 @@
+/* Pagina „Planuri” (PC): capul pe un rând, cele trei carduri, rândul despre plată, apoi întrebările.
+   Pagina e „scalată” (data-scalat) și se micșorează și după înălțimea ferestrei, ca planurile să încapă întregi pe ecran. */
+.pagina {
+  padding: 0 var(--margine) 64px;
+  color: #14161a;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* titlul în stânga, Lunar / Anual în dreapta */
+.cap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 0 18px;
+}
+.cap h1 {
+  margin: 0;
+  color: #14161a;
+  font-family: var(--font-logo);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.cap p {
+  margin: 6px 0 0;
+  color: #4a505a;
+  font-size: 16.5px;
+}
+.perioada {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 8px;
+  background: #e4e4e7;
+}
+.perioada button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 6px;
+  color: #3a404a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.perioada button[aria-pressed="true"] {
+  background: #fff;
+  color: #14161a;
+  box-shadow: 0 1px 3px rgb(16 18 22 / 0.15);
+}
+.perioada em {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #e8f6ee;
+  color: #17803d;
+  font-size: 13px;
+  font-style: normal;
+}
+
+/* —— cardurile —— */
+.carduri {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 26px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #fff;
+}
+.ales {
+  border: 2px solid var(--color-brand-600);
+  box-shadow: 0 18px 40px -22px rgb(200 32 26 / 0.45);
+}
+.alesEti {
+  position: absolute;
+  top: -13px;
+  left: 28px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.plan h2 {
+  margin: 0;
+  color: #14161a;
+  font-family: var(--font-titlu);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cine {
+  min-height: 46px;
+  margin: 4px 0 0;
+  color: #4a505a;
+  font-size: 15.5px;
+}
+.pret {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 18px;
+}
+.pret b {
+  font-family: var(--font-titlu);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.pret span {
+  color: #4a505a;
+  font-size: 15.5px;
+}
+.an {
+  min-height: 22px;
+  margin-top: 4px;
+  color: #17803d;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.rosu {
+  background: var(--color-brand-600);
+  color: #fff;
+}
+.rosu:hover {
+  background: #a8180f;
+}
+.alb {
+  background: #fff;
+  color: #14161a;
+  box-shadow: inset 0 0 0 1.5px #c9c9ce;
+}
+.alb:hover {
+  background: #fff8f7;
+  box-shadow: inset 0 0 0 1.5px var(--color-brand-600);
+}
+/* „Planul tău acum”: doar o etichetă, nu se apasă */
+.acum,
+.acum:hover {
+  background: #f4f4f5;
+  color: #6b717a;
+  box-shadow: inset 0 0 0 1.5px #e4e4e7;
+  cursor: default;
+}
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid #e4e4e7;
+  list-style: none;
+}
+.lista li {
+  display: flex;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.lista li svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  color: #17803d;
+}
+.lista li.nu {
+  color: #8a9099;
+}
+.lista li.nu svg {
+  color: #b5b9bf;
+}
+.lista li.tot {
+  font-weight: 700;
+}
+
+/* —— sub carduri —— */
+.plata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  max-width: 1180px;
+  margin: 16px auto 0;
+  color: #4a505a;
+  font-size: 15px;
+}
+.plata span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.plata svg {
+  width: 18px;
+  height: 18px;
+  color: #3a404a;
+}
+.titlu2 {
+  max-width: 1180px;
+  margin: 44px auto 18px;
+  font-family: var(--font-logo);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.intrebari {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.intrebari div {
+  padding: 22px 24px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #fff;
+}
+.intrebari b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-titlu);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.intrebari p {
+  margin: 0;
+  color: #4a505a;
+  font-size: 15.5px;
+}
